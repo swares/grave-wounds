@@ -139,12 +139,18 @@ not this repository.
     History's monthly sick rates were not reached; disease runs about 1.1% a season against 0.72%.
   - **The small war, more of it.** The Peninsula's eight small fights are in (played on the roller,
     the end in words). Still left: a British foraging party attacked (only the French side was
-    found), a count of how often such fights came (Leach's *Rough Sketches*, Simmons's journal and
-    Burnham and McGuigan's *Wellington's Light Division* not reached), and ends the roller cannot
+    found), and ends the roller cannot
     count (a general taken, getting in and back out, a deed of arms): it now calls the rounds, the
     men down, the position held (the hexes the defenders start in, not the ground itself: a
     bridge's own hexes would be more exact) and men got away by their own edge. Night on the roller is in (the field map's light levels: sight and aim for missiles);
     moving slower and losing the way in the dark are still the field map's alone.
+  - **How often the small fights came (28 November 2026).** Counted from Simmons's journal
+    (1/95th, Gutenberg 50744): a season with at least one fight of the rifles' own in 3 of 6 in
+    quarters, 6 of 6 on campaign (about 4.6 each), 3 of 4 at a siege; an affair took 1 to 3 of 10
+    companies, so about 15 / 75 / 40% for one team of a light battalion (the share ours). The line
+    battalion's chances are about half that (ours): quarters 15 → 10, the rest as they were. Leach's
+    *Rough Sketches* (Gutenberg 79419) could check the count; a light-battalion choice on the season
+    panel, with the rifles' own rates, was offered and not taken.
   - **The 1/57th's own calendar.** Its winters and 1812 were not found (the Napoleon Series'
     "Wellington's Regiments" pages and Oman were not reached).
   - **Sourcing the Peninsula's shares against Oman.** None was checked against him; Burgos and
