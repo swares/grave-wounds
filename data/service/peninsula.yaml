@@ -12,9 +12,17 @@
 # positions - where his company stands in an unplayed action: the army's share lost times `mult`
 #            (ours), at most `cap` %. Calibrated on Albuera: the Anglo-Portuguese lost about 22%,
 #            the 1/57th, in the thick of it, 66% (three times).
-# small_war - the % chance a season that a small fight comes the team's way, by state (ours: the
-#            memoirs describe outpost fights, foraging parties and patrols, but no one counted them);
-#            the GM plays it on the roller, or rolls it: each man with the team is hit on `hit` %.
+# small_war - the % chance a season that a small fight comes the team's way, by state; the GM plays
+#            it on the roller, or rolls it: each man with the team is hit on `hit` %. Counted from
+#            Simmons's journal (1/95th Rifles, Light Division, Gutenberg 50744), the fights the
+#            rifles' own companies fought, not the named battles: a season with at least one in 3 of
+#            6 in quarters (2 not counting long shots), 6 of 6 on campaign (about 4.6 each; spring
+#            1811, the pursuit from Santarem, 13), 3 of 4 at a siege, none in the one season marching
+#            (spring 1813, mostly in quarters). An affair took 1 to 3 of the battalion's 10
+#            companies, so for one team in a light battalion about 15% in quarters, 75% on campaign
+#            and 40% at a siege (the share, about 0.3, ours). A line battalion did less of the
+#            outposts: these chances are about half the light rate (the half ours); march has no
+#            count and stays ours.
 # seasons  - a generic line battalion's war, season by season (winter: December to February):
 #            state, hygiene (fair, poor, good), factors (the disease track's hot, warm, cold_wet,
 #            marsh or town, each with the weeks of the season it holds, spread through it: ours,
@@ -52,7 +60,7 @@ positions:
 cap: 90
 
 small_war:
-  chance: {quarters: 15, campaign: 40, march: 25, siege: 30}
+  chance: {quarters: 10, campaign: 40, march: 25, siege: 30}   # about half the rifles' rate (above)
   hit: 10
 
 # The two sides of a small fight on the roller: the team's (its side on the team builder, else this)
