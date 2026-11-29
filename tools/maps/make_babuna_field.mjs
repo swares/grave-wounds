@@ -1,5 +1,5 @@
 // Builds data/fields/babuna-1915.yaml: the Serbian defence of the Babuna pass, on the road from
-// Veles to Prilep, in mid-November 1915, on the field map at 10 m a hex. Run from this folder
+// Veles to Prilep, on 15 November 1915, on the field map at 10 m a hex. Run from this folder
 // after editing: node make_babuna_field.mjs (no packages needed).
 //
 // Sources, all plain fact, and the drawing is ours (project doc "serbia1915-research"): about
@@ -9,16 +9,22 @@
 // Bulgarian division attacked in the first days of November and was driven back to Izvor, and
 // with reinforcements from the Veles front the Bulgarians pressed the Serbs back to the crest,
 // which they held "for a week and more" (the Nelson history); the retreat was ordered "at ten
-// o'clock that night", and Prilep was occupied on 17 November. The day is our reading: a
-// Bulgarian attack from dawn on one battalion's stretch of the crest, about 12-15 November, the
-// pass given up at 22:00. The saddle, the spurs, the hairpins and the woods are drawn by hand to
+// o'clock that night", and Prilep was occupied on 17 November. The day is 15 November (the
+// official history, vol. 12, below); its hours and the stretch of crest are our reading: a
+// Bulgarian attack from dawn on one battalion's stretch of the crest, the pass given up at 22:00. The saddle, the spurs, the hairpins and the woods are drawn by hand to
 // the accounts' shape, not traced from any map, and are approximate; the companies, the machine
 // guns and the Bulgarian battalions are ours, with round numbers for play. The Serbian official
 // history (Veliki rat Srbije, vol. 11, velikirat.rs, 1-3 November): on the Vardar front, from
 // prisoners, the Bulgarian 22nd Regiment, a battalion of the 13th, 7 quick-firing field guns and
 // two cavalry regiments, with a howitzer battery at Veles; the Vardar detachment short of
 // artillery ammunition with no way to get more; the attacks "repulsed by counter-attacks with
-// enormous losses", about 200 dead left before Mukos on the night of 2-3 November.
+// enormous losses", about 200 dead left before Mukos on the night of 2-3 November. Vol. 12, 15
+// November: on the Babuna front Major Blagojevic had "about 3 separate companies of the 2nd
+// Regiment", a border-guard company (about 70) and about 300 men of the 3rd call, "very weak"; a
+// Bulgarian regiment with a field battery attacked Mukos, two more battalions came up, and a
+// second regiment with cavalry went round the left flank by Drenovo onto the Prilep plain; at
+// 13:45 the withdrawal to the Crna was ordered, the main bodies moving off at 22:30 and
+// Blagojevic's group at 24:00 (the field keeps Sandes's 22:00).
 import { N, S, wobble, patch, speckle, groundGrid, unit, frontRow, writeField } from "./field_lib.mjs";
 
 const COLS = 130, ROWS = 110;                 // 1300 m east to west, about 950 m north to south
@@ -105,7 +111,7 @@ writeField({
     { name: "Bulgarian heavy guns", side: 1, kind: "howitzer", tubes: 4 },
   ],
   header: [
-    `The Babuna pass on the road from Veles to Prilep, mid-November 1915, at 10 m a hex: ${COLS} x ${ROWS} hexes, about 1300 m`,
+    `The Babuna pass on the road from Veles to Prilep, 15 November 1915, at 10 m a hex: ${COLS} x ${ROWS} hexes, about 1300 m`,
     "east to west and 950 m north to south, north at the top: the road climbs in hairpins from",
     "Izvor to the saddle in the middle, between two spurs that push north; the Serbian trenches",
     "run along the crest; the road goes on down towards Prilep at the bottom.",
@@ -117,6 +123,11 @@ writeField({
     "front, from prisoners, as the 22nd Regiment, a battalion of the 13th, 7 quick-firing field",
     "guns and two cavalry regiments, with a howitzer battery at Veles; their attacks were thrown",
     "back by counter-attacks with heavy loss; the Serbs had no artillery ammunition to spare.",
+    "Vol. 12 gives the day, 15 November: about three companies of the 2nd Regiment, 70 border",
+    "guards and 300 men of the 3rd call on the Babuna front, 'very weak'; a Bulgarian regiment and",
+    "a field battery against Mukos, two more battalions brought up, a second regiment and cavalry",
+    "round the left flank by Drenovo; the withdrawal ordered at 13:45, the main bodies off at 22:30.",
+    "The field keeps its companies, guns and Sandes's 22:00.",
     "",
     "What happened, briefly: with Skopje and Veles lost, two Serbian regiments, about 5,000 men",
     "with a few old guns and no reserves, held the Babuna heights across the road to Prilep. They",

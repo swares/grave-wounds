@@ -201,8 +201,12 @@ not this repository.
   danger close at night (#648); Babuna 78% (28 November 2026) with the Bulgarian field guns the
   Serbian official history gives (*Veliki rat Srbije*, vol. 11, 1-3 November 1915: 7
   quick-firing guns, from prisoners), 1,558 to 1,562 of 1,836, Babuna the only field changed. The
-  14 newer fields now match in 82% of runs (±3.3%) against 87.5%. Babuna's day on the crest
-  (mid-November, the history's vol. 12) is still unsourced: its mirror no longer loads.
+  14 newer fields now match in 82% of runs (±3.3%) against 87.5%. Babuna's day is 15 November
+  (vol. 12, found on velikirat.rs): about three companies of the 2nd Regiment, 70 border guards
+  and 300 3rd-call men on the Babuna front against a Bulgarian regiment and a field battery, two
+  more battalions, and a second regiment round the flank; withdrawal ordered at 13:45, the main
+  bodies off at 22:30. The notes cite it; the field's companies, guns and 22:00 are left as they
+  are (the user's choice).
 
 - **The campaign, first cut** (`docs/campaign.md`). A console page over the others: the phase,
   what to do, where things stand, the campaign's log, and save and load of the whole game as a
