@@ -208,7 +208,8 @@ not this repository.
   bodies off at 22:30. The field now follows it (the Serbian line as sourced, one field battery of
   4 guns (ours), the end at 22:30): measured one at a time on the full benchmark, the battery 1,562
   to 1,567 and the line 1,562 to 1,568 (Babuna 28 to 33 and 34 of 36); the 22:30 end changes
-  nothing (every run is decided by about 17:00 game time).
+  nothing (every run is decided by about 17:00 game time). All three together: **1,562 to 1,567**,
+  Babuna 28 to **33 of 36** (92%), no other field changed.
 
 - **The campaign, first cut** (`docs/campaign.md`). A console page over the others: the phase,
   what to do, where things stand, the campaign's log, and save and load of the whole game as a
