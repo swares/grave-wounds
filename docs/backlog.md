@@ -205,8 +205,11 @@ not this repository.
   (vol. 12, found on velikirat.rs): about three companies of the 2nd Regiment, 70 border guards
   and 300 3rd-call men on the Babuna front against a Bulgarian regiment and a field battery, two
   more battalions, and a second regiment round the flank; withdrawal ordered at 13:45, the main
-  bodies off at 22:30. The notes cite it; the field's companies, guns and 22:00 are left as they
-  are (the user's choice).
+  bodies off at 22:30. The field now follows it (the Serbian line as sourced, one field battery of
+  4 guns (ours), the end at 22:30): measured one at a time on the full benchmark, the battery 1,562
+  to 1,567 and the line 1,562 to 1,568 (Babuna 28 to 33 and 34 of 36); the 22:30 end changes
+  nothing (every run is decided by about 17:00 game time). All three together: **1,562 to 1,567**,
+  Babuna 28 to **33 of 36** (92%), no other field changed.
 
 - **The campaign, first cut** (`docs/campaign.md`). A console page over the others: the phase,
   what to do, where things stand, the campaign's log, and save and load of the whole game as a

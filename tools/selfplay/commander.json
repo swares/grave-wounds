@@ -91,27 +91,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.93
+      "ratio": 1.71
      },
      "drew": 0.0,
-     "lost_share": 0.399,
+     "lost_share": 0.344,
      "side": "Serbians",
      "stance": "hold",
-     "won": 0.78
+     "won": 0.92
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.55
+      "ratio": 0.59
      },
      "drew": 0.0,
-     "lost_share": 0.177,
+     "lost_share": 0.172,
      "side": "Bulgarians",
      "stance": "attack",
-     "won": 0.22
+     "won": 0.08
     }
    ],
-   "stamp": "fbd7d52d3690"
+   "stamp": "0a8c0678d46e"
   },
   "badajoz-1812": {
    "runs": 36,
@@ -1430,5 +1430,5 @@
    "stamp": "cc84cf61ec73"
   }
  },
- "updated": "2026-11-28"
+ "updated": "2026-11-29"
 }
