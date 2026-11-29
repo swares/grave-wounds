@@ -63,7 +63,7 @@ def _command(d: Data, units: list, side, where: tuple, stance: str, memory: dict
         o = _order_one(d, us, i, (size, field, stance, known, exchange), (aim, table), rng.randint(1, 100))
         if o:
             orders.append({"unit": i, **o})
-            _apply(us, i, o)
+            _apply(us, i, o, d)
             if o["act"] in MOVES:                 # what it sees from where it went, the units after it know
                 sightings(d, us, side, field, exchange, known)
     orders += _face_contact(d, us, side, (size, field))
@@ -280,11 +280,11 @@ def _clear_way(d: Data, us: list, i: int, ctx: tuple) -> list:
         o = _step_aside(d, us, k, lane, (size, field, known)) if any(tuple(h) in lane for row in U.footprint(d, us[k]) for h in row) else None
         if o:
             out.append({"unit": k, **o})
-            _apply(us, k, o)
+            _apply(us, k, o, d)
     o = _order(d, us, i, octx, 100)
     if o and o["act"] in MOVES:
         out.append({"unit": i, **o, "through_screen": True})
-        _apply(us, i, o)
+        _apply(us, i, o, d)
     return out
 
 
@@ -2895,7 +2895,7 @@ def reachable(d: Data, units: list, i: int, size: tuple, limit: int, field: dict
     return done
 
 
-def _apply(us: list, i: int, o: dict) -> None:
+def _apply(us: list, i: int, o: dict, d: Data | None = None) -> None:
     """Carry out an order on the units (as the page's own move: charged when it charges)."""
     u = us[i]
     if o["act"] == "ground":
@@ -2916,3 +2916,6 @@ def _apply(us: list, i: int, o: dict) -> None:
         us[i] = {**u, "pos": o["pos"], "facing": o["facing"], "charged": o["act"] == "charge", **({"prone": False} if o.get("up") else {}), **({"width": o["width"], "width0": o["width0"]} if o.get("width") else {})}
         for k in o.get("through", []):                # the friends it charged through are jostled
             us[k] = {**us[k], "jostled": True}
+    if d is not None and d.units["commander"].get("fire_at_aim") and "target" in o:          # it fires at the enemy it was sent after, when it can (units._target)
+        t = None if o["target"] is None else us[o["target"]]
+        us[i] = {**us[i], "aim": t.get("id") if t is not None else None}

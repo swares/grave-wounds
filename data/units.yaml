@@ -1425,6 +1425,11 @@ commander:
   hurt: 1
   shaken: 20
   threat: 20
+  # fire_at_aim: a unit the commander moves fires at the enemy it was sent after (its order's
+  # target), when that enemy is in range, in sight, in front and has a clear line of fire; else at
+  # the nearest, as any unit does. A target the GM named comes first. Design choice: without it a
+  # unit closed on a shaken enemy while firing at a fresh one nearer.
+  fire_at_aim: true
   ground_with: [breechloader, rifle_service, rifle_assault, rifle_ap, machine_gun, pistol_smg, rpg, bazooka, recoilless, atgm]
 
 # narrator: an optional language model, called from the field page with the player's own key,

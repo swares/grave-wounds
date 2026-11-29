@@ -896,9 +896,9 @@ function strikes(units, field = null){            // [{att, dfd, men, situation,
   return out;
 }
 function fvec(facing){ const a = AX[mod6(facing)], b = AX[mod6(facing + 1)], q = a[0] + b[0], r = a[1] + b[1]; return [q, r, -q - r] }
-function target(units, i, field, occ = null){    // [distance, index, shooter hex, target hex] of the nearest enemy in range, in sight, in front; or null (a battery: its named target first, a clear line of fire)
+function target(units, i, field, occ = null){    // [distance, index, shooter hex, target hex] of the nearest enemy in range, in sight, in front; or null (a target the GM named first, then the one the commander sent it after; a clear line of fire)
   const u = units[i], fv = fvec(u.facing), front = footprint(u)[0];
-  const named = namedTarget(units, i, field, occ, u.target);
+  const named = namedTarget(units, i, field, occ, u.target) || namedTarget(units, i, field, occ, u.aim);   // the GM's named target, else the one the commander sent it after (commander.fire_at_aim)
   if (named) return named;
   let best = null;
   units.forEach((e, j) => {
@@ -4490,6 +4490,10 @@ function applyOrder(us, i, o){                    // carry out an order (as the 
   else if (AI_MOVES.has(o.act)){
     us[i] = { ...u, pos: o.pos, facing: o.facing, charged: o.act === "charge", ...(o.up ? { prone: false } : {}), ...(o.width ? { width: o.width, width0: o.width0 } : {}) };
     for (const k of o.through || []) us[k] = { ...us[k], jostled: true };   // the friends it charged through are jostled
+  }
+  if (UD.commander.fire_at_aim && "target" in o){   // it fires at the enemy it was sent after, when it can (units.target; as commander._apply)
+    const t = o.target === null || o.target === undefined ? null : us[o.target];
+    us[i] = { ...us[i], aim: t && t.id !== undefined ? t.id : null };
   }
 }
 

@@ -2651,11 +2651,14 @@ def cover_at(d: Data, field: dict | None, h, t) -> int:
 
 def _target(d: Data, units: list, i: int, field: dict | None = None, occ: dict | None = None):
     """(distance, index, shooter hex, target hex) of the nearest enemy unit in range, in
-    sight and in front of unit i, or None. A battery fires at the unit the GM named
-    (u["target"], its id) if it can, and needs a clear line of fire (occ given)."""
+    sight and in front of unit i, or None. A unit fires at the unit the GM named (u["target"],
+    its id) if it can, else at the one the commander sent it after (u["aim"]), and needs a clear
+    line of fire (occ given)."""
     u, fv, best = units[i], _fvec(units[i]["facing"]), None
     front = footprint(d, u)[0]
     named = _named_target(d, units, i, field, occ, u.get("target"))
+    if named is None:                                 # else the one the commander sent it after (commander.fire_at_aim)
+        named = _named_target(d, units, i, field, occ, u.get("aim"))
     if named is not None:
         return named
     for j, e in enumerate(units):
