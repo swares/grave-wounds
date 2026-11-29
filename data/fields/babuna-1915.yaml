@@ -170,7 +170,8 @@ units:
   - {name: "2nd Regiment, a company astride the road", side: 0, men: 220, quality: veteran, weapon: rifle_service, kit: none, formation: extended, width: 22, pos: [63, 53], facing: 1, prone: true, size: company}
   - {name: "2nd Regiment, a company on the east spur", side: 0, men: 220, quality: veteran, weapon: rifle_service, kit: none, formation: extended, width: 20, pos: [103, 38], facing: 1, prone: true, size: company}
   - {name: "2nd Regiment machine guns (the saddle)", side: 0, men: 10, quality: veteran, weapon: machine_gun, kit: none, formation: mg, width: 2, pos: [76, 53], facing: 1, prone: true, size: section}
-  - {name: "2nd Regiment, a company behind the saddle", side: 0, men: 220, quality: veteran, weapon: rifle_service, kit: none, formation: extended, width: 20, pos: [63, 65], facing: 1, size: company}
+  - {name: "3rd-call men behind the saddle", side: 0, men: 300, quality: green, weapon: rifle_service, kit: none, formation: extended, width: 20, pos: [63, 65], facing: 1, size: company}
+  - {name: "Border guards", side: 0, men: 70, quality: regular, weapon: rifle_service, kit: none, formation: extended, width: 8, pos: [87, 65], facing: 1, size: company}
   - {name: "Bulgarian battalion up the road", side: 1, men: 900, quality: regular, weapon: rifle_service, kit: none, formation: extended, width: 30, pos: [61, 12], facing: 4, size: battalion}
   - {name: "Bulgarian battalion onto the west spur", side: 1, men: 900, quality: regular, weapon: rifle_service, kit: none, formation: extended, width: 30, pos: [23, 12], facing: 4, size: battalion}
   - {name: "Bulgarian machine guns", side: 1, men: 20, quality: regular, weapon: machine_gun, kit: none, formation: mg, width: 4, pos: [66, 14], facing: 4, size: platoon}

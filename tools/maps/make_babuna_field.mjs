@@ -79,7 +79,8 @@ const units = [
   unit("2nd Regiment, a company astride the road", SR, 220, SERB, onCrest(22, 53)),
   unit("2nd Regiment, a company on the east spur", SR, 220, SERB, onCrest(20, 94)),
   unit("2nd Regiment machine guns (the saddle)", SR, 10, MG, onCrest(2, 76)),
-  unit("2nd Regiment, a company behind the saddle", SR, 220, { ...SERB, prone: false }, [20, 54, SADDLE[1] + 10]),
+  unit("3rd-call men behind the saddle", SR, 300, { ...SERB, quality: "green", prone: false }, [20, 54, SADDLE[1] + 10]),   // vol. 12, 15 November: about 300 men of the 3rd call; green is ours
+  unit("Border guards", SR, 70, { ...SERB, quality: "regular", prone: false }, [8, 84, SADDLE[1] + 10]),   // a border-guard company, about 70; regular is ours
   unit("Bulgarian battalion up the road", BG, 900, BULGAR, [30, 46, 12]),
   unit("Bulgarian battalion onto the west spur", BG, 900, BULGAR, [30, 8, 12]),
   unit("Bulgarian machine guns", BG, 20, { ...MG, quality: "regular", prone: false }, [4, 64, 14]),
