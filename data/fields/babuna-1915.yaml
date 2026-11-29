@@ -163,7 +163,7 @@ works:
 # Batteries on call (off the map): loading the field fills the Fire support panel.
 support:
   - {name: "Serbian mountain guns (a few, old)", side: 0, kind: field, tubes: 2}
-  - {name: "Bulgarian field guns (7 quick-firing)", side: 1, kind: field, tubes: 7}
+  - {name: "Bulgarian field guns (a battery)", side: 1, kind: field, tubes: 4}
   - {name: "Bulgarian heavy guns", side: 1, kind: howitzer, tubes: 4}
 units:
   - {name: "2nd Regiment, a company on the west spur", side: 0, men: 220, quality: veteran, weapon: rifle_service, kit: none, formation: extended, width: 20, pos: [27, 40], facing: 1, prone: true, size: company}

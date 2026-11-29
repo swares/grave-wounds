@@ -107,7 +107,7 @@ writeField({
   hexWorks: { trench },
   support: [
     { name: "Serbian mountain guns (a few, old)", side: 0, kind: "field", tubes: 2 },
-    { name: "Bulgarian field guns (7 quick-firing)", side: 1, kind: "field", tubes: 7 },   // the official history, from prisoners
+    { name: "Bulgarian field guns (a battery)", side: 1, kind: "field", tubes: 4 },   // vol. 12, 15 November: a field battery against Mukos; 4 guns to a battery is ours
     { name: "Bulgarian heavy guns", side: 1, kind: "howitzer", tubes: 4 },
   ],
   header: [
