@@ -923,6 +923,17 @@ for each man whether he serves and where he stands, and the team's **posture** f
   Scott's narrative and the Royal Irish page): a night patrol on Castellone (the war's own fight),
   across the Gari (Endurance; failed, in reserve), with the Skins at Piumarola (in the thick of it)
   and into Piumarola (17 May, paratroopers in a walled village; those men only). Sizes ours.
+  Loos (autumn 1915, the 2nd RWF at Cambrin; Graves, as the Western Front Association gives him):
+  our own gas comes back (Nerve; failed, in reserve), with B and C Companies (in the thick of it) and
+  over after the Middlesex (those men only: get half back). Albuera (spring 1811, ticked; the field;
+  britishbattles.com): in Colborne's brigade (in the thick of it), the lancers in the hailstorm (those
+  men only, the lancers 70% on them unseen in the hail: get half away) and die hard (Nerve, Hoghton's
+  brigade at sixty yards; failed, in reserve). Salamanca (summer 1812): the storm of the night
+  before (Endurance; failed, in reserve), Los Arapiles village (the light companies holding it, the
+  whole team) and with the 6th Division at Ferey's line (in the thick of it). Anzio (February 1944,
+  ticked; the 1st London Irish Rifles' account): under observation in the wadis (Nerve; failed, in
+  reserve), patrols in the dark (the war's own fight), Crozier's company on the left hook (in the
+  thick of it) and the left hook (those men only: get half back). Sizes ours.
 - **Each action not played**, in its week: d100 against his hit chance, the army's share lost
   (killed and wounded of those engaged, from the sources) times his position (in reserve ×0.25,
   in the line ×1, in the thick of it ×3, at most 90%; ours, set from Albuera, where the

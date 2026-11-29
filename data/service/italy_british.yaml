@@ -182,6 +182,36 @@ actions:
         lost: "D Company: about 15 killed and 40 wounded of 75 (2-3 March); the battalion 32 officers and 550 men in six weeks"
         sources: ["https://www.londonirishrifles.com/?p=727"]
     note: "The beachhead's British divisions, not the 78th's."
+    # The edge of the battle (layer 3), for a team the GM ticks as there: the wadis, after the 1st London Irish Rifles.
+    edge:
+      name: "The edge of Anzio: the wadis"
+      what: "The wadis north of the Flyover are deep, steep and overgrown, invisible from a few yards off and not all on the maps; the ground is under German observation, so every movement by day draws fire and there is 'a constant trickle of casualties'. At night the Germans infiltrate between the companies and the patrols clash in the dark. On 16 February the German offensive comes down the Anzio-Albano road; on the 18th about sixty tanks are in the London Irish sector, and Captain Crozier's company, sent on a left hook, runs into the main German positions."
+      sources: ["https://www.londonirishrifles.com/?p=878"]
+      scenes:
+        - id: wadis
+          kind: check
+          name: "Under observation in the wadis"
+          what: "Days in the wadis under the German observers, the runner two hours to brigade, the line cut in seventeen places. A man who fails his Nerve is taken out of the line: in reserve at Anzio."
+          stat: nerve
+          fail_position: reserve
+        - id: night
+          kind: fight
+          fight: patrol
+          name: "Patrols in the dark"
+          what: "The Germans infiltrate between the companies at night; the patrols clash in the dark."
+        - id: hook
+          kind: choice
+          name: "Crozier's company on the left hook"
+          what: "A company is sent on a left hook to reach the cut-off Oxford and Bucks. Who goes with it? They stand in the thick of it at Anzio."
+          label: "men on the left hook"
+          position: thick
+        - id: left_hook
+          kind: fight
+          fight: left_hook
+          only: hook
+          name: "The left hook"
+          what: "The hook runs into the main German positions."
+
   diadem:
     name: "The Liri valley (Diadem)"
     date: 1944-05-15
@@ -402,3 +432,22 @@ small_fights:
     end: {down: {team: 0.33}, hold: foes}
     sources: ["https://www.royal-irish.com/events/6th-battalion-royal-inniskilling-fusiliers-attacks-german-1st-para-division-plumarola-italy", "https://www.irishbrigade.co.uk/brigadier-narratives/irish-brigade-in-italy-by-brigadier-tpd-scott/cracking-the-gustav-line/"]
     note: "The Royal Irish page, after the war diary; Scott's narrative has the village 'strongly held and included tanks and paratroopers'. The sizes are ours; the self-propelled guns are not on the board."
+  - id: left_hook
+    name: "The left hook"
+    what: "Captain Crozier's company of the 1st London Irish Rifles, sent on a left hook to reach the Oxford and Bucks cut off on Buonriposa Ridge, runs into the main German positions; many are killed, wounded or taken, Crozier among the dead (Anzio, about 18-19 February 1944)."
+    states: [line]
+    weight: 1
+    edge_only: true
+    at: 1943-winter
+    where: "the wadis below Buonriposa Ridge"
+    time: "at night"
+    light: night
+    ground: open
+    team_attacks: true
+    side: {name: "The company on the hook", men: [30, 80]}
+    foes: [{name: "German infantry dug in", men: [40, 120], kit: ww2_rifleman, weapon: rifle_service}, {name: "German machine guns", men: [4, 12], kit: ww2_rifleman, weapon: machine_gun}]
+    aims: {team: "Get through to the cut-off battalion.", foes: "Hold the wadi line."}
+    ends: "The company gets back if half of it holds together for 6 rounds, back to its own edge; it is beaten once half of it is down."
+    end: {down: {team: 0.5}, away: {side: team, share: 0.5}}
+    sources: ["https://www.londonirishrifles.com/?p=878"]
+    note: "The London Irish Rifles' account: A and C Companies about 35 men each on 18 February; Crozier killed, Corbally's company badly hit after. No numbers for the hook itself: the sizes are ours."
