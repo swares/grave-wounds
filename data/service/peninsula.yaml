@@ -256,6 +256,42 @@ small_fights:
     end: {down: {foes: 0.5, team: 0.33}, away: {side: foes, share: 0.5}}
     sources: ["https://britishbattles.com/peninsular-war/battle-of-arroyo-molinos"]
     note: "Blakeney's light companies, about 200, made a column of about 1,500 surrender; the Allies lost under 100 in all (britishbattles). The whole was a division's attack, not a small fight."
+  - id: lancers
+    name: "The lancers in the hailstorm"
+    what: "Colborne's brigade is in line and readying a second charge when rain and hail hide the field; Polish lancers and French hussars come out of it onto its flank and rear, and in a few minutes the Buffs, the 48th and the 66th are gone as a fighting force, half killed or wounded and the rest taken, five colours lost (Albuera, 16 May 1811)."
+    states: [campaign]
+    weight: 1
+    edge_only: true
+    at: 1811-spring
+    where: "the right of the line, on the heights south of Albuera"
+    time: "about midday, in the hail"
+    weather: rain
+    ground: open
+    side: {name: "A company of Colborne's line", men: [30, 80]}
+    foes: [{name: "Vistula lancers", men: [20, 80], weapon: lance}, {name: "French hussars", men: [10, 40], weapon: saber}]
+    surprise: {text: "The lancers are on the line before it can see them in the hail", chance: 70}
+    aims: {team: "Get together and get away to the rear.", foes: "Ride down the line."}
+    ends: "The men get away if half of them hold together for 6 rounds, falling back to their own edge; they are ridden down once half of them are down."
+    end: {down: {team: 0.5}, away: {side: team, share: 0.5}}
+    sources: ["https://britishbattles.com/peninsular-war/battle-of-albuera"]
+    note: "britishbattles.com: the 3rd Foot lost 18 officers and 446 men killed or wounded and 2 and 177 missing; the 48th 30 and 392, and 9 and 190; the 66th 15 and 156, and 101; the 31st, in column, 7 and 148. The sizes and the surprise are ours."
+  - id: arapiles_village
+    name: "Los Arapiles village"
+    what: "On the morning of the battle the light companies of the Foot Guards hold the village of Los Arapiles, below the two hills, and the French sharpshooters attack it again and again (Salamanca, 22 July 1812)."
+    states: [campaign]
+    weight: 1
+    edge_only: true
+    at: 1812-summer
+    where: "the village of Los Arapiles"
+    time: "in the morning"
+    ground: village
+    side: {name: "The light companies", men: [40, 120]}
+    foes: [{name: "French sharpshooters", men: [40, 160], weapon: musket_smoothbore}]
+    aims: {team: "Hold the village.", foes: "Take the village."}
+    ends: "The French draw off after 8 rounds; they give up once a third of those here are down; they win if they take the village."
+    end: {rounds: 8, wins: team, down: {foes: 0.33}, hold: team}
+    sources: ["https://britishbattles.com/peninsular-war/battle-of-salamanca"]
+    note: "britishbattles.com: no numbers for the village fight. The sizes are ours."
 
 sources:
   how: &how "https://www.historyofwar.org/articles/wars_peninsular.html"
@@ -378,6 +414,31 @@ actions:
         lost: "428 killed and wounded of 647 (2 officers and 87 men killed, 21 officers and 318 men wounded); NAM gives 75% of the men"
         sources: ["https://www.military-history.org/feature/napoleonic/the-diehards-profile.htm", "https://www.noonans.co.uk/auctions/archive/lot-archive/results/168690/", "https://www.nam.ac.uk/explore/57th-west-middlesex-regiment-foot"]
     note: "Beresford's corps in the south, not Wellington's army."
+    # The edge of the battle (layer 3): the two brigades of the 2nd Division that took the worst of it.
+    edge:
+      name: "The edge of Albuera"
+      what: "Colborne's brigade, the 3rd Buffs, 2/48th and 2/66th in line with the 2/31st in column, is beaten back by the French infantry and readying a second charge when rain and hail hide the field; Polish lancers and French hussars come out of it onto the brigade's flank, and 'in a few minutes the Buffs, Forty-eighth and Sixty-sixth had disappeared as a fighting force', five colours lost. Hoghton's brigade, the 29th, 1/48th and 1/57th, comes up and fires on the French columns at about sixty yards until four-fifths are down; Inglis of the 57th, hit by grape, lies where he fell calling 'Die hard, 57th'."
+      sources: ["https://britishbattles.com/peninsular-war/battle-of-albuera"]
+      scenes:
+        - id: colborne
+          kind: choice
+          name: "In Colborne's brigade"
+          what: "Who is with Colborne's brigade, in line on the right? They stand in the thick of it at Albuera, and meet the lancers in the hail."
+          label: "men in Colborne's brigade"
+          position: thick
+        - id: hail
+          kind: fight
+          fight: lancers
+          only: colborne
+          name: "The lancers in the hailstorm"
+          what: "The rain and hail come down, and the lancers come out of it."
+        - id: die_hard
+          kind: check
+          name: "Die hard"
+          what: "Hoghton's brigade stands and fires at sixty yards into the French columns, the line closing in on its colours as the men fall. A man who fails his Nerve is not in the line at the end: in reserve at Albuera."
+          stat: nerve
+          fail_position: reserve
+
   ciudad_rodrigo:
     name: "Ciudad Rodrigo"
     date: 1812-01-19
@@ -438,6 +499,30 @@ actions:
     engaged: "about 48,500"
     lost: "3,129 British, 2,037 Portuguese, 6 Spanish (Wellington's report)"
     sources: ["https://www.historyofwar.org/articles/battles_salamanca.html"]
+    # The edge of the battle (layer 3): the night before, the light companies, and the 6th Division.
+    edge:
+      name: "The edge of Salamanca"
+      what: "A violent thunderstorm breaks on the night of 21 July while the army is still coming into position: the Tormes rises shoulder-high at the ford, the trenches flood and the horses bolt. In the morning the light companies of the Guards hold the village of Los Arapiles against French sharpshooters; in the afternoon Pakenham and Le Marchant break the French left, Clausel drives the 4th Division back, and the 6th Division comes up and fights Ferey's line for an hour in musketry, grape and burning grass, Hulse's brigade losing about two-thirds."
+      sources: ["https://britishbattles.com/peninsular-war/battle-of-salamanca"]
+      scenes:
+        - id: storm
+          kind: check
+          name: "The storm of the night before"
+          what: "Thunder, rain all night, the ford shoulder-deep, the horses loose in the dark. A man who fails his Endurance is spent by morning: in reserve at Salamanca."
+          stat: end
+          fail_position: reserve
+        - id: village
+          kind: fight
+          fight: arapiles_village
+          name: "Los Arapiles village"
+          what: "The morning of the 22nd: the light companies hold the village under the Arapiles against the French sharpshooters."
+        - id: sixth
+          kind: choice
+          name: "With the 6th Division at Ferey's line"
+          what: "The 6th Division comes up behind the beaten 4th and goes on against Ferey's line at six hundred yards. Who is with it? They stand in the thick of it at Salamanca."
+          label: "men of the 6th Division"
+          position: thick
+
   burgos:
     name: "Burgos"
     date: 1812-10-18

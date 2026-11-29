@@ -112,7 +112,8 @@ not this repository.
   roller. Done since for solo play (posture, journal, vacancies, known to his officers, deadly
   season wounds): see *Playing alone*. Still to do:
   - **The edge of a battle (layer 3).** Badajoz, Culp's Hill, and (27 November 2026) the first day
-    on the Somme at Beaumont-Hamel, Barnet, the Crater, Agincourt, Towton and Cassino have one:
+    on the Somme at Beaumont-Hamel, Barnet, the Crater, Agincourt, Towton, Cassino, and (28 November)
+    Loos, Albuera, Salamanca and Anzio have one:
     scenes before the battle, the choices and checks setting where each man stands at it. A choice
     may carry a reward for its men who come through (known to his officers; a promised promotion,
     the forlorn hope's). Every war now has at least one.

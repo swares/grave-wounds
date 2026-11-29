@@ -227,6 +227,31 @@ actions:
         share: 12
         lost: "123 (the regiment's museum); Graves gives fifty in the ranks and three officers"
         sources: ["https://royalwelchfusiliersmuseum.blogspot.com/2015/09", *graves]
+    # The edge of the battle (layer 3), at Cambrin with the 19th Brigade, from Graves.
+    edge:
+      name: "The edge of Loos: Cambrin"
+      what: "In a dead calm the gas company is ordered to discharge 'at all costs'; the spanners do not fit, a cylinder or two is opened, the gas drifts a few yards into no man's land and comes back into the British trenches, and German shells burst more cylinders in the front line. The Middlesex go over and are shot down by machine guns and rifles; B and C Companies of the 2nd Royal Welch follow them with the same result, and the attack in this sector is stopped. At dusk the survivors go out for the wounded, and the Germans hold their fire."
+      sources: ["https://www.westernfrontassociation.com/world-war-i-articles/2015/february/the-battle-of-loos-a-poet-s-view/", *graves]
+      scenes:
+        - id: gas
+          kind: check
+          name: "Our own gas comes back"
+          what: "Before dawn on 25 September the gas drifts back over the parapet, and shells break the cylinders in the trench. A man who fails his Nerve is caught by it and taken back: in reserve at Loos."
+          stat: nerve
+          fail_position: reserve
+        - id: bc
+          kind: choice
+          name: "With B and C Companies"
+          what: "B and C Companies are to follow the Middlesex over. Who goes with them? They stand in the thick of it at Loos."
+          label: "men of B and C Companies"
+          position: thick
+        - id: over
+          kind: fight
+          fight: after_middlesex
+          only: bc
+          name: "Over after the Middlesex"
+          what: "Out of the trench into the machine guns, after the Middlesex who are lying in no man's land."
+
   somme_first_day:
     name: "The first day on the Somme"
     date: 1916-07-01
@@ -522,3 +547,21 @@ small_fights:
     end: {rounds: 8, wins: foes, down: {team: 0.5}, hold: foes}
     sources: ["https://en.wikipedia.org/wiki/Capture_of_Beaumont-Hamel"]
     note: "Edmonds (Official History, 1932, pp. 426-436, 451-452, as given by Wikipedia): the mine blown at 7.20 to let the infantry take the crater; the Germans occupied the far lip; about 120 men reached the crater, the few who went on were killed. The two sides' sizes and the machine gun are ours. On the roller: paint the crater's lips as a rise with broken ground in the bowl."
+  - id: after_middlesex
+    name: "Over after the Middlesex"
+    what: "The 1st Middlesex go over first and are shot down by machine-gun and rifle fire; B and C Companies of the 2nd Royal Welch follow them, with heavy casualties, and no advance is made in this sector (Cambrin, 25 September 1915, Graves)."
+    states: [battle]
+    weight: 1
+    edge_only: true
+    at: 1915-autumn
+    where: "no man's land in front of Cambrin"
+    time: "in the morning, after the gas"
+    ground: open
+    team_attacks: true
+    side: {name: "The companies going over", men: [30, 120]}
+    foes: [{name: "The German front line", men: [20, 80], weapon: rifle_service}, {name: "German machine guns", men: [4, 12], weapon: machine_gun}]
+    aims: {team: "Get across to the German wire.", foes: "Hold the line."}
+    ends: "The men get back if half of them hold together for 6 rounds, back to their own edge; they are beaten once half of them are down."
+    end: {down: {team: 0.5}, away: {side: team, share: 0.5}}
+    sources: ["https://www.westernfrontassociation.com/world-war-i-articles/2015/february/the-battle-of-loos-a-poet-s-view/", *graves]
+    note: "The Western Front Association's article after Graves: no numbers for the companies' losses beyond 'heavy'; the battalion's 123 is the museum's. The sizes are ours."

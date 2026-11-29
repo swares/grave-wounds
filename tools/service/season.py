@@ -544,7 +544,15 @@ def more_edges(pg):
             pg.select_option("#sel-template", template)
         pg.click("#btn-roll")
         pg.wait_for_selector("#h-service")
-    cases = [("medieval", "england", "retinue", "roses_lancaster", "1461-spring", "towton", None, "clifford", "dale",
+    cases = [("wwi", "british", "section", "western_front", "1915-autumn", "loos", None, "bc", "over",
+              ["The edge of Loos: Cambrin", "Our own gas comes back", "With B and C Companies", "Over after the Middlesex"]),
+             ("horse_musket", "british_pen", "company", "peninsula", "1811-spring", "albuera", True, "colborne", "hail",
+              ["The edge of Albuera", "In Colborne's brigade", "The lancers in the hailstorm", "Die hard"]),
+             ("horse_musket", "british_pen", "company", "peninsula", "1812-summer", "salamanca", None, None, "village",
+              ["The edge of Salamanca", "The storm of the night before", "Los Arapiles village", "With the 6th Division at Ferey's line"]),
+             ("wwii", "commonwealth", None, "italy_british", "1943-winter", "anzio", True, "hook", "left_hook",
+              ["The edge of Anzio: the wadis", "Under observation in the wadis", "Patrols in the dark", "Crozier's company on the left hook", "The left hook"]),
+             ("medieval", "england", "retinue", "roses_lancaster", "1461-spring", "towton", None, "clifford", "dale",
               ["The edge of Towton", "Ride with Clifford", "Taking the bridge at dawn", "Caught in the dale", "Into the snow", "Down to the Cock Beck"]),
              ("wwii", "commonwealth", None, "italy_british", "1944-spring", "diadem", None, "skins", "piumarola",
               ["The edge of Cassino", "A night patrol on Castellone", "Across the Gari", "With the Skins at Piumarola", "Into Piumarola"]),
@@ -560,14 +568,16 @@ def more_edges(pg):
           if (tick) V.at = { [aid]: true }; render() }""", [war, season, tick, aid])
         ed = pg.inner_text(SERVICE)
         check(all(x in ed for x in names), f"{aid}: its edge, {len(names) - 1} scenes ({[x for x in names if x not in ed]})")
-        check(pg.locator(f"button[data-svedgeplay='{aid}:{fight}']").count() == 0, f"{aid}: the {fight} waits for the {choice} choice")
-        pg.locator(f"input[data-svedgechoice^='{aid}:{choice}:']").first.check()
+        if choice:
+            check(pg.locator(f"button[data-svedgeplay='{aid}:{fight}']").count() == 0, f"{aid}: the {fight} waits for the {choice} choice")
+            pg.locator(f"input[data-svedgechoice^='{aid}:{choice}:']").first.check()
         first = pg.evaluate("() => S.team[0].pid")
+        everyone = pg.evaluate("() => S.team.filter(c => svcServes(S.service, c)).map(c => c.pid)")
         h = pg.evaluate("""(key) => { let got = null;
           const set = localStorage.setItem.bind(localStorage); localStorage.setItem = (k, v) => { if (k === 'gravewounds-handoff') got = JSON.parse(v); else set(k, v) };
           try{ svcEdgePlay(key) }catch(e){}
           localStorage.setItem = set; return got }""", f"{aid}:{fight}")
-        check(h and h["only"] == [first], f"{aid}: the {fight} goes to the roller with only the man chosen ({(h or {}).get('only')}, {(h or {}).get('title')})")
+        check(h and (h["only"] == [first] if choice else sorted(h.get("only") or everyone) == sorted(everyone)), f"{aid}: the {fight} goes to the roller with {'only the man chosen' if choice else 'the whole team'} ({(h or {}).get('only')}, {(h or {}).get('title')})")
         pg.wait_for_function(AT_ROLLER)
 
 
