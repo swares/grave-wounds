@@ -2652,19 +2652,33 @@ def cover_at(d: Data, field: dict | None, h, t) -> int:
 def _target(d: Data, units: list, i: int, field: dict | None = None, occ: dict | None = None):
     """(distance, index, shooter hex, target hex) of the nearest enemy unit in range, in
     sight and in front of unit i, or None. A battery fires at the unit the GM named
-    (u["target"], its id) if it can, and needs a clear line of fire (occ given)."""
+    (u["target"], its id) if it can, and needs a clear line of fire (occ given); in a war of
+    artillery.troops_first it fires on enemy guns only with no troops to fire at."""
     u, fv, best = units[i], _fvec(units[i]["facing"]), None
     front = footprint(d, u)[0]
     named = _named_target(d, units, i, field, occ, u.get("target"))
     if named is not None:
         return named
+    tf, guns = _troops_first(d, u, field), None
     for j, e in enumerate(units):
         if e["side"] == u["side"] or e["men"] <= 0 or e["state"] == "fled" or (e.get("vehicle") and not hurts_armour(d, u["weapon"]) and not soft(d, e) and not exposed(d, e)):
             continue
         near = _nearest_ahead(d, u, front, fv, [t for row in footprint(d, e) for t in row], field, _clear_fn(d, units, occ, field, i, j))
-        if near is not None and (best is None or near[0] < best[0]):
-            best = (near[0], j, near[1], near[2])
-    return best
+        if near is None:
+            continue
+        c = (near[0], j, near[1], near[2])
+        if tf and is_battery(d, e):
+            if guns is None or c[0] < guns[0]:
+                guns = c
+        elif best is None or c[0] < best[0]:
+            best = c
+    return best or guns
+
+
+def _troops_first(d: Data, u: dict, field: dict | None) -> bool:
+    """A battery marked troops_first when drawn (battle.make_unit, artillery.troops_first by the
+    wound table's war) fires on the enemy's troops, and on his guns only with no troops to fire at."""
+    return bool(u.get("troops_first"))
 
 
 def _named_target(d: Data, units: list, i: int, field: dict | None, occ: dict | None, tid):

@@ -32,6 +32,8 @@ def make_unit(d: Data, o: dict, uid: int, table: str) -> dict:
          "kit": o["kit"], "formation": o["formation"], "mounted": bool(o.get("mounted"))}
     if U.is_gun(d, o["weapon"]):
         u["guns"] = U.gun_kind(o)
+        if (d.tables.get(table) or {}).get("battle") in d.units["artillery"].get("troops_first", []):
+            u["troops_first"] = True                  # it fires on troops before guns (units._troops_first)
     u.update({"width": o.get("width") or math.ceil(o["men"] / U.form(d, o)["per_hex"]), "pos": o["pos"], "facing": o["facing"],
               "state": "steady", "charged": False})
     u.update(_unit_marks(o))

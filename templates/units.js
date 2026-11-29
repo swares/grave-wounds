@@ -900,14 +900,19 @@ function target(units, i, field, occ = null){    // [distance, index, shooter he
   const u = units[i], fv = fvec(u.facing), front = footprint(u)[0];
   const named = namedTarget(units, i, field, occ, u.target);
   if (named) return named;
-  let best = null;
+  const tf = troopsFirst(u, field);
+  let best = null, guns = null;
   units.forEach((e, j) => {
     if (e.side === u.side || e.men <= 0 || e.state === "fled" || (e.vehicle && !hurtsArmour(u.weapon) && !soft(e) && !exposed(e))) return;   // small arms do not shoot at armoured vehicles
     const near = nearestAhead(u, front, fv, footprint(e).flat(), field, clearFn(units, occ, field, i, j));
-    if (near && (best === null || near[0] < best[0])) best = [near[0], j, near[1], near[2]];
+    if (!near) return;
+    const c = [near[0], j, near[1], near[2]];
+    if (tf && isBattery(e)){ if (guns === null || c[0] < guns[0]) guns = c }
+    else if (best === null || c[0] < best[0]) best = c;
   });
-  return best;
+  return best || guns;
 }
+const troopsFirst = (u, field) => !!u.troops_first;   // a battery marked when drawn (makeUnit, artillery.troops_first): it fires on the enemy's troops, on his guns only with no troops to fire at (as units._troops_first)
 function namedTarget(units, i, field, occ, tid){  // a target the GM named for a battery (tid, a unit's id), if it can be fired on
   const u = units[i];
   if (!occ || tid === undefined || tid === null) return null;
@@ -4726,7 +4731,7 @@ const fieldSupport = B => B.field.support || (B.field.support = []);
 function makeUnit(o, id, table){                   // a new unit as the GM or a battlefield draws it (as battle.make_unit)
   const nv = o.nv || (o.vehicle ? vehicleDevice(table) : null), fc = fireControlOf(o, table);
   return { id, name: o.name, side: o.side, banner: o.banner || null, force: o.force ?? null, men: o.men, start: o.men, down: 0, dead: 0, hurt: {}, quality: o.quality, weapon: o.weapon,
-    kit: o.kit, formation: o.formation, mounted: !!o.mounted, ...(isGun(o.weapon) ? { guns: gunKind(o) } : {}), width: o.width || Math.ceil(o.men / form(o).per_hex),
+    kit: o.kit, formation: o.formation, mounted: !!o.mounted, ...(isGun(o.weapon) ? { guns: gunKind(o) } : {}), ...(isGun(o.weapon) && (UD.artillery.troops_first || []).includes(FD.tables[table]?.battle) ? { troops_first: true } : {}), width: o.width || Math.ceil(o.men / form(o).per_hex),
     pos: o.pos, facing: o.facing, state: "steady", charged: false, ...unitMarks(o), ...(nv ? { nv } : {}), ...(fc ? { fc } : {}), heroes: fieldLeaders(o, id) };
 }
 function fieldLeaders(o, id){                       // a battlefield unit's leaders from the accounts (its leaders: [{name, rank}]) as leader heroes (heroes.field_leaders): officers in its front rank, its weapon, kit and quality, the usual Blood, the most a rank adds; not the team's or the roller's men (as battle.field_leaders)

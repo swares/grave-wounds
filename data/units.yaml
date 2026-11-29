@@ -170,6 +170,16 @@ filing: {front_clear: true}
 # (the caissons coming up) takes an exchange out of contact, in which it neither moves nor fires.
 artillery:
   guns: [artillery_smoothbore, artillery_acw]   # the weapons a battery fires (its wound data); its `guns` setting picks smoothbore, rifled or howitzer
+  # troops_first: the wars (by the wound table) in which a battery fires on the enemy's troops,
+  # and on his batteries only when it has no troops in range and sight to fire at (a target the GM
+  # names still comes first). Wellington at Waterloo gave his batteries "strict orders not to
+  # engage the enemy artillery except in the case of emergency" (Cleeves, 4th KGL battery; Kuhlmann
+  # held his fire under a French battery at 1,200 paces); French practice discouraged counter-battery
+  # fire unless the enemy's guns hurt your infantry more than you hurt theirs (warhistory.org);
+  # Lippitt (1865): "artillery should not reply to the enemy's batteries, unless compelled to by
+  # their effect on our own troops". Not found for the Thirty Years' War or the Swabian War, which
+  # keep the nearest.
+  troops_first: [Napoleonic Wars, War of 1812, American Civil War]
   crew: 10
   rounds: 1
   range: 100                 # field hexes: 1,000 m
