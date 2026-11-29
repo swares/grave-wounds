@@ -149,9 +149,11 @@ not this repository.
     (1/95th, Gutenberg 50744): a season with at least one fight of the rifles' own in 3 of 6 in
     quarters, 6 of 6 on campaign (about 4.6 each), 3 of 4 at a siege; an affair took 1 to 3 of 10
     companies, so about 15 / 75 / 40% for one team of a light battalion (the share ours). The line
-    battalion's chances are about half that (ours): quarters 15 → 10, the rest as they were. Leach's
-    *Rough Sketches* (Gutenberg 79419) could check the count; a light-battalion choice on the season
-    panel, with the rifles' own rates, was offered and not taken.
+    battalion's chances are about half that (ours): quarters 15 → 10, the rest as they were. Checked
+    against Leach's *Rough Sketches* (Gutenberg 79419), counted the same way (29 November 2026):
+    quarters 2 of 5 (3 of 6 with winter 1813-14), campaign 9 of 9 (about 3.4 each), siege 2 of 2,
+    march 0 of 3. The same shape, so the values stay (the user's choice). A light-battalion choice
+    on the season panel, with the rifles' own rates, was offered and not taken.
   - **The 1/57th's own calendar.** Its winters and 1812 were not found (the Napoleon Series'
     "Wellington's Regiments" pages and Oman were not reached).
   - **Sourcing the Peninsula's shares against Oman.** None was checked against him; Burgos and

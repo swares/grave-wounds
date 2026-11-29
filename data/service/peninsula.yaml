@@ -22,7 +22,10 @@
 #            companies, so for one team in a light battalion about 15% in quarters, 75% on campaign
 #            and 40% at a siege (the share, about 0.3, ours). A line battalion did less of the
 #            outposts: these chances are about half the light rate (the half ours); march has no
-#            count and stays ours.
+#            count and stays ours. Checked against Leach's Rough Sketches (1/95th, Gutenberg 79419),
+#            counted the same way, the states our reading: quarters 2 of 5 (3 of 6 with winter
+#            1813-14), campaign 9 of 9 (about 3.4 each; spring 1811 about 9), siege 2 of 2, march 0
+#            of 3. The same shape; our march seasons are the Corunna retreat, which neither saw.
 # seasons  - a generic line battalion's war, season by season (winter: December to February):
 #            state, hygiene (fair, poor, good), factors (the disease track's hot, warm, cold_wet,
 #            marsh or town, each with the weeks of the season it holds, spread through it: ours,
@@ -91,8 +94,7 @@ drafts: [quarters]
 #   defending side, beaten at a round's end once none of its men stand in the hexes it started in
 #   and the other side's do; away: {side, share}, a side that wins if that share of its men hold together
 #   for the fight's rounds (6 if it has none), falling back to their own edge (docs/team.md); what the roller cannot count is the GM's call), sources, note. The sizes come from the instances in the sources, the weights, chances and
-#   end conditions are ours. No source found counts how often such fights happened (Leach's Rough
-#   Sketches and Simmons's journal, the likeliest, were not reached).
+#   end conditions are ours. How often they came is counted from Simmons and Leach (small_war, above).
 small_fights:
   - id: picket
     name: "A picket attacked at night"
