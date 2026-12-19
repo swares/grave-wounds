@@ -194,7 +194,7 @@ def values(d: Data) -> dict:
         "haggle_seller": (d.checks.get("haggle") or {}).get("seller", 50), "haggle_win": round(-(d.checks.get("haggle") or {}).get("win", -0.1) * 100),
         "haggle_crit": round(-(d.checks.get("haggle") or {}).get("critical", -0.25) * 100),
         **_talk_values(d),
-        "xp_lo": d.experience.get("gain", [1, 3])[0], "xp_hi": d.experience.get("gain", [1, 3])[1], "xp_season": d.experience.get("season_days", 91),
+        "fortune_max": len(d.experience.get("fortune", {}).get("earned_by", [])) * d.experience.get("fortune", {}).get("per_roll", 1), "xp_lo": d.experience.get("gain", [1, 3])[0], "xp_hi": d.experience.get("gain", [1, 3])[1], "xp_season": d.experience.get("season_days", 91),
         "scar_upto": E["old_wound"][0]["to"], "lasting": E["lasting"], "origins": len(E["origins"]), "careers": len(E["careers"]),
         "eras": len(d.teams), **_money_vars(d),
         "big": RC["big"], "care_none": RC["care"]["none"], "care_shelter": RC["care"]["shelter"],

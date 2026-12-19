@@ -29,7 +29,8 @@ Once every {{wound_every}} days, each wound makes a **recovery check**: d100 aga
 - Fail by {{big}} or more: one step **worse**.
 
 A player character may spend a fate point to roll a failed check again, or a wound-fever roll
-that went against him ([Lethality](#lethality)).
+that went against him ([Lethality](#lethality)). Except at a setting that gives no fate (Gritty), he
+may spend a point of [Fortune](#fortune) instead, or first, and keep whichever roll he likes.
 
 A wound that reaches *healed* leaves a scar on his sheet and figure.
 
