@@ -11,11 +11,17 @@ a blank sheet, and each period book holds the same tables.
 
 ## The five steps {#five-steps}
 
-**1. Characteristics.** Roll 3d6 × 5 for each characteristic in order ({{stat_lo}} to 90), or
-take the fixed array {{array}} and place it, highest first, where the character's career
-wants it most.
+**Rolled or picked.** Whether a player may **pick** three things instead of rolling them is the GM's
+call for the campaign, and with no GM the player's: his characteristics (the array), his **origin**
+(any row of the origin table) and his **career events** (any row of his career's table, one each
+term). His old wounds are always rolled. Each of the three he rolls instead gives him a point of
+**Fortune** ([Fortune](#fortune)), so a man left to the dice has a little more luck in his life.
 
-**2. Origin.** Roll d100 on the origin table ({{origins}} origins). It says where he comes
+**1. Characteristics.** Roll 3d6 × 5 for each characteristic in order ({{stat_lo}} to 90), or,
+where picking is allowed, take the fixed array {{array}} and place it, highest first, where the
+character's career wants it most.
+
+**2. Origin.** Roll d100 on the origin table ({{origins}} origins), or pick a row where picking is allowed. It says where he comes
 from, gives one skill +{{origin_gain}}, and a **trait** and a **drawback** that go together: a
 characteristic ±10 or a skill ±15.
 
@@ -24,7 +30,9 @@ characteristic ±10 or a skill ±15.
 - his career's main skill rises, +{{first_term}} in the first term and +{{term_main}} after;
 - its second skill rises +{{term_second}};
 - d100 on the career's table gives an **event**, and the skill it taught rises
-  +{{event_gain}}. An event he has had already moves to the next row down.
+  +{{event_gain}}. An event he has had already moves to the next row down. Where picking is
+  allowed, he may pick the row instead; if he picks one, he picks them all, and the events give
+  him no Fortune.
 
 He starts at {{age_start}} and is {{age_term}} years older for each term. Nobody dies while being
 made. The {{careers}} medieval careers:

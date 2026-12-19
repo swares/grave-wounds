@@ -132,13 +132,14 @@ def steps(d: Data, eid: str) -> str:
     scar = E["old_wound"][0]["to"]
     defence = " or ".join(_names(d, eid)[x] for x in E.get("defence", []))
     return f"""<ol class="steps">
-<li><b>Characteristics.</b> Roll 3d6 × 5 for each in order ({chars}; {E['stat_range'][0]} to 90), or place the array {', '.join(map(str, E['array']))}, highest where his career wants it.</li>
+<li><b>Characteristics.</b> Roll 3d6 × 5 for each in order ({chars}; {E['stat_range'][0]} to 90), or, where picking is allowed, place the array {', '.join(map(str, E['array']))}, highest where his career wants it.</li>
 <li><b>Side and career.</b> Choose his side (its army) and his career. A woman's career is open only where the side's women's rules allow it (the Rules' Women under arms).</li>
-<li><b>Origin.</b> Roll d100 on the origin table: one skill +{E['gain']}, a trait and a drawback.</li>
-<li><b>Career terms.</b> The leader serves three, the others one or two. Each term: the main skill +{E['first_term']} in the first term, +{E['term_main']} after; the second skill +{E['term_second']}; and d100 on the career's terms for an event, its skill +{E['gain']}. An event he has had already moves to the next row down (from the last, to the first).</li>
+<li><b>Origin.</b> Roll d100 on the origin table, or pick a row where the GM allows picking (with no GM, the player decides): one skill +{E['gain']}, a trait and a drawback.</li>
+<li><b>Career terms.</b> The leader serves three, the others one or two. Each term: the main skill +{E['first_term']} in the first term, +{E['term_main']} after; the second skill +{E['term_second']}; and d100 on the career's terms for an event, its skill +{E['gain']}. An event he has had already moves to the next row down (from the last, to the first). Where picking is allowed he may pick the events instead, all of them.</li>
 <li><b>Old wounds.</b> Each term, an event marked * leaves an old wound, and so does a d100 at or under the career's old-wound chance. Roll its place on his side's wound table (the printed tables), in the column of the career's weapon in brackets (the first column if it has none), then d100: up to {scar} a healed scar; above, a lasting hurt, −{E['lasting']} to {lasting}.</li>
 <li><b>Age.</b> {age_step(d, eid)}</li>
 <li><b>Skills and kit.</b> Each skill starts at its characteristic ÷ the divisor (rounded down), plus what he gained, to {E['skill_max']} at most. His defence is his {defence}. Kit and weapon come with his career and side; a purse of Days for each term (the Rules' Money).</li>
+<li><b>Fortune.</b> A point for each of his characteristics, origin and events he rolled rather than picked. Old wounds are always rolled. Spent after the dice, a point rolls again a job's check or trouble, a skill's rise, a Command roll for promotion, or (not at Gritty) a recovery or fever roll; he keeps either result. Spent is gone (the Rules' Fortune).</li>
 </ol>"""
 
 
@@ -170,7 +171,7 @@ def sheet(d: Data, eid: str) -> str:
     chars = "".join(f"<tr><th>{esc(c['name'])}</th><td></td></tr>" for c in E["characteristics"])
     skills = "".join(f"<tr><th>{esc(s['name'])}</th><td></td></tr>" for s in E["skills"])
     lines = "".join(f"<tr><th>{x}</th><td></td></tr>" for x in ("Name", "Side", "Career", "Terms and age", "Enlisted at", "Wear", "Origin", "Trait", "Drawback",
-                                                                  "Events", "Old wounds", "Kit", "Weapon", "Defence", "Blood", "Purse (Days)"))
+                                                                  "Events", "Old wounds", "Kit", "Weapon", "Defence", "Blood", "Purse (Days)", "Fortune (rolled: characteristics, origin, events)"))
     return (f"<div class='sheet'><h3>A man: {esc(E['name'])}</h3><div class='cols'><table class='blank'>{lines}</table>"
             f"<div><table class='blank'>{chars}</table><table class='blank'>{skills}</table></div></div></div>")
 

@@ -85,6 +85,22 @@ fate: pulled out**). The pages that run on their own (the travel map's nights an
 map's heroes, the team builder's captives) spend one only to save a life, and say so in the log:
 so a hero on the field map never spends one on a stop check, only on a wound that would kill him.
 
+**Fortune.** A player character rolled at his making rather than picked ([Rolled or
+picked](#five-steps)) has a point of **Fortune** for each of his characteristics, origin and career
+events left to the dice: up to {{fortune_max}}. Fortune is for his whole life, and a point spent is
+gone. One point, spent after the dice, rolls one of these again, and he keeps whichever of the two
+results he likes:
+{: #fortune}
+
+- a job's pay check, or its trouble roll ([Finding work](#work));
+- a skill's rise at the end of a season ([Experience](#experience));
+- his Command roll for a promotion ([Rank](#rank));
+- a recovery check or a wound-fever roll ([Recovery](#check)), but not at a setting that gives no
+  fate (Gritty).
+
+Fortune is the man's, whatever the setting; fate is the setting's. Both can be spent on the same
+recovery check, Fortune first.
+
 The examples in this book are at Gritty: a player character's Blood and stop checks as anyone's.
 
 !!! gm "For the GM"
@@ -161,7 +177,8 @@ works, first aid that works, Fieldcraft that finds fresh food on the march, a we
 sick (the best Leechcraft with the force), Stealth that surprises an enemy and Watch that stops
 one surprising his. A skill is ticked once however often it is used. At the **end of a season**
 (about {{xp_season}} days, when the GM calls it) each ticked skill rolls d100: over the skill,
-it rises {{xp_lo}}-{{xp_hi}}, never past {{skill_max}}; then the ticks clear. Low skills rise
+it rises {{xp_lo}}-{{xp_hi}}, never past {{skill_max}}; then the ticks clear. A point of
+[Fortune](#fortune) rolls a skill's rise again. Low skills rise
 quickly and high ones slowly.
 
 **Time served.** Days at a job with a skill check (not fumbled) and every day with a force on the

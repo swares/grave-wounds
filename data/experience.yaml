@@ -26,3 +26,16 @@ fate_back: term      # when a player character's spent fate points (wounds.yaml 
                      # End of season. Term, the user's choice (24 November 2026): back each season, a named man in a
                      # solo war died only of two deadly wounds in one season, 1 death in about 100 test wars.
 days_a_year: 365
+
+# Picking and Fortune (the user's choices, 19 December 2026). Whether a player may pick his
+# characteristics (the array), his origin and his career events instead of rolling them is the GM's
+# call for the campaign; with no GM, the player's. Old wounds are always rolled. Each of the three he
+# rolls instead of picking gives a point of Fortune, kept for life and not given back when spent. One
+# point, spent after the dice, rolls one of `rerolls` again, and he keeps whichever of the two he
+# likes. `survival` are left out where the setting gives no fate (wounds.yaml lethality: Gritty), so
+# Fortune is no back door to fate there.
+fortune:
+  per_roll: 1
+  earned_by: [characteristics, origin, events]
+  rerolls: [job, trouble, skill_rise, promotion, recovery, fever]
+  survival: [recovery, fever]

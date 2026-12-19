@@ -318,7 +318,8 @@ worked, or a sum for the whole contract, a horse or a body.
 A job is worked in **terms**: a day, a week ({{w_week}} days), a month ({{w_month}} days) or a
 contract of so many days. Each term he makes **one check** on the job's skill. At or under it,
 he is paid in full; over it, {{w_fail}} of the pay; {{w_fumble}} or more and over, a fumble,
-and nothing. A job with no skill pays in full.
+and nothing. A job with no skill pays in full. A player character may spend a point of [Fortune](#fortune) to roll
+the check, or a job's trouble roll, again.
 
 A job with a **risk** takes one d100 a term as well: at or under the risk, trouble. The GM uses
 the job's hook, or rolls a d10 on the era's trouble table. Jobs marked † are against the law,
@@ -353,7 +354,8 @@ rank below who have served its years in that rank (or did a **deed** in battle, 
 time and adds +{{deed_bonus}}) and, where the army demanded it, can read and write (Letters
 {{literate}} or more: British sergeants in the Napoleonic wars, officers in the Civil War). The most
 senior rolls Command first, at the rank's difficulty; the first to succeed is promoted, and his
-old rank falls vacant in turn. A man can be **reduced** to a lower rank at the GM's word. The roller suggests a deed for a man
+old rank falls vacant in turn. A player character may spend a point of [Fortune](#fortune) to roll his
+Command again. A man can be **reduced** to a lower rank at the GM's word. The roller suggests a deed for a man
 who put down two or more enemies, or their leader, in a fight; the GM confirms it.
 
 **Buying a commission.** In the British army of 1700 to 1871, most officers bought their rank. A
