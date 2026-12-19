@@ -111,6 +111,11 @@ with sync_playwright() as p:
     pg.select_option("#sel-ai0", "attack")
     check(pg.is_hidden("#btn-runon") and pg.is_visible("#btn-run"), "with the commander on both sides, Run on is hidden")
 
+    # a battlefield's limit is at least its account's length (ends), as in self-play: Albuera 150, not 72
+    pg.evaluate("() => { localStorage.clear(); freshState(); render() }")
+    pg.select_option("#sel-field", "albuera-1811"); pg.check("#chk-armies"); pg.click("#btn-field")
+    check(pg.evaluate("() => playLimit(T())") == 150, "Albuera's limit on the page is its account's 150 exchanges, as in self-play")
+
     check(not errors, "no page errors" + ("" if not errors else ": " + "; ".join(errors)))
     browser.close()
 
