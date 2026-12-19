@@ -383,8 +383,14 @@ def _roster(d: Data) -> str:
 def _blank_sheet(d: Data) -> str:
     """A character sheet to fill in by hand, laid out as the four's."""
     stats = _table([["", "", "", "", "", ""]], ["Strength", "Agility", "Endurance", "Wits", "Nerve", "Presence"], "lined")
+    E = d.teams[M["team"]["era"]]
+    cn, by = {c["id"]: c["name"] for c in E["characteristics"]}, {s["id"]: s for s in E["skills"]}
+    def half(sk):                                   # each skill with the sum it starts from: characteristic ÷ n, plus gains
+        rows = "".join(f'<tr><th>{html.escape(n)}</th><td class="sum">{html.escape(cn[by[k]["of"]])} ÷ {by[k]["div"]} =</td><td></td><td></td></tr>' for k, n in sk)
+        return f'<table class="lined skills"><thead><tr><th>Skill</th><th>Starts at</th><th>+ gains</th><th>= skill</th></tr></thead><tbody>{rows}</tbody></table>'
     SK = M["skills"]
-    skills = _table([[f"{n}" for _, n in SK[i:i + 4]] for i in range(0, len(SK), 4)], None, "lined")
+    h = (len(SK) + 1) // 2
+    skills = f'<div class="skcols">{half(SK[:h])}{half(SK[h:])}</div><p class="tnote">Gains: origin, career terms and events. At most {E["skill_max"]}. Attack is his weapon\'s skill; defence the better of Parry and Dodge.</p>'
     track = _table([["", "", "", "", ""] for _ in range(5)], ["Place", "Wound", "Bleed, pain", "On the track", "Day"], "lined")
     return ('<section class="page sheet"><h1>Name: <span class="line"></span></h1><p class="sub">Career, age, origin, trait, drawback, old wounds:</p><div class="blank small"></div>'
             '<p class="role"><b>Role:</b> <span class="line"></span></p>'
@@ -493,6 +499,7 @@ table.roster td{height:62px}table.roster .ticks{font-size:11pt;letter-spacing:1p
 .admonition{background:#f3f4f6;border-left:3px solid var(--red);padding:5px 9px;margin:5px 0}.admonition-title{font-weight:bold;margin:0}svg{display:block;width:100%;max-height:1.9in;margin:4px 0}
 .getpdf{max-width:8.5in;margin:12px auto 0;padding:10px 14px;background:#fff6cc;border:1px solid #d9c46a;font:11pt/1.4 Arial,sans-serif}.getpdf a{font-weight:bold}
 @media print{.getpdf{display:none}}
+.skcols{display:grid;grid-template-columns:1fr 1fr;gap:8px}table.lined.skills td{height:19px}table.skills td.sum{white-space:nowrap;color:#555}table.skills{font-size:8pt}
 .trk{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:2px 0}.tl{font:bold 7.5pt Arial,sans-serif;width:.62in}
 .bx{display:inline-flex;width:.19in;height:.19in;border:1px solid #888;margin:0 -1px -1px 0;font:5.6pt Arial,sans-serif;color:#555;align-items:center;justify-content:center;vertical-align:middle}
 .bx.b1{background:#f3e3c3}.bx.b2{background:#e8b9a0}.bx.b3{background:#c97f6e;color:#fff}.bx.dead{background:#333;color:#fff}
