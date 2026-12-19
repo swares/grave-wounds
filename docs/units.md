@@ -3046,7 +3046,7 @@ hexes, about 1,090 by 760 yards (1,000 by 690 m), with north at the top:
   Archers in close combat fight with their bows' numbers, as every unit fights with one
   weapon.
 
-*Playing time:* about 10 minutes with the commander's orders taken and adjusted, about 15 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 58 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 9 minutes with the commander's orders taken and adjusted, about 15 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 44 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 How it is drawn: the woods' edges are drawn by hand to the shape the accounts give, not
 traced from any map. The deployment is the outline most modern accounts share, put in our
@@ -3077,7 +3077,7 @@ fixed it in 1757 and Preston reads it (Ayton and Preston, 2005).
 - The English hold where they stand (data/orders.yaml).
 - The wound tables are Towton's (1461).
 
-*Playing time:* about 1½ hours with the commander's orders taken and adjusted, about 3 hours moving every unit by hand, about 8 minutes to watch with **Run** (self-play: 241 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 1 hour with the commander's orders taken and adjusted, about 2½ hours moving every unit by hand, about 9 minutes to watch with **Run** (self-play: 241 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 How it is drawn: the ridge, the valley, the bank and the terraces to the accounts' words, not
 traced from any survey; the terraces come from an unsourced guide, and the way the French came in
@@ -3113,7 +3113,7 @@ Jorge.
 - The wound tables are Towton's (1461); the ossuary's bone evidence, the leg fractures of at
   least 414 men, is its own table in the roller.
 
-*Playing time:* about 25 minutes with the commander's orders taken and adjusted, about 45 minutes moving every unit by hand, about 3 minutes to watch with **Run** (self-play: 106 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 25 minutes with the commander's orders taken and adjusted, about 55 minutes moving every unit by hand, about 3 minutes to watch with **Run** (self-play: 106 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 How it is drawn: the valleys, ditches and pit field to the excavated and chronicle figures, not
 traced from any plan. In self-play the Portuguese hold (3 of 3 runs, seeds 1 to 3), but losses
@@ -3138,7 +3138,7 @@ about 440 by 660 yards (400 by 600 m), with north at the top: the storm of the T
   river, and 1,500 volunteers and foot, three parties of 500, in the second phase.
 - The wound tables are Sidon's (1253): the castle's own five skeletons are too few for one.
 
-*Playing time:* about 25 minutes with the commander's orders taken and adjusted, about 35 minutes moving every unit by hand, about 3 minutes to watch with **Run** (self-play: 121 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 15 minutes with the commander's orders taken and adjusted, about 20 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 58 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 How it is drawn: the castle to the excavated figures, the tell, river and camp by hand. The
 storming column goes in as parties a breach wide: units move as rigid blocks, and as one column
@@ -3167,7 +3167,7 @@ the map as they came down the scarp: north, towards Arlesheim, is on the left.
 - The wound table is Dornach's (Towton's body, the Dornach skulls' head); the ossuary crania are
   their own bone-evidence table in the roller.
 
-*Playing time:* about 60 minutes with the commander's orders taken and adjusted, about 1½ hours moving every unit by hand, about 7 minutes to watch with **Run** (self-play: 283 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 55 minutes with the commander's orders taken and adjusted, about 1 hour moving every unit by hand, about 8 minutes to watch with **Run** (self-play: 283 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 How it is drawn: the scarp, castle, villages, river and camp by hand to the accounts' shape. In
 self-play (3 runs, seeds 1 to 3) the Swiss hold the guns in one run and lose more men than the
@@ -3195,7 +3195,7 @@ about 1,640 by 1,140 yards (1,500 by 1,040 m), with north at the top:
   6,000, and 1,500 men hidden in Castle Hill Wood, on the Yorkist left.
 - Everyone wears jack and sallet; the wound tables are Towton's own.
 
-*Playing time:* about 10 minutes with the commander's orders taken and adjusted, about 15 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 32 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 10 minutes with the commander's orders taken and adjusted, about 15 minutes moving every unit by hand, about 2 minutes to watch with **Run** (self-play: 60 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn the same way, by `tools/maps/make_towton_field.mjs`. The battlefield scripts share
 their drawing code, `tools/maps/field_lib.mjs`.
@@ -3214,7 +3214,7 @@ their drawing code, `tools/maps/field_lib.mjs`.
   with spiked clubs, and 500 men-at-arms in full harness.
 - The wound tables are Visby's own (the gameplay version).
 
-*Playing time:* about 5 minutes with the commander's orders taken and adjusted, about 10 minutes moving every unit by hand, under a minute to watch with **Run** (self-play: 20 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 5 minutes with the commander's orders taken and adjusted, about 9 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 19 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_visby_field.mjs`. The wall, the gate and the nunnery are
 drawn by hand to the accounts' description, not traced from any map.
@@ -3243,7 +3243,7 @@ about 2,410 by 1,140 yards (2,200 by 1,040 m), with north at the top:
   left out. No gun wounds survive from the Thirty Years' War, so they roll on the Peninsular
   table's (borrowed).
 
-*Playing time:* about 1½ hours with the commander's orders taken and adjusted, about 2 hours moving every unit by hand, about 17 minutes to watch with **Run** (self-play: 424 exchanges, ended with the objective taken and held). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 1½ hours with the commander's orders taken and adjusted, about 1½ hours moving every unit by hand, about 15 minutes to watch with **Run** (self-play: 451 exchanges, ended with the objective taken and held). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_lutzen_field.mjs`.
 
@@ -3263,7 +3263,7 @@ north to south and 850 yards (780 m) east to west:
 - The wound tables are Sidon's own (the gameplay version). The written record of the raid is
   thin: the numbers and the deployment are our guesses for play.
 
-*Playing time:* about 15 minutes with the commander's orders taken and adjusted, about 20 minutes moving every unit by hand, about 2 minutes to watch with **Run** (self-play: 60 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 10 minutes with the commander's orders taken and adjusted, about 15 minutes moving every unit by hand, about 2 minutes to watch with **Run** (self-play: 60 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_sidon_field.mjs`, after the excavators' description of the
 ditch, the gateway and the castle mound, not traced from any map.
@@ -3288,7 +3288,7 @@ allied line north of the village is off the map.
 - The guns (see *Guns*): 20 French with the columns and 12 allied on the heights.
 - The wound tables are the Peninsular War's (the gameplay blend).
 
-*Playing time:* about 20 minutes with the commander's orders taken and adjusted, about 45 minutes moving every unit by hand, about 2 minutes to watch with **Run** (self-play: 72 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 40 minutes with the commander's orders taken and adjusted, about 1 hour moving every unit by hand, about 5 minutes to watch with **Run** (self-play: 150 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_albuera_field.mjs`.
 
@@ -3365,6 +3365,8 @@ in what is thrown at them. The first cut (31 October 2026) took the town in 5 of
 because the breaches gave way and the castle's garrison ran with them; the castle was never taken
 by escalade then (the escalade fight came to a blow an exchange each way: *Escalade*).
 
+*Playing time:* about 40 minutes with the commander's orders taken and adjusted, about 1½ hours moving every unit by hand, about 4 minutes to watch with **Run** (self-play: 150 exchanges, ended with the objective taken and held). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
+
 It is drawn by `tools/maps/make_badajoz_field.mjs`.
 
 **Ciudad Rodrigo, 19 January 1812: the breaches** (`data/fields/ciudad-rodrigo-1812.yaml`). The field
@@ -3397,6 +3399,8 @@ is 60 × 62 hexes, 600 by about 540 m, north at the top (project doc "ciudad-rod
 - On the Ciudad Rodrigo 1812 travel map, a fight within a hex of the town is offered on this
   battlefield (docs/travel.md).
 
+*Playing time:* about 15 minutes with the commander's orders taken and adjusted, about 35 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 32 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
+
 **Burgos, 19-20 September 1812: the hornwork of San Miguel** (`data/fields/burgos-1812.yaml`).
 The field is 80 × 66 hexes, about 870 by 625 yards (800 by 570 m), north at the top (project
 doc "burgos-research"; Oman, *A History of the Peninsular War*, vol. 6, ch. II).
@@ -3425,6 +3429,8 @@ in fact (about a third each): too many Allied losses, most of them Portuguese, w
 puts more on the 1/42nd. Before the light companies went in with the bayonet (31 October 2026) they
 stood inside the gorge and traded fire, and the Allies took it in 2 of 12.
 
+*Playing time:* about 9 minutes with the commander's orders taken and adjusted, about 15 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 37 exchanges, ended with the objective taken and held). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
+
 It is drawn by `tools/maps/make_burgos_field.mjs`.
 
 **Cowpens, 17 January 1781** (`data/fields/cowpens-1781.yaml`). The field is 120 × 100 hexes,
@@ -3442,7 +3448,7 @@ top and the British coming up from the south.
   Highlanders and most of the Legion horse in reserve.
 - The wound tables are the American Revolution's.
 
-*Playing time:* about 20 minutes with the commander's orders taken and adjusted, about 30 minutes moving every unit by hand, about 2 minutes to watch with **Run** (self-play: 91 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 20 minutes with the commander's orders taken and adjusted, about 35 minutes moving every unit by hand, about 2 minutes to watch with **Run** (self-play: 91 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_cowpens_field.mjs`.
 
@@ -3464,7 +3470,7 @@ the top; the Portage road and the Niagara are off the map to the east.
   Drummond's 1,000 coming up behind the crest.
 - The wound tables are the War of 1812's.
 
-*Playing time:* about 55 minutes with the commander's orders taken and adjusted, about 1½ hours moving every unit by hand, about 6 minutes to watch with **Run** (self-play: 271 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 1 hour with the commander's orders taken and adjusted, about 1½ hours moving every unit by hand, about 6 minutes to watch with **Run** (self-play: 271 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_lundys_lane_field.mjs`.
 
@@ -3503,7 +3509,7 @@ south, north at the top: the Redan's point toward the British trench at the bott
   exchanges; in the others they were held, or broke after about 50, as the real assault was
   driven out.
 
-*Playing time:* about 10 minutes with the commander's orders taken and adjusted, about 15 minutes moving every unit by hand, under a minute to watch with **Run** (self-play: 36 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 15 minutes with the commander's orders taken and adjusted, about 25 minutes moving every unit by hand, about 2 minutes to watch with **Run** (self-play: 80 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_redan_field.mjs`, the work and the ground by `tools/maps/redan_lib.mjs`.
 
@@ -3533,7 +3539,7 @@ of the faces) and fewer shell holes.
   down, most of the columns broke and ran, and in one run a few men got into the salient. The
   real attack never reached it.
 
-*Playing time:* about 15 minutes with the commander's orders taken and adjusted, about 30 minutes moving every unit by hand, about 2 minutes to watch with **Run** (self-play: 60 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 10 minutes with the commander's orders taken and adjusted, about 30 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 37 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_redan_june_field.mjs`.
 
@@ -3556,7 +3562,7 @@ down the west side and Chinn Ridge beyond it.
   six 10-pounder Parrotts and Griffin's battery are rifled guns; the Confederate guns, mostly
   6-pounders and howitzers, are smoothbore (see *Guns*).
 
-*Playing time:* about 40 minutes with the commander's orders taken and adjusted, about an hour moving every unit by hand, about 4 minutes to watch with **Run** (self-play: 151 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 35 minutes with the commander's orders taken and adjusted, about 1 hour moving every unit by hand, about 4 minutes to watch with **Run** (self-play: 151 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_bull_run_field.mjs`.
 
@@ -3575,7 +3581,7 @@ south, north at the top: the north end of Lodge Trail Ridge.
   and rawhide shields (veteran).
 - The wound table is the Army surgeons' arrow report, with the Civil War's gunshots borrowed.
 
-*Playing time:* about 25 minutes with the commander's orders taken and adjusted, about 45 minutes moving every unit by hand, about 2 minutes to watch with **Run** (self-play: 91 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 15 minutes with the commander's orders taken and adjusted, about 30 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 60 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_fetterman_field.mjs`.
 
@@ -3596,7 +3602,7 @@ north at the top: the plateau between the Big Piney (top) and the Little Piney (
   its mountain howitzer is not on the map.
 - Fair, a breeze from the west.
 
-*Playing time:* about an hour with the commander's orders taken and adjusted, about 2 hours moving every unit by hand, about 6 minutes to watch with **Run** (self-play: 226 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 1 hour with the commander's orders taken and adjusted, about 2 hours moving every unit by hand, about 6 minutes to watch with **Run** (self-play: 226 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_wagon_box_field.mjs`.
 
@@ -3617,7 +3623,7 @@ the canal salient at Nimy.
   howitzers.
 - The wound tables are the First World War's.
 
-*Playing time:* about 25 minutes with the commander's orders taken and adjusted, about 55 minutes moving every unit by hand, about 2 minutes to watch with **Run** (self-play: 99 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 25 minutes with the commander's orders taken and adjusted, about 50 minutes moving every unit by hand, about 2 minutes to watch with **Run** (self-play: 95 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_mons_field.mjs`.
 
@@ -3643,7 +3649,7 @@ the top: the ground of the Newfoundland Memorial Park.
 - The Germans hold where they stand (data/orders.yaml).
 - The wound tables are the First World War's.
 
-*Playing time:* about 50 minutes with the commander's orders taken and adjusted, about an hour moving every unit by hand, about 8 minutes to watch with **Run** (self-play: 231 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 50 minutes with the commander's orders taken and adjusted, about 1 hour moving every unit by hand, about 7 minutes to watch with **Run** (self-play: 231 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 How it is drawn: the lines, the slope and the ravine to the distances the sources give, not
 traced from a trench map. RIR 119's companies and machine guns here, and the British battalions'
@@ -3678,7 +3684,7 @@ at the top: the pass on the road from Veles to Prilep.
   and which Bulgarian division attacked are not in the sources found.
 - The wound tables are the First World War's.
 
-*Playing time:* about 3 hours with the commander's orders taken and adjusted, about 3½ hours moving every unit by hand, about 23 minutes to watch with **Run** (self-play: 933 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 2½ hours with the commander's orders taken and adjusted, about 3 hours moving every unit by hand, about 20 minutes to watch with **Run** (self-play: 725 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_babuna_field.mjs`.
 
@@ -3701,7 +3707,7 @@ the road from Prilep (north) to Bitola (south) by Topolčani.
   Serbs go at twilight (data/orders.yaml).
 - The wound tables are the First World War's.
 
-*Playing time:* about 1½ hours with the commander's orders taken and adjusted, about 2½ hours moving every unit by hand, about 15 minutes to watch with **Run** (self-play: 547 exchanges, ended with the objective taken and held). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 2 hours with the commander's orders taken and adjusted, about 2½ hours moving every unit by hand, about 15 minutes to watch with **Run** (self-play: 571 exchanges, ended with the objective taken and held). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_topolcani_field.mjs`.
 
@@ -3725,7 +3731,7 @@ the Bojna njiva above Mojkovac on the upper Tara.
   (data/orders.yaml).
 - The wound tables are the First World War's.
 
-*Playing time:* about 2 hours with the commander's orders taken and adjusted, about 2½ hours moving every unit by hand, about 14 minutes to watch with **Run** (self-play: 571 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 2 hours with the commander's orders taken and adjusted, about 3½ hours moving every unit by hand, about 15 minutes to watch with **Run** (self-play: 571 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_mojkovac_field.mjs`.
 
@@ -3754,7 +3760,7 @@ hollow of Snipe, west of the Kidney feature at El Alamein.
   south, after 20 Stukas. German guns and 88s (8, field) on call.
 - The wound tables are the Owens WWII table.
 
-*Playing time:* about 50 minutes with the commander's orders taken and adjusted, about an hour moving every unit by hand, about 7 minutes to watch with **Run** (self-play: 274 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 2½ hours with the commander's orders taken and adjusted, about 2½ hours moving every unit by hand, about 20 minutes to watch with **Run** (self-play: 810 exchanges, ended with the objective taken and held). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 How it is drawn: the hollow to the accounts' size, the ridges, its depth and the guns' places
 inside their sectors ours; the attacks the accounts number at those numbers, the rest ours, with
@@ -3787,7 +3793,7 @@ south, north at the top: the ridge across the middle.
 - The wound tables are Bougainville 1944's.
 - Self-play stops a run at 1,200 exchanges at the latest (`self_play.most`, 20 hours), so it plays only the first part of the account's 4,171 (to 12 March); the 148th Infantry (exchange 3,531) never comes on in self-play. The result as fought is settled long before: 12 of 12 runs (the benchmark of 4 November 2026).
 
-*Playing time:* about 15 minutes with the commander's orders taken and adjusted, about 30 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 52 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 10 minutes with the commander's orders taken and adjusted, about 25 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 39 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_bougainville_field.mjs`. Both are design sketches drawn from
 the accounts' plain facts, not traced from any map.
@@ -3810,7 +3816,7 @@ south, north at the top.
   sights.
 - The wound tables are the Owens WWII set (hospitalized wounded).
 
-*Playing time:* about 40 minutes with the commander's orders taken and adjusted, about 55 minutes moving every unit by hand, about 6 minutes to watch with **Run** (self-play: 188 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 55 minutes with the commander's orders taken and adjusted, about 1½ hours moving every unit by hand, about 7 minutes to watch with **Run** (self-play: 271 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_cisterna_field.mjs`, from the plain facts of the US Army's
 account (*Anzio Beachhead*), not traced from any map.
@@ -3837,7 +3843,7 @@ north at the top.
   gap in the vehicle rules.
 - The wound tables are Korea's (hospitalized wounded).
 
-*Playing time:* about 10 minutes with the commander's orders taken and adjusted, about 20 minutes moving every unit by hand, under a minute to watch with **Run** (self-play: 23 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 9 minutes with the commander's orders taken and adjusted, about 25 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 24 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_osan_field.mjs`, from the plain facts of the US Army's account,
 not traced from any map. A battlefield's units may start gone to ground (`prone: true`).
@@ -3861,7 +3867,7 @@ field is 200 × 170 hexes, about 2,190 by 1,610 yards (2,000 by 1,470 m), north 
   the perimeter, and fighter-bombers, which fly only by day; Chinese mortars.
 - The wound tables are Korea's (hospitalized wounded).
 
-*Playing time:* about 6½ hours with the commander's orders taken and adjusted, about 14½ hours moving every unit by hand, about 36 minutes to watch with **Run** (self-play: 1,186 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 4½ hours with the commander's orders taken and adjusted, about 7 hours moving every unit by hand, about 35 minutes to watch with **Run** (self-play: 1,186 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_chipyong_field.mjs`, from the plain facts of the battle, not
 traced from any map.
@@ -3888,7 +3894,7 @@ hexes, about 1,750 by 1,240 yards (1,600 by 1,130 m), north at the top.
 - The wound tables are Vietnam's (hospitalized wounded).
 - Self-play stops a run at 1,200 exchanges at the latest (`self_play.most`, 20 hours), short of the account's 1,556; every phase has begun by then, and the result as fought is settled before: 11 of 12 runs (the benchmark of 4 November 2026).
 
-*Playing time:* about 15 minutes with the commander's orders taken and adjusted, about 35 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 40 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 15 minutes with the commander's orders taken and adjusted, about 40 minutes moving every unit by hand, about 2 minutes to watch with **Run** (self-play: 59 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_xray_field.mjs`, from the plain facts of the battle, not traced
 from any map.
@@ -3912,7 +3918,7 @@ is 110 × 110 hexes, about 1,200 by 1,040 yards (1,100 by 950 m), north at the t
   and Pakistani tanks together as **armoured carriers**.
 - The wound tables are Somalia's (penetrating wounds).
 
-*Playing time:* about 2½ hours with the commander's orders taken and adjusted, about 3½ hours moving every unit by hand, about 19 minutes to watch with **Run** (self-play: 783 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 2½ hours with the commander's orders taken and adjusted, about 4 hours moving every unit by hand, about 20 minutes to watch with **Run** (self-play: 783 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_mogadishu_field.mjs`, from the plain facts of the US Army's
 account and the published positions, not traced from any map or photograph.
@@ -3941,7 +3947,7 @@ The field is 90 × 70 hexes, about 980 by 660 yards (900 by 600 m), north at the
   (gunships) and later A-10s, B-1Bs and F-15Es (fighter-bombers).
 - The wound tables are Iraq and Afghanistan's (combat wounds, 2001-05).
 
-*Playing time:* about 55 minutes with the commander's orders taken and adjusted, about 1½ hours moving every unit by hand, about 6 minutes to watch with **Run** (self-play: 271 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 1 hour with the commander's orders taken and adjusted, about 1½ hours moving every unit by hand, about 6 minutes to watch with **Run** (self-play: 271 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_wanat_field.mjs`, from the plain facts of the US Army's
 accounts, not traced from any map or photograph.
@@ -3983,7 +3989,7 @@ rough) and gullies lie between.
   31%, the Poles about 19%, and the Germans hold 593 at the end in 4 of 12 runs.
 - Fire support on both sides; the wound tables are the Second World War's (Owens).
 
-*Playing time:* February, about 1½ hours with the commander's orders taken and adjusted, about 2 hours moving every unit by hand, about 10 minutes to watch with **Run** (self-play: 418 exchanges, stopped at the run's length, undecided); May, about 5½ hours with the commander's orders taken and adjusted, about 12½ hours moving every unit by hand, about 29 minutes to watch with **Run** (self-play: 1,111 exchanges, ended with the objective taken and held). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* February, about 1 hour with the commander's orders taken and adjusted, about 2 hours moving every unit by hand, about 7 minutes to watch with **Run** (self-play: 301 exchanges, ended with the objective taken and held); May, about 3½ hours with the commander's orders taken and adjusted, about 5 hours moving every unit by hand, about 25 minutes to watch with **Run** (self-play: 1,141 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 **Cassino town and Castle Hill, 15 March 1944** (`data/fields/cassino-town-1944.yaml`). The
 field is 140 × 120 hexes, about 1,530 by 1,140 yards (1,400 by 1,040 m), north at the top.
@@ -4006,7 +4012,7 @@ field is 140 × 120 hexes, about 1,530 by 1,140 yards (1,400 by 1,040 m), north 
 - Fire support: guns and fighter-bombers; German mortars and guns. Overcast and wet.
 - Self-play stops a run at 1,200 exchanges at the latest (`self_play.most`, 20 hours), so it plays only the first day of the account's 10,801 (the week's stalemate); the attacker's taking Castle Hill, which is what the run is scored on, comes within it (12 of 12 runs locally on 4 November 2026, though every run ends with one side gone, well before the cap, rather than in the stalemate).
 
-*Playing time:* about 20 minutes with the commander's orders taken and adjusted, about 45 minutes moving every unit by hand, about 2 minutes to watch with **Run** (self-play: 71 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 1 hour with the commander's orders taken and adjusted, about 1½ hours moving every unit by hand, about 8 minutes to watch with **Run** (self-play: 331 exchanges, ended with the objective taken and held). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 **Fox Hill at Toktong Pass, 27-28 November 1950** (`data/fields/foxhill-1950.yaml`). The field
 is 150 × 120 hexes, about 1,640 by 1,140 yards (1,500 by 1,040 m), north at the top.
@@ -4026,7 +4032,7 @@ is 150 × 120 hexes, about 1,640 by 1,140 yards (1,500 by 1,040 m), north at the
   only); Chinese mortars.
 - The wound tables are Korea's (hospitalized wounded).
 
-*Playing time:* about 55 minutes with the commander's orders taken and adjusted, about an hour moving every unit by hand, about 6 minutes to watch with **Run** (self-play: 271 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 55 minutes with the commander's orders taken and adjusted, about 1½ hours moving every unit by hand, about 6 minutes to watch with **Run** (self-play: 271 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 **Hill 504 and the valley at Kapyong, 23-24 April 1951** (`data/fields/kapyong-1951.yaml`). The
 field is 220 × 160 hexes, about 2,410 by 1,520 yards (2,200 by 1,390 m), north at the top.
@@ -4043,7 +4049,7 @@ field is 220 × 160 hexes, about 2,410 by 1,520 yards (2,200 by 1,390 m), north 
   Chinese at about 22:00; the way is our reading).
 - Fire support: the New Zealand 25-pounders and 3 RAR's mortars; Chinese mortars.
 
-*Playing time:* about 45 minutes with the commander's orders taken and adjusted, about 1½ hours moving every unit by hand, about 4 minutes to watch with **Run** (self-play: 173 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 40 minutes with the commander's orders taken and adjusted, about 1½ hours moving every unit by hand, about 4 minutes to watch with **Run** (self-play: 168 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 **Hill 931 on Heartbreak Ridge, October 1951** (`data/fields/heartbreak-1951.yaml`). The field
 is 170 × 260 hexes, about 1,860 by 2,460 yards (1,700 by 2,250 m), north at the top.
@@ -4060,7 +4066,7 @@ is 170 × 260 hexes, about 1,860 by 2,460 yards (1,700 by 2,250 m), north at the
 - Fire support: division and corps artillery, 4.2-inch mortars, fighter-bombers; North Korean
   mortars and guns.
 
-*Playing time:* about 15 minutes with the commander's orders taken and adjusted, about 35 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 46 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 20 minutes with the commander's orders taken and adjusted, about 40 minutes moving every unit by hand, about 2 minutes to watch with **Run** (self-play: 55 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 **Pork Chop Hill, 16-17 April 1953** (`data/fields/porkchop-1953.yaml`). The field is 160 × 130
 hexes, about 1,750 by 1,240 yards (1,600 by 1,130 m), north at the top.
@@ -4078,7 +4084,7 @@ hexes, about 1,750 by 1,240 yards (1,600 by 1,130 m), north at the top.
   howitzers, 4.2-inch mortars; Chinese mortars and guns.
 - Self-play stops a run at 1,200 exchanges at the latest (`self_play.most`, 20 hours), short of the account's 1,496; every phase has begun by then, and the result as fought is settled before: 12 of 12 runs (the benchmark of 4 November 2026).
 
-*Playing time:* about 1½ hours with the commander's orders taken and adjusted, about 2 hours moving every unit by hand, about 13 minutes to watch with **Run** (self-play: 553 exchanges, ended with the objective taken and held). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 2 hours with the commander's orders taken and adjusted, about 2½ hours moving every unit by hand, about 15 minutes to watch with **Run** (self-play: 585 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 **Hue: the provincial headquarters, 6 February 1968** (`data/fields/hue-1968.yaml`). The field
 is 150 × 110 hexes, about 1,640 by 1,040 yards (1,500 by 950 m), north at the top.
@@ -4105,7 +4111,7 @@ is 150 × 110 hexes, about 1,640 by 1,040 yards (1,500 by 950 m), north at the t
   exchanges, and every run was cut off at the 1,200-exchange cap, 20 hours in, long before the
   headquarters fell.
 
-*Playing time:* about 1 hour with the commander's orders taken and adjusted, about 1 hour moving every unit by hand, about 6 minutes to watch with **Run** (256 exchanges; scaled by exchanges from the old field's timed figures, not timed again).
+*Playing time:* about 55 minutes with the commander's orders taken and adjusted, about 1½ hours moving every unit by hand, about 6 minutes to watch with **Run** (self-play: 256 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 **Hill 861A, Khe Sanh, 5 February 1968** (`data/fields/khesanh-1968.yaml`). The field is
 140 × 120 hexes, about 1,530 by 1,140 yards (1,400 by 1,040 m), north at the top.
@@ -4122,7 +4128,7 @@ is 150 × 110 hexes, about 1,640 by 1,040 yards (1,500 by 950 m), north at the t
 - Fire support: the base's howitzers and 4.2-inch mortars and the guns on 881 South; North
   Vietnamese mortars, rockets and guns.
 
-*Playing time:* about 35 minutes with the commander's orders taken and adjusted, about 60 minutes moving every unit by hand, about 4 minutes to watch with **Run** (self-play: 161 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 35 minutes with the commander's orders taken and adjusted, about 55 minutes moving every unit by hand, about 4 minutes to watch with **Run** (self-play: 161 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 **Hill 875, Dak To, 19 November 1967** (`data/fields/dakto-1967.yaml`). The field is 120 × 140
 hexes, about 1,310 by 1,330 yards (1,200 by 1,210 m), north at the top.
@@ -4138,7 +4144,7 @@ hexes, about 1,310 by 1,330 yards (1,200 by 1,210 m), north at the top.
   North Vietnamese mortars.
 - Self-play stops a run at 1,200 exchanges at the latest (`self_play.most`, 20 hours), so it plays only the first day of the account's 5,131 (to the crest taken four days later); the first day's result, which is what is scored, comes within it: 12 of 12 runs as fought (the benchmark of 4 November 2026).
 
-*Playing time:* about 5 minutes with the commander's orders taken and adjusted, about 10 minutes moving every unit by hand, under a minute to watch with **Run** (self-play: 17 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 3 minutes with the commander's orders taken and adjusted, about 8 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 10 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 **Hamburger Hill (Dong Ap Bia), 20 May 1969** (`data/fields/hamburger-1969.yaml`). The field
 is 140 × 140 hexes, about 1,530 by 1,330 yards (1,400 by 1,210 m), north at the top.
@@ -4154,7 +4160,7 @@ is 140 × 140 hexes, about 1,530 by 1,330 yards (1,400 by 1,210 m), north at the
 - Fire support: howitzers at the fire bases, fighter-bombers and battalion mortars; North
   Vietnamese mortars.
 
-*Playing time:* about 5 minutes with the commander's orders taken and adjusted, about 15 minutes moving every unit by hand, under a minute to watch with **Run** (self-play: 19 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 7 minutes with the commander's orders taken and adjusted, about 15 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 24 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 **Darwin Hill, Goose Green, 28 May 1982** (`data/fields/goosegreen-1982.yaml`). The field is
 140 × 110 hexes, about 1,530 by 1,040 yards (1,400 by 950 m), north at the top.
@@ -4171,7 +4177,7 @@ is 140 × 140 hexes, about 1,530 by 1,330 yards (1,400 by 1,210 m), north at the
 - Fire support: three 105 mm light guns and 81 mm mortars; Argentine pack howitzers and
   120 mm mortars.
 
-*Playing time:* about 35 minutes with the commander's orders taken and adjusted, about an hour moving every unit by hand, about 3 minutes to watch with **Run** (self-play: 137 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 1 hour with the commander's orders taken and adjusted, about 2 hours moving every unit by hand, about 6 minutes to watch with **Run** (self-play: 260 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 **Mount Tumbledown, 13-14 June 1982** (`data/fields/tumbledown-1982.yaml`). The field is
 220 × 120 hexes, about 2,410 by 1,140 yards (2,200 by 1,040 m), north at the top.
@@ -4195,7 +4201,7 @@ is 140 × 140 hexes, about 1,530 by 1,330 yards (1,400 by 1,210 m), north at the
 - Orders (`data/orders.yaml`): the 4th Platoon and the RI 4 platoon hold; the rest fall back
   east at exchange 526 (07:15), when BIM 5 was ordered back to Sapper Hill.
 
-*Playing time:* about 2 hours with the commander's orders taken and adjusted, about 3½ hours moving every unit by hand, about 14 minutes to watch with **Run** (self-play: 601 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 2 hours with the commander's orders taken and adjusted, about 3½ hours moving every unit by hand, about 15 minutes to watch with **Run** (self-play: 601 exchanges, ended with the objective taken and held). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 **73 Easting: Eagle Troop crests the rise, 26 February 1991** (`data/fields/easting73-1991.yaml`).
 The field is 200 × 120 hexes, about 2,190 by 1,310 yards (2,000 by 1,200 m), north at the top,
@@ -4221,7 +4227,7 @@ from about 72.2 to 74.2 Easting on the military grid.
 - No minefields: the accounts we used name none on this ground. The buildings where Eagle
   first took fire lie further west, on the campaign map.
 
-*Playing time:* about 10 minutes with the commander's orders taken and adjusted, about 20 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 47 exchanges, ended with the objective taken and held). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 8 minutes with the commander's orders taken and adjusted, about 15 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 31 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 **Grozny: the railway station, 31 December 1994** (`data/fields/grozny-1995.yaml`). The field
 is 140 × 110 hexes, about 1,530 by 1,040 yards (1,400 by 950 m), north at the top.
@@ -4240,7 +4246,7 @@ is 140 × 110 hexes, about 1,530 by 1,040 yards (1,400 by 950 m), north at the t
   that can knock out the armour, fighters to the north and south, and machine guns.
 - Fire support: Russian artillery and mortars; Chechen mortars.
 
-*Playing time:* about 10 minutes with the commander's orders taken and adjusted, about 30 minutes moving every unit by hand, under a minute to watch with **Run** (self-play: 31 exchanges, ended with the objective taken and held). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 10 minutes with the commander's orders taken and adjusted, about 30 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 34 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 **The Debecka crossroads, 6 April 2003** (`data/fields/debecka-2003.yaml`). The field is
 150 × 290 hexes, about 1,640 by 2,740 yards (1,500 by 2,500 m), north at the top.
@@ -4263,7 +4269,7 @@ is 140 × 110 hexes, about 1,530 by 1,040 yards (1,400 by 950 m), north at the t
   from the account.
 - Orders: the two teams hold the Alamo.
 
-*Playing time:* about 10 minutes with the commander's orders taken and adjusted, about 15 minutes moving every unit by hand, under a minute to watch with **Run** (self-play: 27 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 15 minutes with the commander's orders taken and adjusted, about 30 minutes moving every unit by hand, about 2 minutes to watch with **Run** (self-play: 65 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 **Fallujah: into the Jolan, 9 November 2004** (`data/fields/fallujah-2004.yaml`). The field is
 140 × 120 hexes, about 1,530 by 1,140 yards (1,400 by 1,040 m), north at the top.
@@ -4279,7 +4285,7 @@ is 140 × 110 hexes, about 1,530 by 1,040 yards (1,400 by 950 m), north at the t
   street and in the park, and machine guns.
 - Fire support: 155 mm howitzers, mortars and close air support; insurgent mortars.
 
-*Playing time:* about 15 minutes with the commander's orders taken and adjusted, about 35 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 46 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 15 minutes with the commander's orders taken and adjusted, about 30 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 47 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 **Combat Outpost Keating, 3 October 2009** (`data/fields/keating-2009.yaml`). The field is
 120 × 110 hexes, about 1,310 by 1,040 yards (1,200 by 950 m), north at the top.
@@ -4298,7 +4304,7 @@ is 140 × 110 hexes, about 1,530 by 1,040 yards (1,400 by 950 m), north at the t
   mortars and recoilless rifles.
 - Observation Post Fritsche is off this field.
 
-*Playing time:* about 3 hours with the commander's orders taken and adjusted, about 5½ hours moving every unit by hand, about 16 minutes to watch with **Run** (self-play: 671 exchanges, stopped at the run's length, undecided). See [selfplay-review.md](selfplay-review.md#playing-time-29-october-2026).
+*Playing time:* about 15 minutes with the commander's orders taken and adjusted, about 30 minutes moving every unit by hand, about 2 minutes to watch with **Run** (self-play: 65 exchanges, ended with a side gone). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 The **Battlefield** picker lists the battlefields under their periods, oldest first, as the
 travel map's **Map** picker does: a battlefield's own `period` (optional), else its wound
