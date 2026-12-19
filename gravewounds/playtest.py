@@ -420,7 +420,7 @@ def _contents(pages: list) -> str:
     for i, p in enumerate(pages, 1):
         if "blankpage" in p:
             continue
-        own = i < len(pages) and "blankpage" in pages[i]
+        own = i < len(pages) and "blankpage" in pages[i] and "blankpage pad" not in pages[i]
         t = "The cover" if i == 1 else "A blank character sheet" if t_is_blank(p) else title(p)
         if own and 'class="page sheet"' in p and not t_is_blank(p):
             flush(); chars.append((i, t)); continue
@@ -557,8 +557,8 @@ def render(d: Data, root: Path, mid: str = "ferrybridge") -> str:
     # the counters) gets a sheet of its own: it starts on a front, and its back is left blank.
     out = []
     for page, own in pages:
-        if own and len(out) % 2:
-            out.append(blank)
+        if own and len(out) % 2:                    # a pad, so the sheet starts on a front: the page before it is no own sheet
+            out.append(blank.replace('class="page blankpage"', 'class="page blankpage pad"'))
         out.append(page)
         if own:
             out.append(blank)

@@ -7,7 +7,7 @@ the fight runs to an end and to see how it tends to go.
 Prints each fight's rounds, who won and how the four came out. The script stands in for the players,
 so this tests the set-up and the odds, not the players' tactics. It also opens the printed packet and checks
 the kit for playing on paper: the map, the counters (each fits a hex), the enemy's roster, the quick
-reference and a blank sheet, on 27 numbered Letter pages; the sheets and the cut-ups have blank backs. Exits non-zero if the set-up is wrong or a fight stalls. Needs Python's playwright with Chromium and a built site.
+reference, the wound cards and a blank sheet, on 31 numbered Letter pages; the sheets and the cut-ups have blank backs. Exits non-zero if the set-up is wrong or a fight stalls. Needs Python's playwright with Chromium and a built site.
 """
 import sys
 import traceback
@@ -52,19 +52,21 @@ def paper(br):
     got = pg.request.get(BASE + href).body()
     m = got.count(b"/Type /Page") - got.count(b"/Type /Pages")
     check(got.startswith(b"%PDF") and m == n, f"the page offers the packet as a PDF to download, as printed ({href}, {m} pages)")
-    check(n == 27, f"it prints on 27 Letter pages ({n})")
+    check(n == 31, f"it prints on 31 Letter pages ({n})")
     nos = pg.evaluate("() => [...document.querySelectorAll('.pageno')].map(e => +e.textContent.replace('Page ', ''))")
     check(nos == list(range(1, n + 1)), f"each page is numbered, 1 to {n} ({nos[:3]} … {nos[-2:]})")
     kinds = """() => [...document.querySelectorAll('section.page')].map(s => s.classList.contains('blankpage') ? 'blank'
       : s.classList.contains('sheet') ? 'sheet' : (s.querySelector('h1[id]') || {}).id || '')"""
     pages = pg.evaluate(kinds)
-    own = [i for i, k in enumerate(pages) if k in ("sheet", "reference", "battlemap", "counters")]
-    check(len(own) == 8 and all(i % 2 == 0 and pages[i + 1] == "blank" for i in own),
-          f"printed on both sides, the five sheets, the reference, the map and the counters each start a sheet with a blank back (pages {[i + 1 for i in own]})")
-    check(pages.count("blank") == 8, f"and no other blank pages ({pages.count('blank')})")
+    own = [i for i, k in enumerate(pages) if k in ("sheet", "reference", "battlemap", "counters", "cards", "cards2")]
+    check(len(own) == 10 and all(i % 2 == 0 and pages[i + 1] == "blank" for i in own),
+          f"printed on both sides, the two pages of wound cards, the five sheets, the reference, the map and the counters each start a sheet with a blank back (pages {[i + 1 for i in own]})")
+    pads = [i for i, k in enumerate(pages) if k == "blank" and i - 1 not in own]
+    check(len(pads) == 1 and all(i + 1 in own for i in pads),
+          f"and only one other blank page, the back of the page before a sheet that must start on a front (pages {[i + 1 for i in pads]})")
     rows = pg.evaluate("() => [...document.querySelectorAll('table.contents tbody tr')].map(r => [...r.cells].map(c => c.textContent))")
     listed = {int(n) for r in rows for n in r[0].replace("–", ",").split(",")}
-    check(len(rows) == 8 and {i + 1 for i in own} <= listed and all((r[2] != "") == (int(r[0].split(",")[0].split("–")[0]) - 1 in own) for r in rows),
+    check(len(rows) == 11 and {i + 1 for i in own} <= listed and all((r[2] != "") == (int(r[0].split(",")[0].split("–")[0]) - 1 in own) for r in rows),
           f"the cover lists what's on which page, marking the own sheets ({[r[0] for r in rows]})")
     pg.close()
 
