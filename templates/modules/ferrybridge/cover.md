@@ -23,7 +23,7 @@ can play the enemy. Please tell us which way you played.
 
 | Pages | Who needs them |
 | --- | --- |
-| The fight, Wounds, Where it lands, What it does | Everyone |
+| The fight, Wounds, Where it lands, the wound cards | Everyone; cut the cards apart |
 | The camp | Everyone |
 | Four character sheets, and a blank one | One to a player |
 | The crossing, The week | The GM only |

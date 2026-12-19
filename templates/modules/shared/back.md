@@ -51,7 +51,7 @@ Score 1 (no) to 5 (yes), and add a comment if you can. Send it through the feedb
 
 **How bad.** Margin under {{band_serious}}: light. {{band_serious}}+: serious. {{band_critical}}+ or a critical: critical. Margin {{graze}} or less: a **graze** (a step less bleed and pain, no stop check), unless a critical.
 
-**Where and what.** d100 on *Where it lands* under the weapon; {{pt_missile_short}}. Armour takes steps off: Critical → Serious → Light → Stopped. Part-covered: the attack roll's units digit (0 = 10) at or under the cover's tens met the armour. Read the wound on *What it does*.
+**Where and what.** Throw a second pair of d10s, another colour, with the attack: on a hit, read them on *Where it lands* under the weapon; {{pt_missile_short}}. Take that place's **wound card**: its row for the blow, its column for the severity, and its armour steps for his kit (Critical → Serious → Light → Stopped). Part-covered ("on 5"): the attack roll's units digit (0 = 10) at or under it met the armour. Mark the pain and Blood on the sheet's tracker.
 
 **Stop check (S).** d100 against Nerve, less pain and blood penalties, {{crit_stop}} more for a critical. Fail: he stops.
 

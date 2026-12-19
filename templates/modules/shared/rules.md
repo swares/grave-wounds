@@ -45,13 +45,21 @@ At or under the cover shown in tens, the blow met the armour.
 {{pt_range_rule}}
 
 <!-- page -->
-# What it does {#effects}
+# Wound cards {#cards}
 
-Find the place and the blow. Each entry gives its **bleeding step** (B) and **pain step** (P), then **S** if it calls for a stop check, then how long it
-takes to kill and any impairments. Fever is the risk of wound fever in camp. {{pt_missile_effect}}A knee or
-foot may not bleed at all.
+*One card to a place: cut them apart, and hand over the card when a man is hit there.* Each entry gives the **bleeding
+step** (B) and **pain step** (P), **S** if it calls for a stop check, how long it takes to kill if left untreated, and any
+impairments with their attack/defence penalties. {{pt_missile_effect}}A knee or foot may not bleed at all.
 
-{{pt:effects}}
+{{pt:cards1}}
+
+<!-- page -->
+# Wound cards, continued {#cards2}
+
+*Armour here* gives each kit's steps off the severity against a cut, a thrust (pierce) and a crushing blow. "On 5" means it
+only partly covers the place: the attack roll's units digit (0 as 10) at or under 5 met the armour.
+
+{{pt:cards2}}
 
 <!-- page -->
 # The camp {#camp}
