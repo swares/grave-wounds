@@ -1550,7 +1550,10 @@ at a time; **Run** (shown only then) plays a move about every 0.7 seconds until 
   Crécy 241 (four hours into the moonlight, our cut), Beaumont-Hamel 181 (to the Essex's attack, our cut), Snipe 806 (the last round at 19:40), Aljubarrota 61 (the attack broken in less than an hour), Dornach 241 (four to five hours), Jacob's Ford 121 (a morning's storm, our reading),
   the Babuna pass 931 (the retreat ordered at 22:00),
   Heartbreak Ridge 901, and, past `most` and so cut short at 1,200, X-Ray, Pork Chop, Grozny, Hue,
-  Bougainville, Dak To and Cassino town. `ends` never shortens a run.
+  Bougainville, Dak To and Cassino town. `ends` never shortens a run. The field page's own
+  battles use the same limit: until 18 December 2026 a battlefield laid out on the page did not
+  carry its `ends`, so fifteen of them stopped at their last phase plus 30 (Albuera at 72 for 150,
+  Hue and Grozny at 61, Keating at 91), where **Run** ended the battle and Run on would not start.
   Until 17 October 2026 it was 240, which stopped a run before the last phase began on fifteen
   battlefields (Bougainville, the Poles at Cassino, Cassino town, the Monastery, Chipyong-ni,
   Cisterna, Dak To, Goose Green, Heartbreak Ridge, Kapyong, Lützen, Mogadishu, Mons, Pork Chop
