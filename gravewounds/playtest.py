@@ -97,17 +97,9 @@ def _hit(d: Data) -> str:
     return _table(rows, head, "tight")
 
 
-def _armour(d: Data) -> str:
-    A = d.armor
-    kits = [A["kits"][k] for k, _ in M["armour"]]
-    mats = A["materials"]
-    def cell(k, slot):
-        v = (k.get("slots") or {}).get(slot)
-        if not v:
-            return "–"
-        if isinstance(v, list):                     # layers: the outer one where it covers, then the one beneath
-            return ", then ".join(layer(x) for x in v)
-        return layer(v)
+def _kit_cell(d: Data, kit: dict, slot: str) -> str:
+    """A kit's steps at one armour slot: 'cut/pierce/crush', 'on N' where it only partly covers, '–' if bare."""
+    mats = d.armor["materials"]
     def layer(v):
         m, cover = (v, None) if isinstance(v, str) else (v.get("material"), v.get("cover"))
         if m is None:
@@ -115,9 +107,20 @@ def _armour(d: Data) -> str:
         p = mats[m]
         s = f"{p.get('cut', 0)}/{p.get('pierce', 0)}/{p.get('crush', 0)}"
         return f"{s} on {cover // 10}" if cover else s
+    v = (kit.get("slots") or {}).get(slot)
+    if not v:
+        return "–"
+    if isinstance(v, list):                         # layers: the outer one where it covers, then the one beneath
+        return ", then ".join(layer(x) for x in v)
+    return layer(v)
+
+
+def _armour(d: Data) -> str:
+    A = d.armor
+    kits = [A["kits"][k] for k, _ in M["armour"]]
     rows = []
     for slot in A["slots"]:
-        c = [cell(k, slot) for k in kits]
+        c = [_kit_cell(d, k, slot) for k in kits]
         if any(x != "–" for x in c):
             rows.append([slot.replace("_", " ")] + c)
     return _table(rows, ["Part (steps: cut/pierce/crush)", *[head for _, head in M["armour"]]], "tight")
@@ -150,6 +153,68 @@ def _effects(d: Data) -> str:
     return _table(rows, head, "effects")
 
 
+def _pen(a: int, b: int) -> str:
+    """An attack/defence penalty pair as printed: '−20/−30', a dash for none."""
+    f = lambda n: f"−{n}" if n else "—"
+    return f"{f(a)}/{f(b)}"
+
+
+def _impair_short(d: Data, k: str) -> str:
+    """An impairment with its penalties, so the card needs no other table: 'breath −10/−10', and for an
+    arm or a hand, what it costs on each side."""
+    r = d.wounds["combat"]["impair"].get(k, {})
+    name = k.replace("_", " ")
+    if "weapon_arm" in r:
+        def side(x):
+            if x.get("attack") or x.get("defence"):
+                return _pen(x.get("attack", 0), x.get("defence", 0))
+            return "no shield" if x.get("no_shield") else "—"
+        return f"{name} (weapon arm {side(r['weapon_arm'])}, shield arm {side(r['shield_arm'])})"
+    if r.get("incapacitated"):
+        return f"{name}: out"
+    out = f"{name} {_pen(r.get('attack', 0), r.get('defence', 0))}" if (r.get("attack") or r.get("defence")) else name
+    return out + (", down" if r.get("down") else "")
+
+
+def _card_wound(d: Data, w: dict) -> str:
+    """One entry on a wound card: B and P, S, how long it kills, impairments with their penalties."""
+    bits = [f"<b>B{w.get('bleed', 0)} P{w.get('pain', 0)}{' S' if w.get('shock') else ''}</b>"]
+    if w.get("severed"):
+        bits.append("severed")
+    if w.get("lethal") and w["lethal"] != "none":
+        bits.append(str(w["lethal"]))
+    bits += [html.escape(_impair_short(d, str(x))) for x in w.get("impair", [])]
+    return ", ".join(bits)
+
+
+def _cards(d: Data) -> list:
+    """The wound cards, one to a place: each blow the module's weapons deal, at each severity, and the armour
+    there for each kit. Read from the same data as the Rules' tables (compose_wound, the kits' slots)."""
+    e = html.escape
+    seen = {}
+    for L in d.locations:
+        seen.setdefault(L["class"], L)
+    mechs = M.get("effects") or [["cut", "cut"], ["pierce", "thrust"]]
+    kits = [(d.armor["kits"][k], head) for k, head in M["armour"]]
+    cards = []
+    for cls, L in seen.items():
+        fever = compose_wound(d, L["id"], "pierce", "serious").get("infection", "")
+        rows = "".join(f'<tr><th>{e(name.capitalize())}</th>' + "".join(
+            f"<td>{_card_wound(d, compose_wound(d, L['id'], mech, sev))}</td>" for sev in ("light", "serious", "critical")) + "</tr>"
+            for mech, name in mechs)
+        arm = [(head, _kit_cell(d, k, L["armor"])) for k, head in kits]
+        armour = ("" if all(c == "–" for _, c in arm) else
+                  '<p class="carm"><b>Armour here</b> (cut/pierce/crush): ' + "; ".join(f"{e(h)} {e(c)}" for h, c in arm) + "</p>")
+        cards.append(f'<div class="card"><div class="ctop"><b>{e(cls.replace("_", " ").capitalize())}</b><span>Fever: {e(str(fever))}</span></div>'
+                     f'<table class="ctab"><thead><tr><th></th><th>Light</th><th>Serious</th><th>Critical</th></tr></thead><tbody>{rows}</tbody></table>'
+                     f'{armour}</div>')
+    return cards
+
+
+def _cardpage(cards: list) -> str:
+    return '<div class="cards">' + "".join(cards) + "</div>"
+
+
 def _sickness(d: Data) -> str:
     rows = []
     for name, f in M["camps"]:
@@ -179,8 +244,39 @@ def _sheet(d: Data, c: dict, role: str, v: dict) -> str:
             f'<p class="role"><b>Your role: {e(R["name"])}.</b> {e(R["decides"])} You roll for: {e(rolls)}.</p>'
             f'{stats}<p><b>{e(weapon)}:</b> Attack {c["attack"]}. <b>Defence:</b> {c["defence"]}. <b>Initiative:</b> d10 + {s["agi"] // 10}. '
             f'<b>Armour:</b> {e(kit)}.</p><p><b>Blood:</b> Standard {std}, Gritty {blood}. <b>Fate:</b> Standard 1, Gritty 0.</p>'
-            f'<h2>Skills</h2>{skills}<h2>Blood now</h2><div class="blank small"></div><h2>Wounds</h2>{track}<h2>Notes</h2><div class="blank"></div>'
+            f'<h2>Skills</h2>{skills}{_tracker(d, [(f"Standard", std), (f"Gritty", blood)])}<h2>Wounds</h2>{track}<h2>Notes</h2><div class="blank small"></div>'
             f'__FOOT__</section>')
+
+
+def _tracker(d: Data, pools: list | None = None) -> str:
+    """The sheet's Blood and pain tracker: a box for each point of Blood, shaded where its penalties start
+    (the Blood-left table), the pain steps with their penalties, and the bleeding rates, so a hit needs no
+    other table. pools: (label, Blood) for each setting; none for the blank sheet."""
+    e = html.escape
+    T, CB = d.wounds["tracking"], d.wounds["combat"]
+    ths = sorted(T["thresholds"], key=lambda t: -t["at"])
+    def band(v, pool):
+        b = 0
+        for i, t in enumerate(ths):
+            if t["at"] > 0 and v <= int(t["at"] * pool):
+                b = i + 1
+        return b
+    rows = ""
+    for label, pool in (pools or [("Blood", 0)]):
+        if pool:
+            boxes = "".join(f'<span class="bx b{band(v, pool)}">{v}</span>' for v in range(pool, 0, -1))
+        else:
+            boxes = "".join('<span class="bx"></span>' for _ in range(36))
+        rows += f'<div class="trk"><span class="tl">{e(label)}</span>{boxes}<span class="bx dead">0</span></div>'
+    key = " ".join(f'<span class="bx b{i + 1}"></span> {e("at " + str(int(t["at"] * 100)) + "%: ")}'
+                   + (f"−{t['penalty']}" if t.get("penalty") else "") + (", can only crawl" if t.get("down") else "") + (", faint check each minute" if i == 1 else "")
+                   for i, t in enumerate(ths) if t["at"] > 0)
+    pain = "".join(f'<span class="pb">P{i} <b>−{i * CB["pain_step"]}</b></span>' for i in range(1, T["pain_cap"] + 1)) + \
+        f'<span class="pb">P{T["pain_cap"] + 1}+ <b>stop check every round</b></span>'
+    return (f'<h2>Blood and pain</h2><p class="tnote">Cross off a box for each Blood lost, from the left. Each wound bleeds every round: {e(_rates(d))}. '
+            f'0: unconscious and dying.</p>{rows}<p class="tnote">{key}</p>'
+            f'<div class="trk pain"><span class="tl">Pain</span>{pain}</div>'
+            f'<p class="tnote">Penalty to attack and defence: pain <span class="line tiny"></span> + Blood <span class="line tiny"></span> + impairments <span class="line tiny"></span>, at most −{CB["cap"]}.</p>')
 
 
 def _map() -> str:
@@ -284,7 +380,7 @@ def _roster(d: Data) -> str:
             f'<tbody>{"".join(rows)}</tbody></table><h2>Rounds</h2><table class="rounds"><tr>{rounds}</tr></table>')
 
 
-def _blank_sheet() -> str:
+def _blank_sheet(d: Data) -> str:
     """A character sheet to fill in by hand, laid out as the four's."""
     stats = _table([["", "", "", "", "", ""]], ["Strength", "Agility", "Endurance", "Wits", "Nerve", "Presence"], "lined")
     SK = M["skills"]
@@ -295,7 +391,7 @@ def _blank_sheet() -> str:
             f'{stats}<p><b>Weapon:</b> <span class="line short"></span> <b>Attack:</b> <span class="line tiny"></span> <b>Defence:</b> <span class="line tiny"></span> '
             '<b>Initiative:</b> d10 + Agility ÷ 10 <b>Armour:</b> <span class="line short"></span></p>'
             '<p><b>Blood:</b> Standard <span class="line tiny"></span> Gritty <span class="line tiny"></span> <b>Fate:</b> Standard 1, Gritty 0.</p>'
-            f'<h2>Skills</h2>{skills}<h2>Blood now</h2><div class="blank small"></div><h2>Wounds</h2>{track}<h2>Notes</h2><div class="blank"></div>'
+            f'<h2>Skills</h2>{skills}{_tracker(d)}<h2>Wounds</h2>{track}<h2>Notes</h2><div class="blank small"></div>'
             '__FOOT__</section>')
 
 
@@ -397,6 +493,13 @@ table.roster td{height:62px}table.roster .ticks{font-size:11pt;letter-spacing:1p
 .admonition{background:#f3f4f6;border-left:3px solid var(--red);padding:5px 9px;margin:5px 0}.admonition-title{font-weight:bold;margin:0}svg{display:block;width:100%;max-height:1.9in;margin:4px 0}
 .getpdf{max-width:8.5in;margin:12px auto 0;padding:10px 14px;background:#fff6cc;border:1px solid #d9c46a;font:11pt/1.4 Arial,sans-serif}.getpdf a{font-weight:bold}
 @media print{.getpdf{display:none}}
+.trk{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:2px 0}.tl{font:bold 7.5pt Arial,sans-serif;width:.62in}
+.bx{display:inline-flex;width:.19in;height:.19in;border:1px solid #888;margin:0 -1px -1px 0;font:5.6pt Arial,sans-serif;color:#555;align-items:center;justify-content:center;vertical-align:middle}
+.bx.b1{background:#f3e3c3}.bx.b2{background:#e8b9a0}.bx.b3{background:#c97f6e;color:#fff}.bx.dead{background:#333;color:#fff}
+.pain .pb{border:1px solid #888;padding:1px 6px;margin-right:-1px;font:7.5pt Arial,sans-serif}.tnote{font:7.6pt/1.3 Arial,sans-serif;margin:1px 0 2px;color:#333}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:0}.card{border:1px dashed #777;padding:4px 6px;height:2.08in;overflow:hidden;font:7pt/1.22 Arial,sans-serif}
+.ctop{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--red);margin-bottom:3px}.ctop b{font:bold 11pt Georgia,serif}.ctop span{color:var(--muted)}
+table.ctab{font-size:7.4pt;margin:0 0 3px}table.ctab td:nth-child(2){white-space:nowrap}table.ctab td,table.ctab th{padding:1px 2px;line-height:1.2}table.ctab tbody th{width:.42in}.carm{font-size:7.2pt;margin:0}
 @media screen{body{background:#dfe2e6}.page{background:#fff;margin:12px auto;box-shadow:0 1px 4px #0003}}@media print{@page{size:Letter;margin:0}.page{margin:0}}
 @media screen and (max-width:820px){.page{width:auto;min-height:0;padding:16px}.foot{position:static;margin-top:12px}table{display:block;overflow-x:auto}}
 """
@@ -425,8 +528,10 @@ def render(d: Data, root: Path, mid: str = "ferrybridge") -> str:
     words = {**SHARED, **(M.get("values") or {})}
     v = {**v, **{f"pt_{k}": x for k, x in words.items() if "{{" not in str(x)}, "pt_foe_side": M["foe_side"]}   # plain words first: the rest may use them
     v = {**v, **{f"pt_{k}": RB._fill(str(x), v, tabs, f"data/modules/{mid}.yaml values.{k}") for k, x in words.items() if "{{" in str(x)}}
-    sheets = [_sheet(d, team[n], r, v) for n, r in _men()] + [_blank_sheet()]
-    parts = {"hit": _hit(d), "armour": _armour(d), "effects": _effects(d), "sickness": _sickness(d), "map": _map(), "foes": _foes(d),
+    sheets = [_sheet(d, team[n], r, v) for n, r in _men()] + [_blank_sheet(d)]
+    cards = _cards(d)
+    half = (len(cards) + 1) // 2
+    parts = {"hit": _hit(d), "armour": _armour(d), "effects": _effects(d), "cards1": _cardpage(cards[:half]), "cards2": _cardpage(cards[half:]), "sickness": _sickness(d), "map": _map(), "foes": _foes(d),
              "weather": _weather(d, root), "camplog": _camplog(), "feedback": _feedback(),
              "battlemap": _battlemap(), "counters": _counters(team), "roster": _roster(d)}
     text = text.replace("{{pt:sheets}}\n", "")
@@ -444,7 +549,7 @@ def render(d: Data, root: Path, mid: str = "ferrybridge") -> str:
         body = markdown.markdown(md, extensions=["tables", "admonition", "attr_list"])
         for k, h in keep.items():
             body = body.replace(f"<p>{k}</p>", h).replace(k, h)
-        own = any(f'id="{k}"' in body for k in ("reference", "battlemap", "counters"))
+        own = any(f'id="{k}"' in body for k in ("reference", "battlemap", "counters", "cards", "cards2"))
         pages.append((f'<section class="page">{body}__FOOT__</section>', own))
         if '{#camp}' in md or 'id="camp"' in body:
             pages += [(sh, True) for sh in sheets]

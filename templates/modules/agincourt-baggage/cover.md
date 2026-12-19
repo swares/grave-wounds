@@ -23,7 +23,7 @@ sets up the four men against the raiders, and the GM's script can play the raide
 
 | Pages | Who needs them |
 | --- | --- |
-| The fight, Wounds, Where it lands, What it does | Everyone |
+| The fight, Wounds, Where it lands, the wound cards | Everyone; cut the cards apart |
 | The camp | Everyone |
 | Four character sheets, and a blank one | One to a player |
 | The baggage, The march | The GM only |

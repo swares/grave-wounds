@@ -12,15 +12,17 @@ at or under a tenth of the number is a **critical**.
 1. **Move.** Stay, **advance** up to {{advance}} hexes and still attack, or **run** up to {{run}} and not attack.
    Walking away from an enemy beside you gives him a free attack.
 2. **Attack.** d100 against Attack, less your penalties. You may first declare an **aim** at a zone, at a gap in
-   the armour, or both. Each costs {{aim_cost}} of your margin on a hit, and is free on a critical.
+   the armour, or both. Each costs {{aim_cost}} of your margin on a hit, and is free on a critical. Throw a second
+   pair of d10s in another colour with the attack: if the blow lands, they are the roll for *Where it lands*.
 3. **Defence.** The defender rolls d100 against Defence, less his penalties. Success turns the blow. A critical
    can't be defended.
-4. **Where it lands.** d100 on *Where it lands*, under the attacker's weapon. {{pt_blow_note}}
+4. **Where it lands.** Read the second pair on *Where it lands*, under the attacker's weapon. {{pt_blow_note}}
 5. **How bad.** Margin under {{band_serious}}: **light**. {{band_serious}} or more: **serious**. {{band_critical}}
    or more, or a critical: **critical**. A margin of {{graze}} or less only **grazes**, unless it is a
    critical: a step less bleeding and pain, and no stop check.
-6. **Armour.** Armour lowers the severity by steps. See *Where it lands*.
-7. **The wound.** Read it from *What it does* and write it on the sheet.
+6. **Armour.** Armour lowers the severity by steps. The place's wound card gives them, for each kit.
+7. **The wound.** Take the place's **wound card** and read the row for the blow and the column for the severity.
+   Write the wound on the sheet, and mark the pain on its tracker.
 8. **Stop check.** A serious or critical wound marked **S** needs d100 against the wounded man's Nerve, less his
    pain and blood penalties, and {{crit_stop}} more for a critical. Players' men add their setting's bonus.
 
