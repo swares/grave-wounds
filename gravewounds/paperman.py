@@ -168,9 +168,13 @@ def age_step(d: Data, eid: str) -> str:
 def sheet(d: Data, eid: str) -> str:
     E = d.teams[eid]
     chars = "".join(f"<tr><th>{esc(c['name'])}</th><td></td></tr>" for c in E["characteristics"])
-    skills = "".join(f"<tr><th>{esc(s['name'])}</th><td></td></tr>" for s in E["skills"])
+    cn = {c["id"]: c["name"] for c in E["characteristics"]}
+    # Each skill with the sum it starts from, so a man made by hand needs no other page: characteristic ÷ n, plus gains.
+    skills = (f"<tr><th>Skill</th><th>Starts at</th><th>+ gains</th><th>= skill (max {E['skill_max']})</th></tr>"
+              + "".join(f"<tr><th>{esc(s['name'])}</th><td class='sum'>{esc(cn[s['of']])} ÷ {s['div']} = </td><td></td><td></td></tr>"
+                        for s in E["skills"]))
     lines = "".join(f"<tr><th>{x}</th><td></td></tr>" for x in ("Name", "Side", "Career", "Terms and age", "Enlisted at", "Wear", "Origin", "Trait", "Drawback",
-                                                                  "Events", "Old wounds", "Kit", "Weapon", "Defence", "Blood", "Purse (Days)"))
+                                                                  "Events", "Old wounds", "Kit", "Weapon", "Attack (his weapon's skill)", "Defence (better of Parry and Dodge)", "Blood", "Purse (Days)"))
     return (f"<div class='sheet'><h3>A man: {esc(E['name'])}</h3><div class='cols'><table class='blank'>{lines}</table>"
             f"<div><table class='blank'>{chars}</table><table class='blank'>{skills}</table></div></div></div>")
 
@@ -189,7 +193,7 @@ def render(d: Data, copyright_: str) -> str:
 h2{{font-size:1.25em;margin:1.2em 0 .2em;border-bottom:2px solid #555}}h3{{font-size:1em;margin:.9em 0 .3em}}.small{{font-size:.85em}}
 .bar{{display:flex;flex-wrap:wrap;gap:.6em 1.2em;align-items:center;margin:.6em 0;padding:.5em;background:#f1ede4}}
 .steps li{{margin:.3em 0}}.wrap{{overflow-x:auto}}table{{border-collapse:collapse;width:100%;font-size:.88em;margin-bottom:.4em}}th,td{{border:1px solid #999;padding:3px 5px;text-align:left;vertical-align:top}}
-thead th{{background:#e6e0d2}}table.blank th{{width:9em;background:#f6f3ec;font-weight:normal}}table.blank td{{height:1.5em}}
+thead th{{background:#e6e0d2}}table.blank th{{width:9em;background:#f6f3ec;font-weight:normal}}table.blank td{{height:1.5em}}table.blank td.sum{{white-space:nowrap;color:#555;width:9em}}
 .cols{{display:grid;grid-template-columns:1fr 1fr;gap:1em}}@media(max-width:640px){{.cols{{grid-template-columns:1fr}}}}
 section.off{{display:none}}footer{{font-size:.8em;margin-top:1em}}
 @media print{{.bar{{display:none}}body{{margin:0;max-width:none;font-size:11px}}section:not(.off)~section:not(.off){{break-before:page}}.tables,.sheet{{break-before:page}}tr{{break-inside:avoid}}}}</style></head><body>
