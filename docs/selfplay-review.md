@@ -1237,7 +1237,83 @@ rolls per hit): 766 of 1,056 from 763; Keating 18 to 19, Chipyong-ni 21 to 23, M
 the Monastery 1 to 2, Goose Green 5 to 3. With #309 Keating gains less (main is now 18); its
 remaining misses are not traced yet.
 
+## Playing time, 18 December 2026
+
+The same estimate as on 29 October (below), measured again on current main (#675): one
+self-play run of all 51 battlefields, seed 101 (`tools/selfplay/run.sh 1`), at the same rates,
+which are still guesses until a table game is timed. Each battlefield's line in
+[units.md](units.md#battlefields) now gives these figures.
+
+- **How long:** 21 battlefields take under 20 minutes assisted, 15 from 20 minutes to an
+  hour, 13 from one to three hours and 2 over three hours; all 51 together about
+  45 hours.
+- **The long ones** are played a minute at a time over the account's whole span: Chipyong-ni and the
+  Poles at Cassino run to the 1,200-exchange cap, Snipe from first light to dark.
+- **Since October:** Chipyong-ni (6½ to 4½ hours) and the Poles (5½ to 3¾) are faster, their
+  commanders giving about a fifth as many orders. Snipe (51 minutes to 2⅓ hours: the British now hold
+  all day), Goose Green, Cassino town, Albuera and Cisterna are slower. Hue, now the morning of 6
+  February, falls from 3¾ hours to under one. Badajoz, Burgos and Ciudad Rodrigo are new to the table.
+- **One run each:** a battle that ends when a side is gone varies from run to run. Keating fell from
+  2¾ hours to 16 minutes because the outpost fell at exchange 65 in this seed, and Grozny ended at
+  exchange 34.
+
+| Battlefield | Exchanges | Ended by | Orders a side an exchange | Watch | Assisted | Hands-on |
+|---|---|---|---|---|---|---|
+| Hill 875, Dak To, 19 November 1967 | 10 | a side gone | 2.4 | 0 min | 3 min | 8 min |
+| Visby, 27 July 1361 | 19 | a side gone | 1.2 | 1 min | 5 min | 9 min |
+| Hamburger Hill (Dong Ap Bia), 20 May 1969 | 24 | a side gone | 2.1 | 1 min | 7 min | 17 min |
+| 73 Easting: Eagle Troop crests the rise, 26 February 1991 | 31 | a side gone | 1.4 | 1 min | 8 min | 16 min |
+| Burgos, 19-20 September 1812 (the hornwork of San Miguel) | 37 | the objective taken and held | 1.0 | 1 min | 9 min | 15 min |
+| Task Force Smith at Osan, 5 July 1950 | 24 | a side gone | 3.2 | 1 min | 9 min | 23 min |
+| Agincourt, 25 October 1415 | 44 | a side gone | 0.7 | 1 min | 9 min | 15 min |
+| Hill 700, Bougainville, 8-12 March 1944 | 39 | a side gone | 1.8 | 1 min | 11 min | 25 min |
+| The Great Redan, 18 June 1855 | 37 | a side gone | 2.3 | 1 min | 12 min | 28 min |
+| Grozny: the railway station, 31 December 1994 | 34 | a side gone | 2.8 | 1 min | 12 min | 29 min |
+| Sidon, 1253 | 60 | the run's length | 0.4 | 2 min | 12 min | 16 min |
+| Towton, 29 March 1461 | 60 | the run's length | 0.5 | 2 min | 12 min | 17 min |
+| Jacob's Ford, 30 August 1179 (the storm of the castle) | 58 | a side gone | 0.7 | 1 min | 13 min | 20 min |
+| Ciudad Rodrigo, 19 January 1812 (the breaches) | 32 | a side gone | 3.5 | 1 min | 13 min | 33 min |
+| Fallujah: into the Jolan, 9 November 2004 | 47 | a side gone | 1.8 | 1 min | 13 min | 29 min |
+| The Fetterman Fight, 21 December 1866 | 60 | a side gone | 1.2 | 1 min | 15 min | 28 min |
+| Combat Outpost Keating, 3 October 2009 | 65 | a side gone | 1.2 | 2 min | 16 min | 31 min |
+| The Debecka crossroads, 6 April 2003 | 65 | a side gone | 1.3 | 2 min | 16 min | 32 min |
+| The Great Redan, 8 September 1855 | 80 | the run's length | 0.7 | 2 min | 17 min | 27 min |
+| Landing zone X-Ray, 14 November 1965 | 59 | a side gone | 1.9 | 2 min | 17 min | 38 min |
+| Hill 931 on Heartbreak Ridge, October 1951 | 55 | a side gone | 2.3 | 2 min | 18 min | 41 min |
+| Cowpens, 17 January 1781 | 91 | the run's length | 0.8 | 2 min | 20 min | 33 min |
+| Mons, 23 August 1914 (the Nimy salient) | 95 | a side gone | 1.4 | 2 min | 25 min | 50 min |
+| Aljubarrota, 14 August 1385 (the plateau of São Jorge) | 106 | the run's length | 1.3 | 3 min | 27 min | 53 min |
+| Hill 861A, Khe Sanh, 5 February 1968 | 161 | the run's length | 0.7 | 4 min | 34 min | 53 min |
+| First Bull Run, 21 July 1861 | 151 | the run's length | 1.1 | 4 min | 36 min | 1.1 h |
+| Albuera, 16 May 1811 | 150 | the run's length | 1.3 | 5 min | 39 min | 1.2 h |
+| Badajoz, 6-7 April 1812 (the breaches and the castle) | 150 | the objective taken and held | 1.6 | 4 min | 41 min | 1.4 h |
+| Hill 504 and the valley at Kapyong, 23-24 April 1951 | 168 | a side gone | 1.1 | 4 min | 41 min | 1.3 h |
+| Beaumont-Hamel, 1 July 1916 (the Newfoundland Park) | 231 | the run's length | 0.5 | 7 min | 48 min | 1.2 h |
+| Hue: the provincial headquarters, 6 February 1968 | 256 | the run's length | 0.6 | 6 min | 54 min | 1.4 h |
+| Dornach, 22 July 1499 (the fields below Dorneck) | 283 | the run's length | 0.3 | 8 min | 54 min | 1.1 h |
+| Fox Hill at Toktong Pass, 27-28 November 1950 | 271 | the run's length | 0.6 | 6 min | 56 min | 1.4 h |
+| The Rangers at Cisterna, 30 January 1944 | 271 | a side gone | 0.5 | 7 min | 56 min | 1.4 h |
+| Lundy's Lane, 25 July 1814 | 271 | the run's length | 0.7 | 6 min | 58 min | 1.6 h |
+| Wanat: the patrol base and the observation post, 13 July 2008 | 271 | the run's length | 0.7 | 6 min | 59 min | 1.6 h |
+| The Wagon Box Fight, 2 August 1867 | 226 | the run's length | 1.5 | 6 min | 1.0 h | 2.0 h |
+| Darwin Hill, Goose Green, 28 May 1982 | 260 | a side gone | 1.1 | 6 min | 1.1 h | 2.0 h |
+| Snakeshead Ridge and the abbey, 17-18 February 1944 | 301 | the objective taken and held | 0.8 | 7 min | 1.1 h | 1.9 h |
+| Cassino town and Castle Hill, 15 March 1944 | 331 | the objective taken and held | 0.5 | 8 min | 1.1 h | 1.7 h |
+| Crécy, 26 August 1346 (the Vallée des Clercs) | 241 | the run's length | 2.0 | 9 min | 1.2 h | 2.7 h |
+| Lützen, 16 November 1632 | 451 | the objective taken and held | 0.2 | 13 min | 1.4 h | 1.7 h |
+| Pork Chop Hill, 16-17 April 1953 | 585 | a side gone | 0.3 | 14 min | 1.8 h | 2.4 h |
+| Topolčani, November 1915 | 571 | the objective taken and held | 0.4 | 15 min | 1.9 h | 2.5 h |
+| Mount Tumbledown, 13-14 June 1982 | 601 | the objective taken and held | 0.7 | 14 min | 2.1 h | 3.4 h |
+| Mojkovac, 6 January 1916 | 571 | the run's length | 0.8 | 16 min | 2.2 h | 3.6 h |
+| The Babuna pass, November 1915 | 725 | a side gone | 0.4 | 18 min | 2.3 h | 3.1 h |
+| Snipe, 27 October 1942 (El Alamein) | 810 | the objective taken and held | 0.1 | 19 min | 2.3 h | 2.6 h |
+| Mogadishu: the crash sites, 3 October 1993 | 783 | the run's length | 0.5 | 19 min | 2.7 h | 4.0 h |
+| The Poles at Point 593 and Phantom Ridge, 12 May 1944 | 1,141 | the run's length | 0.4 | 27 min | 3.7 h | 5.1 h |
+| The perimeter at Chipyong-ni, 14-15 February 1951 | 1,186 | the run's length | 0.8 | 35 min | 4.4 h | 7.2 h |
+
 ## Playing time, 29 October 2026
+
+Superseded by the measurement above; kept for the comparison.
 
 How long each battlefield takes at the table, estimated from one self-play run of every
 battlefield (seed 101, main at #410, `tools/selfplay/run.sh 1`). The length of each battle, in
