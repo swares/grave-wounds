@@ -1379,8 +1379,10 @@ RUNON_RULE = ("Out of reach, minutes can be played several at a time. A unit is 
               "rolled for each exchange of the bound, and ends it if it comes up. "
               "Go back to one exchange at a time as soon as any unit is in reach of an enemy or sees one it had "
               "not, anything is shot at or shelled or checks its morale, or a march hex is reached. Nothing else "
-              "changes: the bound only saves the moves where nothing happens. The field page's Run on does the "
-              "same, one exchange at a time, and stops for the player at the same points. The bound is ours.")
+              "changes: the bound only saves the moves where nothing happens. The field page's Run on goes further, "
+              "one exchange at a time: since the page rolls the fire, it plays on while units are in reach, and stops "
+              "for the player only when anything is hit, a morale is checked, units touch, an enemy is newly seen or "
+              "one of the battle's events comes. The bound is ours.")
 
 
 COPYRIGHT = "© 2026 Scott Wares. All rights reserved."

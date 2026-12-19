@@ -5,8 +5,8 @@
 On the page's own Towton skirmish (Yorkist billmen and archers against Lancastrian), drawn up 440 m
 apart, with seeded dice:
 a march order is set and cleared from the unit's buttons and the map; the units run on toward their
-march hexes and stop, before any blow or shot lands, once an enemy is within reach; Run on then
-refuses to start; a unit reaching its march hex stops the run and drops the order; with nothing to stop
+march hexes past the enemy's reach and stop once something is hit, a morale check comes or a unit is
+in contact; with the enemy in reach Run on starts again; a unit reaching its march hex stops the run and drops the order; with nothing to stop
 for, Stop stops it; with the commander on one side its side is ordered as ever; with the commander on
 both, Run on is hidden (Run plays on). Needs Python's playwright with Chromium and a built site. Exits
 non-zero on any failure.
@@ -64,7 +64,7 @@ with sync_playwright() as p:
     check(pg.evaluate("() => !S.units[0].march") and pg.locator("#map text.march").count() == 0, "Stop marching clears it")
     check(pg.is_hidden("#btn-runon"), "Run on is not offered in set-up")
 
-    # marching on the enemy: it stops with the enemy in reach, before anything lands
+    # marching on the enemy: an enemy in reach does not stop it; the first hit does
     fresh(pg)
     march(pg, 0, [46, 20])
     march(pg, 1, [45, 13])
@@ -72,11 +72,15 @@ with sync_playwright() as p:
     before = pg.evaluate("() => S.units[0].pos.join(',')")
     msg = run_on(pg)
     print("     " + msg)
-    check(msg.startswith("Run on stops after") and ("within reach" in msg or "within a charge" in msg or "in contact" in msg), "the run stops with an enemy in reach")
+    check(msg.startswith("Run on stops after") and ("something was hit" in msg or "morale check" in msg or "in contact" in msg), "the run stops on a hit, a check or contact, not on reach")
     check(pg.evaluate("() => S.exchange") > 2 and pg.evaluate("() => S.units[0].pos.join(',')") != before, "it ran on several exchanges, the billmen marching")
-    check(pg.evaluate(FIRE) == 0, "nothing had landed when it stopped")
+    check(pg.evaluate(FIRE) > 0, "it stopped once something had been fired")
     pg.click("#btn-runon")
-    check(pg.evaluate("() => S.msg").startswith("Not out of reach") and pg.evaluate("() => !RUNON"), "Run on refuses to start in reach")
+    started = pg.evaluate("() => !!RUNON")
+    if started:
+        pg.click("#btn-runon")
+        pg.wait_for_function("() => !RUNON", timeout=60000)
+    check(started, "with the enemy in reach but not in contact, Run on starts again")
 
     # reaching the march hex
     fresh(pg)

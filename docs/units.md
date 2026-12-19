@@ -182,16 +182,20 @@ the GM moves) plays them out unattended. The rules are the same: it presses Next
   toward its hex at the start of its side's move, as far as its move allows (the commander's own
   way of advancing on a place, `toward`), and stops there; a unit moved by hand this move is left
   as it is. Units with no order hold. A commander's side is ordered as ever.
-- **In reach.** A unit is in reach of an enemy when it is in contact, or when it has an enemy it
-  would shoot at now: in its weapon's range, in sight, in front, with a line of fire (the rules'
-  own `target`). Run on will not start while any unit of either side is. An enemy that could
-  charge from further off does not stop it beforehand; the charge landing does.
+- **In reach.** An enemy in reach (one a unit would shoot at now: the rules' own `target`) does
+  not stop it, nor keep it from starting (18 December 2026; before, it did both, and on a
+  drawn-up battlefield it hardly ran at all). Units in reach fire, as ever; Run on stops when that
+  fire hits something. Units in contact do stop it, and it will not start while any are.
 - **Where it stops**, always before the GM's own move, so nothing is decided for the GM:
-  - any unit in reach of an enemy, or an enemy newly seen by a side the GM moves; checked again
-    straight after the march orders are carried out, so the GM can move the units back;
-  - anything in the last exchange that lands or checks: a blow, volley, shell or shot, or a morale
-    check (re-forming, pinning, tear gas included); quiet lines (digging in, resupply, the
-    objective's holder unchanged, aid and bearers) don't stop it;
+  - any unit in contact with the enemy, or an enemy newly seen by a side the GM moves; contact is
+    checked again straight after the march orders are carried out, so the GM can move the units
+    back;
+  - anything in the last exchange that hits or checks: a blow, volley, shell or shot that hit a man
+    (struck, down or dead) or a vehicle (hit, knocked out, immobilised, its gun out), aircraft lost,
+    a morale check (re-forming, pinning, tear gas included), or any line that is not fire (an
+    overrun, a surrender, guns found); fire that hits nothing, a barrage or rocket salvo (its
+    strikes are their own lines) and quiet lines (digging in, resupply, the objective's holder
+    unchanged, aid and bearers) don't stop it;
   - the battle's own events: a phase begins, units come on, the light or the weather changes, a
     plan's step starts, the objective changes hands, a march hex is reached, or a marching unit can
     get no nearer;
@@ -202,8 +206,9 @@ the GM moves) plays them out unattended. The rules are the same: it presses Next
   many moves toward its march hex at once; what the rules roll out of contact (losing the way in
   the dark, breaking down) is still rolled for each exchange. The bound is ours.
 - **Tested** (`tools/field/runon.py`, a browser test): on the page's own skirmish drawn up
-  440 m apart, the units run on two or three exchanges and stop with the enemy in reach before
-  anything lands; a march hex reached stops the run and drops the order.
+  440 m apart, the units run on past the enemy's reach and stop once something is hit; with the
+  enemy in reach and no one in contact it starts again; a march hex reached stops the run and
+  drops the order.
 - **Measured on the battlefields** (21 November 2026; the GM's side holding, the commander as
   fought on the other, one seed): the armies as drawn up are mostly in reach from the first
   exchange. Over 60 exchanges something landed in every one at Albuera and Grozny; at Crécy 27
@@ -211,6 +216,12 @@ the GM moves) plays them out unattended. The rules are the same: it presses Next
   0 exchanges at Albuera, 5 at Crécy and 27 at Grozny; at Kapyong 115 of 156, but 101 presses
   for them, as blows and morale checks come every exchange or two. So it helps an approach march
   (a battle from the travel map, or the GM's own set-up) far more than a drawn-up battlefield.
+  **Stopping only on hits** (18 December 2026; the same way, one seed, the GM pressing Run on at
+  every move it would start): Crécy ran on 165 of 166 exchanges in 46 presses (5 before, the GM
+  pressing Next about 290 times); Kapyong 200 of 201 in 49 presses (160 before, about 156 clicks);
+  Albuera 59 of 150, but one exchange a press, as something is hit nearly every exchange (about 240
+  clicks against 298). Grozny is over in about 17 exchanges either way. Albuera also shows Run on
+  refusing to start once the battle's own exchange limit has passed (`LAST_EX.stop`), as before.
   Why the two-thirds counted quiet in self-play don't carry over is not yet measured: that count
   was of dice rolled, with the commander on both sides.
 

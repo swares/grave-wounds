@@ -241,7 +241,7 @@ legend{padding:0}
       </div>
       <div class="toolbar">
         <button class="primary" id="btn-next">Start the battle</button>
-        <button class="small" id="btn-runon" hidden title="Out of reach of the enemy: play on, exchange by exchange, the units you move going toward their march hexes (March to…) and the rest holding, until something is in reach or seen, anything lands or is checked, or the battle's own events come (a phase, arrivals, the light, a plan's step, a march hex reached)">Run on</button>
+        <button class="small" id="btn-runon" hidden title="Out of contact: play on, exchange by exchange, the units you move going toward their march hexes (March to…) and the rest holding (and firing, as ever), until anything is hit, a morale check, a unit in contact or newly seen, or the battle's own events (a phase, arrivals, the light, a plan's step, a march hex reached)">Run on</button>
         <button class="small" id="btn-end" title="Stop here: count the dead, and carry the wounded to camp">End the battle</button>
         <label class="check" id="lbl-river" title="The beaten side has a river or marsh at its back: the pursuit takes twice as many (Towton, Ball's Bluff, the Berezina)"><input type="checkbox" id="chk-river"> River behind the beaten</label>
         <button class="small" id="btn-reset" title="Back to set-up with the starting units">New battle</button>
@@ -1724,14 +1724,19 @@ let LAST_EX = null;                               // the last exchange's result:
 const RUNON_MS = 250;                             // a move's pause, to follow it on the map
 const QUIET_KINDS = new Set(["objective", "dug", "resupplied", "laid", "lifted", "bearers", "displaced", "airhold", "flownout", "helisupply", "heroaid", "herobled", "fetched", "party", "drop"]);   // log lines that are not a blow, shot, shell or check
 const CHECK_KINDS = new Set(["morale", "reform", "pinned", "gassed"]);   // log lines that are a morale check
+const SPENT_KINDS = new Set(["barrage", "rocket"]);   // fire whose strikes are logged on their own lines (shelled): stops on those
+const EFFECT_KEYS = ["hits", "down", "dead", "hit", "knocked", "immobilised", "downed", "lost"];   // a fire line's counts of what it did to men or vehicles
+const FIRE_KEYS = ["blows", "rounds", "hit", "struck", "shells"];   // a line that is fire, a shot or a blow
 const onMapUnit = u => !!u.pos && u.men > 0 && u.state !== "fled" && !u.passing;
-function runOnReach(){                           // why a unit has an enemy in reach: in contact, or one it would shoot at now (in range, in sight, in front, a line of fire: the rules' own target); or ""
+function landed(l){                               // a log line that stops Run on: a fire line that hit something, or any other line not quiet (a check, an overrun, a surrender...)
+  if (QUIET_KINDS.has(l.kind) || SPENT_KINDS.has(l.kind) || (l.kind === "hero" && !l.blows)) return false;
+  if (FIRE_KEYS.some(k => k in l)) return EFFECT_KEYS.some(k => (l[k] || 0) > 0) || !!l.gun_out || !!l.burnt;
+  return true;
+}
+function runOnContact(){                         // why a unit is in contact with the enemy, or "" (an enemy merely in reach does not stop Run on: only what lands does)
   const occ = occupancy(S.units);
   for (const [i, a] of S.units.entries()){
-    if (!onMapUnit(a) || out_(a)) continue;
-    if (inContact(S.units, occ, i)) return `${unitName(a)} are in contact with the enemy`;
-    const t = target(S.units, i, S.field, occ);
-    if (t) return `${unitName(S.units[t[1]])} are within reach of ${unitName(a)} (${nOf(t[0], "hex", "hexes")})`;
+    if (onMapUnit(a) && !out_(a) && inContact(S.units, occ, i)) return `${unitName(a)} are in contact with the enemy`;
   }
   return "";
 }
@@ -1746,8 +1751,8 @@ function runOnToggle(){                           // Run on, or Stop
   if ((S.phase !== 0 && S.phase !== 1) || bothAi()) return;
   if (seatedSide(S.phase)){ S.msg = `Not running on: it is ${S.sides[S.phase]}' move, and their player makes it (Play online).`; return render() }
   if (LAST_EX?.stop){ S.msg = `Not running on: ${STOP_TEXT[LAST_EX.stop.why](LAST_EX.stop)}. End the battle, or play on exchange by exchange.`; return render() }
-  const near = runOnReach();
-  if (near){ S.msg = `Not out of reach: ${near}. Play on exchange by exchange.`; return render() }
+  const near = runOnContact();
+  if (near){ S.msg = `Not running on: ${near}. Play on exchange by exchange.`; return render() }
   RUNON = { timer: null, n: 0, seen: seenNow(), sky: skyNow(), held: heldOf(LAST_EX?.log) || null, planned: false, reached: [], stuck: [] };
   S.msg = "Running on: the units with march orders go toward their hexes, the rest hold. Stop to step in.";
   render();
@@ -1762,7 +1767,7 @@ function runOnTick(){
       const why = runOnStops();
       if (why.length) return stopRunOn(why);
       marchSide(S.phase);
-      const near = runOnReach();
+      const near = runOnContact();
       if (near) return stopRunOn([`${near}, after their march (move them, or press Next)`]);
     }
     const ex = S.exchange;
@@ -1776,9 +1781,9 @@ function runOnStops(){                            // before your move: why to st
   const why = [], L = LAST_EX, R = RUNON;
   if (L && R.n){                                  // the exchange just fought (none yet: the run has only begun)
     if (L.stop) why.push(STOP_TEXT[L.stop.why](L.stop));
-    const loud = (L.log || []).filter(l => !QUIET_KINDS.has(l.kind) && !(l.kind === "hero" && !l.blows));
+    const loud = (L.log || []).filter(landed);
     const checks = loud.filter(l => CHECK_KINDS.has(l.kind)).length;
-    if (loud.length > checks) why.push("blows, shots or shells landed in the last exchange");
+    if (loud.length > checks) why.push("something was hit in the last exchange");
     if (checks) why.push(`${checks === 1 ? "a morale check" : checks + " morale checks"} in the last exchange`);
     const st = L.stages || {};
     if (st.begun?.length) why.push(`phase ${st.begun.map(i => i + 1).join(", ")} begins`);
@@ -1791,7 +1796,7 @@ function runOnStops(){                            // before your move: why to st
   if (R.planned) why.push("a plan's step begins");
   if (R.reached.length) why.push(`${R.reached.join(", ")} reached their march hex`);
   if (R.stuck.length) why.push(`${R.stuck.join(", ")} can get no nearer their march hex`);
-  const near = runOnReach();
+  const near = runOnContact();
   if (near) why.push(near);
   const now = seenNow(), fresh = [0, 1].flatMap(k => [...now[k]].filter(j => !R.seen[k].has(j)));
   if (fresh.length) why.push(`${[...new Set(fresh)].map(j => unitName(S.units[j])).join(", ")} seen`);
