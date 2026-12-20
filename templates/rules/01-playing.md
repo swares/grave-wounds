@@ -99,7 +99,10 @@ results he likes:
   fate (Gritty).
 
 Fortune is the man's, whatever the setting; fate is the setting's. Both can be spent on the same
-recovery check, Fortune first.
+recovery check, Fortune first. On the [team builder](team.html) a job's term that goes wrong asks
+whether to spend it, and ticks on his sheet spend it at End of season on a skill that fails to rise
+or a promotion roll that fails. The pages that run on their own (the travel map's nights, a season of
+service) spend it as they spend fate: only to save his life, and Fortune before fate.
 
 The examples in this book are at Gritty: a player character's Blood and stop checks as anyone's.
 

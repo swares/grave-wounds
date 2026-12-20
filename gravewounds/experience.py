@@ -32,21 +32,34 @@ def _career(T: dict, cid: str) -> dict:
     return next(c for c in T["careers"] if c["id"] == cid)
 
 
-def season(d: Data, c: dict, ticks, served: int, rng) -> dict:
+def _rise_roll(was: int, top: int, rng, luck) -> tuple:
+    """A skill's d100 to rise; a failed one again if luck() spends a point of Fortune, the one that
+    rises kept (team.js xpRiseRoll). -> (roll, the other roll or None)"""
+    roll = rng.randint(1, 100)
+    if roll > was or was >= top or not (luck and luck()):
+        return roll, None
+    again = rng.randint(1, 100)
+    return (again, roll) if again > was else (roll, again)
+
+
+def season(d: Data, c: dict, ticks, served: int, rng, luck=None) -> dict:
     """End of season for character `c` (changed in place): his ticked skills roll to rise, then
     `served` days are added toward his next term.
-    -> {"rolls": [{"skill", "roll", "was", "gain"}], "terms": terms completed, "served": days now
+    luck(skill), if given, spends a point of Fortune on a rise that failed (the Rules' Fortune): the
+    roll is made again and the one that rises is kept ("again" is the other).
+    -> {"rolls": [{"skill", "roll", "was", "gain", "again"?}], "terms": terms completed, "served": days now
         toward the next}"""
     T = era(d, c["era"])
     lo, hi = d.experience.get("gain", [1, 3])
     rolls = []
     for s in [s["id"] for s in T["skills"] if s["id"] in set(ticks)]:
-        was, roll = c["skills"][s], rng.randint(1, 100)
+        was = c["skills"][s]
+        roll, again = _rise_roll(was, T["skill_max"], rng, (lambda s=s: luck(s)) if luck else None)
         gain = rng.randint(lo, hi) if roll > was and was < T["skill_max"] else 0
         if gain:
             c["gains"][s] = c["gains"].get(s, 0) + gain
             finish(d, c)
-        rolls.append({"skill": s, "roll": roll, "was": was, "gain": c["skills"][s] - was})
+        rolls.append({"skill": s, "roll": roll, "was": was, "gain": c["skills"][s] - was, **({"again": again} if again is not None else {})})
     if c.get("tongues"):                           # his ticked tongues, after his skills
         from .languages import season as tongue_season
         rolls += [{"skill": "tongue:" + r["tongue"], "roll": r["roll"], "was": r["was"], "gain": r["gain"]}

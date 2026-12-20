@@ -67,8 +67,44 @@ function rkPresence(R, c){                         // a promotion's Presence, in
 function rkSeasonVacancies(pct, rng){              // a season with the battalion's vacancies, as ranks.season_vacancies: [{rank, roll, open}], lowest first
   return rkLadder().slice(1).map(r => { const roll = rng.randint(1, 100); return { rank: r.id, roll, open: roll <= pct } });
 }
-function rkPromote(team, vacancies, rng){          // every roll made: [{name, to, roll, target, success}]
-  const L = rkLadder(), R = RK(), out = [];
+function rkCommandRoll(c, mod, r, rng, luck){      // {roll, target, success, again?}: his Command roll for a rank; a failed one again if luck(c) spends Fortune, the winner kept (as ranks._command_roll)
+  const roll = () => skillCheck((c.skills.command || 0) + mod, r.diff || "ordinary", rng.randint(1, 100));
+  const k = roll();
+  if (k.success || !luck?.(c)) return { roll: k.roll, target: k.target, success: k.success };
+  const k2 = roll(), won = k2.success ? k2 : k;
+  return { roll: won.roll, target: won.target, success: won.success, again: k2.success ? k.roll : k2.roll };
+}
+function rkPromotionMod(R, r, c){                   // his modifiers to a promotion's Command roll (as ranks._promotion_mod)
+  let mod = 0;
+  if (c.deed) mod = R.deed_bonus ?? 20;
+  else if (c.known) mod = R.known?.bonus ?? 20;
+  if (c.patron_help) mod += TD.patrons?.promotion_bonus ?? 20;   // his patron's word (data/patrons.yaml)
+  mod += c.posture_mod || 0;                        // the team's posture through the season (data/posture.yaml)
+  if (r.unlettered && (c.skills.letters || 0) < (R.literate ?? 20)) mod += r.unlettered;
+  return mod;
+}
+function rkOffer(idx, team, rng, luck, out){       // one vacancy offered, most senior first, Command until one wins -> the man, or null (as ranks._offer)
+  const R = RK(), r = rkLadder()[idx];
+  const cands = team.filter(c => rkEligible(c, idx)[0]).sort((a, b) => (b.rank_days || 0) - (a.rank_days || 0));
+  for (const c of cands){
+    const mod = rkPromotionMod(R, r, c);
+    if (skillCheck((c.skills.command || 0) + mod, r.diff || "ordinary", 1).target <= 0) continue;   // a roll he cannot win (Command and his modifiers at 0 or less): not made, and his officers' notice not spent (as ranks.promote)
+    const k = rkCommandRoll(c, mod, r, rng, luck);
+    out.push({ name: c.name, to: r.id, ...k });
+    c.known = false;                                // known to his officers: spent on the roll
+    if (k.success) return c;
+  }
+  return null;
+}
+function rkMoveUp(won, idx, vacancies){            // he takes the rank; his old one falls vacant in turn (as ranks._move_up)
+  const L = rkLadder(), r = L[idx], old = rkIndex(won.rank);   // the rank he leaves (one below, or lower for a course's)
+  won.rank = r.id; won.rank_days = 0; won.deed = false; won.patron_help = false; delete won.course_rank;
+  rkPresence(RK(), won);
+  vacancies[r.id] -= 1;
+  if (old > 0) vacancies[L[old].id] = (vacancies[L[old].id] || 0) + 1;
+}
+function rkPromote(team, vacancies, rng, luck = null){   // every roll made: [{name, to, roll, target, success, again?}]. luck(c): spend a point of his Fortune on a failed roll (as ranks.promote)
+  const L = rkLadder(), out = [];
   for (let idx = L.length - 1; idx > 0; idx--){
     const r = L[idx];
     let opened = 0;
@@ -78,25 +114,9 @@ function rkPromote(team, vacancies, rng){          // every roll made: [{name, t
       vacancies[r.id] = (vacancies[r.id] || 0) + opened;
     }
     while ((vacancies[r.id] || 0) > 0){
-      const cands = team.filter(c => rkEligible(c, idx)[0]).sort((a, b) => (b.rank_days || 0) - (a.rank_days || 0));
-      let won = null;
-      for (const c of cands){
-        let mod = c.deed ? (R.deed_bonus ?? 20) : c.known ? (R.known?.bonus ?? 20) : 0;
-        if (c.patron_help) mod += TD.patrons?.promotion_bonus ?? 20;   // his patron's word (data/patrons.yaml)
-        mod += c.posture_mod || 0;                    // the team's posture through the season (data/posture.yaml)
-        if (r.unlettered && (c.skills.letters || 0) < (R.literate ?? 20)) mod += r.unlettered;
-        if (skillCheck((c.skills.command || 0) + mod, r.diff || "ordinary", 1).target <= 0) continue;   // a roll he cannot win (Command and his modifiers at 0 or less): not made, and his officers' notice not spent (as ranks.promote)
-        const k = skillCheck((c.skills.command || 0) + mod, r.diff || "ordinary", rng.randint(1, 100));
-        out.push({ name: c.name, to: r.id, roll: k.roll, target: k.target, success: k.success });
-        c.known = false;                              // known to his officers: spent on the roll
-        if (k.success){ won = c; break }
-      }
+      const won = rkOffer(idx, team, rng, luck, out);
       if (!won) break;
-      const old = rkIndex(won.rank);                  // the rank he leaves (one below, or lower for a course's)
-      won.rank = r.id; won.rank_days = 0; won.deed = false; won.patron_help = false; delete won.course_rank;
-      rkPresence(R, won);
-      vacancies[r.id] -= 1;
-      if (old > 0) vacancies[L[old].id] = (vacancies[L[old].id] || 0) + 1;
+      rkMoveUp(won, idx, vacancies);
     }
     if (opened) vacancies[r.id] = Math.max(0, (vacancies[r.id] || 0) - opened);   // a deed's own place, not won: gone with the season
   }

@@ -106,12 +106,67 @@ def season_vacancies(d: Data, eid: str, pct: int, rng) -> list[dict]:
     return [{"rank": r["id"], "roll": (roll := rng.randint(1, 100)), "open": roll <= pct} for r in ladder(d, eid)[1:]]
 
 
-def promote(d: Data, eid: str, team: list[dict], vacancies: dict, rng) -> list[dict]:
+def _command_roll(d: Data, c: dict, mod: int, r: dict, rng, luck) -> dict:
+    """His Command roll for a rank: {roll, target, success}, and a failed one made again if luck(c)
+    spends a point of his Fortune, the winning one kept ("again": the other). ranks.js rkCommandRoll."""
+    def roll():
+        return check(d, c["skills"].get("command", 0) + mod, r.get("diff", "ordinary"), rng.randint(1, 100))
+    k = roll()
+    if k["success"] or not (luck and luck(c)):
+        return {"roll": k["roll"], "target": k["target"], "success": k["success"]}
+    k2 = roll()
+    won = k2 if k2["success"] else k
+    return {"roll": won["roll"], "target": won["target"], "success": won["success"], "again": k["roll"] if k2["success"] else k2["roll"]}
+
+
+def _promotion_mod(d: Data, R: dict, r: dict, c: dict) -> int:
+    """His modifiers to a promotion's Command roll: a deed or his officers' notice, a patron's word,
+    the team's posture, and the rank's penalty for a man who cannot read and write."""
+    mod = R.get("deed_bonus", 20) if c.get("deed") else ((R.get("known") or {}).get("bonus", 20) if c.get("known") else 0)
+    if c.get("patron_help"):                      # his patron's word (data/patrons.yaml)
+        mod += (d.patrons or {}).get("promotion_bonus", 20)
+    mod += c.get("posture_mod", 0)                # the team's posture through the season (data/posture.yaml)
+    if r.get("unlettered") and c["skills"].get("letters", 0) < R.get("literate", 20):
+        mod += r["unlettered"]
+    return mod
+
+
+def _offer(d: Data, eid: str, idx: int, team: list[dict], rng, luck, out: list) -> dict | None:
+    """One vacancy of rank idx offered to the eligible men below, most senior first, each rolling
+    Command until one succeeds -> the man who won it, or None (every roll made goes into out)."""
+    R, r = d.ranks, ladder(d, eid)[idx]
+    cands = sorted((c for c in team if eligible(d, eid, c, idx)[0]), key=lambda c: -c.get("rank_days", 0))
+    for c in cands:
+        mod = _promotion_mod(d, R, r, c)
+        if check(d, c["skills"].get("command", 0) + mod, r.get("diff", "ordinary"), 1)["target"] <= 0:
+            continue                              # a roll he cannot win: not made, and his officers' notice not spent
+        k = _command_roll(d, c, mod, r, rng, luck)
+        out.append({"name": c["name"], "to": r["id"], **k})
+        c["known"] = False                        # known to his officers: spent on the roll
+        if k["success"]:
+            return c
+    return None
+
+
+def _move_up(d: Data, eid: str, won: dict, idx: int, vacancies: dict) -> None:
+    """He takes rank idx; his old rank falls vacant in turn."""
+    L, R, r = ladder(d, eid), d.ranks, ladder(d, eid)[idx]
+    old = rank_index(d, eid, won.get("rank"))     # the rank he leaves (one below, or lower for a course's)
+    won["rank"], won["rank_days"], won["deed"], won["patron_help"] = r["id"], 0, False, False
+    won.pop("course_rank", None)
+    _presence(R, won)
+    vacancies[r["id"]] -= 1
+    if old > 0:
+        vacancies[L[old]["id"]] = vacancies.get(L[old]["id"], 0) + 1
+
+
+def promote(d: Data, eid: str, team: list[dict], vacancies: dict, rng, luck=None) -> list[dict]:
     """End of season's promotions (team and vacancies changed in place): from the top rank down,
     each vacancy is offered to the eligible men below, most senior first (rank_days, then their
-    order on the team), each rolling Command until one succeeds. Deeds are then spent.
-    -> [{"name", "to", "roll", "target", "success"}] every roll made"""
-    L, R, out = ladder(d, eid), d.ranks, []
+    order on the team), each rolling Command until one succeeds. Deeds are then spent. luck(c), if
+    given, spends a point of his Fortune on a failed roll: it is made again, the winning one kept.
+    -> [{"name", "to", "roll", "target", "success", "again"?}] every roll made"""
+    L, out = ladder(d, eid), []
     for idx in range(len(L) - 1, 0, -1):
         r = L[idx]
         opened = 0
@@ -120,33 +175,10 @@ def promote(d: Data, eid: str, team: list[dict], vacancies: dict, rng) -> list[d
             opened = max(0, n - vacancies.get(r["id"], 0))
             vacancies[r["id"]] = vacancies.get(r["id"], 0) + opened
         while vacancies.get(r["id"], 0) > 0:
-            cands = [c for c in team if eligible(d, eid, c, idx)[0]]
-            cands.sort(key=lambda c: -c.get("rank_days", 0))
-            won = None
-            for c in cands:
-                mod = (R.get("deed_bonus", 20) if c.get("deed") else (R.get("known") or {}).get("bonus", 20) if c.get("known") else 0)
-                if c.get("patron_help"):          # his patron's word (data/patrons.yaml)
-                    mod += (d.patrons or {}).get("promotion_bonus", 20)
-                mod += c.get("posture_mod", 0)    # the team's posture through the season (data/posture.yaml)
-                if r.get("unlettered") and c["skills"].get("letters", 0) < R.get("literate", 20):
-                    mod += r["unlettered"]
-                if check(d, c["skills"].get("command", 0) + mod, r.get("diff", "ordinary"), 1)["target"] <= 0:
-                    continue                      # a roll he cannot win: not made, and his officers' notice not spent
-                k = check(d, c["skills"].get("command", 0) + mod, r.get("diff", "ordinary"), rng.randint(1, 100))
-                out.append({"name": c["name"], "to": r["id"], "roll": k["roll"], "target": k["target"], "success": k["success"]})
-                c["known"] = False                # known to his officers: spent on the roll
-                if k["success"]:
-                    won = c
-                    break
+            won = _offer(d, eid, idx, team, rng, luck, out)
             if not won:
                 break
-            old = rank_index(d, eid, won.get("rank"))      # the rank he leaves (one below, or lower for a course's)
-            won["rank"], won["rank_days"], won["deed"], won["patron_help"] = r["id"], 0, False, False
-            won.pop("course_rank", None)
-            _presence(R, won)
-            vacancies[r["id"]] -= 1
-            if old > 0:
-                vacancies[L[old]["id"]] = vacancies.get(L[old]["id"], 0) + 1
+            _move_up(d, eid, won, idx, vacancies)
         if opened:                                # a deed's own place, not won: gone with the season
             vacancies[r["id"]] = max(0, vacancies.get(r["id"], 0) - opened)
     for c in team:
