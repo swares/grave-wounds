@@ -1983,7 +1983,10 @@ function endSeason(){
     for (const c of S.team) delete c.posture_mod;
     for (const c of S.team) finishChar(c);         // his Presence may have risen with his rank
     for (const c of S.team) delete c.deedWhy;
-    for (const k of rolls) lines.push(`${k.name} for ${rkName(k.to).toLowerCase()}: Command rolled ${k.roll}${k.again != null ? ` (Fortune spent: ${k.again} the other)` : ""} against ${k.target}: ${k.success ? "promoted" : "passed over"}.`);
+    for (const k of rolls){
+      const luck = k.again == null ? "" : " (Fortune spent: " + k.again + " the other)";
+      lines.push(`${k.name} for ${rkName(k.to).toLowerCase()}: Command rolled ${k.roll}${luck} against ${k.target}: ${k.success ? "promoted" : "passed over"}.`);
+    }
     if (V0) for (const k of promised.concat(rolls.filter(x => x.success))) svcCourse(V0, S.team.find(m => m.name === k.name), k.to, lines);
     const was = S.team.find(m => m.leader), now = leadByRank();
     if (now && now !== was) lines.push(`${now.name} leads now, by rank.`);
@@ -2021,25 +2024,43 @@ function workApply(c, j, r){                     // a term's result onto him: pa
 function workBad(j, r){                              // what Fortune could roll again in a term: a check short of success, a trouble roll that brought trouble
   return [...(j.skill && r.outcome !== "success" ? ["check"] : []), ...(r.trouble ? ["trouble"] : [])];
 }
+function workOutcome(c, j, check){                    // a job check's outcome and pay (as workTerm)
+  const W = TD.money.work, skill = feltBody(c).skills[j.skill] ?? 0;
+  let outcome = "failure";
+  if (check <= skill) outcome = "success";
+  else if (check >= W.fumble_from) outcome = "fumble";
+  return { outcome, share: { success: W.success, failure: W.failure, fumble: 0 }[outcome] };
+}
+function workAgain(c, j, r, how){                     // the check or the trouble roll of a term made again (as workTerm takes its dice)
+  const r2 = { ...r };
+  if (how === "check"){
+    r2.check = realDice.randint(1, 100);
+    const o = workOutcome(c, j, r2.check);
+    r2.outcome = o.outcome;
+    r2.earned = j.pay * o.share * (j.lump ? 1 : r2.days);
+    return r2;
+  }
+  const t = realDice.randint(1, 100), table = TD.jobs.trouble;
+  if (t > j.risk){ r2.trouble = null; return r2 }
+  const text = table.length ? table[realDice.randint(1, table.length) - 1].text : (j.hook || "");
+  r2.trouble = { roll: t, text };
+  return r2;
+}
 function workLuck(how){                               // the Fortune prompt: roll a check or trouble again, keep one, or take the term as it is
   const P = S.workPending; if (!P) return;
-  const c = S.team[P.i], j = TD.jobs.jobs.find(x => x.id === P.job), W = TD.money.work;
+  const c = S.team[P.i], j = TD.jobs.jobs.find(x => x.id === P.job);
   if (how === "check" || how === "trouble"){
     if (!fortuneSpend(c.pid, `${j.name}: the ${how} again`)) return render();
-    const r2 = { ...P.r };
-    if (how === "check"){
-      r2.check = realDice.randint(1, 100);
-      const skill = feltBody(c).skills[j.skill] ?? 0;
-      r2.outcome = r2.check <= skill ? "success" : (r2.check >= W.fumble_from ? "fumble" : "failure");
-      r2.earned = j.pay * { success: W.success, failure: W.failure, fumble: 0 }[r2.outcome] * (j.lump ? 1 : r2.days);
-    } else {
-      const t = realDice.randint(1, 100), table = TD.jobs.trouble;
-      r2.trouble = t <= j.risk ? { roll: t, text: table.length ? table[realDice.randint(1, table.length) - 1].text : (j.hook || "") } : null;
-    }
-    P.alt = { kind: how, r: r2 }; P.done.push(how);
+    P.alt = { kind: how, r: workAgain(c, j, P.r, how) };
+    P.done.push(how);
     return render();
   }
-  if (how === "first" || how === "second"){ if (how === "second") P.r = P.alt.r; delete P.alt; if (workBad(j, P.r).some(k => !P.done.includes(k)) && fortuneLeft(c.pid) > 0) return render() }
+  if (how === "first" || how === "second"){
+    if (how === "second") P.r = P.alt.r;
+    delete P.alt;
+    const more = workBad(j, P.r).some(k => !P.done.includes(k));
+    if (more && fortuneLeft(c.pid) > 0) return render();
+  }
   S.workPending = null;
   workApply(c, j, P.r);
 }
@@ -2048,7 +2069,8 @@ function workPendingHtml(){                           // the term waiting on his
   const c = S.team[P.i], j = TD.jobs.jobs.find(x => x.id === P.job), say = r => workLine(c, j, r, null);
   if (P.alt) return `<div class="note" role="status"><b>${esc(c.name)}, Fortune spent on the ${P.alt.kind}.</b> Keep which? <button class="small" data-wluck="first">${esc(say(P.r))}</button> <button class="small" data-wluck="second">${esc(say(P.alt.r))}</button></div>`;
   const offer = workBad(j, P.r).filter(k => !P.done.includes(k));
-  return `<div class="note" role="status"><b>${esc(say(P.r))}</b> He has Fortune ${fortuneLeft(c.pid)}: ${offer.map(k => `<button class="small" data-wluck="${k}">Spend a point: the ${k} again</button>`).join(" ")} <button class="small" data-wluck="keep">Take it as it is</button></div>`;
+  const buttons = offer.map(k => '<button class="small" data-wluck="' + k + '">Spend a point: the ' + k + " again</button>").join(" ");
+  return `<div class="note" role="status"><b>${esc(say(P.r))}</b> He has Fortune ${fortuneLeft(c.pid)}: ${buttons} <button class="small" data-wluck="keep">Take it as it is</button></div>`;
 }
 function workLog(log, totals){                     // the terms worked, and what each man earned
   if (!log) return "";
@@ -2707,7 +2729,7 @@ function init(){
       return spendFrom(i, days, document.querySelector(`input[data-pay-what="${i}"]`).value.trim() || "paid out");
     }
   });
-  $("#sheets").addEventListener("change", e => { const fu = e.target.closest("input[data-fuse]"); if (fu){ const c = S.team[+fu.dataset.fuse]; (c.fortuneUse ||= {})[fu.dataset.k] = fu.checked; return save() } const lx = e.target.closest("input[data-loadx]"); if (lx){ S.team[+lx.dataset.loadx].loadExtra = Math.max(0, +lx.value || 0); return render() } const n = e.target.closest("input[data-name]"); if (n){ S.team[+n.dataset.name].name = n.value.trim() || S.team[+n.dataset.name].name; save() } });
+  $("#sheets").addEventListener("change", e => { const fu = e.target.closest("input[data-fuse]"); if (fu){ const c = S.team[+fu.dataset.fuse]; c.fortuneUse = { ...c.fortuneUse, [fu.dataset.k]: fu.checked }; return save() } const lx = e.target.closest("input[data-loadx]"); if (lx){ S.team[+lx.dataset.loadx].loadExtra = Math.max(0, +lx.value || 0); return render() } const n = e.target.closest("input[data-name]"); if (n){ S.team[+n.dataset.name].name = n.value.trim() || S.team[+n.dataset.name].name; save() } });
   lethalToggle($("#lethal-toggle"), () => render());
   if (location.hash === "#quickstart") return quickStart();
   if (location.hash === "#playtest") return quickStart("roller.html#playtest");   // the playtest packet's fight (gravewounds/playtest.py)

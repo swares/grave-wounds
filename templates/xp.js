@@ -78,10 +78,10 @@ function xpMark(pid, key, value){                  // from a fight: a deed (why)
 function fortuneLeft(pid){ const x = pid ? readXp()[pid] || {} : {}; return Math.max(0, (x.fortune_earned || 0) - (x.fortune_spent || 0)) }
 const fortuneForLife = () => typeof lethalSetting === "function" && lethalSetting().fate > 0;
 function fortuneSpendIn(all, pid, why){             // spend a point from a copy of the store a caller writes back itself (End of season); false if he has none
-  const x = pid ? (all[pid] ||= { ticks: {}, served: 0 }) : null;
+  const x = pid ? all[pid] : null;
   if (!x || (x.fortune_earned || 0) - (x.fortune_spent || 0) < 1) return false;
   x.fortune_spent = (x.fortune_spent || 0) + 1;
-  (x.fortune_log ||= []).push(why);
+  x.fortune_log = [...(x.fortune_log || []), why];
   return true;
 }
 function fortuneSpend(pid, why){                    // spend a point of his Fortune, kept at once; false if he has none

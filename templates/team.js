@@ -191,12 +191,16 @@ function finishChar(c){                           // stats, skills, attack, defe
    skill (d100 over it rises by the gain die) and counts the days served toward a term. */
 const xpTermYears = () => Math.max(TD.era.age.per_term, (TD.xp || {}).play_term_years || 0);   // as experience.py term_years
 const xpTermDays = () => xpTermYears() * ((TD.xp || {}).days_a_year || 365);
+function xpRiseRoll(was, max, rng, luck){          // a skill's d100 to rise; a failed one again if luck() spends a point of Fortune, the one that rises kept
+  const roll = rng.randint(1, 100);
+  if (roll > was || was >= max || !luck()) return { roll, again: null };
+  const again = rng.randint(1, 100);
+  return again > was ? { roll: again, again: roll } : { roll, again };
+}
 function xpSeason(c, ticks, served, rng, luck = null){   // {rolls: [{skill, roll, was, gain, again?}], terms, served}: c changed in place. luck(skill): spend a point of Fortune on a rise that failed (as experience.season)
   const T = TD.era, [lo, hi] = (TD.xp || {}).gain || [1, 3], want = new Set(ticks), rolls = [];
   for (const s of T.skills.map(x => x.id).filter(id => want.has(id))){
-    const was = c.skills[s];
-    let roll = rng.randint(1, 100), again = null;
-    if (roll <= was && was < T.skill_max && luck && luck(s)){ again = rng.randint(1, 100); if (again > was) [roll, again] = [again, roll] }   // he keeps the one that rises
+    const was = c.skills[s], { roll, again } = xpRiseRoll(was, T.skill_max, rng, () => luck?.(s));
     const gain = roll > was && was < T.skill_max ? rng.randint(lo, hi) : 0;
     if (gain){ c.gains[s] = (c.gains[s] || 0) + gain; finishChar(c) }
     rolls.push({ skill: s, roll, was, gain: c.skills[s] - was, ...(again !== null ? { again } : {}) });

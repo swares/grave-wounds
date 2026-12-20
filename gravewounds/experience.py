@@ -32,6 +32,16 @@ def _career(T: dict, cid: str) -> dict:
     return next(c for c in T["careers"] if c["id"] == cid)
 
 
+def _rise_roll(was: int, top: int, rng, luck) -> tuple:
+    """A skill's d100 to rise; a failed one again if luck() spends a point of Fortune, the one that
+    rises kept (team.js xpRiseRoll). -> (roll, the other roll or None)"""
+    roll = rng.randint(1, 100)
+    if roll > was or was >= top or not (luck and luck()):
+        return roll, None
+    again = rng.randint(1, 100)
+    return (again, roll) if again > was else (roll, again)
+
+
 def season(d: Data, c: dict, ticks, served: int, rng, luck=None) -> dict:
     """End of season for character `c` (changed in place): his ticked skills roll to rise, then
     `served` days are added toward his next term.
@@ -43,11 +53,8 @@ def season(d: Data, c: dict, ticks, served: int, rng, luck=None) -> dict:
     lo, hi = d.experience.get("gain", [1, 3])
     rolls = []
     for s in [s["id"] for s in T["skills"] if s["id"] in set(ticks)]:
-        was, roll, again = c["skills"][s], rng.randint(1, 100), None
-        if roll <= was and was < T["skill_max"] and luck and luck(s):   # a point of Fortune on a rise that failed: he keeps the one that rises
-            again = rng.randint(1, 100)
-            if again > was:
-                roll, again = again, roll
+        was = c["skills"][s]
+        roll, again = _rise_roll(was, T["skill_max"], rng, (lambda s=s: luck(s)) if luck else None)
         gain = rng.randint(lo, hi) if roll > was and was < T["skill_max"] else 0
         if gain:
             c["gains"][s] = c["gains"].get(s, 0) + gain

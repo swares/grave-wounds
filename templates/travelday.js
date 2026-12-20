@@ -727,19 +727,33 @@ function makeTravelDay(DATA, RULES, env = {}){
     return (after.cases || []).filter(c => c.d === "wound" && c.inc === 0 && c.step > 0 && was.has(c.wid || c) && was.get(c.wid || c) !== c.step)
       .map(c => `his wound is now ${DZ.steps[c.step]}${c.step > was.get(c.wid || c) ? " (worse)" : ""}`);
   }
+  function spareNight(n, night){                  // his night, and again while it kills him: his Fortune first (only for a wound or fever, not at Gritty), then his fate (xp.js, lethality.js)
+    let r = night(), spared = 0, lucky = 0;
+    const why = x => `spared ${Object.keys(x.events.dead).map(dzShort).join(", ")} on the march`;
+    const ofWounds = x => Object.keys(x.events.dead).every(k => k === "wound" || k === "fever");
+    while (r.health.dead && ofWounds(r) && fortuneForLife() && fortuneSpend(n.pid, why(r))){ r = night(); lucky += 1 }
+    while (r.health.dead && fateSpend(n.pid, why(r))){ r = night(); spared += 1 }
+    return { r, lucky, spared };
+  }
+  function sparedWords(lucky, spared, howMany, dead){   // what his Fortune and fate did, in words, or ""
+    const fortune = lucky ? "Fortune (" + lucky + ")" : "";
+    if (!spared){
+      if (!lucky) return "";
+      return dead ? "spent his " + fortune + " in vain" : "would have died, but " + fortune + " spent: he lives";
+    }
+    const both = lucky ? fortune + " and " : "";
+    return dead ? "spent his " + both + "fate (" + spared + ") in vain" : "would have died, but " + both + "fate spent" + howMany + ": he lives";
+  }
   function namedDay(n, ctx, unnursed){            // his night: his cases run their course -> what happened, in words
     const before = n.health || newHealth(), night = () => healthDay(before, { ...ctx, men: 1, unnursed }, roll100, namedEnd(n));
-    let r = night(), spared = 0, lucky = 0;
-    const ofWounds = x => Object.keys(x.events.dead).every(k => k === "wound" || k === "fever");   // Fortune is for a wound's recovery and fever, not a disease
-    while (r.health.dead && ofWounds(r) && fortuneForLife() && fortuneSpend(n.pid, `spared ${Object.keys(r.events.dead).map(dzShort).join(", ")} on the march`)){ r = night(); lucky += 1 }   // his Fortune first (lethality.js): the night again, only to save his life
-    while (r.health.dead && fateSpend(n.pid, `spared ${Object.keys(r.events.dead).map(dzShort).join(", ")} on the march`)){ r = night(); spared += 1 }   // a player character's fate: the night's checks rolled again, only to save his life (lethality.js)
+    const { r, lucky, spared } = spareNight(n, night);
     n.health = r.health;
     n.rest = (n.rest || 0) + 1;                   // a night with the force: the roller gives him back some blood
     const one = (o, verb) => Object.entries(o).map(([did, k]) => `${verb} (${k > 1 ? k + " " : ""}${dzShort(did)})`);   // a man, not a force
     const bits = [...one(r.events.shown, "fell ill"), ...one(r.events.healed, "recovered"), ...woundSteps(before, r.health)];
     const howMany = spared > 1 ? ` (${spared})` : "";
-    if (lucky && !spared) bits.push(r.health.dead ? `spent his Fortune (${lucky}) in vain` : `would have died, but Fortune spent${lucky > 1 ? ` (${lucky})` : ""}: he lives`);
-    if (spared) bits.push(r.health.dead ? `spent his ${lucky ? `Fortune (${lucky}) and ` : ""}fate (${spared}) in vain` : `would have died, but ${lucky ? `Fortune (${lucky}) and ` : ""}fate spent${howMany}: he lives`);
+    const luck = sparedWords(lucky, spared, howMany, r.health.dead);
+    if (luck) bits.push(luck);
     if (r.health.dead){
       n.dead = true;
       n.died = Object.keys(r.events.dead)[0];
