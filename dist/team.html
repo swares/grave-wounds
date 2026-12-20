@@ -57,6 +57,7 @@ label.radio{display:flex;align-items:flex-start;gap:8px;text-transform:none;lett
 label.radio input{margin-top:4px}
 .slots{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .slots li{display:grid;grid-template-columns:minmax(0,1fr) 72px 76px 30px;gap:6px;align-items:center}
+.slots .picks{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;margin:0 0 6px 10px;padding-left:8px;border-left:2px solid var(--line,#ccc)}.slots .picks select{max-width:100%}.slots .picks .muted{font-size:.8rem}
 .note{margin:4px 0 0;font-size:.85em}
 .sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
 .sheet{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px;display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 14px;break-inside:avoid}
@@ -437,6 +438,7 @@ if (typeof module !== "undefined") module.exports = FIG;
         <span class="lbl" aria-hidden="true">Characteristics</span>
         <label class="radio"><input type="radio" name="mode" value="roll" checked><span>Roll 3d6 × 5 each</span></label>
         <label class="radio"><input type="radio" name="mode" value="array"><span>The fixed array (<span id="array"></span>), placed by his career; click two to swap them</span></label>
+        <label class="radio" title="The GM's call for the campaign; with no GM, the player's. Each of characteristics, origin and events left to the dice gives a point of Fortune (the Rules' Fortune)"><input type="checkbox" id="chk-picking"><span>Picking allowed: the array, and in your own team each man's origin and events</span></label>
       </fieldset>
       <div><label for="in-side">Side in the roller</label><input type="text" id="in-side" value="Side A"></div>
       <div class="toolbar">
@@ -1379,24 +1381,26 @@ function oldWound(T, ranges, weapon, statMods, rng){   // where, then a healed m
   }
   return w;
 }
-function makeCharacter(region, careerId, terms, mode, rng, sexWanted = "m"){
+function makeCharacter(region, careerId, terms, mode, rng, sexWanted = "m", picks = null){   // picks (as team.py): {origin: a row, events: a row a term}, where picking is allowed; a pick takes no die
   const T = TD.era, career = byId(T.careers, careerId), sex = sexFor(region, careerId, sexWanted, rng), base = statsFor(T, career, mode, rng);
   const statMods = Object.fromEntries(T.characteristics.map(c => [c.id, 0])), gains = {};
-  const rows = originsFor(T, sex), origin = rows[Math.floor((rng.randint(1, 100) - 1) * rows.length / 100)];
+  const rows = originsFor(T, sex), pickO = picks && picks.origin != null && rows[picks.origin], pickE = picks && Array.isArray(picks.events) && picks.events.length >= terms;
+  const origin = pickO || rows[Math.floor((rng.randint(1, 100) - 1) * rows.length / 100)];
   gains[origin.gain] = (gains[origin.gain] || 0) + T.gain;
   applyMod(origin.trait, statMods, gains);
   applyMod(origin.drawback, statMods, gains);
   const events = [], old = [];
   for (let k = 0; k < terms; k++){
-    const row = freshRow(career.terms, rng.randint(1, 100), events);
+    const row = pickE ? career.terms[picks.events[k]] : freshRow(career.terms, rng.randint(1, 100), events);
     for (const [skill, n] of [[career.main, k === 0 ? T.first_term : T.term_main], [career.second, T.term_second], [row.skill, T.gain]]) gains[skill] = (gains[skill] || 0) + n;
     events.push(row.text);
     if (row.wound || rng.randint(1, 100) <= career.wound) old.push(oldWound(T, TD.ranges[region][career.wound_weapon], career.wound_weapon, statMods, rng));
   }
   const reg = byId(T.regions, region), name = nameFor(reg, disguisedAs(reg, careerId) ? "m" : sex, rng), look = lookFor(reg, sex, rng);
   const [kit, weapon] = kitFor(T, career, region);
+  const picked = { characteristics: mode === "array", origin: !!pickO, events: !!pickE };
   const c = ({ name, sex, era: T.id, region, career: careerId, terms, mode, base, stat_mods: statMods, gains, origin: origin.name,
-    trait: origin.trait.text, drawback: origin.drawback.text, events, old, kit, weapon, look });
+    trait: origin.trait.text, drawback: origin.drawback.text, events, old, kit, weapon, look, picked, fortune: fortuneEarned(picked) });
   const e = agEnlist(T.id, region, T.age.start, rng);   // his age when he enlisted, and any lie about it
   Object.assign(c, { enlisted: e.age, age: e.age + T.age.per_term * terms, aged_to: e.age, lied: e.lied });
   c.lied = e.lied === "over" && terms > 1 ? null : agStillLying(c);   // an older man past his first term: it stands
@@ -1538,8 +1542,16 @@ function attackFor(c, weapon){                    // his attack % with a weapon:
   const s = TD.era.weapon_skill[weapon];
   return s ? c.skills[s] : null;
 }
-function makeTeam(region, slots, mode, rng){      // one character a slot ([career, terms, sex?]: m, f or roll); the first leads
-  const team = slots.map(([cid, n, sex]) => makeCharacter(region, cid, n, mode, rng, sex || "m"));
+/* Fortune (experience.yaml fortune; the Rules' Fortune): a point for each of his characteristics, origin and
+   events rolled rather than picked; kept for life, one spent at a time. A man made before Fortune rolled his
+   origin and events, and his characteristics unless he took the array. */
+const fortuneEarned = picked => (((TD.xp || {}).fortune || {}).earned_by || []).filter(k => !picked[k]).length * (((TD.xp || {}).fortune || {}).per_roll ?? 1);
+function fortuneOf(c){
+  if (c.fortune === undefined) c.fortune = fortuneEarned(c.picked || { characteristics: c.mode === "array" });
+  return c.fortune;
+}
+function makeTeam(region, slots, mode, rng){      // one character a slot ([career, terms, sex?, picks?]: m, f or roll); the first leads
+  const team = slots.map(([cid, n, sex, picks]) => makeCharacter(region, cid, n, mode, rng, sex || "m", picks || null));
   if (team.length) team[0].leader = true;
   return team;
 }
@@ -2538,7 +2550,7 @@ function setEra(id){
 }
 const tplFollowers = id => (id === "own" ? [] : (byId(T.templates, id).followers || []).map(s => [...s]));
 const tplQuality = id => (id === "own" ? "default" : byId(T.templates, id).follower_quality || "default");
-let S = { era: T.id, region: T.regions[0].id, template: T.templates[0].id, mode: "roll", women: "none", side: "Side A", slots: T.templates[0].slots.map(s => [...s]), team: [], swap: null, msg: "",
+let S = { era: T.id, region: T.regions[0].id, template: T.templates[0].id, mode: "roll", picking: false, women: "none", side: "Side A", slots: T.templates[0].slots.map(s => [...s]), team: [], swap: null, msg: "",
   fcounts: tplFollowers(T.templates[0].id), crew: [] };
 let SAVED_AS = null;                                 // this page's state as it last wrote or read it: another page changing it means a reload, not a save over it
 function save(){
@@ -2602,7 +2614,7 @@ function armyTongues(){                             // the tongues his era's arm
   return [...ids].sort((a, b) => (tongueName(a) < tongueName(b) ? -1 : 1));
 }
 const careerOf = c => byId(T.careers, c.career);
-const slotsNow = () => (S.template === "own" ? S.slots : byId(T.templates, S.template).slots.map(([cid, n]) => [cid, n, S.women]));
+const slotsNow = () => (S.template === "own" ? S.slots.map(x => [x[0], x[1], x[2], slotPicks(x)]) : byId(T.templates, S.template).slots.map(([cid, n]) => [cid, n, S.women]));
 
 function fill(){
   $("#sel-era").innerHTML = Object.values(TD.eras).map(e => `<option value="${e.era.id}">${esc(e.era.name)}</option>`).join("");
@@ -2612,7 +2624,9 @@ function fill(){
 }
 function render(){
   $("#sel-era").value = T.id; $("#sel-region").value = S.region; $("#sel-template").value = S.template; $("#in-side").value = S.side;
-  document.querySelectorAll('input[name="mode"]').forEach(r => { r.checked = r.value === S.mode });
+  if (!S.picking) S.mode = "roll";                 // the array is a pick: only where picking is allowed
+  document.querySelectorAll('input[name="mode"]').forEach(r => { r.checked = r.value === S.mode; r.disabled = r.value === "array" && !S.picking });
+  $("#chk-picking").checked = !!S.picking;
   $("#slots-box").hidden = S.template !== "own";
   if (S.template === "own") renderSlots();
   $("#btn-send").disabled = $("#btn-print").disabled = $("#btn-field").disabled = !S.team.length;
@@ -2750,12 +2764,30 @@ function pullFollowersBack(){                       // -> true if followers came
 function termOpts(n){                             // 1 to 3 terms
   return [1, 2, 3].map(k => '<option value="' + k + '"' + (k === n ? " selected" : "") + ">" + k + (k > 1 ? " terms" : " term") + "</option>").join("");
 }
+function pickOpts(i, cid, n, sex, picks){          // where picking is allowed: his origin and each term's event, or the dice
+  const P = picks || {}, career = byId(T.careers, cid), rows = originsFor(T, sex === "f" ? "f" : "m");
+  const o = `<option value="">Origin: roll</option>` + rows.map((r, k) => `<option value="${k}"${P.origin === k ? " selected" : ""}>${esc(r.name)}</option>`).join("");
+  const ev = Array.from({ length: n }, (_, t) => `<select data-slot="${i}" data-k="event" data-term="${t}" aria-label="Term ${t + 1} event, member ${i + 1}">`
+    + `<option value="">Term ${t + 1}: roll</option>` + career.terms.map((r, k) => `<option value="${k}"${(P.events || [])[t] === k ? " selected" : ""}>Term ${t + 1}: ${esc(r.text)}${r.wound ? " *" : ""}</option>`).join("") + `</select>`).join("");
+  return `<div class="picks"><select data-slot="${i}" data-k="origin" aria-label="Origin, member ${i + 1}">${o}</select>${ev}<span class="muted">Events: all picked or all rolled; * leaves an old wound.</span></div>`;
+}
+function slotPicks(slot){                           // a slot's picks as makeCharacter takes them: events only if every term is picked
+  const P = slot[3]; if (!S.picking || !P) return null;
+  const ev = (P.events || []).slice(0, slot[1]);
+  return { origin: P.origin ?? null, events: ev.length === slot[1] && ev.every(x => x != null) ? ev : null };
+}
 function renderSlots(){
   const opts = sel => T.careers.map(c => `<option value="${c.id}"${c.id === sel ? " selected" : ""}>${esc(c.name)}</option>`).join("");
-  $("#slots").innerHTML = S.slots.map(([cid, n, sex], i) => `<li><select data-slot="${i}" data-k="career" aria-label="Career ${i + 1}">${opts(cid)}</select>`
+  $("#slots").innerHTML = S.slots.map(([cid, n, sex, picks], i) => `<li><select data-slot="${i}" data-k="career" aria-label="Career ${i + 1}">${opts(cid)}</select>`
     + `<select data-slot="${i}" data-k="terms" aria-label="Terms ${i + 1}">${termOpts(n)}</select>` + sexOpts(i, cid, sex)
-    + `<button class="small" data-drop="${i}" title="Remove" aria-label="Remove member ${i + 1}"${S.slots.length <= 1 ? " disabled" : ""}>×</button></li>`).join("");
+    + `<button class="small" data-drop="${i}" title="Remove" aria-label="Remove member ${i + 1}"${S.slots.length <= 1 ? " disabled" : ""}>×</button>`
+    + (S.picking ? pickOpts(i, cid, n, sex, picks) : "") + `</li>`).join("");
   $("#btn-add-slot").disabled = S.slots.length >= 6;
+}
+function fortuneTip(c){                            // what he earned Fortune for, and what it rolls again
+  const P = c.picked || { characteristics: c.mode === "array" }, by = (((TD.xp || {}).fortune || {}).earned_by || []);
+  const rolled = by.filter(k => !P[k]);
+  return `Rolled, not picked: ${rolled.join(", ") || "nothing"}. A point, spent after the dice, rolls again a job's check or trouble, a skill's rise, a Command roll for promotion, or (not at Gritty) a recovery or fever roll; he keeps either result. Spent is gone.`;
 }
 const oldMarks = c => c.old.map(w => ({ loc: w.loc, sev: w.kind === "lasting" ? "serious" : "light", old: true }));
 function fightLine(c){                          // as gravewounds.team.fight_line: Blood, initiative, toil, and as leader, morale
@@ -2806,7 +2838,7 @@ function sheetHtml(c, i){
     <div class="full skills">${trained}</div>
     <div class="full muted">Untrained: ${others || "none"}</div>
     ${tongueDiv(c)}${patronDiv(c)}
-    <div class="full arms">${esc(w.name)}: attack <b>${c.attack ?? "—"}%</b> · defence <b>${c.defence}%</b> · Nerve <b>${c.nerve}</b> · ${esc(kit.name)}</div>
+    <div class="full arms">${esc(w.name)}: attack <b>${c.attack ?? "—"}%</b> · defence <b>${c.defence}%</b> · Nerve <b>${c.nerve}</b> · ${esc(kit.name)} · <span title="${esc(fortuneTip(c))}">Fortune <b>${fortuneOf(c)}</b></span></div>
     <div class="full muted" title="${pron("What his characteristics do in the wound roller", sx)}">In a fight: ${esc(fightLine(c))}</div>
     ${loadLine(c)}${kitLine(c)}
     ${TD.equip ? `<div class="full muted money" title="A Day is a common soldier's day's pay in his army's coin">${esc(moneyLine(c))}</div>${ledgerHtml(c, i)}` : ""}
@@ -4560,7 +4592,8 @@ function rollTeam(){
   render();
 }
 function reroll(i){
-  const c = S.team[i], n = makeCharacter(S.region, c.career, c.terms, S.mode, realDice, c.sex || "m");
+  const c = S.team[i], slot = S.template === "own" ? S.slots[i] : null;
+  const n = makeCharacter(S.region, c.career, c.terms, S.mode, realDice, c.sex || "m", slot && slot[0] === c.career ? slotPicks(slot) : null);
   if (c.leader) n.leader = true;
   n.pid = newPid();
   uniqueNames([n], [...S.team.filter(x => x !== c), ...S.crew]);
@@ -4881,12 +4914,15 @@ function init(){
     render();
   };
   document.querySelectorAll('input[name="mode"]').forEach(r => { r.onchange = e => { S.mode = e.target.value; render() } });
+  $("#chk-picking").onchange = e => { S.picking = e.target.checked; render() };
   $("#in-side").onchange = e => { S.side = e.target.value; save() };
   $("#slots").addEventListener("change", e => {
     const el = e.target.closest("select[data-slot]"); if (!el) return;
     const s = S.slots[+el.dataset.slot];
-    if (el.dataset.k === "career") s[0] = el.value;
-    else if (el.dataset.k === "sex") s[2] = el.value;
+    if (el.dataset.k === "career"){ s[0] = el.value; if (s[3]) s[3].events = [] }   // another career: its own events
+    else if (el.dataset.k === "sex"){ s[2] = el.value; if (s[3]) s[3].origin = null }
+    else if (el.dataset.k === "origin"){ s[3] ||= {}; s[3].origin = el.value === "" ? null : +el.value }
+    else if (el.dataset.k === "event"){ s[3] ||= {}; (s[3].events ||= [])[+el.dataset.term] = el.value === "" ? null : +el.value }
     else s[1] = +el.value;
     render();
   });

@@ -142,13 +142,22 @@ def _apply(mod: dict, stat_mods: dict, gains: dict) -> None:
         target[k] = target.get(k, 0) + v
 
 
+def fortune_earned(d: Data, picked: dict) -> int:
+    """Fortune (experience.yaml fortune): a point for each of earned_by he rolled rather than picked."""
+    F = (d.experience or {}).get("fortune", {})
+    return sum(1 for k in F.get("earned_by", []) if not picked.get(k)) * F.get("per_roll", 1)
+
+
 def make_character(d: Data, eid: str, region: str, career_id: str, terms: int, mode: str, rng,
-                   ranges: dict | None = None, sex: str = "m") -> dict:
+                   ranges: dict | None = None, sex: str = "m", picks: dict | None = None) -> dict:
     """One character: characteristics, origin, career terms with their events and old wounds,
     name, look and kit. mode: roll (3d6 x 5) or array. The dice are taken in a fixed order
     (team.js takes them the same way): man or woman (only for sex "roll", at the region's
     share), the characteristics, the origin, each term (the row, then the wound chance unless
-    the row always wounds, then the wound's location and kind), the name and the look."""
+    the row always wounds, then the wound's location and kind), the name and the look. picks, where
+    picking is allowed: {"origin": a row of the origin table, "events": a row of the career's terms for
+    each term}; a pick takes no die, and each of characteristics (the array), origin and events rolled
+    earns a point of Fortune."""
     T = era(d, eid)
     career = _by_id(T["careers"], career_id)
     ranges = ranges or old_wound_ranges(d, eid)
@@ -157,13 +166,15 @@ def make_character(d: Data, eid: str, region: str, career_id: str, terms: int, m
     stat_mods = {c["id"]: 0 for c in T["characteristics"]}
     gains: dict = {}
     rows = origins_for(T, sex)
-    origin = rows[(rng.randint(1, 100) - 1) * len(rows) // 100]
+    pick_o = picks is not None and picks.get("origin") is not None
+    pick_e = picks is not None and isinstance(picks.get("events"), list) and len(picks["events"]) >= terms
+    origin = rows[picks["origin"]] if pick_o else rows[(rng.randint(1, 100) - 1) * len(rows) // 100]
     gains[origin["gain"]] = gains.get(origin["gain"], 0) + T["gain"]
     _apply(origin["trait"], stat_mods, gains)
     _apply(origin["drawback"], stat_mods, gains)
     events, old = [], []
     for k in range(terms):
-        row = _fresh(career["terms"], rng.randint(1, 100), events)
+        row = career["terms"][picks["events"][k]] if pick_e else _fresh(career["terms"], rng.randint(1, 100), events)
         for skill, n in ((career["main"], T["first_term"] if k == 0 else T["term_main"]), (career["second"], T["term_second"]), (row["skill"], T["gain"])):
             gains[skill] = gains.get(skill, 0) + n
         events.append(row["text"])
@@ -176,6 +187,8 @@ def make_character(d: Data, eid: str, region: str, career_id: str, terms: int, m
          "base": base, "stat_mods": stat_mods, "gains": gains, "origin": origin["name"],
          "trait": origin["trait"]["text"], "drawback": origin["drawback"]["text"], "events": events, "old": old,
          "kit": kit, "weapon": weapon, "look": look}
+    c["picked"] = {"characteristics": mode == "array", "origin": pick_o, "events": pick_e}
+    c["fortune"] = fortune_earned(d, c["picked"])
     from .ageing import enlist, steps, still_lying
     e = enlist(d, eid, region, T["age"]["start"], rng)    # his age when he enlisted, and any lie about it
     c.update({"enlisted": e["age"], "age": e["age"] + T["age"]["per_term"] * terms, "aged_to": e["age"], "lied": e["lied"]})

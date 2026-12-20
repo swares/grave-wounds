@@ -74,24 +74,26 @@ function oldWound(T, ranges, weapon, statMods, rng){   // where, then a healed m
   }
   return w;
 }
-function makeCharacter(region, careerId, terms, mode, rng, sexWanted = "m"){
+function makeCharacter(region, careerId, terms, mode, rng, sexWanted = "m", picks = null){   // picks (as team.py): {origin: a row, events: a row a term}, where picking is allowed; a pick takes no die
   const T = TD.era, career = byId(T.careers, careerId), sex = sexFor(region, careerId, sexWanted, rng), base = statsFor(T, career, mode, rng);
   const statMods = Object.fromEntries(T.characteristics.map(c => [c.id, 0])), gains = {};
-  const rows = originsFor(T, sex), origin = rows[Math.floor((rng.randint(1, 100) - 1) * rows.length / 100)];
+  const rows = originsFor(T, sex), pickO = picks && picks.origin != null && rows[picks.origin], pickE = picks && Array.isArray(picks.events) && picks.events.length >= terms;
+  const origin = pickO || rows[Math.floor((rng.randint(1, 100) - 1) * rows.length / 100)];
   gains[origin.gain] = (gains[origin.gain] || 0) + T.gain;
   applyMod(origin.trait, statMods, gains);
   applyMod(origin.drawback, statMods, gains);
   const events = [], old = [];
   for (let k = 0; k < terms; k++){
-    const row = freshRow(career.terms, rng.randint(1, 100), events);
+    const row = pickE ? career.terms[picks.events[k]] : freshRow(career.terms, rng.randint(1, 100), events);
     for (const [skill, n] of [[career.main, k === 0 ? T.first_term : T.term_main], [career.second, T.term_second], [row.skill, T.gain]]) gains[skill] = (gains[skill] || 0) + n;
     events.push(row.text);
     if (row.wound || rng.randint(1, 100) <= career.wound) old.push(oldWound(T, TD.ranges[region][career.wound_weapon], career.wound_weapon, statMods, rng));
   }
   const reg = byId(T.regions, region), name = nameFor(reg, disguisedAs(reg, careerId) ? "m" : sex, rng), look = lookFor(reg, sex, rng);
   const [kit, weapon] = kitFor(T, career, region);
+  const picked = { characteristics: mode === "array", origin: !!pickO, events: !!pickE };
   const c = ({ name, sex, era: T.id, region, career: careerId, terms, mode, base, stat_mods: statMods, gains, origin: origin.name,
-    trait: origin.trait.text, drawback: origin.drawback.text, events, old, kit, weapon, look });
+    trait: origin.trait.text, drawback: origin.drawback.text, events, old, kit, weapon, look, picked, fortune: fortuneEarned(picked) });
   const e = agEnlist(T.id, region, T.age.start, rng);   // his age when he enlisted, and any lie about it
   Object.assign(c, { enlisted: e.age, age: e.age + T.age.per_term * terms, aged_to: e.age, lied: e.lied });
   c.lied = e.lied === "over" && terms > 1 ? null : agStillLying(c);   // an older man past his first term: it stands
@@ -233,8 +235,16 @@ function attackFor(c, weapon){                    // his attack % with a weapon:
   const s = TD.era.weapon_skill[weapon];
   return s ? c.skills[s] : null;
 }
-function makeTeam(region, slots, mode, rng){      // one character a slot ([career, terms, sex?]: m, f or roll); the first leads
-  const team = slots.map(([cid, n, sex]) => makeCharacter(region, cid, n, mode, rng, sex || "m"));
+/* Fortune (experience.yaml fortune; the Rules' Fortune): a point for each of his characteristics, origin and
+   events rolled rather than picked; kept for life, one spent at a time. A man made before Fortune rolled his
+   origin and events, and his characteristics unless he took the array. */
+const fortuneEarned = picked => (((TD.xp || {}).fortune || {}).earned_by || []).filter(k => !picked[k]).length * (((TD.xp || {}).fortune || {}).per_roll ?? 1);
+function fortuneOf(c){
+  if (c.fortune === undefined) c.fortune = fortuneEarned(c.picked || { characteristics: c.mode === "array" });
+  return c.fortune;
+}
+function makeTeam(region, slots, mode, rng){      // one character a slot ([career, terms, sex?, picks?]: m, f or roll); the first leads
+  const team = slots.map(([cid, n, sex, picks]) => makeCharacter(region, cid, n, mode, rng, sex || "m", picks || null));
   if (team.length) team[0].leader = true;
   return team;
 }
