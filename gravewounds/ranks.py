@@ -106,10 +106,11 @@ def season_vacancies(d: Data, eid: str, pct: int, rng) -> list[dict]:
     return [{"rank": r["id"], "roll": (roll := rng.randint(1, 100)), "open": roll <= pct} for r in ladder(d, eid)[1:]]
 
 
-def promote(d: Data, eid: str, team: list[dict], vacancies: dict, rng) -> list[dict]:
+def promote(d: Data, eid: str, team: list[dict], vacancies: dict, rng, luck=None) -> list[dict]:
     """End of season's promotions (team and vacancies changed in place): from the top rank down,
     each vacancy is offered to the eligible men below, most senior first (rank_days, then their
-    order on the team), each rolling Command until one succeeds. Deeds are then spent.
+    order on the team), each rolling Command until one succeeds. Deeds are then spent. luck(c), if
+    given, spends a point of his Fortune on a failed roll: it is made again, the winning one kept.
     -> [{"name", "to", "roll", "target", "success"}] every roll made"""
     L, R, out = ladder(d, eid), d.ranks, []
     for idx in range(len(L) - 1, 0, -1):
@@ -132,8 +133,16 @@ def promote(d: Data, eid: str, team: list[dict], vacancies: dict, rng) -> list[d
                     mod += r["unlettered"]
                 if check(d, c["skills"].get("command", 0) + mod, r.get("diff", "ordinary"), 1)["target"] <= 0:
                     continue                      # a roll he cannot win: not made, and his officers' notice not spent
-                k = check(d, c["skills"].get("command", 0) + mod, r.get("diff", "ordinary"), rng.randint(1, 100))
-                out.append({"name": c["name"], "to": r["id"], "roll": k["roll"], "target": k["target"], "success": k["success"]})
+                k, again = check(d, c["skills"].get("command", 0) + mod, r.get("diff", "ordinary"), rng.randint(1, 100)), None
+                if not k["success"] and luck and luck(c):   # Fortune: the roll again, and he keeps the one that wins
+                    k2 = check(d, c["skills"].get("command", 0) + mod, r.get("diff", "ordinary"), rng.randint(1, 100))
+                    again = k["roll"]
+                    if k2["success"]:
+                        k = k2
+                    else:
+                        again = k2["roll"]
+                out.append({"name": c["name"], "to": r["id"], "roll": k["roll"], "target": k["target"], "success": k["success"],
+                            **({"again": again} if again is not None else {})})
                 c["known"] = False                # known to his officers: spent on the roll
                 if k["success"]:
                     won = c

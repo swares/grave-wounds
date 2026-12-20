@@ -67,7 +67,7 @@ function rkPresence(R, c){                         // a promotion's Presence, in
 function rkSeasonVacancies(pct, rng){              // a season with the battalion's vacancies, as ranks.season_vacancies: [{rank, roll, open}], lowest first
   return rkLadder().slice(1).map(r => { const roll = rng.randint(1, 100); return { rank: r.id, roll, open: roll <= pct } });
 }
-function rkPromote(team, vacancies, rng){          // every roll made: [{name, to, roll, target, success}]
+function rkPromote(team, vacancies, rng, luck = null){   // every roll made: [{name, to, roll, target, success, again?}]. luck(c): spend a point of his Fortune on a failed roll (as ranks.promote)
   const L = rkLadder(), R = RK(), out = [];
   for (let idx = L.length - 1; idx > 0; idx--){
     const r = L[idx];
@@ -86,8 +86,12 @@ function rkPromote(team, vacancies, rng){          // every roll made: [{name, t
         mod += c.posture_mod || 0;                    // the team's posture through the season (data/posture.yaml)
         if (r.unlettered && (c.skills.letters || 0) < (R.literate ?? 20)) mod += r.unlettered;
         if (skillCheck((c.skills.command || 0) + mod, r.diff || "ordinary", 1).target <= 0) continue;   // a roll he cannot win (Command and his modifiers at 0 or less): not made, and his officers' notice not spent (as ranks.promote)
-        const k = skillCheck((c.skills.command || 0) + mod, r.diff || "ordinary", rng.randint(1, 100));
-        out.push({ name: c.name, to: r.id, roll: k.roll, target: k.target, success: k.success });
+        let k = skillCheck((c.skills.command || 0) + mod, r.diff || "ordinary", rng.randint(1, 100)), again = null;
+        if (!k.success && luck && luck(c)){         // Fortune: the roll again, and he keeps the one that wins
+          const k2 = skillCheck((c.skills.command || 0) + mod, r.diff || "ordinary", rng.randint(1, 100));
+          again = k.roll; if (k2.success) k = k2; else again = k2.roll;
+        }
+        out.push({ name: c.name, to: r.id, roll: k.roll, target: k.target, success: k.success, ...(again !== null ? { again } : {}) });
         c.known = false;                              // known to his officers: spent on the roll
         if (k.success){ won = c; break }
       }

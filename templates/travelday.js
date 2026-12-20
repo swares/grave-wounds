@@ -729,14 +729,17 @@ function makeTravelDay(DATA, RULES, env = {}){
   }
   function namedDay(n, ctx, unnursed){            // his night: his cases run their course -> what happened, in words
     const before = n.health || newHealth(), night = () => healthDay(before, { ...ctx, men: 1, unnursed }, roll100, namedEnd(n));
-    let r = night(), spared = 0;
+    let r = night(), spared = 0, lucky = 0;
+    const ofWounds = x => Object.keys(x.events.dead).every(k => k === "wound" || k === "fever");   // Fortune is for a wound's recovery and fever, not a disease
+    while (r.health.dead && ofWounds(r) && fortuneForLife() && fortuneSpend(n.pid, `spared ${Object.keys(r.events.dead).map(dzShort).join(", ")} on the march`)){ r = night(); lucky += 1 }   // his Fortune first (lethality.js): the night again, only to save his life
     while (r.health.dead && fateSpend(n.pid, `spared ${Object.keys(r.events.dead).map(dzShort).join(", ")} on the march`)){ r = night(); spared += 1 }   // a player character's fate: the night's checks rolled again, only to save his life (lethality.js)
     n.health = r.health;
     n.rest = (n.rest || 0) + 1;                   // a night with the force: the roller gives him back some blood
     const one = (o, verb) => Object.entries(o).map(([did, k]) => `${verb} (${k > 1 ? k + " " : ""}${dzShort(did)})`);   // a man, not a force
     const bits = [...one(r.events.shown, "fell ill"), ...one(r.events.healed, "recovered"), ...woundSteps(before, r.health)];
     const howMany = spared > 1 ? ` (${spared})` : "";
-    if (spared) bits.push(r.health.dead ? `spent his fate (${spared}) in vain` : `would have died, but fate spent${howMany}: he lives`);
+    if (lucky && !spared) bits.push(r.health.dead ? `spent his Fortune (${lucky}) in vain` : `would have died, but Fortune spent${lucky > 1 ? ` (${lucky})` : ""}: he lives`);
+    if (spared) bits.push(r.health.dead ? `spent his ${lucky ? `Fortune (${lucky}) and ` : ""}fate (${spared}) in vain` : `would have died, but ${lucky ? `Fortune (${lucky}) and ` : ""}fate spent${howMany}: he lives`);
     if (r.health.dead){
       n.dead = true;
       n.died = Object.keys(r.events.dead)[0];

@@ -72,3 +72,21 @@ function xpMark(pid, key, value){                  // from a fight: a deed (why)
   else x[key] = (x[key] || 0) + value;
   writeXp(all);
 }
+// Fortune (the Rules' Fortune; experience.yaml fortune): what he earned at his making (the team
+// builder writes it) less what any page has spent, kept in this store and never cleared at End of
+// season. On a survival roll (recovery, fever) only at a setting that gives fate: not at Gritty.
+function fortuneLeft(pid){ const x = pid ? readXp()[pid] || {} : {}; return Math.max(0, (x.fortune_earned || 0) - (x.fortune_spent || 0)) }
+const fortuneForLife = () => typeof lethalSetting === "function" && lethalSetting().fate > 0;
+function fortuneSpendIn(all, pid, why){             // spend a point from a copy of the store a caller writes back itself (End of season); false if he has none
+  const x = pid ? (all[pid] ||= { ticks: {}, served: 0 }) : null;
+  if (!x || (x.fortune_earned || 0) - (x.fortune_spent || 0) < 1) return false;
+  x.fortune_spent = (x.fortune_spent || 0) + 1;
+  (x.fortune_log ||= []).push(why);
+  return true;
+}
+function fortuneSpend(pid, why){                    // spend a point of his Fortune, kept at once; false if he has none
+  const all = readXp();
+  if (!fortuneSpendIn(all, pid, why)) return false;
+  try{ localStorage.setItem(XP_KEY, JSON.stringify(all)) }catch(e){ return false /* storage off: it cannot be kept */ }
+  return true;
+}

@@ -633,6 +633,24 @@ function xpMark(pid, key, value){                  // from a fight: a deed (why)
   else x[key] = (x[key] || 0) + value;
   writeXp(all);
 }
+// Fortune (the Rules' Fortune; experience.yaml fortune): what he earned at his making (the team
+// builder writes it) less what any page has spent, kept in this store and never cleared at End of
+// season. On a survival roll (recovery, fever) only at a setting that gives fate: not at Gritty.
+function fortuneLeft(pid){ const x = pid ? readXp()[pid] || {} : {}; return Math.max(0, (x.fortune_earned || 0) - (x.fortune_spent || 0)) }
+const fortuneForLife = () => typeof lethalSetting === "function" && lethalSetting().fate > 0;
+function fortuneSpendIn(all, pid, why){             // spend a point from a copy of the store a caller writes back itself (End of season); false if he has none
+  const x = pid ? (all[pid] ||= { ticks: {}, served: 0 }) : null;
+  if (!x || (x.fortune_earned || 0) - (x.fortune_spent || 0) < 1) return false;
+  x.fortune_spent = (x.fortune_spent || 0) + 1;
+  (x.fortune_log ||= []).push(why);
+  return true;
+}
+function fortuneSpend(pid, why){                    // spend a point of his Fortune, kept at once; false if he has none
+  const all = readXp();
+  if (!fortuneSpendIn(all, pid, why)) return false;
+  try{ localStorage.setItem(XP_KEY, JSON.stringify(all)) }catch(e){ return false /* storage off: it cannot be kept */ }
+  return true;
+}
 
 /* Skill checks, rank, pay, promotion and loot: the rules of gravewounds/checks.py and
    gravewounds/ranks.py, shared by the team builder and the wound roller (build.py puts this file
@@ -703,7 +721,7 @@ function rkPresence(R, c){                         // a promotion's Presence, in
 function rkSeasonVacancies(pct, rng){              // a season with the battalion's vacancies, as ranks.season_vacancies: [{rank, roll, open}], lowest first
   return rkLadder().slice(1).map(r => { const roll = rng.randint(1, 100); return { rank: r.id, roll, open: roll <= pct } });
 }
-function rkPromote(team, vacancies, rng){          // every roll made: [{name, to, roll, target, success}]
+function rkPromote(team, vacancies, rng, luck = null){   // every roll made: [{name, to, roll, target, success, again?}]. luck(c): spend a point of his Fortune on a failed roll (as ranks.promote)
   const L = rkLadder(), R = RK(), out = [];
   for (let idx = L.length - 1; idx > 0; idx--){
     const r = L[idx];
@@ -722,8 +740,12 @@ function rkPromote(team, vacancies, rng){          // every roll made: [{name, t
         mod += c.posture_mod || 0;                    // the team's posture through the season (data/posture.yaml)
         if (r.unlettered && (c.skills.letters || 0) < (R.literate ?? 20)) mod += r.unlettered;
         if (skillCheck((c.skills.command || 0) + mod, r.diff || "ordinary", 1).target <= 0) continue;   // a roll he cannot win (Command and his modifiers at 0 or less): not made, and his officers' notice not spent (as ranks.promote)
-        const k = skillCheck((c.skills.command || 0) + mod, r.diff || "ordinary", rng.randint(1, 100));
-        out.push({ name: c.name, to: r.id, roll: k.roll, target: k.target, success: k.success });
+        let k = skillCheck((c.skills.command || 0) + mod, r.diff || "ordinary", rng.randint(1, 100)), again = null;
+        if (!k.success && luck && luck(c)){         // Fortune: the roll again, and he keeps the one that wins
+          const k2 = skillCheck((c.skills.command || 0) + mod, r.diff || "ordinary", rng.randint(1, 100));
+          again = k.roll; if (k2.success) k = k2; else again = k2.roll;
+        }
+        out.push({ name: c.name, to: r.id, roll: k.roll, target: k.target, success: k.success, ...(again !== null ? { again } : {}) });
         c.known = false;                              // known to his officers: spent on the roll
         if (k.success){ won = c; break }
       }
@@ -1498,13 +1520,15 @@ function finishChar(c){                           // stats, skills, attack, defe
    skill (d100 over it rises by the gain die) and counts the days served toward a term. */
 const xpTermYears = () => Math.max(TD.era.age.per_term, (TD.xp || {}).play_term_years || 0);   // as experience.py term_years
 const xpTermDays = () => xpTermYears() * ((TD.xp || {}).days_a_year || 365);
-function xpSeason(c, ticks, served, rng){         // {rolls: [{skill, roll, was, gain}], terms, served}: c changed in place
+function xpSeason(c, ticks, served, rng, luck = null){   // {rolls: [{skill, roll, was, gain, again?}], terms, served}: c changed in place. luck(skill): spend a point of Fortune on a rise that failed (as experience.season)
   const T = TD.era, [lo, hi] = (TD.xp || {}).gain || [1, 3], want = new Set(ticks), rolls = [];
   for (const s of T.skills.map(x => x.id).filter(id => want.has(id))){
-    const was = c.skills[s], roll = rng.randint(1, 100);
+    const was = c.skills[s];
+    let roll = rng.randint(1, 100), again = null;
+    if (roll <= was && was < T.skill_max && luck && luck(s)){ again = rng.randint(1, 100); if (again > was) [roll, again] = [again, roll] }   // he keeps the one that rises
     const gain = roll > was && was < T.skill_max ? rng.randint(lo, hi) : 0;
     if (gain){ c.gains[s] = (c.gains[s] || 0) + gain; finishChar(c) }
-    rolls.push({ skill: s, roll, was, gain: c.skills[s] - was });
+    rolls.push({ skill: s, roll, was, gain: c.skills[s] - was, ...(again !== null ? { again } : {}) });
   }
   if (c.tongues){                                  // his ticked tongues, after his skills
     for (const r of lgSeason(c, [...ticks], rng, [lo, hi])) rolls.push({ skill: "tongue:" + r.tongue, roll: r.roll, was: r.was, gain: r.gain });
@@ -2644,6 +2668,7 @@ function render(){
   renderLosses();
   renderPapers();
   $("#msg").textContent = S.msg;
+  syncFortune();
   $("#sheets").innerHTML = S.team.length ? S.team.map(sheetHtml).join("") : `<p class="muted">Pick where they come from and a team, then roll.</p>`;
   save();
 }
@@ -2784,6 +2809,21 @@ function renderSlots(){
     + (S.picking ? pickOpts(i, cid, n, sex, picks) : "") + `</li>`).join("");
   $("#btn-add-slot").disabled = S.slots.length >= 6;
 }
+const fortuneKept = x => Object.fromEntries(["fortune_earned", "fortune_spent", "fortune_log"].filter(k => x[k] !== undefined).map(k => [k, x[k]]));   // never cleared at End of season
+function syncFortune(){                             // each man's Fortune earned, into the store every page spends it from (lethality.js)
+  const all = readXp(); let changed = false;
+  for (const c of S.team){
+    if (!c.pid) continue;
+    const x = (all[c.pid] ||= { ticks: {}, served: 0 });
+    if (x.fortune_earned !== fortuneOf(c)){ x.fortune_earned = fortuneOf(c); changed = true }
+  }
+  if (changed) writeXp(all);
+}
+function fortuneUseBox(c, i){                       // with Fortune left: spend it at End of season on a rise that fails, a promotion roll that fails
+  if (!c.pid || fortuneLeft(c.pid) < 1) return "";
+  const U = c.fortuneUse || {}, box = (k, label) => `<label><input type="checkbox" data-fuse="${i}" data-k="${k}"${U[k] ? " checked" : ""}> ${label}</label>`;
+  return `<div class="full muted" title="One point a roll, and he keeps the better of the two. Job checks ask after the roll; recovery and fever spend it only to save his life, Fortune before fate.">Spend Fortune at End of season on: ${box("rises", "a skill that fails to rise")} ${box("promotion", "a failed promotion roll")}</div>`;
+}
 function fortuneTip(c){                            // what he earned Fortune for, and what it rolls again
   const P = c.picked || { characteristics: c.mode === "array" }, by = (((TD.xp || {}).fortune || {}).earned_by || []);
   const rolled = by.filter(k => !P[k]);
@@ -2838,7 +2878,8 @@ function sheetHtml(c, i){
     <div class="full skills">${trained}</div>
     <div class="full muted">Untrained: ${others || "none"}</div>
     ${tongueDiv(c)}${patronDiv(c)}
-    <div class="full arms">${esc(w.name)}: attack <b>${c.attack ?? "—"}%</b> · defence <b>${c.defence}%</b> · Nerve <b>${c.nerve}</b> · ${esc(kit.name)} · <span title="${esc(fortuneTip(c))}">Fortune <b>${fortuneOf(c)}</b></span></div>
+    <div class="full arms">${esc(w.name)}: attack <b>${c.attack ?? "—"}%</b> · defence <b>${c.defence}%</b> · Nerve <b>${c.nerve}</b> · ${esc(kit.name)} · <span title="${esc(fortuneTip(c))}">Fortune <b>${c.pid ? fortuneLeft(c.pid) : fortuneOf(c)}</b>${c.pid && fortuneLeft(c.pid) < fortuneOf(c) ? ` of ${fortuneOf(c)}` : ""}</span></div>
+    ${fortuneUseBox(c, i)}
     <div class="full muted" title="${pron("What his characteristics do in the wound roller", sx)}">In a fight: ${esc(fightLine(c))}</div>
     ${loadLine(c)}${kitLine(c)}
     ${TD.equip ? `<div class="full muted money" title="A Day is a common soldier's day's pay in his army's coin">${esc(moneyLine(c))}</div>${ledgerHtml(c, i)}` : ""}
@@ -3889,7 +3930,9 @@ function serveSeason(){
   serving.forEach((c, k) => {
     const m = r.men[k], bits = [], car = byId(T.careers, c.career), start = men[k].health, rec = namedOf(named, c);
     const dz = m.dead ? (TD.service.rules.disease.diseases[m.dead] || TD.service.rules.disease.wounds[m.dead] || { name: m.dead }).name : null;
-    const wounds = m.dead === "wound" || m.dead === "fever", saved = m.dead && fateSpend(c.pid, `lived through ${dz.toLowerCase()}`);
+    const wounds = m.dead === "wound" || m.dead === "fever";
+    const lucky = m.dead && wounds && fortuneForLife() && fortuneSpend(c.pid, `lived through ${dz.toLowerCase()}`);   // Fortune first, on a wound or fever only, and not at Gritty (the Rules' Fortune)
+    const saved = lucky || (m.dead && fateSpend(c.pid, `lived through ${dz.toLowerCase()}`));
     const lived = svcLived(m, saved, days), was = start && (SVC.worstStep(start) || SVC.woundStep(start));
     const H = saved ? start : m.health, keep = H && (H.cases.length || Object.keys(H.immune).length || Object.keys(H.had).length);
     c.svcHealth = keep ? H : null;            // a case still running (and what he is immune to or may relapse with) goes on into his next season
@@ -4190,7 +4233,8 @@ function trainWeek(){
   render();
 }
 function seasonLine(c, r){                         // 'Hans: Blade 42 → 44 (rolled 77); Watch stays 60 (rolled 31); 120 days toward a term'
-  const bits = r.rolls.map(x => x.gain ? `${skillName(x.skill)} ${x.was} → ${x.was + x.gain} (rolled ${x.roll})` : `${skillName(x.skill)} stays ${x.was} (rolled ${x.roll})`);
+  const luck = x => (x.again != null ? `, Fortune spent: ${x.again} the other` : "");
+  const bits = r.rolls.map(x => x.gain ? `${skillName(x.skill)} ${x.was} → ${x.was + x.gain} (rolled ${x.roll}${luck(x)})` : `${skillName(x.skill)} stays ${x.was} (rolled ${x.roll}${luck(x)})`);
   if (r.terms){ const car = careerOf(c); bits.push(`${r.terms} term${r.terms > 1 ? "s" : ""} served: ${skillName(car.main)} +${T.term_main * r.terms}, ${skillName(car.second)} +${T.term_second * r.terms}, now age ${c.age}`) }
   for (const t of r.lived || []){                  // what each term brought, as at creation
     const mark = t.wound?.kind === "lasting" ? "a lasting hurt" : "a scar";
@@ -4226,7 +4270,7 @@ function endSeason(){
       if (PP.ticks > 0){ const k = [car.main, car.second].find(s => s && !ticks.includes(s)); if (k) ticks.push(k) }
       else ticks.splice(Math.max(0, ticks.length + PP.ticks));
     }
-    const r = xpSeason(c, ticks, x.served || 0, realDice);
+    const r = xpSeason(c, ticks, x.served || 0, realDice, (c.fortuneUse || {}).rises ? sk => fortuneSpendIn(all, c.pid, `${skillName(sk)}: its rise rolled again`) : null);   // into this season's copy of the store, written back below
     let line = seasonLine(c, r);
     if (TD.ageing){                                 // a hard season wears him; the years of any term served age him; each term, the Worn Out check
       const hard = c.hardSeason || (x.hard || 0) >= TD.ageing.wear.hard_nights;
@@ -4256,7 +4300,7 @@ function endSeason(){
     const back = (TD.xp?.fate_back || "term") === "season" || r.terms > 0;   // spent fate back: a term served (data/experience.yaml fate_back), or each season
     if (x.fate_spent) line = line.replace(/\.$/, "") + (back ? `; his fate comes back (${x.fate_spent} spent${r.terms > 0 ? ", a term served" : ""}).` : `; fate ${x.fate_spent} spent this term, back when it is served.`);
     lines.push(line);
-    all[c.pid] = { ticks: {}, served: 0, army: 0, owed: 0, hard: 0, ...(back || !x.fate_spent ? {} : { fate_spent: x.fate_spent }) };   // his fate points spent (lethality.js) kept until his term is served
+    all[c.pid] = { ticks: {}, served: 0, army: 0, owed: 0, hard: 0, ...(back || !x.fate_spent ? {} : { fate_spent: x.fate_spent }), ...fortuneKept(x) };   // his fate points spent (lethality.js) kept until his term is served
   }
   for (const [c, roll] of found){                 // found out under or over age: sent home
     const why = c.lied === "under" ? "found under age" : "found over age";
@@ -4278,14 +4322,14 @@ function endSeason(){
     const CO = V0 ? (V0.course ||= {}) : {};      // back from an officer's course: he was away the season just served
     for (const pid of Object.keys(CO)) if (--CO[pid] <= 0){ delete CO[pid]; const c = S.team.find(m => m.pid === pid); if (c) lines.push(`${c.name} is back from his officer's course and takes up his commission.`) }
     const promised = svcPromised(VC, lines);      // an edge's promised promotion, before the battalion's vacancies
-    const rolls = rkPromote(S.team, VC, realDice);
+    const rolls = rkPromote(S.team, VC, realDice, c => (c.fortuneUse || {}).promotion && fortuneSpendIn(all, c.pid, "a Command roll for promotion again"));
     const gone = Object.keys(opened).filter(rid => (VC[rid] || 0) > 0);
     for (const rid of gone) VC[rid] -= 1;           // the battalion's vacancy no man of the team won: filled from outside it
     if (gone.length) lines.push(`${gone.map(rid => rkName(rid)).join(", ")}: filled from outside the team.`);
     for (const c of S.team) delete c.posture_mod;
     for (const c of S.team) finishChar(c);         // his Presence may have risen with his rank
     for (const c of S.team) delete c.deedWhy;
-    for (const k of rolls) lines.push(`${k.name} for ${rkName(k.to).toLowerCase()}: Command rolled ${k.roll} against ${k.target}: ${k.success ? "promoted" : "passed over"}.`);
+    for (const k of rolls) lines.push(`${k.name} for ${rkName(k.to).toLowerCase()}: Command rolled ${k.roll}${k.again != null ? ` (Fortune spent: ${k.again} the other)` : ""} against ${k.target}: ${k.success ? "promoted" : "passed over"}.`);
     if (V0) for (const k of promised.concat(rolls.filter(x => x.success))) svcCourse(V0, S.team.find(m => m.name === k.name), k.to, lines);
     const was = S.team.find(m => m.leader), now = leadByRank();
     if (now && now !== was) lines.push(`${now.name} leads now, by rank.`);
@@ -4310,6 +4354,48 @@ function endSeason(){
   render();
 }
 const PLACE_NAMES = { town: "a town", city: "a city", village: "a village", camp: "a camp", road: "on the road", frontier: "the frontier", sea: "at sea" };
+function workApply(c, j, r){                     // a term's result onto him: pay, keep, the log, the tick and the days served
+  pullPurses();                                  // the travel map may have spent from it since
+  if (r.earned) (c.ledger ||= []).push({ days: r.earned, what: `${j.name}, ${r.days} day${r.days !== 1 ? "s" : ""}` });
+  const k = keepFor(j, c.region, S.place), pk = k ? payKeep(purseFor(c.region, c.terms, c.ledger).days, r.days, k.food, k.bed) : null;
+  if (pk && pk.paid) (c.ledger ||= []).push({ days: -pk.paid, what: `Keep while working: ${j.name}` });
+  (S.worklog ||= []).push({ pid: c.pid, earned: r.earned, text: workLine(c, j, r, pk) });
+  if (j.skill && r.outcome === "success") xpTick(c.pid, j.skill, j.name);   // experience: a check that succeeds ticks it
+  if (j.skill && r.outcome !== "fumble") xpServe(c.pid, r.days);            // and its days count toward a term
+  render();
+}
+function workBad(j, r){                              // what Fortune could roll again in a term: a check short of success, a trouble roll that brought trouble
+  return [...(j.skill && r.outcome !== "success" ? ["check"] : []), ...(r.trouble ? ["trouble"] : [])];
+}
+function workLuck(how){                               // the Fortune prompt: roll a check or trouble again, keep one, or take the term as it is
+  const P = S.workPending; if (!P) return;
+  const c = S.team[P.i], j = TD.jobs.jobs.find(x => x.id === P.job), W = TD.money.work;
+  if (how === "check" || how === "trouble"){
+    if (!fortuneSpend(c.pid, `${j.name}: the ${how} again`)) return render();
+    const r2 = { ...P.r };
+    if (how === "check"){
+      r2.check = realDice.randint(1, 100);
+      const skill = feltBody(c).skills[j.skill] ?? 0;
+      r2.outcome = r2.check <= skill ? "success" : (r2.check >= W.fumble_from ? "fumble" : "failure");
+      r2.earned = j.pay * { success: W.success, failure: W.failure, fumble: 0 }[r2.outcome] * (j.lump ? 1 : r2.days);
+    } else {
+      const t = realDice.randint(1, 100), table = TD.jobs.trouble;
+      r2.trouble = t <= j.risk ? { roll: t, text: table.length ? table[realDice.randint(1, table.length) - 1].text : (j.hook || "") } : null;
+    }
+    P.alt = { kind: how, r: r2 }; P.done.push(how);
+    return render();
+  }
+  if (how === "first" || how === "second"){ if (how === "second") P.r = P.alt.r; delete P.alt; if (workBad(j, P.r).some(k => !P.done.includes(k)) && fortuneLeft(c.pid) > 0) return render() }
+  S.workPending = null;
+  workApply(c, j, P.r);
+}
+function workPendingHtml(){                           // the term waiting on his Fortune
+  const P = S.workPending; if (!P) return "";
+  const c = S.team[P.i], j = TD.jobs.jobs.find(x => x.id === P.job), say = r => workLine(c, j, r, null);
+  if (P.alt) return `<div class="note" role="status"><b>${esc(c.name)}, Fortune spent on the ${P.alt.kind}.</b> Keep which? <button class="small" data-wluck="first">${esc(say(P.r))}</button> <button class="small" data-wluck="second">${esc(say(P.alt.r))}</button></div>`;
+  const offer = workBad(j, P.r).filter(k => !P.done.includes(k));
+  return `<div class="note" role="status"><b>${esc(say(P.r))}</b> He has Fortune ${fortuneLeft(c.pid)}: ${offer.map(k => `<button class="small" data-wluck="${k}">Spend a point: the ${k} again</button>`).join(" ")} <button class="small" data-wluck="keep">Take it as it is</button></div>`;
+}
 function workLog(log, totals){                     // the terms worked, and what each man earned
   if (!log) return "";
   const earned = totals.map(([n, t]) => esc(n) + " " + cash(t)).join(" · ") || "nothing";
@@ -4341,7 +4427,7 @@ function renderWork(){                           // Find work: the jobs going wh
     <div class="row"><label for="sel-place">Where the team is</label><select id="sel-place">${places.map(p => `<option value="${p}"${p === S.place ? " selected" : ""}>${PLACE_NAMES[p]}</option>`).join("")}</select>
     <span class="muted note">One skill check a term: full pay, ${Math.round(TD.money.work.failure * 100)}% on a miss, nothing on a fumble (${TD.money.work.fumble_from}+). Risk is the chance of trouble each term. A job that does not feed him costs his keep each day: food, and a bed in a town, city, village or on the road. † against the law.</span></div>
     <div class="scroll"><table><thead><tr><th>Job</th><th>Skill</th><th>Pay</th><th>Term</th><th>Risk</th><th>Work a term</th></tr></thead><tbody>${rows}</tbody></table></div>
-    ${workLog(log, totals)}</section>`;
+    ${workPendingHtml()}${workLog(log, totals)}</section>`;
 }
 function workLine(c, j, r, pk){                  // as the work command: the check, the pay, his keep, any trouble and the job's hook
   const check = r.check === null ? "no check" : `d100 ${r.check} against ${c.skills[j.skill] ?? 0}: ${r.outcome}`;
@@ -4736,18 +4822,14 @@ function init(){
   $("#work").addEventListener("change", e => { if (e.target.id === "sel-place"){ S.place = e.target.value; render() } });
   $("#work").addEventListener("click", e => {
     if (e.target.closest("#btn-clear-work")){ S.worklog = []; return render() }
+    const fw = e.target.closest("button[data-wluck]"); if (fw) return workLuck(fw.dataset.wluck);
     const b = e.target.closest("button[data-work]"); if (!b) return;
+    if (S.workPending) return;                      // a term waiting on his Fortune: settle it first
     const c = S.team[+b.dataset.i], j = TD.jobs.jobs.find(x => x.id === b.dataset.work), lost = c.lostDays || 0;
     const r = workTerm(j, feltBody(c), realDice, lost ? Math.max(1, termDays(j) - lost) : undefined);
     c.lostDays = 0;                                  // the weeks he spent teaching come off this term
-    pullPurses();                                  // the travel map may have spent from it since
-    if (r.earned) (c.ledger ||= []).push({ days: r.earned, what: `${j.name}, ${r.days} day${r.days !== 1 ? "s" : ""}` });
-    const k = keepFor(j, c.region, S.place), pk = k ? payKeep(purseFor(c.region, c.terms, c.ledger).days, r.days, k.food, k.bed) : null;
-    if (pk && pk.paid) (c.ledger ||= []).push({ days: -pk.paid, what: `Keep while working: ${j.name}` });
-    (S.worklog ||= []).push({ pid: c.pid, earned: r.earned, text: workLine(c, j, r, pk) });
-    if (j.skill && r.outcome === "success") xpTick(c.pid, j.skill, j.name);   // experience: a check that succeeds ticks it
-    if (j.skill && r.outcome !== "fumble") xpServe(c.pid, r.days);            // and its days count toward a term
-    render();
+    if (fortuneLeft(c.pid) > 0 && workBad(j, r).length){ S.workPending = { i: +b.dataset.i, job: j.id, r, done: [] }; return render() }   // a check or trouble gone wrong: he may spend Fortune first
+    workApply(c, j, r);
   });
   $("#service").addEventListener("click", e => {
     if (e.target.closest("#btn-serve")) return serveSeason();
@@ -4971,7 +5053,7 @@ function init(){
       return spendFrom(i, days, document.querySelector(`input[data-pay-what="${i}"]`).value.trim() || "paid out");
     }
   });
-  $("#sheets").addEventListener("change", e => { const lx = e.target.closest("input[data-loadx]"); if (lx){ S.team[+lx.dataset.loadx].loadExtra = Math.max(0, +lx.value || 0); return render() } const n = e.target.closest("input[data-name]"); if (n){ S.team[+n.dataset.name].name = n.value.trim() || S.team[+n.dataset.name].name; save() } });
+  $("#sheets").addEventListener("change", e => { const fu = e.target.closest("input[data-fuse]"); if (fu){ const c = S.team[+fu.dataset.fuse]; (c.fortuneUse ||= {})[fu.dataset.k] = fu.checked; return save() } const lx = e.target.closest("input[data-loadx]"); if (lx){ S.team[+lx.dataset.loadx].loadExtra = Math.max(0, +lx.value || 0); return render() } const n = e.target.closest("input[data-name]"); if (n){ S.team[+n.dataset.name].name = n.value.trim() || S.team[+n.dataset.name].name; save() } });
   lethalToggle($("#lethal-toggle"), () => render());
   if (location.hash === "#quickstart") return quickStart();
   if (location.hash === "#playtest") return quickStart("roller.html#playtest");   // the playtest packet's fight (gravewounds/playtest.py)
