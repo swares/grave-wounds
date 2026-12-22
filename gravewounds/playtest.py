@@ -52,7 +52,7 @@ def modules(root: Path) -> list[str]:
 def load_module(root: Path, mid: str) -> dict:
     """data/modules/<mid>.yaml, checked: its men, foes and parts named."""
     m = yaml.safe_load((root / "data" / "modules" / f"{mid}.yaml").read_text(encoding="utf-8"))
-    for k in ("id", "title", "footer", "file", "text", "version", "team", "men", "foes", "table", "weapons", "battlemap", "weather"):
+    for k in ("id", "title", "footer", "file", "text", "version", "team", "men", "foes", "table", "weapons", "battlemap", "weather", "satchel"):
         if k not in m:
             raise ValueError(f"data/modules/{mid}.yaml: no {k}")
     B = m["battlemap"]
@@ -466,7 +466,7 @@ def _weather(d: Data, root: Path) -> str:
 
 
 def _camplog() -> str:
-    return _table([[x, "", "", "", "", ""] for x in M["camp_log"]], ["Day", "Where, what camp", "Food left", "Council decided", "Rolls and results", "Who is worse or better"], "lined log")
+    return _table([[x, "", "", "", "", ""] for x in M["camp_log"]], ["Day", "Where, what camp", "Food, dressings left", "Council decided", "Rolls and results", "Who is worse or better"], "lined log")
 
 
 def _feedback() -> str:
@@ -520,7 +520,7 @@ def render(d: Data, root: Path, mid: str = "ferrybridge") -> str:
     ex, bow, q = team[X["man"]], d.weapons[X["bow"]]["range"], d.units["quality"][M["foes"][0]["quality"]]
     v = {**v, "pt_version": M["version"], "pt_link": M["link"], "pt_link_short": M["link_short"], "pt_site": SITE, "pt_feedback": FEEDBACK, "pt_feedback_short": FEEDBACK.removeprefix("https://"),
          "pt_gil_attack": ex["attack"], "pt_gil_margin": ex["attack"] - X["roll"], "pt_foe_def": q["defence"], "pt_foe_nerve": q["nerve"], "pt_foe_pain": 2 * v["pain_step"],
-         "pt_rations": d.supplies["rations"]["carried"][M["rations_era"]], "pt_bow_range": ", ".join(str(x) for x in bow),
+         "pt_rations": d.supplies["rations"]["carried"][M["rations_era"]], "pt_dressings": M["satchel"]["dressings"], "pt_dressing_bonus": M["satchel"]["bonus"], "pt_bow_range": ", ".join(str(x) for x in bow),
          "aim_cost": d.wounds["combat"]["aim"]["cost"], "dead_days": d.disease.get("dead_days", 14),
          "pt_bleed_rates": _rates(d), "pt_track": M["battlemap"]["track"], "pt_short": bow[0], "pt_medium": bow[1], "pt_long": bow[2]}
     files = M["text"] if isinstance(M["text"], list) else [M["text"]]   # its own pages, and the pages every module shares (templates/modules/shared)
