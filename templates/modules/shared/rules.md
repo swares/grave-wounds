@@ -70,7 +70,7 @@ After the fight, each day runs the same way. Use the camp log.
     - **Leader:** stay, move, and what kind of camp.
     - **Scout:** where to go, and how the watch is set.
     - **Quartermaster:** what the men eat, and what they try to find.
-    - **Leech:** who gets the medical stores, and how clean the camp is kept.
+    - **Leech:** who gets the dressings, and how clean the camp is kept.
 2. **The day's weather** is on the GM's page, and it can make a night hard.
 3. **The night.** A man in camp gets back {{blood_night}} Blood.
 4. **Wound fever.** On the {{fever_lo}}rd to {{fever_hi}}th day after the fight, roll once for each wound: {{fever_low}}%
@@ -92,11 +92,12 @@ kill in hours or less at grave.
 
 {{pt:sickness}}
 
-**Food.** A man carries {{pt_rations}} days' rations. With none left he goes hungry, so forage, buy or move while you can. **Hunting** in open
-country or woods: the Quartermaster rolls Fieldcraft at nightfall. A deer feeds {{hunt_deer}} men for a day.
+**Food.** A man carries {{pt_rations}} days' rations; with none left he goes hungry. **Hunting** in open country or woods: the
+Quartermaster rolls Fieldcraft at nightfall. A deer feeds {{hunt_deer}} men for a day.
 
-**Camps.** A **bivouac** needs nothing, and is poor hygiene. A **watched camp** needs nothing. **Quarters** in houses need
-the quartermaster to roll Persuade, and he must find somewhere that will take them.
+**Dressings.** The Leech has {{pt_dressings}}, and no more to be had: at a recovery check, one gives a wound +{{pt_dressing_bonus}}. Choose who gets them.
+
+**Camps.** A **bivouac** or a **watched camp** needs nothing; a bivouac is poor hygiene. **Quarters** need the Quartermaster's Persuade.
 
 {{pt:sheets}}
 
