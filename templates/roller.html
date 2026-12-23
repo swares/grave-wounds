@@ -4737,7 +4737,8 @@ function freshWithTeam(){                         // the quick starts: an empty 
   history.replaceState(null, "", location.pathname);
   if (!S.teamIn) return false;
   Object.assign(S, { chars: [], events: [], log: [], pending: [], round: 1, turn: null, tm: null, free: [], broken: {}, leadersFell: {}, attacker: -1, active: 0, hit: null, handoff: null,
-    works: { edges: {}, hexes: {} }, ground: { kinds: {}, levels: {} }, map: { cols: MOVE.map.cols, rows: MOVE.map.rows }, gm: null, ladders: null, lit: null, storm: null });
+    works: { edges: {}, hexes: {} }, ground: { kinds: {}, levels: {} }, map: { cols: MOVE.map.cols, rows: MOVE.map.rows }, gm: null, ladders: null, lit: null, storm: null,
+    weather: { cond: "fair", wind: "calm", ground: { mud: 0, snow: 0, flood: 0 } } });   // a fair day, unless the module sets its own
   newFightMarks();
   addTeam();
   return true;
@@ -4761,7 +4762,8 @@ function quickSetup(){
    Aire crossing against Clifford's five, the GM's script playing them. gravewounds/playtest.py lists the same men. */
 const PLAYTEST = { side: "Clifford's men", keep: ["William of Ely", "Gilbert Cooper", "Edmund Miller", "Nicholas Fletcher"],
   foes: [["Billman 1", "jack_sallet", "bill", "regular"], ["Billman 2", "jack_sallet", "bill", "regular"], ["Billman 3", "jack_sallet", "bill", "regular"],
-    ["Billman 4", "jack_sallet", "bill", "regular"], ["Archer", "jack_sallet", "longbow", "regular"]] };
+    ["Billman 4", "jack_sallet", "bill", "regular"], ["Archer", "jack_sallet", "longbow", "regular"]],
+  weather: { cond: "heavy_rain", wind: "calm", light: "night" } };   // before dawn in heavy rain: data/modules/ferrybridge.yaml fight_weather, the packet's line
 /* The king's baggage module's fight (dist/module-agincourt-baggage.html, team.html#baggage): the four of the
    retinue rolled with seed 1415 against the raiders who reach their corner of the baggage at Maisoncelles.
    data/modules/agincourt-baggage.yaml lists the same men. */
@@ -4783,7 +4785,7 @@ const ESCALADE = { side: "The French on the rampart", keep: ["William Green", "D
     at: { "William Green": [4, 11], "Donald Murray": [3, 11], "John Morris": [5, 11], "George Costello": [4, 12],
       "Fusilier 1": [3, 4], "Fusilier 2": [8, 4], "Sergent": [5, 4] } },
   msg: "The escalade: four men of a company of foot in the ditch below the rampart of San Vicente, Badajoz, the dark night of 6 April 1812, against the French on it. Up a ladder is the only way in: climbing onto one takes a man's turn. The GM's script plays the French; roll initiative to begin." };
-PLAYTEST.msg = "The playtest packet's fight: the four men at the Aire crossing, 28 March 1461, against five of Clifford's men. The GM's script plays them; roll initiative to begin.";
+PLAYTEST.msg = "The playtest packet's fight: the four men at the Aire crossing, before dawn on 28 March 1461, in the dark and heavy rain, against five of Clifford's men. The GM's script plays them; roll initiative to begin.";
 function playtestSetup(P = PLAYTEST){              // a print-and-play module's fight: its four and its enemy, the GM's script playing the enemy
   if (!freshWithTeam()) return;
   S.chars = S.chars.filter(c => P.keep.includes(c.name));
@@ -4794,6 +4796,7 @@ function playtestSetup(P = PLAYTEST){              // a print-and-play module's 
     S.chars.push(c);
   }
   if (P.field) layField(P.field);
+  if (P.weather) S.weather = { ground: { mud: 0, snow: 0, flood: 0 }, ...P.weather };   // the module's light and weather for the fight
   placeUnplaced();
   gmStart();
   S.gm.sides[P.side] = { ...gmSide(P.side), ctl: "script", stance: "steady", quality: "regular" };

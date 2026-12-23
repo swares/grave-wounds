@@ -21,7 +21,7 @@ wading out of the dark.*
 **How it runs.**
 
 1. **Set-up (10 minutes).** Hand out the sheets and pick the setting. Each player places his man south of the water, on the map at the back. Clifford's men start on box {{pt_track}} of the approach track, 30 hexes away; the GM keeps their numbers on the roster.
-2. **Arrows (2 rounds).** Gilbert may shoot as they come on and wade, and Clifford's archer shoots back.
+2. **Arrows (2 rounds).** {{pt_dark_name}}: nobody can be seen to shoot at beyond {{pt_dark_sight}} hexes, and every shot is −{{pt_dark_pen}}. Once they are that close, Gilbert may shoot as they come on and wade, and Clifford's archer shoots back.
 3. **The fight (45 to 60 minutes).** They close. Keep a note of the time.
 4. **The end.** The side's nerve check decides it (*The fight*). A man who surrenders is a prisoner, and the Leader decides what happens to him. **If the four lose,** the game goes on: Yorkists come up from the bridge at sunrise, Clifford's men fall back north, and anyone left alive is found and carried to camp.
 

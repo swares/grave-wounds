@@ -14,7 +14,7 @@ values:
   ref_rule: "**The ford.** Too deep elsewhere. In the ford, advance only."
   map_title: "The ford at Ferrybridge"
   roster_note: "All regulars, on foot. Roll each man's initiative at the start: d{{init_die}} + 5. Blood is not multiplied for the setting: only the four's is."
-version: "0.3.3, 23 December 2026"
+version: "0.3.4, 23 December 2026"
 link: "https://swares.github.io/grave-wounds/dist/team.html#playtest"
 link_short: "swares.github.io/grave-wounds/dist/team.html#playtest"
 
@@ -57,6 +57,10 @@ example: {man: "Gilbert Cooper", roll: 31, bow: longbow}
 rations_era: medieval
 # The Leech's satchel: dressings he starts with, and what one adds to a wound's recovery check.
 satchel: {dressings: 6, bonus: 10}
+
+# The fight's light and weather: before dawn in the day's heavy rain (the week's table), so the
+# moon doesn't show (weather.yaml light). The roller's PLAYTEST sets the same (templates/roller.html).
+fight_weather: {cond: heavy_rain, light: night}
 
 # The ford, printed true to size: pointy-topped hexes, odd rows pushed right, `hex` inches across, so a
 # counter (0.47 by 0.30 inches, the packet's style) sits in one.

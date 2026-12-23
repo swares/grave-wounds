@@ -465,6 +465,19 @@ def _weather(d: Data, root: Path) -> str:
     return _table(rows, ["Day", "Weather", "High", "Low", "Hard night in the open?"], "tight")
 
 
+def _dark(d) -> dict:
+    """The fight's light and weather (a module's fight_weather), as the roller takes them: how far a man
+    can be seen to shoot at (the light's sight or the rain's visibility, the shorter) and the % off a bow
+    (the dark's aim and wet strings)."""
+    F = M.get("fight_weather")
+    if not F:
+        return {}
+    L, C = d.weather["light"]["levels"][F["light"]], d.weather["conditions"][F["cond"]]
+    sight = min(x for x in (L["sight"], C["visibility"]) if x is not None)
+    return {"pt_dark_sight": sight, "pt_dark_pen": L["aim"] + d.weather["battle"]["string_wet"][C["wet"]],
+            "pt_dark_name": f'{L["name"]} and {C["name"].lower()}'}
+
+
 def _camplog() -> str:
     return _table([[x, "", "", "", "", ""] for x in M["camp_log"]], ["Day", "Where, what camp", "Food, dressings left", "Council decided", "Rolls and results", "Who is worse or better"], "lined log")
 
@@ -522,7 +535,7 @@ def render(d: Data, root: Path, mid: str = "ferrybridge") -> str:
          "pt_gil_attack": ex["attack"], "pt_gil_margin": ex["attack"] - X["roll"], "pt_foe_def": q["defence"], "pt_foe_nerve": q["nerve"], "pt_foe_pain": 2 * v["pain_step"],
          "pt_rations": d.supplies["rations"]["carried"][M["rations_era"]], "pt_dressings": M["satchel"]["dressings"], "pt_dressing_bonus": M["satchel"]["bonus"], "pt_bow_range": ", ".join(str(x) for x in bow),
          "aim_cost": d.wounds["combat"]["aim"]["cost"], "dead_days": d.disease.get("dead_days", 14),
-         "pt_bleed_rates": _rates(d), "pt_track": M["battlemap"]["track"], "pt_short": bow[0], "pt_medium": bow[1], "pt_long": bow[2]}
+         "pt_bleed_rates": _rates(d), "pt_track": M["battlemap"]["track"], **_dark(d), "pt_short": bow[0], "pt_medium": bow[1], "pt_long": bow[2]}
     files = M["text"] if isinstance(M["text"], list) else [M["text"]]   # its own pages, and the pages every module shares (templates/modules/shared)
     text = "".join((root / f).read_text(encoding="utf-8") for f in files)
     words = {**SHARED, **(M.get("values") or {})}
