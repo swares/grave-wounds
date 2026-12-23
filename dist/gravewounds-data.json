@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-23",
  "coins": {
   "civil_war": {
    "currencies": {
@@ -2138,7 +2138,7 @@
    },
    {
     "to": 60,
-    "what": "food, tobacco, a blanket",
+    "what": "food, drink, a blanket",
     "days": [
      1,
      3
@@ -2154,7 +2154,7 @@
    },
    {
     "to": 92,
-    "what": "a purse or a watch",
+    "what": "a purse or a ring",
     "days": [
      10,
      30
@@ -2170,7 +2170,7 @@
    },
    {
     "to": 100,
-    "what": "a windfall: jewels, a paymaster's chest",
+    "what": "a windfall: jewels, a pay chest",
     "days": [
      200,
      1000
