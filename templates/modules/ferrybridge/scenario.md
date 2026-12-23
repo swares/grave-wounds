@@ -31,7 +31,7 @@ wading out of the dark.*
 
 {{table:finds}}
 
-The medieval captain's third goes to the lord. For this test, ignore pay and money otherwise.
+The medieval captain's third goes to the lord. For this test, ignore pay and money otherwise, except a ransom (event 3). A Day is an archer's 6d.
 
 <!-- page -->
 # The week {#week}
@@ -62,7 +62,7 @@ and the snow of the 29th is from the record.
 | --- | --- |
 | 1 | A cart of d6 + 2 wounded stops at the camp and asks for food. The Quartermaster says how many to feed, a day's ration each. Fed, the carter says where food is still sold: +10 on the next forage roll. Refused, the cart moves on. |
 | 2 | A local man says the well by the camp has a dead horse in it. The Leech may move the water, at a day's work. |
-| 3 | A stranger comes in with a Lancastrian badge under his coat, begging for a surgeon. Roll d6 for who he is: 1–4 a common soldier, worth nothing; 5 a gentleman's servant, who knows where his master's family lives; 6 a gentleman, hurt. The **Leech** says whether to treat him (a dressing, if he spends one). The **Leader** says what's done with him: let him go; hand him to the Yorkists, for their thanks, and they will likely kill him; or hold him for ransom (a gentleman's family pays, a servant's master may). Held, he eats a ration a day and needs watching, and each day roll d6: on a 1, word gets out and Yorkist riders take him, and the Leader rolls Persuade or one of the four goes with them, back in d3 days. The ransom comes after this week, if at all. |
+| 3 | A stranger comes in with a Lancastrian badge under his coat, begging for a surgeon. Roll d6 for who he is: 1–4 a common soldier, worth nothing; 5 a gentleman's servant, who knows where his master's family lives; 6 a gentleman, hurt. The **Leech** says whether to treat him (a dressing, if he spends one). The **Leader** says what's done with him: let him go; hand him to the Yorkists, for their thanks, and they will likely kill him; or hold him for ransom (a gentleman's family pays, a servant's master may). Held, he eats a ration a day and needs watching, and each day roll d6: on a 1, word gets out and Yorkist riders take him, and the Leader rolls Persuade or one of the four goes with them, back in d3 days. The ransom comes after this week, if at all: a servant's master pays d6 × 10 Days, a gentleman's family (d6 + 6) × 40 Days (£7 to £12; a gentleman lived on £10 to £20 a year), and the lord takes a third. |
 | 4 | A priest offers to bury the dead for what the team found on the field. |
 | 5 | Forage: the Quartermaster rolls Persuade or Fieldcraft. On a success, 2 days' rations. |
 | 6 | A rider says Warwick wants every man who can walk at York. The Leader may send someone, or lie. |

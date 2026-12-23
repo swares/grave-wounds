@@ -9,6 +9,7 @@
 | --- | --- |
 | Packet version | {{pt_version}} |
 | Date, number of players | |
+| Held for ransom: who, and what he's worth | |
 | Players' usual games (d100, D&D, OSR, other) | |
 | Setting (Standard or Gritty) | |
 | Fight run on (roller or paper) | |

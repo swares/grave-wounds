@@ -9,7 +9,7 @@ footer: "Grave Wounds: the escalade"
 file: module-badajoz-escalade   # dist/<file>.html and .pdf
 text: [templates/modules/badajoz-escalade/cover.md, templates/modules/shared/fight.md, templates/modules/badajoz-escalade/example.md,
        templates/modules/shared/rules.md, templates/modules/badajoz-escalade/scenario.md, templates/modules/shared/back.md]
-version: "0.2.1, 22 December 2026"
+version: "0.2.2, 22 December 2026"
 link: "https://swares.github.io/grave-wounds/dist/team.html#escalade"
 link_short: "swares.github.io/grave-wounds/dist/team.html#escalade"
 values:

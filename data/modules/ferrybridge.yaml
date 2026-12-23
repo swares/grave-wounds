@@ -14,7 +14,7 @@ values:
   ref_rule: "**The ford.** Too deep elsewhere. In the ford, advance only."
   map_title: "The ford at Ferrybridge"
   roster_note: "All regulars, on foot. Roll each man's initiative at the start: d{{init_die}} + 5. Blood is not multiplied for the setting: only the four's is."
-version: "0.3.1, 22 December 2026"
+version: "0.3.2, 22 December 2026"
 link: "https://swares.github.io/grave-wounds/dist/team.html#playtest"
 link_short: "swares.github.io/grave-wounds/dist/team.html#playtest"
 
