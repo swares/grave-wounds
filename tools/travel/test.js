@@ -10,7 +10,7 @@ const assert = require("node:assert/strict");
 
 const makeTravelRules = require("../../templates/travelrules.js");
 const ranks = require("../../templates/ranks.js");
-const EVJS = new Function(fs.readFileSync(path.join(__dirname, "../../templates/events.js"), "utf8") + "\nreturn { evDay, evCamp, evCampText };")();   // events.js is a page script, not a module
+const EVJS = require(path.join(__dirname, ".cache", "shared.js"));   // events.js, as parity.py writes the shared rule files into one module
 
 const CACHE = path.join(__dirname, ".cache");
 const readJson = p => JSON.parse(fs.readFileSync(p, "utf8"));
