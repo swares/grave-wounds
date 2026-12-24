@@ -38,7 +38,9 @@ where much of camp life happened. Each force on the map is **out of contact** (q
 **near contact** (an enemy force within a day's march) or **in contact** (in the line, or the enemy
 at its outposts). The map suggests which, and the GM can set it. Out of contact the era's camp
 table is rolled once a week: a court-martial, pay at last, a dance with the village, trouble at a
-billet, a draft from the depot. Near contact it is rolled each night (a false alarm, plunder and
+billet, a draft from the depot. A court-martial tries one of the force's men, picked at random, so a
+named man is tried as often as his share of the force. Most trials end in a flogging, and a flogged
+man's back goes on his wound track: 175 lashes keep him unfit for a week or two. Near contact it is rolled each night (a false alarm, plunder and
 the provost, deserters with news) and in contact too (frozen trenches, the pickets trading
 brandy, a burial party). Some events give the named men Strain or a day's rest, put the pay in
 arrears or leave the force short of food; the rest end in a hook for the GM. So far the

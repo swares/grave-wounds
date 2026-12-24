@@ -77,3 +77,28 @@ function evCampText(r){                          // a camp roll in words for the
   const lost = r.lost ? ` (${r.lost} lost)` : "";
   return r.row.text.replace(/\.$/, "") + lost;
 }
+/* A regimental court-martial and its flogging (as gravewounds/events.py trial, flog_case). Dice: the
+   accused, the offence, flogged or not, the lashes sentenced, the share given, his back's fever day. */
+const evPickWide = (lo, hi, rng) => lo + (evD1e6(rng) - 1) % (hi - lo + 1);   // a range wider than a d100
+function evFlogCase(EV, DZ, given, rng){
+  const B = EV.flogging.bands, band = B.find(b => given <= b.lashes) || B.at(-1), [lo, hi] = DZ.wounds.fever_after;
+  return { d: "wound", inc: 0, step: DZ.steps.indexOf(band.step), peak: 0, shown: 0, chronic: false, inf: band.inf, fever: evPick(lo, hi, rng), flogged: true };
+}
+function evTrial(EV, DZ, era, men, named, rng){
+  const out = { who: null, offence: null, flogged: false, sentenced: 0, given: 0, case: null }, C = EV.eras[era]?.court_martial;
+  if (!C || men <= 0) return out;
+  const k = evPickWide(1, men, rng);
+  out.who = k <= named ? k - 1 : null;
+  const roll = rng(), off = C.offences.find(o => roll <= o.to);
+  out.offence = off.name;
+  if (rng() > C.flogged) return out;
+  out.flogged = true;
+  out.sentenced = evPickWide(off.lashes[0], off.lashes[1], rng);
+  out.given = Math.floor((out.sentenced * rng() + 50) / 100);
+  out.case = evFlogCase(EV, DZ, out.given, rng);
+  return out;
+}
+function evTrialText(t, who, cm){                 // a trial in words, for the force's log
+  if (!t.flogged) return `${who}, tried for ${t.offence}: ${cm.otherwise || "not flogged"}`;
+  return `${who}, tried for ${t.offence}: flogged, ${t.given} of ${t.sentenced} lashes`;
+}

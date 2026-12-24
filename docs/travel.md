@@ -412,7 +412,28 @@ Each table has a % chance and d100 rows, as the incidents have (`types`, `min_me
   both sides' wars, whose actions are fought on it);
 - give each named man with the force a stress event (`stress`) or days of rest (`rest`);
 - put the force's pay in arrears or pay it (`unpaid: true` or `false`);
-- leave it short of food (`hungry`).
+- leave it short of food (`hungry`);
+- try a man of the force before a regimental court-martial (`court_martial`).
+
+**Courts-martial and flogging** (`events.trial` and `evTrial`; the era's `court_martial` and the
+top-level `flogging`). The accused is one of the force's fit men, so a named man is tried as often
+as the named men are among them. The offence is a d100 on the era's table: for horse-and-musket,
+absence 25%, drink 20%, theft 18%, anything else the rest. Then 77% of trials end in a flogging,
+otherwise he is confined, his pay stopped, or acquitted (Zack White's count of 27 battalions'
+regimental courts). The lashes sentenced are a range for each offence (design estimates between
+Lawrence's 400 and Oman's 500 for robbing a convoy); d100 % of them are given, about half on
+average, as White found. The lashes given set where his back starts on the wound track:
+
+| Lashes given | Starts at | Infection |
+|---|---|---|
+| up to 25 | mending | low |
+| up to 100 | serious (about a week to heal) | low |
+| up to 300 | grave (about two weeks, often three) | low |
+| more | grave | medium |
+
+That puts Lawrence's 175 lashes at grave, about the "nearly three weeks" he spent in hospital.
+He takes the stress event `wounded`, and the named men with the force who watch take
+`hard_sight`. The force's log, and his own, say what he was tried for and what he got.
 
 Out of contact is where most of a soldier's time went, and where role-play is: discipline,
 pay, drink, billets, local people, news. Near contact brings alarms, plunder and deserters; in

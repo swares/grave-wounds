@@ -170,3 +170,48 @@ def camp_text(r: dict) -> str | None:
     if not row or row.get("quiet"):
         return None
     return row["text"].rstrip(".") + (f" ({r['lost']} lost)" if r["lost"] else "")
+
+
+def _pick_wide(lo: int, hi: int, rng) -> int:
+    """lo to hi on three d100 (1 to 1,000,000): for ranges wider than a d100."""
+    return lo + (_d1e6(rng) - 1) % (hi - lo + 1)
+
+
+def flog_case(d: Data, given: int, rng) -> dict:
+    """A flogged man's back on the wound track: the first `flogging` band that holds `given` lashes
+    gives its step and infection risk, with a wound-fever day as any wound's."""
+    band = next((b for b in d.events["flogging"]["bands"] if given <= b["lashes"]), d.events["flogging"]["bands"][-1])
+    lo, hi = d.disease["wounds"]["fever_after"]
+    return {"d": "wound", "inc": 0, "step": d.disease["steps"].index(band["step"]), "peak": 0, "shown": 0, "chronic": False,
+            "inf": band["inf"], "fever": _pick(lo, hi, rng), "flogged": True}
+
+
+def trial(d: Data, era: str, men: int, named: int, rng) -> dict:
+    """A regimental court-martial on one of a force's `men` fit men, the first `named` of them its named
+    men (in their order). Dice: the accused, the offence, flogged or not, the lashes sentenced, the
+    share given (d100 %), and his back's fever day.
+    -> {"who" (the accused's index among the named men, or None for another man), "offence",
+        "flogged", "sentenced", "given", "case" (his back on the wound track, or None)}"""
+    out = {"who": None, "offence": None, "flogged": False, "sentenced": 0, "given": 0, "case": None}
+    C = ((d.events.get("eras") or {}).get(era) or {}).get("court_martial")
+    if not C or men <= 0:
+        return out
+    k = _pick_wide(1, men, rng)
+    out["who"] = k - 1 if k <= named else None
+    roll = rng()
+    off = next(o for o in C["offences"] if roll <= o["to"])
+    out["offence"] = off["name"]
+    if rng() > C["flogged"]:
+        return out
+    out["flogged"] = True
+    out["sentenced"] = _pick_wide(off["lashes"][0], off["lashes"][1], rng)
+    out["given"] = (out["sentenced"] * rng() + 50) // 100
+    out["case"] = flog_case(d, out["given"], rng)
+    return out
+
+
+def trial_text(t: dict, who: str, era_cm: dict) -> str:
+    """A trial in words: '<who>, tried for drunkenness: flogged, 120 of 200 lashes' or '... : confined, ...'."""
+    if not t["flogged"]:
+        return f"{who}, tried for {t['offence']}: {era_cm.get('otherwise', 'not flogged')}"
+    return f"{who}, tried for {t['offence']}: flogged, {t['given']} of {t['sentenced']} lashes"

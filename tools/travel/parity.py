@@ -232,9 +232,17 @@ def events_case(d, t):
     cera = t.pick(camp_eras) if camp_eras and t.chance(0.8) else era
     state, wars = t.pick(list(ev.STATES)), [w for w in sorted(d.service) if t.chance(0.3)]
     camp = ev.camp(d, cera, state, ftype, men, rng, wars)
+    used_camp = rng.used
+    cm_eras = sorted(e for e, x in E["eras"].items() if x.get("court_martial"))
+    tera = t.pick(cm_eras) if cm_eras and t.chance(0.9) else era
+    named = t.int(0, 8)
+    tr = ev.trial(d, tera, men, named, rng)
+    cm = E["eras"][tera].get("court_martial") or {}
+    text = ev.trial_text(tr, "Private Test", cm) if tr["offence"] else None
     return {"kind": "events", "era": era, "ftype": ftype, "men": men, "act": act, "conds": conds, "horses": horses,
-            "cera": cera, "state": state, "wars": wars, "rolls": rng.rolls,
-            "out": {"day": day, "used_day": used_day, "camp": camp, "camp_text": ev.camp_text(camp), "used": rng.used}}
+            "cera": cera, "state": state, "wars": wars, "tera": tera, "named": named, "rolls": rng.rolls,
+            "out": {"day": day, "used_day": used_day, "camp": camp, "camp_text": ev.camp_text(camp), "used_camp": used_camp,
+                    "trial": tr, "trial_text": text, "used": rng.used}}
 
 
 FORD_KEYS: set = set()
