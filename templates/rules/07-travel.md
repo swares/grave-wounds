@@ -52,7 +52,8 @@ the provost, deserters with news) and in contact too (frozen trenches, the picke
 brandy, a burial party). Some events give the named men Strain or a day's rest, put the pay in
 arrears or leave the force short of food; the rest end in a hook for the GM. So far the
 horse-and-musket era has camp tables, drawn from the Peninsula. A season with the battalion draws a few of
-the same events into its journal: three in quarters, two on campaign, on the march or at a siege.
+the same events into its journal: three in quarters, two on campaign, on the march or at a siege. Its choices wait on the season panel, and End of season takes the
+default of any left open.
 
 ## Loads {#loads}
 

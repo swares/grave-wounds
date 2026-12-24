@@ -1097,21 +1097,14 @@ function evResolve(opt, skill, rng){
   return out;
 }
 /* A season of service's camp events (as gravewounds/events.py season): camp.season.draws[state] rows,
-   no chance rolled; a row's court-martial tries one of the team, a choice takes its default. */
-function evSeasonChoice(EV, DZ, era, id, chooser, rng){
-  const C = EV.eras[era].choices[id], opt = C.options.find(o => o.id === C.default), resolved = evResolve(opt, null, rng);
-  const trials = resolved.effects.filter(e => e.court_martial).map(e => evTrial(EV, DZ, era, 1, e.court_martial === "chooser" && chooser ? 1 : 0, rng));
-  return { id, option: opt.id, resolved, trials };
-}
-function evSeason(EV, DZ, era, state, team, rng){   // team: {men, named (the first `named` of them named men), wars, chooser (it has one)}
-  const { men, named, wars = [], chooser = false } = team, n = EV.camp?.season?.draws?.[state] || 0, out = [];
+   no chance rolled; a row's court-martial tries one of the team; a row's choice is named, for the
+   team builder to put to the team. */
+function evSeason(EV, DZ, era, state, team, rng){   // team: {men, named (the first `named` of them named men), wars}
+  const { men, named, wars = [] } = team, n = EV.camp?.season?.draws?.[state] || 0, out = [];
   for (let k = 0; k < n; k++){
     const r = evCamp(EV, era, state, "foot", men, rng, { wars, sure: true }), row = r.row;
     if (!row || row.quiet) continue;
-    const item = { row, lost: r.lost, trial: null, choice: null };
-    if (row.court_martial) item.trial = evTrial(EV, DZ, era, men, named, rng);
-    if (row.choice) item.choice = evSeasonChoice(EV, DZ, era, row.choice, chooser, rng);
-    out.push(item);
+    out.push({ row, lost: r.lost, trial: row.court_martial ? evTrial(EV, DZ, era, men, named, rng) : null, choice: row.choice ? { id: row.choice } : null });
   }
   return out;
 }

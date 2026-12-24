@@ -2708,21 +2708,14 @@ function evResolve(opt, skill, rng){
   return out;
 }
 /* A season of service's camp events (as gravewounds/events.py season): camp.season.draws[state] rows,
-   no chance rolled; a row's court-martial tries one of the team, a choice takes its default. */
-function evSeasonChoice(EV, DZ, era, id, chooser, rng){
-  const C = EV.eras[era].choices[id], opt = C.options.find(o => o.id === C.default), resolved = evResolve(opt, null, rng);
-  const trials = resolved.effects.filter(e => e.court_martial).map(e => evTrial(EV, DZ, era, 1, e.court_martial === "chooser" && chooser ? 1 : 0, rng));
-  return { id, option: opt.id, resolved, trials };
-}
-function evSeason(EV, DZ, era, state, team, rng){   // team: {men, named (the first `named` of them named men), wars, chooser (it has one)}
-  const { men, named, wars = [], chooser = false } = team, n = EV.camp?.season?.draws?.[state] || 0, out = [];
+   no chance rolled; a row's court-martial tries one of the team; a row's choice is named, for the
+   team builder to put to the team. */
+function evSeason(EV, DZ, era, state, team, rng){   // team: {men, named (the first `named` of them named men), wars}
+  const { men, named, wars = [] } = team, n = EV.camp?.season?.draws?.[state] || 0, out = [];
   for (let k = 0; k < n; k++){
     const r = evCamp(EV, era, state, "foot", men, rng, { wars, sure: true }), row = r.row;
     if (!row || row.quiet) continue;
-    const item = { row, lost: r.lost, trial: null, choice: null };
-    if (row.court_martial) item.trial = evTrial(EV, DZ, era, men, named, rng);
-    if (row.choice) item.choice = evSeasonChoice(EV, DZ, era, row.choice, chooser, rng);
-    out.push(item);
+    out.push({ row, lost: r.lost, trial: row.court_martial ? evTrial(EV, DZ, era, men, named, rng) : null, choice: row.choice ? { id: row.choice } : null });
   }
   return out;
 }
@@ -3999,6 +3992,7 @@ function renderService(){
     ${S.svcSmall ? svcFightHtml(W) : ""}
     ${waiting ? `<p class="muted">${waiting} hit${waiting > 1 ? "s" : ""} waiting on the roller: <a href="roller.html">roll the wound${waiting > 1 ? "s" : ""} there</a>.</p>` : ""}
     ${log ? `<h4>Last season served</h4><ul class="log">${log}</ul>` : ""}
+    ${svcChoicesHtml()}
     ${svcJournalHtml(W, V)}</section>`;
 }
 const svcD100 = () => realDice.randint(1, 100);
@@ -4085,6 +4079,8 @@ function svcLived(m, saved, days){                  // the days of the season he
   return m.dead && !saved ? m.dead_week * 7 : days;
 }
 function serveSeason(){
+  const left = svcSettle();                          // a choice left open last season takes its default, into that season's journal
+  if (left.length) svcJournal(left);
   const V = svcState(), W = SVC.war(V.war), s = W.seasons[V.i], days = W.season_days, named = namedStore();
   const serving = S.team.filter(c => svcServes(V, c));
   const at = Object.fromEntries(s.actions.map(a => [a, svcEdgeAt(W, V, a)]));   // where an edge put each man at its action
@@ -4163,32 +4159,33 @@ function serveSeason(){
 }
 /* The season's camp events (events.js evSeason; data/events.yaml camp.season): a few rows of the
    table for the war's state's contact (out, near or in). A row's stress or rest goes to each man
-   with the battalion; its court-martial tries one of the team or its followers, a named man flogged
-   taking his back onto his wound track; men it costs come off the followers; a choice takes its
-   default (the season panel's own choices to come: docs/backlog.md). */
+   with the battalion; its court-martial tries one of the team or its followers, and a flogging
+   waits on the plea; men it costs come off the followers. A choice waits on the season panel
+   (S.svcChoices) for the team's man of best Command; End of season takes the default of any still
+   open, as the travel map's next night does. */
 function svcCamp(W, s, men, named, lines){
   const EV = TD.events, contact = W.states[s.state]?.contact;
   if (!EV?.camp?.season || !contact || !EV.eras[W.era]?.camp) return;
-  const who = svcChooser(men);
-  const r = evSeason(EV, TD.service.rules.disease, W.era, contact, { men: men.length + S.crew.length, named: men.length, wars: [W.id], chooser: !!who }, svcD100);
+  const r = evSeason(EV, TD.service.rules.disease, W.era, contact, { men: men.length + S.crew.length, named: men.length, wars: [W.id] }, svcD100);
   const where = EV.camp.states[contact].name.toLowerCase();
   for (const x of r){
     const hook = x.row.hook ? ` (${x.row.hook})` : "";
     lines.push(`In camp, ${where}: ${evCampText(x)}.${hook}`);
-    svcCampMen(W, men, x.row, lines);
+    svcCampMen(men, x.row, lines);
     if (x.lost) svcCampLost(x.lost, x.row, lines);
-    if (x.trial) svcTrial(W, x.trial, men, named, lines);
-    if (x.choice) svcCampChoice(W, x.choice, men, who, named, lines);
+    if (x.trial) svcTrial(W.era, x.trial, men, lines, { accused: x.trial.who === null ? null : men[x.trial.who], plea: true, named });
+    if (x.choice) svcOffer({ kind: "row", era: W.era, id: x.choice.id, text: x.row.text }, lines);
   }
 }
 const svcChooser = men => men.toSorted((a, b) => skillOf(b, "command") - skillOf(a, "command"))[0] || null;   // who answers for the team: its man of best Command
-function svcCampMen(W, men, x, lines){             // an event's (or a choice's) rest and stress for each man with the battalion
+const svcMenNow = () => { const V = svcState(); return S.team.filter(c => !V || svcServes(V, c)) };   // the men with the battalion
+function svcCampMen(men, x, lines){                // an event's rest and stress for each man with the battalion
   for (const c of men){
     if (x.rest) xpStressDo(c.pid, st => stRest(st, x.rest));
-    if (x.stress) svcStressed(W, c, x.stress, (x.text || "").replace(/\.$/, "").toLowerCase(), lines);
+    if (x.stress) svcStressed(c, x.stress, (x.text || "").replace(/\.$/, "").toLowerCase(), lines);
   }
 }
-function svcStressed(W, c, kind, why, lines){       // one man takes a stress event; its checks in the log
+function svcStressed(c, kind, why, lines){          // one man takes a stress event; its checks in the log
   for (const e of xpStress(c.pid, kind, c.stats.nerve, why).filter(x => !x.held)) lines.push(`${c.name}: ${stName(T.id, e.result)} (Nerve ${e.target}, rolled ${e.roll}).`);
 }
 function svcCampLost(n, row, lines){                // men an event costs: off the followers, the last first; any more are the company's
@@ -4196,42 +4193,110 @@ function svcCampLost(n, row, lines){                // men an event costs: off t
   for (const f of gone) svcCrewLose(f, row.text.replace(/\.$/, "").toLowerCase());
   if (gone.length) lines.push(`Lost from the followers: ${gone.map(f => f.name).join(", ")}.`);
 }
-function svcTrial(W, t, men, named, lines, accused = t.who === null ? null : men[t.who]){   // a court-martial: the log; a named man flogged takes his back onto his wound track, and the watchers their stress
+/* A court-martial (evTrial): the log; a flogging from a camp row waits on the plea (flogging.plea),
+   one from a choice is carried out at once (svcFlog). opts: {accused (the named man, or null),
+   plea (offer it), named (the shared store being written, during the season's roll)}. */
+function svcTrial(era, t, men, lines, opts){
   if (!t.offence) return;
-  const cm = TD.events.eras[W.era].court_martial, FL = TD.events.flogging || {};
-  lines.push(evTrialText(t, accused ? accused.name : "a man of the company", cm) + ".");
+  const who = opts.accused ? opts.accused.name : "a man of the company";
+  if (t.flogged && opts.plea && TD.events.flogging?.plea){
+    lines.push(`${who}, tried for ${t.offence}: sentenced to ${t.sentenced} lashes.`);
+    return svcOffer({ kind: "plea", era, trial: t, accused: opts.accused?.pid ?? null }, lines);
+  }
+  svcFlog(era, t, opts.accused, men, lines, opts.named);
+}
+function svcFlog(era, t, accused, men, lines, named = null){   // the sentence carried out: a named man's back onto his wound track, the watchers' stress
+  lines.push(evTrialText(t, accused ? accused.name : "a man of the company", TD.events.eras[era].court_martial) + ".");
   if (!t.flogged) return;
   if (accused){
+    const store = named || namedStore();
     accused.svcHealth = accused.svcHealth || { cases: [], immune: {}, had: {}, dead: 0 };
     accused.svcHealth.cases.push(t.case);
-    const rec = namedOf(named, accused);
+    const rec = namedOf(store, accused);
     if (rec) rec.health = accused.svcHealth;
+    if (!named) try{ localStorage.setItem(NAMED_STORE, JSON.stringify(store)) }catch(e){ /* storage off: his back stays with the team builder */ }
   }
-  if (TD.stress) svcFlogStress(W, men, accused, FL, lines);
+  if (TD.stress) svcFlogStress(men, accused, TD.events.flogging || {}, lines);
 }
-function svcFlogStress(W, men, accused, FL, lines){   // the flogged man takes the flogging's stress event, the men watching theirs
+function svcFlogStress(men, accused, FL, lines){    // the flogged man takes the flogging's stress event, the men watching theirs
   for (const c of men){
     const kind = c === accused ? FL.stress : FL.watched;
-    if (kind) svcStressed(W, c, kind, c === accused ? "flogged" : "watched a man flogged", lines);
+    if (kind) svcStressed(c, kind, c === accused ? "flogged" : "watched a man flogged", lines);
   }
 }
-function svcCampChoice(W, ch, men, who, named, lines){   // a choice at its default: what came of it
-  const C = TD.events.eras[W.era].choices[ch.id], opt = C.options.find(o => o.id === ch.option);
-  lines.push(`${who ? who.name + " must choose" : "A choice"}: ${C.ask} At the season's end it falls to its default: ${opt.label.toLowerCase()}.`);
-  let k = 0;
-  for (const e of ch.resolved.effects){
-    svcCampEffect(W, e, men, lines);
-    if (!e.court_martial) continue;
-    const t = ch.trials[k];
-    k += 1;
-    svcTrial(W, t, men, named, lines, e.court_martial === "chooser" && t.who === 0 ? who : null);
-  }
+/* A season's choices (the era's choices, flogging.plea; events.js evResolve, evHalve): each waits on
+   the season panel with a button an option; one costing more than the chooser's purse holds is
+   closed, with why. Answered (or at End of season, its default): its effects in order. */
+const svcChoiceDef = ch => (ch.kind === "plea" ? TD.events.flogging.plea : TD.events.eras[ch.era].choices[ch.id]);
+function svcOffer(ch, lines){
+  (S.svcChoices ||= []).push(ch);
+  const who = svcChooser(svcMenNow());
+  lines.push(`${who ? who.name + " must choose" : "A choice"}: ${svcChoiceDef(ch).ask} (on the season panel; End of season takes its default)`);
 }
-function svcCampEffect(W, e, men, lines){           // what came of a choice, but its trial: the log, and its rest and stress
-  if (e.text) lines.push(e.text);
+function svcOptWhy(opt, who){                       // why an option is closed ("" if open): it costs more than the chooser has
+  const cost = opt.money < 0 ? -opt.money : 0;
+  if (!cost) return "";
+  const have = who ? purseLeft(readPurses()[who.pid]) : 0;
+  return have + 1e-9 < cost ? `it costs ${cost} Days and ${who ? who.name : "no one"} has ${Math.floor(have)}` : "";
+}
+function svcChoicesHtml(){                           // the choices waiting on the team
+  const L = S.svcChoices || [];
+  if (!L.length) return "";
+  const who = svcChooser(svcMenNow());
+  const one = (ch, k) => {
+    const def = svcChoiceDef(ch), whom = ch.kind === "plea" ? ` <span class="muted">(${esc(svcAccusedName(ch))}, ${ch.trial.sentenced} lashes)</span>` : "";
+    const btns = def.options.map(o => { const why = svcOptWhy(o, who); return `<button class="small" data-svchoice="${k}" data-opt="${o.id}"${why ? ` disabled title="${esc(why)}"` : ""}>${esc(o.label)}${o.id === def.default ? " (default)" : ""}</button>` }).join(" ");
+    return `<li>${ch.text ? esc(ch.text) + " " : ""}<b>${esc(def.ask)}</b>${whom}<div class="spend">${btns}</div></li>`;
+  };
+  return `<h4>Choices in camp</h4><p class="muted note">${who ? esc(who.name) + ", the team's man of best Command, answers." : "No one to answer: each takes its default."} End of season takes the default of any left open.</p><ul class="xp">${L.map(one).join("")}</ul>`;
+}
+const svcAccusedName = ch => S.team.find(c => c.pid === ch.accused)?.name || "a man of the company";
+function svcAnswer(k, id){                          // a choice answered (or its default): -> the log lines
+  const ch = (S.svcChoices || [])[k];
+  if (!ch) return [];
+  const def = svcChoiceDef(ch), men = svcMenNow(), who = svcChooser(men), dflt = def.options.find(o => o.id === def.default);
+  const pick = def.options.find(o => o.id === id), opt = pick && !svcOptWhy(pick, who) ? pick : dflt;
+  S.svcChoices.splice(k, 1);
+  const r = evResolve(opt, opt.check && who ? skillOf(who, opt.check.skill) : null, svcD100), said = [], lines = [];
+  let trial = ch.trial;
+  for (const e of r.effects){
+    if (e.text) said.push(e.text);
+    svcChoiceEffect(ch, e, who, men, lines);
+    if (e.halve && trial) trial = evHalve(TD.events, TD.service.rules.disease, trial, svcD100);
+  }
+  const chk = r.check ? ` (${opt.check.skill[0].toUpperCase() + opt.check.skill.slice(1)} ${r.check.target}, rolled ${r.check.roll})` : "";
+  lines.unshift(`${who ? who.name : "The team"}: ${opt.label.toLowerCase()}${chk}. ${said.join(" ")}`.trim());
+  if (ch.kind === "plea") svcFlog(ch.era, trial, S.team.find(c => c.pid === ch.accused) || null, men, lines);
+  return lines;
+}
+function svcChoiceEffect(ch, e, who, men, lines){   // one set of a choice's effects: the company's in the log, the chooser's purse, rest and Strain, a trial
   if (e.unpaid !== undefined) lines.push(e.unpaid ? "The pay is in arrears." : "The men are paid.");
   if (e.lose) lines.push(`${e.lose} man of the company lost.`);
-  svcCampMen(W, men, e, lines);
+  if (who && e.money){
+    const purses = readPurses(), p = purses[who.pid];
+    if (p){ p.ledger.push({ days: e.money, what: e.money < 0 ? "Lent or spent in camp" : "Paid back in camp" }); writePurses(purses) }
+  }
+  if (who && e.rest) xpStressDo(who.pid, st => stRest(st, e.rest));
+  if (who && e.stress) svcStressed(who, e.stress, "a choice in camp", lines);
+  if (!e.court_martial) return;
+  const t = evTrial(TD.events, TD.service.rules.disease, ch.era, 1, e.court_martial === "chooser" && who ? 1 : 0, svcD100);
+  svcTrial(ch.era, t, men, lines, { accused: t.who === 0 ? who : null, plea: false });
+}
+function svcChoose(k, id){                          // the season panel's button
+  const lines = svcAnswer(k, id);
+  if (!lines.length) return;
+  S.svclog = [...(S.svclog || []), ...lines];
+  svcJournal(lines);
+  S.msg = lines[0];
+  save(); render();
+}
+function svcSettle(){                               // End of season: each choice still open takes its default -> the log lines
+  const out = [];
+  while ((S.svcChoices || []).length){
+    const ch = S.svcChoices[0];
+    out.push(...svcAnswer(0, svcChoiceDef(ch).default));
+  }
+  return out;
 }
 /* Followers through a season (data/followers.yaml season_hit and draft_quality; the war's desertion
    and drafts): each is rolled as a named man is, a hit's severity rolled for his fate, then the
@@ -4503,7 +4568,8 @@ function lieSeason(c, found){                     // a man under or over age: fo
   if (agFoundOut(c, roll)) found.push([c, roll]); else c.lied = agStillLying(c);
 }
 function endSeason(){
-  const all = readXp(), lines = [], stamp = Date.now(), found = [];
+  const settled = svcSettle();                       // first: a choice's Strain and purse go into the stores read below
+  const all = readXp(), lines = [...settled], stamp = Date.now(), found = [];
   const V0 = svcState(), PP = V0?.seasonPosture ? svcPostures()[V0.seasonPosture] : null;
   const servedNow = new Set(S.team.filter(c => (all[c.pid]?.served || 0) > 0).map(c => c.pid));   // who served this season (his record is cleared below)   // the team's posture through the season just served (data/posture.yaml)
   for (const c of S.team){
@@ -5100,6 +5166,8 @@ function init(){
   });
   $("#service").addEventListener("click", e => {
     if (e.target.closest("#btn-serve")) return serveSeason();
+    const svc = e.target.closest("button[data-svchoice]");
+    if (svc) return svcChoose(+svc.dataset.svchoice, svc.dataset.opt);
     if (e.target.closest("#btn-svjournal")){ const V = svcState(); return download(`${V.war}-journal.txt`, svcJournalText(SVC.war(V.war), V), "text/plain") }
     if (e.target.closest("#btn-svsmall")) return svcSmallFight();
     if (e.target.closest("#btn-svplay")) return svcPlayFight();
