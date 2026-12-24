@@ -30,6 +30,15 @@ function MEND_WORD(r){                          // what a day's Mend kit came to
   if (r.fumble) return "ruins them";
   return r.success ? "mends them" : "cannot mend them yet";
 }
+function skillFor(opt, who){                     // the chooser's skill for the option's check, or null (no check, or no one to make it)
+  if (!opt.check || !who) return null;
+  return who[1].skills?.[opt.check.skill] || 0;
+}
+function checkText(opt, r){                      // " (Persuade 30, rolled 57)" for an option's check
+  if (!r.check) return "";
+  const sk = opt.check.skill;
+  return ` (${sk[0].toUpperCase() + sk.slice(1)} ${r.check.target}, rolled ${r.check.roll})`;
+}
 function localsWhy(m){                           // ", +10 for the locals", or "" for none
   if (!m) return "";
   const sign = m > 0 ? "+" : "";
@@ -700,15 +709,8 @@ function makeTravelDay(DATA, RULES, env = {}){
     const closed = opt && view?.options.find(o => o.id === opt.id)?.why;
     return opt && !closed ? opt : def.options.find(o => o.id === def.default);
   }
-  function skillFor(opt, who){                     // the chooser's skill for the option's check, or null (no check, or no one to make it)
-    if (!opt.check || !who) return null;
-    return who[1].skills?.[opt.check.skill] || 0;
-  }
-  function checkText(opt, r){                      // " (Persuade 30, rolled 57)" for an option's check
-    if (!r.check) return "";
-    const sk = opt.check.skill;
-    return ` (${sk[0].toUpperCase() + sk.slice(1)} ${r.check.target}, rolled ${r.check.roll})`;
-  }
+
+
   function answerChoice(f, id, ch = f.choice){     // the chooser's answer (or the default): its effects, in order -> what came of it [text]
     if (!ch) return [];
     const opt = pickOption(f, ch, id);
@@ -725,20 +727,25 @@ function makeTravelDay(DATA, RULES, env = {}){
     return said;
   }
   function applyChoice(f, e, who, ch){             // one set of a choice's effects on the force, its chooser and its people
+    forceEffects(f, e);
+    if (who?.[1].pid) chooserEffects(f, e, who[1]);
+    if (e.court_martial) courtMartial(f, ch.era, e.court_martial);
+  }
+  function forceEffects(f, e){                     // a choice's effects on the force and the people where it is
     if (e.lose) f.men = Math.max(0, f.men - e.lose);
     if (e.unpaid !== undefined) f.unpaid = !!e.unpaid;
     if (e.hungry) f.shortFood = true;
     if (e.fatigue) f.fatigue = Math.min(WXD.fatigue.levels.length - 1, (f.fatigue || 0) + e.fatigue);
     if (e.locals) moveLocals(f, e.locals);
-    if (e.money && who?.[1].pid){
-      const purses = readPurses(), p = purses[who[1].pid];
+  }
+  function chooserEffects(f, e, n){                // a choice's effects on its chooser: his purse, his rest and Strain
+    if (e.money){
+      const purses = readPurses(), p = purses[n.pid];
       if (p){ p.ledger.push({ days: e.money, what: e.money < 0 ? "Lent or spent in camp" : "Paid back in camp" }); writePurses(purses) }
     }
-    if (who?.[1].pid && DATA.stress){
-      if (e.rest) xpStressDo(who[1].pid, st => stRest(st, e.rest));
-      if (e.stress) stressOn(f, who[1], e.stress, "a choice in camp");
-    }
-    if (e.court_martial) courtMartial(f, ch.era, e.court_martial);
+    if (!DATA.stress) return;
+    if (e.rest) xpStressDo(n.pid, st => stRest(st, e.rest));
+    if (e.stress) stressOn(f, n, e.stress, "a choice in camp");
   }
   function namedAccidents(f, era, act){          // the GM's option: each named man with the force takes the injury chance too
     const all = readNamed(), t = evThreshold(evRate(DATA.events, era, "injury", act, conditionsOf(f))), out = [];
