@@ -10,7 +10,7 @@
   --ok:#2f6b46; --warn:#a86512; --crit:#8e1b2c;
   --side0:#2f5d8a; --side1:#8e1b2c; --side2:#8a5a12; --side3:#2f6b46;
   --wk-ditch:#5f7a88; --wk-bank:#a37a48; --wk-wood:#4a3320; --wk-gate:#c27a22; --wk-stone:#7f7f7f; --wk-green:#476b35;
-  --g-rough:#d3d0bd; --g-brush:#b5cfa6; --g-marsh:#b9cfcc; --g-water:#8db7d6; --g-water-line:#2f5f86; --g-road:#d9c7a3; --g-wallface:#8d8273; --lit:#f1a93b; --hill:#7a5a2e; --gg:#5b5440;
+  --g-rough:#d3d0bd; --g-brush:#b5cfa6; --g-marsh:#b9cfcc; --g-water:#8db7d6; --g-water-line:#2f5f86; --g-road:#d9c7a3; --g-ford:#e8dcc0; --g-wallface:#8d8273; --lit:#f1a93b; --hill:#7a5a2e; --gg:#5b5440;
   --display:"Alegreya SC",Georgia,serif; --body:"Alegreya Sans","Gill Sans","Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 }
@@ -19,14 +19,14 @@
   --steel:#a9b8c5; --blood:#e46576; --blood-soft:#3a1d23; --heat:228,101,118; --map-sea:#1b2a33; --map-land:#3c4237; --map-coast:#66705e; --map-hl:#57604a; --map-dot:#e46576;
   --side0:#8db8e0; --side1:#e8909c; --side2:#e3b46d; --side3:#86cfa1;
   --wk-ditch:#7fa0b2; --wk-bank:#b48d5a; --wk-wood:#d9b98c; --wk-gate:#f0a54a; --wk-stone:#b5b5b5; --wk-green:#8fbf74;
-  --g-rough:#3a3a30; --g-brush:#24402a; --g-marsh:#1d3133; --g-water:#25445c; --g-water-line:#8db7d6; --g-road:#5a4b33; --g-wallface:#4a443c; --lit:#e0a040; --hill:#e3c48c; --gg:#b9b39a;
+  --g-rough:#3a3a30; --g-brush:#24402a; --g-marsh:#1d3133; --g-water:#25445c; --g-water-line:#8db7d6; --g-road:#5a4b33; --g-ford:#5c5238; --g-wallface:#4a443c; --lit:#e0a040; --hill:#e3c48c; --gg:#b9b39a;
   --ok:#6cc08d; --warn:#e3a14d; --crit:#e46576; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#12161a; --panel:#1a2026; --ink:#e2e6e9; --muted:#97a3ad; --line:#2f3942;
   --steel:#a9b8c5; --blood:#e46576; --blood-soft:#3a1d23; --heat:228,101,118; --map-sea:#1b2a33; --map-land:#3c4237; --map-coast:#66705e; --map-hl:#57604a; --map-dot:#e46576;
   --side0:#8db8e0; --side1:#e8909c; --side2:#e3b46d; --side3:#86cfa1;
   --wk-ditch:#7fa0b2; --wk-bank:#b48d5a; --wk-wood:#d9b98c; --wk-gate:#f0a54a; --wk-stone:#b5b5b5; --wk-green:#8fbf74;
-  --g-rough:#3a3a30; --g-brush:#24402a; --g-marsh:#1d3133; --g-water:#25445c; --g-water-line:#8db7d6; --g-road:#5a4b33; --g-wallface:#4a443c; --lit:#e0a040; --hill:#e3c48c; --gg:#b9b39a;
+  --g-rough:#3a3a30; --g-brush:#24402a; --g-marsh:#1d3133; --g-water:#25445c; --g-water-line:#8db7d6; --g-road:#5a4b33; --g-ford:#5c5238; --g-wallface:#4a443c; --lit:#e0a040; --hill:#e3c48c; --gg:#b9b39a;
   --ok:#6cc08d; --warn:#e3a14d; --crit:#e46576; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);padding-inline:16px;padding-block:20px 40px}
@@ -222,9 +222,9 @@ tr.hitrow td:first-child{box-shadow:inset 3px 0 0 var(--blood)}
 .wkh.breached{opacity:.3}
 .wk-prog{font:700 8px var(--mono);fill:var(--crit);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--panel);stroke-width:2.5px}
 .hexmap.building .hex{cursor:cell}
-.hex.g-rough:not(.h-adv,.h-run){fill:var(--g-rough)} .hex.g-brush:not(.h-adv,.h-run){fill:var(--g-brush)} .hex.g-marsh:not(.h-adv,.h-run){fill:var(--g-marsh)} .hex.g-water{fill:var(--g-water)} .hex.g-road:not(.h-adv,.h-run){fill:var(--g-road)} .hex.g-bridge{fill:var(--g-road)} .hex.g-wall_face{fill:var(--g-wallface)}
+.hex.g-rough:not(.h-adv,.h-run){fill:var(--g-rough)} .hex.g-brush:not(.h-adv,.h-run){fill:var(--g-brush)} .hex.g-marsh:not(.h-adv,.h-run){fill:var(--g-marsh)} .hex.g-water{fill:var(--g-water)} .hex.g-road:not(.h-adv,.h-run){fill:var(--g-road)} .hex.g-bridge{fill:var(--g-road)} .hex.g-ford:not(.h-adv,.h-run){fill:var(--g-ford)} .hex.g-wall_face{fill:var(--g-wallface)}
 .lit{fill:var(--lit);fill-opacity:.28;pointer-events:none} .ldr{fill:none;stroke:var(--wk-wood);stroke-width:1.6;stroke-linecap:round;pointer-events:none}
-.gg-water{stroke:var(--g-water-line);opacity:.9} .gg-bridge{stroke:var(--wk-wood);stroke-width:1.6;opacity:1}
+.gg-water{stroke:var(--g-water-line);opacity:.9} .gg-ford{stroke:var(--g-water-line);opacity:.6} .gg-bridge{stroke:var(--wk-wood);stroke-width:1.6;opacity:1}
 .gg{pointer-events:none;fill:none;stroke:var(--gg);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
 .gg-rough{fill:var(--gg)} .gg-brush circle{fill:var(--gg);fill-opacity:.35}
 .lv{fill:var(--hill);pointer-events:none} .lv1{fill-opacity:.14} .lv2{fill-opacity:.28} .lv3{fill-opacity:.42}
@@ -3253,10 +3253,17 @@ function turnInfo(){                         // the acting fighter's movement th
   const c = actingChar(); if (!c || !c.pos) return null;
   if (!S.tm || S.tm.id !== c.id) S.tm = { id: c.id, steps: 0, ran: false, moved: false };
   const { cols, rows } = mapSize(), allow = allowanceOf(c);
-  const others = S.chars.filter(o => o !== c && o.pos), rise = risingCost(c), budget = Math.max(allow.advance, allow.run) - rise;
-  const found = S.tm.moved || budget <= 0 ? new Map() : reachableWorks(c.pos, budget, { cols, rows,
+  const others = S.chars.filter(o => o !== c && o.pos), rise = risingCost(c), wading = noRunAt(c.pos);
+  const budget = (wading ? allow.advance : Math.max(allow.advance, allow.run)) - rise;   // in a ford he may advance but not run
+  const reachIn = (steps, fordStops) => reachableWorks(c.pos, steps, { cols, rows,
     enemies: others.filter(o => sideOf(o) !== sideOf(c)).map(o => o.pos), friends: others.filter(o => sideOf(o) === sideOf(c)).map(o => o.pos),
-    works: S.works, extra: deepGoing(S.weather && S.weather.ground), stepExtra: (a, b) => ladderStep(c, a, b, allow.advance - rise - 1 - deepGoing(S.weather && S.weather.ground)) ?? groundStep(S.ground, a, b) });
+    works: S.works, extra: deepGoing(S.weather && S.weather.ground),
+    stepExtra: (a, b) => (fordStops && noRunAt(b) ? 99 : 0) + (ladderStep(c, a, b, allow.advance - rise - 1 - deepGoing(S.weather && S.weather.ground)) ?? groundStep(S.ground, a, b)) });
+  let found = S.tm.moved || budget <= 0 ? new Map() : reachIn(budget, false);
+  if (found.size && !wading && budget > allow.advance - rise && hasNoRun()){      // a run goes nowhere through the ford: an advance may, a run only round it
+    const run = reachIn(budget, true);
+    found = new Map([...found].filter(([k, v]) => v <= allow.advance - rise || run.has(k)).map(([k, v]) => [k, v <= allow.advance - rise ? v : run.get(k)]));
+  }
   const reach = new Map([...found].filter(([k, v]) => v > 0).map(([k, v]) => [k, v + rise]));   // getting up comes off his move
   return { c, allow, reach, rise };
 }
@@ -3274,6 +3281,8 @@ function ladderFoot(h){                            // where a man falling from t
   }
   return best || [fc, fr];
 }
+const noRunAt = h => !!(h && groundSpec(S.ground, h).no_run);   // ground a man may advance in but not run (a module's ford)
+const hasNoRun = () => Object.values(S.ground?.kinds || {}).some(k => GRD.kinds[k]?.no_run);
 function ladderStep(c, a, b, whole){               // the extra cost of the step from a into b if a ladder is in it (null if not): onto one, his whole move, only from where he starts the turn; off one, no climb (the ladder was the climb)
   if (ladderAt(b)) return sameHex(a, c.pos) ? Math.max(0, whole) : 99;
   if (ladderAt(a)) return sameHex(a, c.pos) ? groundSpec(S.ground, b).move : 99;   // he climbed onto it this turn: he goes no further
@@ -3761,6 +3770,7 @@ const GROUND_GLYPH = {                           // drawn over the hex, so the g
   marsh: `<path d="M-8 -2q2-2 4 0t4 0t4 0t4 0M-6 4q2-2 4 0t4 0t4 0"/>`,
   water: `<path d="M-8 -3q2-2 4 0t4 0t4 0t4 0M-8 3q2-2 4 0t4 0t4 0t4 0"/>`,
   road: `<path d="M-7 0h3M-1.5 0h3M4 0h3"/>`,
+  ford: `<path d="M-8 -3q2-2 4 0t4 0t4 0t4 0"/>`,
   bridge: `<path d="M-9 -4h18M-9 4h18M-6 -4v8M-2 -4v8M2 -4v8M6 -4v8"/>` };
 function groundSvg(){                            // a small mark on each hex of rough, brush or marsh
   return Object.entries(S.ground?.kinds || {}).filter(([, g]) => GROUND_GLYPH[g]).map(([k, g]) => {
@@ -3804,7 +3814,7 @@ function renderGroundBar(){
   $("#sel-ground-like").innerHTML = Object.keys(GRD.seed).map(t => `<option value="${t}"${t === like ? " selected" : ""}>${attr(GRD.terrain_names[t])}</option>`).join("");
   $("#ground-palette").innerHTML = Object.entries(GROUND_TOOLS).map(([k, t]) => `<button type="button" class="small" data-gtool="${k}" aria-pressed="${(S.groundTool || "rough") === k}">${groundIcon(k)}${t.label}</button>`).join("");
   const G = GRD.kinds;
-  $("#ground-note").textContent = `Rocks ${G.rough.cover}% cover and low (hides the legs); woods ${G.brush.cover}%; each costs +${G.rough.move} to enter, marsh +${G.marsh.move}, a climb +${GRD.climb} a level (0 to ${GRD.max_level}); no one enters deep water.`;
+  $("#ground-note").textContent = `Rocks ${G.rough.cover}% cover and low (hides the legs); woods ${G.brush.cover}%; each costs +${G.rough.move} to enter, marsh +${G.marsh.move}, a climb +${GRD.climb} a level (0 to ${GRD.max_level}); no one enters deep water, and in a ford a man may advance but not run.`;
 }
 function takeCover(){                            // the acting fighter goes to ground for his turn
   const t = turnInfo(); if (!t || S.tm.moved) return;
@@ -4763,7 +4773,13 @@ function quickSetup(){
 const PLAYTEST = { side: "Clifford's men", keep: ["William of Ely", "Gilbert Cooper", "Edmund Miller", "Nicholas Fletcher"],
   foes: [["Billman 1", "jack_sallet", "bill", "regular"], ["Billman 2", "jack_sallet", "bill", "regular"], ["Billman 3", "jack_sallet", "bill", "regular"],
     ["Billman 4", "jack_sallet", "bill", "regular"], ["Archer", "jack_sallet", "longbow", "regular"]],
-  weather: { cond: "heavy_rain", wind: "calm", light: "night" } };   // before dawn in heavy rain: data/modules/ferrybridge.yaml fight_weather, the packet's line
+  weather: { cond: "heavy_rain", wind: "calm", light: "night" },
+  /* The packet's map (data/modules/ferrybridge.yaml battlemap: 12 by 17, the river four rows from row 5, the
+     ford its columns 5 to 7), with the 18 boxes of the approach track laid north of it as open ground: the
+     map's row r is the roller's row r + 18, so a man on row 0 starts 30 hexes from row 12. */
+  ground: { cols: 12, rows: 35, areas: [{ rows: [23, 27], kind: "water" }, { rows: [23, 27], cols: [5, 8], kind: "ford" }],
+    at: { "William of Ely": [6, 27], "Edmund Miller": [5, 27], "Nicholas Fletcher": [7, 27], "Gilbert Cooper": [6, 29],
+      "Billman 1": [4, 0], "Billman 2": [5, 0], "Billman 3": [7, 0], "Billman 4": [8, 0], "Archer": [6, 0] } } };   // before dawn in heavy rain: data/modules/ferrybridge.yaml fight_weather, the packet's line
 /* The king's baggage module's fight (dist/module-agincourt-baggage.html, team.html#baggage): the four of the
    retinue rolled with seed 1415 against the raiders who reach their corner of the baggage at Maisoncelles.
    data/modules/agincourt-baggage.yaml lists the same men. */
@@ -4796,6 +4812,7 @@ function playtestSetup(P = PLAYTEST){              // a print-and-play module's 
     S.chars.push(c);
   }
   if (P.field) layField(P.field);
+  if (P.ground) layGround(P.ground);
   if (P.weather) S.weather = { ground: { mud: 0, snow: 0, flood: 0 }, ...P.weather };   // the module's light and weather for the fight
   placeUnplaced();
   gmStart();
@@ -4803,6 +4820,16 @@ function playtestSetup(P = PLAYTEST){              // a print-and-play module's 
   S.gm.auto = true;
   S.mapMsg = P.msg;
   save();
+}
+function layGround(G){                             // a module's own flat map (PLAYTEST.ground): its size, ground by blocks of rows and columns ([from, to); every one if left out; later on top) and where each man starts
+  const kinds = {};
+  S.map = { cols: G.cols, rows: G.rows };
+  for (const A of G.areas){
+    const [r0, r1] = A.rows || [0, G.rows], [c0, c1] = A.cols || [0, G.cols];
+    for (let r = r0; r < r1; r++) for (let c = c0; c < c1; c++) kinds[c + "," + r] = A.kind;
+  }
+  S.ground = { kinds, levels: {} };
+  for (const c of S.chars) if (G.at[c.name]) c.pos = G.at[c.name].slice();
 }
 function layField(F){                              // a module's own map (ESCALADE.field): the ground, the wall, the ladders, the fires, the light and where each man stands
   const { cols, rows, high, face } = F, kinds = {}, levels = {}, edges = {}, ladders = {};
