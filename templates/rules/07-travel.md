@@ -33,6 +33,17 @@ men desert faster. Then a d100 on the era's table may bring an **incident**: for
 peasants, a bridge down, a convoy ambushed, a mine in the road. The travel map rolls all of it;
 the rates and how horses and wagons are counted are in [On the road in full](#events-full).
 
+**Camp events.** Most of a soldier's time was spent out of contact with the enemy, and that is
+where much of camp life happened. Each force on the map is **out of contact** (quarters, rest),
+**near contact** (an enemy force within a day's march) or **in contact** (in the line, or the enemy
+at its outposts). The map suggests which, and the GM can set it. Out of contact the era's camp
+table is rolled once a week: a court-martial, pay at last, a dance with the village, trouble at a
+billet, a draft from the depot. Near contact it is rolled each night (a false alarm, plunder and
+the provost, deserters with news) and in contact too (frozen trenches, the pickets trading
+brandy, a burial party). Some events give the named men Strain or a day's rest, put the pay in
+arrears or leave the force short of food; the rest end in a hook for the GM. So far the
+horse-and-musket era has camp tables, drawn from the Peninsula.
+
 ## Loads {#loads}
 
 What a man carries depends on his **order**: fighting order (weapon, ammunition, water), marching

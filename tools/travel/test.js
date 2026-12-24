@@ -10,6 +10,7 @@ const assert = require("node:assert/strict");
 
 const makeTravelRules = require("../../templates/travelrules.js");
 const ranks = require("../../templates/ranks.js");
+const EVJS = new Function(fs.readFileSync(path.join(__dirname, "../../templates/events.js"), "utf8") + "\nreturn { evDay, evCamp, evCampText };")();   // events.js is a page script, not a module
 
 const CACHE = path.join(__dirname, ".cache");
 const readJson = p => JSON.parse(fs.readFileSync(p, "utf8"));
@@ -115,7 +116,14 @@ function health(c){
 function surprise(c){
   same(R.surpriseChance(c.camp, c.dark, c.fog, c.stealth, c.watch), c.out, "surprise");
 }
-const KINDS = { weather, route, camp, fight, surprise, health };
+function events(c){                                 // a night's events and a camp roll, on the Python's dice
+  const rng = scripted(c.rolls), o = c.out;
+  same(EVJS.evDay(DATA.events, DATA.disease, c.era, c.ftype, c.men, c.act, rng, orNone(c.horses), c.conds), o.day, "night's events");
+  same(rng.used(), o.used_day, "dice used by the night");
+  const r = EVJS.evCamp(DATA.events, c.cera, c.state, c.ftype, c.men, rng, c.wars);
+  same(r, o.camp, "camp roll"); same(EVJS.evCampText(r), o.camp_text, "camp text"); same(rng.used(), o.used, "dice used");
+}
+const KINDS = { weather, route, camp, fight, surprise, health, events };
 
 const cases = readJson(path.join(CACHE, "cases.json"));
 const count = {};

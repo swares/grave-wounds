@@ -58,3 +58,18 @@ function evDayText(r){                            // the night's events in words
   if (r.incident && !r.incident.quiet) bits.push(r.incident.text.replace(/\.$/, "") + (r.incident_lost ? ` (${r.incident_lost} lost)` : ""));
   return bits;
 }
+/* Camp events by contact state (as gravewounds/events.py camp): `out` rolled once a week, `near`
+   and `in` each day. Dice: the state's chance, then the row, then the men it costs. */
+function evCamp(EV, era, state, ftype, men, rng, wars = []){
+  const out = { row: null, lost: 0, fatigue: 0 }, T = ((EV.eras[era] || {}).camp || {})[state];
+  if (!T || rng() > (T.chance || 0)) return out;
+  const roll = rng(), row = T.rows.find(r => roll <= r.to);
+  const fits = (!row.types || !row.types.length || row.types.includes(ftype)) && men >= (row.min_men ?? 0) && men <= (row.max_men ?? 1e9)
+    && (!row.wars || !row.wars.length || wars.some(w => row.wars.includes(w)));
+  if (!fits) return out;
+  out.row = row;
+  if (row.lose) out.lost = Math.min(Math.max(0, men), evPick(row.lose[0], row.lose[1], rng));
+  out.fatigue = row.fatigue || 0;
+  return out;
+}
+const evCampText = r => (!r.row || r.row.quiet ? null : r.row.text.replace(/\.$/, "") + (r.lost ? ` (${r.lost} lost)` : ""));

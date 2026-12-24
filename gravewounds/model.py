@@ -1905,6 +1905,54 @@ def _replacement_errors(d: Data, R: dict) -> list[str]:
     return errors
 
 
+CAMP_STATES = ("out", "near", "in")
+CAMP_KEYS = {"to", "text", "hook", "quiet", "types", "min_men", "max_men", "lose", "fatigue", "wars", "stress", "rest",
+             "unpaid", "hungry", "source", "approx"}
+
+
+def _camp_errors(d: Data, E: dict, eras: dict, ftypes: set) -> list[str]:
+    """events.yaml camp: the states named, a week of days; each era's tables a % chance with a
+    source or approx, and rows rising to 100 with known keys, force types, wars and stress events."""
+    errors, where, C = [], "events: camp", E.get("camp")
+    if not C:
+        return errors
+    if sorted(C.get("states") or {}) != sorted(CAMP_STATES):
+        errors.append(f"{where}: states must be out, near and in")
+    if not (isinstance(C.get("week"), int) and C["week"] > 0) or not (isinstance(C.get("near_days"), (int, float)) and C["near_days"] > 0):
+        errors.append(f"{where}: week and near_days must be more than 0")
+    stress = set((d.stress or {}).get("sources") or {})
+    for e, x in eras.items():
+        for st, T in (x.get("camp") or {}).items():
+            at = f"{where}: {e} {st}"
+            if st not in CAMP_STATES:
+                errors.append(f"{at}: unknown state")
+                continue
+            if not (isinstance(T.get("chance"), (int, float)) and 0 <= T["chance"] <= 100):
+                errors.append(f"{at}: chance must be a % 0-100")
+            if not T.get("approx") and not T.get("source"):
+                errors.append(f"{at}: needs a source, or approx: true")
+            rows = T.get("rows") or []
+            tos = [r.get("to") for r in rows]
+            if not rows or tos != sorted(tos) or tos[-1] != 100:
+                errors.append(f"{at}: rows must rise to 100")
+            for r in rows:
+                rat = f"{at} row {r.get('to')}"
+                if set(r) - CAMP_KEYS:
+                    errors.append(f"{rat}: unknown keys {sorted(set(r) - CAMP_KEYS)}")
+                if r.get("types") and not set(r["types"]) <= ftypes:
+                    errors.append(f"{rat}: unknown types {r['types']}")
+                if r.get("wars") and not set(r["wars"]) <= set(d.service or {}):
+                    errors.append(f"{rat}: unknown wars {r['wars']}")
+                if r.get("stress") and r["stress"] not in stress:
+                    errors.append(f"{rat}: unknown stress event {r['stress']}")
+                lo = r.get("lose")
+                if lo is not None and not (isinstance(lo, list) and len(lo) == 2 and 0 <= lo[0] <= lo[1]):
+                    errors.append(f"{rat}: lose must be [low, high]")
+                if not r.get("quiet") and not r.get("text"):
+                    errors.append(f"{rat}: needs text")
+    return errors
+
+
 def _events_errors(d: Data) -> list[str]:
     """data/events.yaml: periods name eras; each era's rates are chances (0-1) per man per day by
     activity, with a source or approx; its incident rows rise to 100, for known force types."""
@@ -1941,6 +1989,7 @@ def _events_errors(d: Data) -> list[str]:
             lo = r.get("lose")
             if lo is not None and not (isinstance(lo, list) and len(lo) == 2 and 0 <= lo[0] <= lo[1]):
                 errors.append(f"{where}: {e} incident {r.get('to')} lose must be [low, high]")
+    errors += _camp_errors(d, E, eras, ftypes)
     for c, x in (E.get("conditions") or {}).items():
         at = f"{where}: condition {c}"
         if c not in ("hungry", "unpaid", "sacking"):
