@@ -6,7 +6,8 @@ On the Albuera map (a Peninsula map): a force far from the enemy is out of conta
 force's day's march near contact, within the outposts' reach or In the line in contact; the GM's
 Contact box overrides the map and its Auto option names the map's suggestion. Out of contact a
 camp event comes only once a week; near and in contact each night. Rows that name the Peninsula
-come up on its maps and never on another horse-and-musket map (Lundy's Lane). Needs Python's
+come up on its maps and never on another horse-and-musket map (Lundy's Lane). A court-martial on a
+force of named men tries one of them; flogged, his back goes on his wound track. Needs Python's
 playwright with Chromium and a built site. Exits non-zero on any failure.
 """
 import sys
@@ -61,7 +62,7 @@ with sync_playwright() as p:
     check(once["week"] == 6 and once["log"] == 0, f"out of contact, six nights roll nothing ({once})")
 
     lines = weeks(pg, 300, "out")
-    check(len(lines) > 100 and all(": out of contact: " in x for x in lines if "Nerve" not in x), f"out of contact, a roll a week: {len(lines)} events in 300 weeks")
+    check(len(lines) > 100 and all(": out of contact: " in x for x in lines if "Nerve" not in x and "tried for" not in x), f"out of contact, a roll a week: {len(lines)} events in 300 weeks")
     pen = pg.evaluate(PENINSULA_ONLY)
     seen = [t for t in pen if any(t in x for x in lines)]
     check(seen, f"on a Peninsula map its own rows come up ({len(seen)} of {len(pen)} seen)")
@@ -69,6 +70,25 @@ with sync_playwright() as p:
         ls = weeks(pg, 200, state)
         check(10 < len(ls) < 80, f"{state} contact, a chance each night: {len(ls)} events in 200 nights")
 
+    # A court-martial on a force of three named men: the accused is always one of them; flogged, his
+    # back goes on his wound track and the log says so.
+    cm = pg.evaluate("""() => { const f = selForce(); f.men = 3; f.log = []; f.health = newHealth();
+      const all = {}; for (const k of [1, 2, 3]) all['t' + k] = { name: 'Rifleman ' + k, map: S.mapId, force: f.id };
+      localStorage.setItem(NAMED_KEY, JSON.stringify(all));
+      const backs = [], own = [];
+      for (let i = 0; i < 40; i++){                // each trial on whole men: the backs counted, then healed
+        courtMartial(f, 'horse_musket');
+        const after = readNamed();
+        for (const n of Object.values(after)){ backs.push(...(n.health?.cases || []).filter(c => c.flogged)); own.push(...(n.log || [])); n.health = newHealth(); n.log = [] }
+        localStorage.setItem(NAMED_KEY, JSON.stringify(after));
+      }
+      return { log: f.log, backs, own } }""")
+    tried = [x for x in cm["log"] if "tried for" in x]
+    check(len(tried) == 40 and all("Rifleman" in x for x in tried), f"every trial falls on one of the three named men ({len(tried)} trials)")
+    flogged = [x for x in tried if "flogged," in x]
+    check(len(cm["backs"]) == len(flogged) > 0, f"each named man flogged has his back on the wound track ({len(cm['backs'])} backs, {len(flogged)} floggings)")
+    check(any("lashes" in x for x in cm["own"]), "a flogged man's own log records it")
+    check(any("confined" in x for x in tried), "some trials end without a flogging")
     pg.select_option("#sel-map", "lundys-lane-1814")
     pg.evaluate("() => { const f = forcesHere()[0]; S.sel[S.mapId] = f.id }")
     other = weeks(pg, 400, "out")

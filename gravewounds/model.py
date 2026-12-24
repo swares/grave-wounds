@@ -1907,7 +1907,7 @@ def _replacement_errors(d: Data, R: dict) -> list[str]:
 
 CAMP_STATES = ("out", "near", "in")
 CAMP_KEYS = {"to", "text", "hook", "quiet", "types", "min_men", "max_men", "lose", "fatigue", "wars", "stress", "rest",
-             "unpaid", "hungry", "source", "approx"}
+             "unpaid", "hungry", "court_martial", "source", "approx"}
 
 
 def _camp_row_errors(at: str, r: dict, ftypes: set, wars: set, stress: set) -> list[str]:
@@ -1957,6 +1957,49 @@ def _camp_errors(d: Data, events: dict, eras: dict, ftypes: set) -> list[str]:
     stress, wars = set((d.stress or {}).get("sources") or {}), set(d.service or {})
     for e, x in eras.items():
         errors += _camp_era_errors(f"{where}: {e}", x.get("camp") or {}, ftypes, wars, stress)
+        errors += _court_martial_errors(f"events: {e} court_martial", x.get("court_martial"))
+        if any(r.get("court_martial") for t in (x.get("camp") or {}).values() for r in t.get("rows") or []) and not x.get("court_martial"):
+            errors.append(f"events: {e}: a camp row tries a man, but the era has no court_martial")
+    errors += _flogging_errors(d, events.get("flogging"), stress)
+    return errors
+
+
+def _court_martial_errors(where: str, cm: dict | None) -> list[str]:
+    """An era's court_martial: offences rising to 100 with lashes [low, high], a % flogged, a source or approx."""
+    if not cm:
+        return []
+    errors, offs = [], cm.get("offences") or []
+    tos = [o.get("to") for o in offs]
+    if not tos or tos != sorted(tos) or tos[-1] != 100 or any(not o.get("name") for o in offs):
+        errors.append(f"{where}: offences must be named and rise to 100")
+    for o in offs:
+        lo = o.get("lashes")
+        if not (isinstance(lo, list) and len(lo) == 2 and 1 <= lo[0] <= lo[1]):
+            errors.append(f"{where}: {o.get('name')} lashes must be [low, high], at least 1")
+    if not (isinstance(cm.get("flogged"), (int, float)) and 0 <= cm["flogged"] <= 100):
+        errors.append(f"{where}: flogged must be a % 0-100")
+    if not cm.get("approx") and not cm.get("source"):
+        errors.append(f"{where}: needs a source, or approx: true")
+    return errors
+
+
+def _flogging_errors(d: Data, fl: dict | None, stress: set) -> list[str]:
+    """events.yaml flogging: bands rising in lashes with known steps and infection risks; known stress events."""
+    if not fl:
+        return []
+    errors, where, bands = [], "events: flogging", fl.get("bands") or []
+    lashes = [b.get("lashes") for b in bands]
+    if not lashes or lashes != sorted(lashes):
+        errors.append(f"{where}: bands must rise in lashes")
+    steps, risks = d.disease.get("steps", []), set(d.disease.get("wounds", {}).get("fever_chance", {}))
+    for b in bands:
+        if b.get("step") not in steps or b.get("inf") not in risks:
+            errors.append(f"{where}: band {b.get('lashes')} needs a known step and infection risk")
+    for k in ("stress", "watched"):
+        if fl.get(k) and fl[k] not in stress:
+            errors.append(f"{where}: {k} names unknown stress event {fl[k]}")
+    if not fl.get("approx") and not fl.get("source"):
+        errors.append(f"{where}: needs a source, or approx: true")
     return errors
 
 

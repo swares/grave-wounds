@@ -76,7 +76,8 @@ horses_march:
 #             service wars it fits: a map's war is the war whose actions are fought on it), `stress`
 #             (a stress.yaml event for each named man with the force), `rest` (days of rest for
 #             them), `unpaid` (true or false: the force's pay in arrears or paid) and `hungry` (the
-#             force short of food). The GM can set a force's state by hand.
+#             force short of food) and `court_martial` (a man of the force tried: the era's
+#             `court_martial` and `flogging`, below). The GM can set a force's state by hand.
 camp:
   week: 7
   near_days: 1
@@ -84,6 +85,24 @@ camp:
     out:  {name: "Out of contact", note: "quarters, garrison, rest: rolled once a week"}
     near: {name: "Near contact", note: "an enemy force within a day's march: rolled each day"}
     in:   {name: "In contact", note: "in the line, the outposts or the siege works: rolled each day"}
+
+# flogging  - a man flogged after a court-martial (camp events): of the lashes sentenced, d100 % are
+#             given (about half were let off, on average); the lashes given set where his back starts
+#             on the wound track (`bands`: the most lashes, then its step and infection risk), with a
+#             wound-fever day as any wound's. He takes the stress event `stress`, and the named men
+#             with the force who watch take `watched`. Calibrated on the wound track: a grave start
+#             heals in about two weeks, often three (Lawrence, 175 lashes: "in hospital nearly three
+#             weeks", Oman ch. XIV); serious in about one. The bands are design estimates.
+flogging:
+  bands:
+    - {lashes: 25, step: mending, inf: low}
+    - {lashes: 100, step: serious, inf: low}
+    - {lashes: 300, step: grave, inf: low}
+    - {lashes: 1000, step: grave, inf: medium}
+  stress: wounded
+  watched: hard_sight
+  approx: true
+  source: {url: "https://gutenberg.org/cache/epub/56318/pg56318-images.html", note: "Oman, Wellington's Army, ch. XIV: Lawrence, 175 of 400 lashes, nearly three weeks in hospital; White (2021): about half of all lashes sentenced were not given"}
 
 eras:
   medieval:
@@ -146,7 +165,7 @@ eras:
         approx: true
         note: "a week in quarters seldom passed without something the memoirs thought worth telling: an estimate"
         rows:
-          - {to: 10, text: "A man of the company is tried before a regimental court-martial: drink, absence or theft.", hook: "77% of such trials ended in a flogging, and about half the lashes were often let off. Absence was a quarter of the charges, drink a fifth, theft about as many.", source: {url: "https://eprints.soton.ac.uk/467445/1/24105473_Pragmatism_Discretion_PhD_History_Thesis_Zack_White_FINAL.pdf", note: "White, Discipline in the British Army 1808-1818 (2021): 27 battalions' regimental courts; one battalion tried 21 men between inspections, about 0.1-0.2% of men a week (our arithmetic)"}}
+          - {to: 10, text: "A man of the company is tried before a regimental court-martial.", court_martial: true, source: {url: "https://eprints.soton.ac.uk/467445/1/24105473_Pragmatism_Discretion_PhD_History_Thesis_Zack_White_FINAL.pdf", note: "White, Discipline in the British Army 1808-1818 (2021): 27 battalions' regimental courts; one battalion tried 21 men between inspections, about 0.1-0.2% of men a week (our arithmetic)"}}
           - {to: 16, text: "The battalion forms square to watch a man flogged.", stress: hard_sight, hook: "Lawrence got off with 175 lashes of the 400 ordered, and was in hospital nearly three weeks.", source: {url: "https://gutenberg.org/cache/epub/56318/pg56318-images.html", note: "Oman, Wellington's Army, ch. XIV"}}
           - {to: 19, text: "The division parades to see deserters shot or a plunderer hanged.", stress: hard_sight, hook: "Some 78 men were shot and about 40 hanged in Wellington's army.", source: {url: "https://gutenberg.org/cache/epub/56318/pg56318-images.html", note: "Oman, Wellington's Army, ch. XIV"}}
           - {to: 26, text: "Pay comes up at last, months behind: the wine shops do well, and the guard-house is full by night.", unpaid: false, hook: "Who of the team wakes in the guard-house?", source: {url: "https://gutenberg.org/cache/epub/75413/pg75413-images.html", note: "Larpent, April 1813: pay ordered up to the previous 24 December; Wellington's army ran 3-6 months in arrears (Oman)"}}
@@ -203,6 +222,18 @@ eras:
           - {to: 76, text: "A flag of truce: officers of both sides dine together for an afternoon.", source: {url: "https://gutenberg.org/cache/epub/75413/pg75413-images.html", note: "Larpent, March 1813"}}
           - {to: 81, text: "A deserter crosses at the outposts, then turns and fires on his old comrades.", hook: "Is the next one to be trusted?", source: {url: "https://gutenberg.org/cache/epub/50181/pg50181-images.html", note: "Costello ch. IX: Redinha, 1811"}}
           - {to: 100, text: "Watching, digging and waiting.", quiet: true}
+    # A regimental court-martial (the camp row with court_martial): the accused is one of the force's fit
+    # men, a named man as often as they are among them. Offence on d100, then flogged or not, then
+    # the lashes (`flogging`, above).
+    court_martial:
+      offences:
+        - {to: 25, name: "absence", lashes: [100, 300]}
+        - {to: 45, name: "drunkenness", lashes: [50, 200]}
+        - {to: 63, name: "theft", lashes: [150, 500]}
+        - {to: 100, name: "insolence, neglect or another offence", lashes: [50, 300]}
+      flogged: 77
+      otherwise: "confined, his pay stopped, or acquitted"
+      source: {url: "https://eprints.soton.ac.uk/467445/1/24105473_Pragmatism_Discretion_PhD_History_Thesis_Zack_White_FINAL.pdf", note: "White, Discipline in the British Army 1808-1818 (2021), 27 battalions' regimental courts: absence about 25% of trials, drink 20%, theft 18%; 77% ended in a flogging. The lashes by offence are design estimates between Lawrence's 400 and Oman's 500 for robbing a convoy and 700 for the beehive thieves"}
   crimea:
     rates:
       desert:   {camp: 0.0001, march: 0.0001, withdraw: 0.0005, approx: true, note: "no counted rate for the field army; low, as the men had nowhere to go"}
