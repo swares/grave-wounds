@@ -548,33 +548,34 @@ def _span(lo: int, to: int) -> str:
     return f"{lo:02d}–{to:02d}" if to > lo else f"{to:02d}"
 
 
+def _cm_text(v) -> str:
+    """A court-martial effect in words: a row's own, or a choice's (the chooser or another man)."""
+    if v is True:
+        return "a court-martial"
+    return "the chooser is tried" if v == "chooser" else "another man is tried"
+
+
+def _rest_text(n: int) -> str:
+    return "a day's rest" if n == 1 else f"{n} days' rest"
+
+
+def _lose_text(v) -> str:
+    return f"{v[0]}–{v[1]} men lost" if isinstance(v, list) else f"{v} man lost"
+
+
+def _money_text(v: int) -> str:
+    return f"{abs(v)} Days {'from' if v < 0 else 'back to'} his purse"
+
+
 def _camp_effects(d: Data, r: dict) -> str:
     """A camp row's or a choice's effects in words, for the paper tables."""
     SX = (d.stress or {}).get("sources") or {}
-    bits = []
-    if r.get("court_martial") is True:
-        bits.append("a court-martial")
-    elif r.get("court_martial"):
-        bits.append("the chooser is tried" if r["court_martial"] == "chooser" else "another man is tried")
-    if r.get("stress"):
-        bits.append(f"Strain: {SX.get(r['stress'], {}).get('name', r['stress']).lower()}")
-    if r.get("rest"):
-        bits.append("a day's rest" if r["rest"] == 1 else f"{r['rest']} days' rest")
-    if r.get("fatigue"):
-        bits.append("a step of fatigue")
-    if r.get("lose"):
-        bits.append(f"{r['lose'][0]}–{r['lose'][1]} men lost" if isinstance(r["lose"], list) else f"{r['lose']} man lost")
-    if "unpaid" in r:
-        bits.append("pay in arrears" if r["unpaid"] else "paid")
-    if r.get("hungry"):
-        bits.append("short of food")
-    if r.get("locals"):
-        bits.append(f"the people a step {'better' if r['locals'] > 0 else 'worse'}")
-    if r.get("money"):
-        bits.append(f"{abs(r['money'])} Days {'from' if r['money'] < 0 else 'back to'} his purse")
-    if r.get("halve"):
-        bits.append("half the lashes")
-    return "; ".join(bits)
+    words = (("court_martial", _cm_text), ("stress", lambda v: f"Strain: {SX.get(v, {}).get('name', v).lower()}"),
+             ("rest", _rest_text), ("fatigue", lambda v: "a step of fatigue"), ("lose", _lose_text),
+             ("unpaid", lambda v: "pay in arrears" if v else "paid"), ("hungry", lambda v: "short of food"),
+             ("locals", lambda v: f"the people a step {'better' if v > 0 else 'worse'}"), ("money", _money_text),
+             ("halve", lambda v: "half the lashes"))
+    return "; ".join(f(r[k]) for k, f in words if r.get(k) or (k == "unpaid" and k in r))
 
 
 def _camp_when(d: Data, r: dict) -> str:
@@ -597,7 +598,8 @@ def _camp_state_table(d: Data, rows: list) -> str:
     out, lo = [], 1
     for r in rows:
         text = r["text"] + (f" *{r['hook']}*" if r.get("hook") else "")
-        eff = "nothing" if r.get("quiet") else _camp_effects(d, r) + ("; a choice (below)" if r.get("choice") else "")
+        choice = "; a choice (below)" if r.get("choice") else ""
+        eff = "nothing" if r.get("quiet") else _camp_effects(d, r) + choice
         out.append([_span(lo, r["to"]), text, eff.strip("; ") or "a hook for the GM", _camp_when(d, r) or "—"])
         lo = r["to"] + 1
     return _md(["d100", "Event", "What it does", "Only"], out)
@@ -619,35 +621,45 @@ def _choice_option(d: Data, o: dict, default: str) -> str:
 def _camp_tables(d: Data, keep) -> dict:
     """The camp events' paper tables: each era's three tables and its courts-martial and choices
     (era tables, for the period books), and the flogging bands (the Rules')."""
-    E, out = d.events, {}
-    names = {e: d.teams[e]["name"] for e in d.teams}
-    st = E["camp"]["states"]
-    for e, x in E["eras"].items():
-        if not keep(e) or not x.get("camp"):
-            continue
-        parts = []
-        for k in ("out", "near", "in"):
-            T = x["camp"].get(k)
-            if T:
-                every = "once a week" if k == "out" else "each night"
-                parts.append(f"**{st[k]['name']}**: {T['chance']}% {every}, then d100:\n\n{_camp_state_table(d, T['rows'])}")
-        out[f"camp_events_{e}"] = "\n\n".join(parts)
-    cm = [[names.get(e, e), _span(lo, o["to"]), o["name"].capitalize(), f"{x['court_martial']['flogged']}%", f"{o['lashes'][0]}–{o['lashes'][1]}",
-           x["court_martial"].get("otherwise", "not flogged")]
-          for e, x in E["eras"].items() if keep(e) and x.get("court_martial")
-          for lo, o in zip([1] + [o["to"] + 1 for o in x["court_martial"]["offences"][:-1]], x["court_martial"]["offences"])]
-    out["courts_martial"] = _md(["Era", "d100", "Offence", "Flogged", "Lashes sentenced", "Otherwise"], cm)
-    ch = [[names.get(e, e), c.get("text") or _choice_row_text(x, cid), c["ask"], "<br>".join(_choice_option(d, o, c["default"]) for o in c["options"])]
-          for e, x in E["eras"].items() if keep(e) for cid, c in (x.get("choices") or {}).items()]
-    out["camp_choices"] = _md(["Era", "When", "The question", "Options"], ch)
-    FL = E.get("flogging")
-    if FL:
-        lo, rows = 1, []
-        for b in FL["bands"]:
-            rows.append([f"{lo}–{b['lashes']}", b["step"].capitalize(), b["inf"]])
-            lo = b["lashes"] + 1
-        out["flogging"] = _md(["Lashes given", "His back on the wound track", "Infection risk"], rows)
+    E, names = d.events, {e: d.teams[e]["name"] for e in d.teams}
+    eras = {e: x for e, x in E["eras"].items() if keep(e)}
+    out = {f"camp_events_{e}": _camp_era_events(d, x["camp"]) for e, x in eras.items() if x.get("camp")}
+    out["courts_martial"] = _md(["Era", "d100", "Offence", "Flogged", "Lashes sentenced", "Otherwise"],
+                                [[names.get(e, e), *row] for e, x in eras.items() if x.get("court_martial") for row in _cm_rows(x["court_martial"])])
+    out["camp_choices"] = _md(["Era", "When", "The question", "Options"],
+                              [[names.get(e, e), _choice_row_text(x, cid), c["ask"], "<br>".join(_choice_option(d, o, c["default"]) for o in c["options"])]
+                               for e, x in eras.items() for cid, c in (x.get("choices") or {}).items()])
+    if E.get("flogging"):
+        out["flogging"] = _flogging_table(E["flogging"])
     return out
+
+
+def _camp_era_events(d: Data, camp: dict) -> str:
+    """An era's three camp tables, each with its chance."""
+    st, parts = d.events["camp"]["states"], []
+    for k in ("out", "near", "in"):
+        T = camp.get(k)
+        if T:
+            every = "once a week" if k == "out" else "each night"
+            parts.append(f"**{st[k]['name']}**: {T['chance']}% {every}, then d100:\n\n{_camp_state_table(d, T['rows'])}")
+    return "\n\n".join(parts)
+
+
+def _cm_rows(C: dict) -> list:
+    """An era's offences, d100, with its flogged chance and what else a trial ends in."""
+    rows, lo = [], 1
+    for o in C["offences"]:
+        rows.append([_span(lo, o["to"]), o["name"].capitalize(), f"{C['flogged']}%", f"{o['lashes'][0]}–{o['lashes'][1]}", C.get("otherwise", "not flogged")])
+        lo = o["to"] + 1
+    return rows
+
+
+def _flogging_table(FL: dict) -> str:
+    lo, rows = 1, []
+    for b in FL["bands"]:
+        rows.append([f"{lo}–{b['lashes']}", b["step"].capitalize(), b["inf"]])
+        lo = b["lashes"] + 1
+    return _md(["Lashes given", "His back on the wound track", "Infection risk"], rows)
 
 
 def _choice_row_text(x: dict, cid: str) -> str:
