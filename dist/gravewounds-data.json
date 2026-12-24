@@ -25777,6 +25777,11 @@
      "name": "Bridge",
      "move": 0
     },
+    "ford": {
+     "name": "Ford",
+     "move": 0,
+     "no_run": true
+    },
     "wall_face": {
      "name": "Wall face",
      "move": 99,

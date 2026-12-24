@@ -404,6 +404,7 @@ combat:
       water: {name: "Deep water", move: 99, deep: true}    # no one enters or stands in it; shots pass over
       road:  {name: "Road", move: 0}                       # clear going, drawn; no faster than open ground at this scale
       bridge: {name: "Bridge", move: 0}                    # a road over deep water
+      ford:  {name: "Ford", move: 0, no_run: true}          # a module's ford (Ferrybridge): a man moving in it may advance but not run
       wall_face: {name: "Wall face", move: 99, deep: true}   # the sheer face of a town wall: no one stands on it but on a ladder (combat.ladder)
     max_level: 3
     climb: 1
