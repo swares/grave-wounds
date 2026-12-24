@@ -2653,7 +2653,7 @@ function makeTravelDay(DATA, RULES, env = {}){
      with no named man or one the enemy commander moves. */
   function chooserOf(f, all = readNamed()){        // [uid, man] who answers for the force, or null
     const named = namedWith(all, f).filter(([, n]) => ableNow(n)), lead = f.council?.roles?.leader;
-    return named.find(([uid]) => uid === lead) || named.sort((a, b) => (b[1].skills?.command || 0) - (a[1].skills?.command || 0))[0] || null;
+    return named.find(([uid]) => uid === lead) || named.toSorted((a, b) => (b[1].skills?.command || 0) - (a[1].skills?.command || 0))[0] || null;
   }
   const choiceDef = ch => (ch.kind === "plea" ? DATA.events.flogging.plea : DATA.events.eras[ch.era].choices[ch.id]);
   const answered = f => !stanceOf(f.side) && !!chooserOf(f);
@@ -2666,30 +2666,41 @@ function makeTravelDay(DATA, RULES, env = {}){
     const ch = f.choice;
     if (!ch) return null;
     const def = choiceDef(ch), who = chooserOf(f), purse = who?.[1].pid ? readPurses()[who[1].pid] : null;
+    const have = purse ? purseLeft(purse) : 0, payer = who ? who[1].name : "no one";
     const options = def.options.map(o => {
-      const cost = o.money < 0 ? -o.money : 0, have = purse ? purseLeft(purse) : 0;
-      const why = cost && have + 1e-9 < cost ? `it costs ${cost} Days and ${who ? who[1].name : "no one"} has ${Math.floor(have)}` : "";
+      const cost = o.money < 0 ? -o.money : 0;
+      const why = cost && have + 1e-9 < cost ? `it costs ${cost} Days and ${payer} has ${Math.floor(have)}` : "";
       return { id: o.id, label: o.label, why, default: o.id === def.default };
     });
     return { text: ch.text || "", ask: def.ask, who: who ? who[1].name : null, options };
   }
+  function pickOption(f, ch, id){                  // the option answered, or the default if it is unknown or not possible
+    const def = choiceDef(ch), view = f.choice === ch ? choiceView(f) : null;
+    const opt = def.options.find(o => o.id === id);
+    const closed = opt && view?.options.find(o => o.id === opt.id)?.why;
+    return opt && !closed ? opt : def.options.find(o => o.id === def.default);
+  }
+  function skillFor(opt, who){                     // the chooser's skill for the option's check, or null (no check, or no one to make it)
+    if (!opt.check || !who) return null;
+    return who[1].skills?.[opt.check.skill] || 0;
+  }
+  function checkText(opt, r){                      // " (Persuade 30, rolled 57)" for an option's check
+    if (!r.check) return "";
+    const sk = opt.check.skill;
+    return ` (${sk[0].toUpperCase() + sk.slice(1)} ${r.check.target}, rolled ${r.check.roll})`;
+  }
   function answerChoice(f, id, ch = f.choice){     // the chooser's answer (or the default): its effects, in order -> what came of it [text]
     if (!ch) return [];
-    const def = choiceDef(ch), view = f.choice === ch ? choiceView(f) : null;
-    let opt = def.options.find(o => o.id === id);
-    if (!opt || view?.options.find(o => o.id === opt.id)?.why) opt = def.options.find(o => o.id === def.default);
+    const opt = pickOption(f, ch, id);
     delete f.choice;
-    const all = readNamed(), who = chooserOf(f, all);
-    const skill = opt.check ? (who ? who[1].skills?.[opt.check.skill] || 0 : null) : null;
-    const r = evResolve(opt, skill, roll100), said = [];
+    const who = chooserOf(f), r = evResolve(opt, skillFor(opt, who), roll100), said = [];
     let trial = ch.trial;
     for (const e of r.effects){
       if (e.text) said.push(e.text);
       applyChoice(f, e, who, ch);
       if (e.halve && trial) trial = evHalve(DATA.events, DZ, trial, roll100);
     }
-    const check = r.check ? ` (${opt.check.skill[0].toUpperCase() + opt.check.skill.slice(1)} ${r.check.target}, rolled ${r.check.roll})` : "";
-    f.log.unshift(`${dateText(f.day, true)}: ${who ? who[1].name : f.name}: ${opt.label.toLowerCase()}${check}. ${said.join(" ")}`.trim());
+    f.log.unshift(`${dateText(f.day, true)}: ${who ? who[1].name : f.name}: ${opt.label.toLowerCase()}${checkText(opt, r)}. ${said.join(" ")}`.trim());
     if (ch.kind === "plea") flogNow(f, ch.era, trial, ch.accused);
     return said;
   }

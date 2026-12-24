@@ -715,7 +715,11 @@ function renderChoice(f){                       // a camp choice waiting on the 
   const v = choiceView(f), box = $("#choice-box");
   box.hidden = !v;
   if (!v) return;
-  const btns = v.options.map(o => `<button class="small" data-choice="${esc(o.id)}" ${o.why ? "disabled" : ""} title="${esc(o.why ? "Not possible: " + o.why : (o.default ? "The default, if no one answers before the next night" : ""))}">${esc(o.label)}</button>`).join(" ");
+  const tip = o => {                             // why an option is closed, or that it is the default
+    if (o.why) return "Not possible: " + o.why;
+    return o.default ? "The default, if no one answers before the next night" : "";
+  };
+  const btns = v.options.map(o => `<button class="small" data-choice="${esc(o.id)}" ${o.why ? "disabled" : ""} title="${esc(tip(o))}">${esc(o.label)}</button>`).join(" ");
   box.innerHTML = `<p><b>${esc(v.who || f.name)} must choose.</b> ${esc(v.text)} ${esc(v.ask)}</p><div class="row">${btns}</div>`;
 }
 function renderContact(f){                     // the Contact box (Auto names the map's suggestion) and the people where f is
@@ -986,7 +990,10 @@ function init(){
   $("#chk-hunt").onchange = e => { const f = selForce(); if (f){ f.hunt = e.target.checked; render() } };
   $("#chk-inline").onchange = e => { const f = selForce(); if (f){ f.inLine = e.target.checked; render() } };
   $("#sel-contact").onchange = e => { const f = selForce(); if (f){ f.contact = e.target.value || null; save(); render() } };
-  $("#choice-box").onclick = e => { const b = e.target.closest("[data-choice]"), f = selForce(); if (!b || !f) return; answerChoice(f, b.dataset.choice); save(); render() };
+  $("#choice-box").onclick = e => {
+    const b = e.target.closest("[data-choice]"), f = selForce();
+    if (b && f){ answerChoice(f, b.dataset.choice); save(); render() }
+  };
   $("#chk-hungry").onchange = e => { const f = selForce(); if (f){ f.shortFood = e.target.checked; render() } };
   $("#supply-note").onclick = e => {
     const f = selForce(), b = e.target.closest("button"); if (!f || !b) return;

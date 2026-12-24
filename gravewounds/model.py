@@ -1964,12 +1964,18 @@ def _camp_errors(d: Data, events: dict, eras: dict, ftypes: set) -> list[str]:
     errors += _locals_errors(d, events.get("locals"))
     for e, x in eras.items():
         errors += _camp_era_errors(f"{where}: {e}", x.get("camp") or {}, ftypes, wars, stress, steps)
-        errors += _court_martial_errors(f"events: {e} court_martial", x.get("court_martial"))
-        errors += _tries_without_court(e, x)
-        errors += _choices_errors(d, f"events: {e} choices", x.get("choices") or {}, stress)
-        named = {r.get("choice") for t in (x.get("camp") or {}).values() for r in t.get("rows") or [] if r.get("choice")}
-        errors += [f"events: {e}: a camp row names unknown choice {c}" for c in sorted(named - set(x.get("choices") or {}))]
+        errors += _era_court_and_choices(d, e, x, stress)
     errors += _flogging_errors(d, events.get("flogging"), stress)
+    return errors
+
+
+def _era_court_and_choices(d: Data, e: str, x: dict, stress: set) -> list[str]:
+    """An era's court_martial and choices, and the camp rows that name them."""
+    errors = _court_martial_errors(f"events: {e} court_martial", x.get("court_martial"))
+    errors += _tries_without_court(e, x)
+    errors += _choices_errors(d, f"events: {e} choices", x.get("choices") or {}, stress)
+    named = {r.get("choice") for t in (x.get("camp") or {}).values() for r in t.get("rows") or [] if r.get("choice")}
+    errors += [f"events: {e}: a camp row names unknown choice {c}" for c in sorted(named - set(x.get("choices") or {}))]
     return errors
 
 
@@ -2025,23 +2031,32 @@ def _effects_errors(where: str, x: dict, stress: set) -> list[str]:
     return errors
 
 
+def _option_check_errors(d: Data, at: str, c: dict, stress: set) -> list[str]:
+    """An option's check: a skill and a known difficulty, and sound success and failure effects."""
+    diffs = {x["id"] for x in (d.checks or {}).get("difficulty", [])}
+    errors = [] if c.get("skill") and c.get("diff", "ordinary") in diffs else [f"{at}: the check needs a skill and a known difficulty"]
+    for k in ("success", "failure"):
+        errors += _effects_errors(f"{at} {k}", c.get(k) or {}, stress)
+    return errors
+
+
+def _option_roll_errors(at: str, r: dict, stress: set) -> list[str]:
+    """One of an option's rolls: a % chance, and sound yes and no effects."""
+    errors = [] if isinstance(r.get("chance"), (int, float)) and 0 <= r["chance"] <= 100 else [f"{at}: a roll's chance must be a % 0-100"]
+    for k in ("yes", "no"):
+        errors += _effects_errors(f"{at} {k}", r.get(k) or {}, stress)
+    return errors
+
+
 def _option_errors(d: Data, where: str, o: dict, stress: set) -> list[str]:
-    """One option: an id and a label, its effects, its check (a known skill and difficulty) and rolls."""
+    """One option: an id and a label, its effects, its check and its rolls."""
     errors = [] if o.get("id") and o.get("label") else [f"{where}: an option needs an id and a label"]
     at = f"{where} {o.get('id')}"
     errors += _effects_errors(at, o, stress)
-    c = o.get("check")
-    if c:
-        diffs = {x["id"] for x in (d.checks or {}).get("difficulty", [])}
-        if not c.get("skill") or c.get("diff", "ordinary") not in diffs:
-            errors.append(f"{at}: the check needs a skill and a known difficulty")
-        for k in ("success", "failure"):
-            errors += _effects_errors(f"{at} {k}", c.get(k) or {}, stress)
+    if o.get("check"):
+        errors += _option_check_errors(d, at, o["check"], stress)
     for r in o.get("rolls") or []:
-        if not (isinstance(r.get("chance"), (int, float)) and 0 <= r["chance"] <= 100):
-            errors.append(f"{at}: a roll's chance must be a % 0-100")
-        for k in ("yes", "no"):
-            errors += _effects_errors(f"{at} {k}", r.get(k) or {}, stress)
+        errors += _option_roll_errors(at, r, stress)
     return errors
 
 
