@@ -1907,7 +1907,7 @@ def _replacement_errors(d: Data, R: dict) -> list[str]:
 
 CAMP_STATES = ("out", "near", "in")
 CAMP_KEYS = {"to", "text", "hook", "quiet", "types", "min_men", "max_men", "lose", "fatigue", "wars", "stress", "rest",
-             "unpaid", "hungry", "court_martial", "locals", "if_locals", "source", "approx"}
+             "unpaid", "hungry", "court_martial", "locals", "if_locals", "choice", "source", "approx"}
 
 
 def _camp_row_errors(at: str, r: dict, ftypes: set, wars: set, stress: set, steps: tuple = ()) -> list[str]:
@@ -1966,6 +1966,9 @@ def _camp_errors(d: Data, events: dict, eras: dict, ftypes: set) -> list[str]:
         errors += _camp_era_errors(f"{where}: {e}", x.get("camp") or {}, ftypes, wars, stress, steps)
         errors += _court_martial_errors(f"events: {e} court_martial", x.get("court_martial"))
         errors += _tries_without_court(e, x)
+        errors += _choices_errors(d, f"events: {e} choices", x.get("choices") or {}, stress)
+        named = {r.get("choice") for t in (x.get("camp") or {}).values() for r in t.get("rows") or [] if r.get("choice")}
+        errors += [f"events: {e}: a camp row names unknown choice {c}" for c in sorted(named - set(x.get("choices") or {}))]
     errors += _flogging_errors(d, events.get("flogging"), stress)
     return errors
 
@@ -2004,6 +2007,56 @@ def _locals_maps_errors(d: Data, where: str, maps: dict, steps: list) -> list[st
     return errors
 
 
+CHOICE_EFFECTS = {"text", "money", "rest", "stress", "lose", "unpaid", "hungry", "locals", "court_martial", "halve", "fatigue"}
+
+
+def _effects_errors(where: str, x: dict, stress: set) -> list[str]:
+    """One set of a choice's effects: known keys, a known stress event, court_martial chooser or other."""
+    errors = []
+    bad = set(x) - CHOICE_EFFECTS - {"id", "label", "check", "rolls"}
+    if bad:
+        errors.append(f"{where}: unknown keys {sorted(bad)}")
+    if x.get("stress") and x["stress"] not in stress:
+        errors.append(f"{where}: unknown stress event {x['stress']}")
+    if "lose" in x and not (isinstance(x["lose"], int) and x["lose"] >= 0):
+        errors.append(f"{where}: lose must be a number of men")
+    if x.get("court_martial") not in (None, "chooser", "other"):
+        errors.append(f"{where}: court_martial must be chooser or other")
+    return errors
+
+
+def _option_errors(d: Data, where: str, o: dict, stress: set) -> list[str]:
+    """One option: an id and a label, its effects, its check (a known skill and difficulty) and rolls."""
+    errors = [] if o.get("id") and o.get("label") else [f"{where}: an option needs an id and a label"]
+    at = f"{where} {o.get('id')}"
+    errors += _effects_errors(at, o, stress)
+    c = o.get("check")
+    if c:
+        diffs = {x["id"] for x in (d.checks or {}).get("difficulty", [])}
+        if not c.get("skill") or c.get("diff", "ordinary") not in diffs:
+            errors.append(f"{at}: the check needs a skill and a known difficulty")
+        for k in ("success", "failure"):
+            errors += _effects_errors(f"{at} {k}", c.get(k) or {}, stress)
+    for r in o.get("rolls") or []:
+        if not (isinstance(r.get("chance"), (int, float)) and 0 <= r["chance"] <= 100):
+            errors.append(f"{at}: a roll's chance must be a % 0-100")
+        for k in ("yes", "no"):
+            errors += _effects_errors(f"{at} {k}", r.get(k) or {}, stress)
+    return errors
+
+
+def _choices_errors(d: Data, where: str, choices: dict, stress: set) -> list[str]:
+    """Camp choices: each has options with unique ids, a default among them, and sound options."""
+    errors = []
+    for cid, c in choices.items():
+        ids = [o.get("id") for o in c.get("options") or []]
+        if len(ids) < 2 or len(set(ids)) != len(ids) or c.get("default") not in ids:
+            errors.append(f"{where} {cid}: needs two or more options with unique ids, and a default among them")
+        for o in c.get("options") or []:
+            errors += _option_errors(d, f"{where} {cid}", o, stress)
+    return errors
+
+
 def _court_martial_errors(where: str, cm: dict | None) -> list[str]:
     """An era's court_martial: offences rising to 100 with lashes [low, high], a % flogged, a source or approx."""
     if not cm:
@@ -2035,6 +2088,8 @@ def _flogging_errors(d: Data, fl: dict | None, stress: set) -> list[str]:
     for b in bands:
         if b.get("step") not in steps or b.get("inf") not in risks:
             errors.append(f"{where}: band {b.get('lashes')} needs a known step and infection risk")
+    if fl.get("plea"):
+        errors += _choices_errors(d, where, {"plea": fl["plea"]}, stress)
     for k in ("stress", "watched"):
         if fl.get(k) and fl[k] not in stress:
             errors.append(f"{where}: {k} names unknown stress event {fl[k]}")

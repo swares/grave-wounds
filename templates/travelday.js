@@ -564,6 +564,7 @@ function makeTravelDay(DATA, RULES, env = {}){
   const contactOf = f => f.contact || contactSuggested(f);
   const contactName = st => CAMP()?.states?.[st]?.name || st;
   function campNight(f){                         // tonight's camp event, if any -> fatigue steps added
+    if (f.choice && f.choice.day < f.day) answerChoice(f, choiceDef(f.choice).default);   // left open a night: its default
     const EV = DATA.events, era = EV && eventsOn(f) ? forceEra(f) : null;
     if (!era || !CAMP() || !EV.eras[era]?.camp) return 0;
     const state = contactOf(f);
@@ -585,6 +586,7 @@ function makeTravelDay(DATA, RULES, env = {}){
     if ((row.stress || row.rest) && DATA.stress) campStress(f, row);
     if (row.court_martial) courtMartial(f, era);
     if (row.locals) moveLocals(f, row.locals);
+    if (row.choice) offerChoice(f, { kind: "row", era, id: row.choice, text: row.text });
   }
   /* The people of the towns and villages (events.js evLocalsStart, evLocalsMove; data DATA.events.locals):
      a force is among those of the nearest town or village within reach; each place keeps a standing
@@ -626,18 +628,31 @@ function makeTravelDay(DATA, RULES, env = {}){
       if (row.stress) stressOn(f, n, row.stress, row.text.replace(/\.$/, "").toLowerCase());
     }
   }
-  /* A regimental court-martial (events.js evTrial): the accused is one of the force's fit men, a named
-     man as often as they are among them. Flogged, his back goes on his wound track (evFlogCase); he
-     takes the flogging's stress event and the named men who watch take theirs. */
-  function courtMartial(f, era){
-    const all = readNamed(), named = namedWith(all, f).filter(([, n]) => ableNow(n));
-    const t = evTrial(DATA.events, DZ, era, Math.max(fitOf(f).fit, named.length), named.length, roll100);
+  /* A regimental court-martial (events.js evTrial). `mode`: "random" (one of the force's fit men, a
+     named man as often as his share), "chooser" (its chooser, from a choice) or "other" (another man).
+     A random trial's flogging may be pleaded against (a choice, flogging.plea); then the flogging:
+     a named man's back on his wound track (evFlogCase), his stress event, and the watchers'. */
+  function courtMartial(f, era, mode = "random"){
+    const all = readNamed(), able = namedWith(all, f).filter(([, n]) => ableNow(n)), chooser = chooserOf(f, all);
+    let named = able, men = Math.max(fitOf(f).fit, able.length);
+    if (mode === "chooser"){ named = chooser ? [chooser] : []; men = 1 }
+    if (mode === "other"){ named = []; men = 1 }
+    const t = evTrial(DATA.events, DZ, era, men, named.length, roll100);
     if (!t.offence) return;
-    const man = t.who === null ? null : named[t.who][1], cm = DATA.events.eras[era].court_martial;
+    const accused = t.who === null ? null : named[t.who][0];
+    if (t.flogged && mode === "random" && DATA.events.flogging?.plea){
+      const who = accused ? all[accused].name : "a man of the company";
+      f.log.unshift(`${dateText(f.day, true)}: ${who}, tried for ${t.offence}: sentenced to ${t.sentenced} lashes.`);
+      return offerChoice(f, { kind: "plea", era, trial: t, accused });
+    }
+    flogNow(f, era, t, accused);
+  }
+  function flogNow(f, era, t, accused){           // the sentence carried out: the logs, his back, the stress
+    const all = readNamed(), man = accused ? all[accused] : null, cm = DATA.events.eras[era].court_martial;
     f.log.unshift(`${dateText(f.day, true)}: ${evTrialText(t, man ? man.name : "a man of the company", cm)}.`);
     if (man) tried(man, t, cm, f);
     writeNamed(all);
-    if (t.flogged && DATA.stress) flogStress(f, named, man);
+    if (t.flogged && DATA.stress) flogStress(f, namedWith(all, f).filter(([, n]) => ableNow(n) || n === man), man);
   }
   function tried(man, t, cm, f){                  // the accused named man: his own log, and his back on his wound track if flogged
     man.log = [`${dateText(f.day, true)}: ${evTrialText(t, man.name, cm)}.`, ...(man.log || [])].slice(0, 20);
@@ -651,6 +666,68 @@ function makeTravelDay(DATA, RULES, env = {}){
       const kind = n === man ? FL.stress : FL.watched;
       if (kind && n.pid) stressOn(f, n, kind, n === man ? "flogged" : "watched a man flogged");
     }
+  }
+  /* Camp choices (events.js evResolve, evHalve; data: each era's `choices`, flogging.plea). A choice
+     waits on the force (f.choice) for its chooser, the council's leader or else its named man of best
+     Command, and stops the clock; one still open at the next night takes its default, as does a force
+     with no named man or one the enemy commander moves. */
+  function chooserOf(f, all = readNamed()){        // [uid, man] who answers for the force, or null
+    const named = namedWith(all, f).filter(([, n]) => ableNow(n)), lead = f.council?.roles?.leader;
+    return named.find(([uid]) => uid === lead) || named.sort((a, b) => (b[1].skills?.command || 0) - (a[1].skills?.command || 0))[0] || null;
+  }
+  const choiceDef = ch => (ch.kind === "plea" ? DATA.events.flogging.plea : DATA.events.eras[ch.era].choices[ch.id]);
+  const answered = f => !stanceOf(f.side) && !!chooserOf(f);
+  function offerChoice(f, ch){
+    if (!answered(f)) return answerChoice(f, choiceDef(ch).default, ch);
+    f.choice = { ...ch, day: f.day };
+    f.log.unshift(`${dateText(f.day, true)}: ${chooserOf(f)[1].name} must choose: ${choiceDef(ch).ask}`);
+  }
+  function choiceView(f){                          // {text, ask, options: [{id, label, why (not possible: why), default}]}, or null
+    const ch = f.choice;
+    if (!ch) return null;
+    const def = choiceDef(ch), who = chooserOf(f), purse = who?.[1].pid ? readPurses()[who[1].pid] : null;
+    const options = def.options.map(o => {
+      const cost = o.money < 0 ? -o.money : 0, have = purse ? purseLeft(purse) : 0;
+      const why = cost && have + 1e-9 < cost ? `it costs ${cost} Days and ${who ? who[1].name : "no one"} has ${Math.floor(have)}` : "";
+      return { id: o.id, label: o.label, why, default: o.id === def.default };
+    });
+    return { text: ch.text || "", ask: def.ask, who: who ? who[1].name : null, options };
+  }
+  function answerChoice(f, id, ch = f.choice){     // the chooser's answer (or the default): its effects, in order -> what came of it [text]
+    if (!ch) return [];
+    const def = choiceDef(ch), view = f.choice === ch ? choiceView(f) : null;
+    let opt = def.options.find(o => o.id === id);
+    if (!opt || view?.options.find(o => o.id === opt.id)?.why) opt = def.options.find(o => o.id === def.default);
+    delete f.choice;
+    const all = readNamed(), who = chooserOf(f, all);
+    const skill = opt.check ? (who ? who[1].skills?.[opt.check.skill] || 0 : null) : null;
+    const r = evResolve(opt, skill, roll100), said = [];
+    let trial = ch.trial;
+    for (const e of r.effects){
+      if (e.text) said.push(e.text);
+      applyChoice(f, e, who, ch);
+      if (e.halve && trial) trial = evHalve(DATA.events, DZ, trial, roll100);
+    }
+    const check = r.check ? ` (${opt.check.skill[0].toUpperCase() + opt.check.skill.slice(1)} ${r.check.target}, rolled ${r.check.roll})` : "";
+    f.log.unshift(`${dateText(f.day, true)}: ${who ? who[1].name : f.name}: ${opt.label.toLowerCase()}${check}. ${said.join(" ")}`.trim());
+    if (ch.kind === "plea") flogNow(f, ch.era, trial, ch.accused);
+    return said;
+  }
+  function applyChoice(f, e, who, ch){             // one set of a choice's effects on the force, its chooser and its people
+    if (e.lose) f.men = Math.max(0, f.men - e.lose);
+    if (e.unpaid !== undefined) f.unpaid = !!e.unpaid;
+    if (e.hungry) f.shortFood = true;
+    if (e.fatigue) f.fatigue = Math.min(WXD.fatigue.levels.length - 1, (f.fatigue || 0) + e.fatigue);
+    if (e.locals) moveLocals(f, e.locals);
+    if (e.money && who?.[1].pid){
+      const purses = readPurses(), p = purses[who[1].pid];
+      if (p){ p.ledger.push({ days: e.money, what: e.money < 0 ? "Lent or spent in camp" : "Paid back in camp" }); writePurses(purses) }
+    }
+    if (who?.[1].pid && DATA.stress){
+      if (e.rest) xpStressDo(who[1].pid, st => stRest(st, e.rest));
+      if (e.stress) stressOn(f, who[1], e.stress, "a choice in camp");
+    }
+    if (e.court_martial) courtMartial(f, ch.era, e.court_martial);
   }
   function namedAccidents(f, era, act){          // the GM's option: each named man with the force takes the injury chance too
     const all = readNamed(), t = evThreshold(evRate(DATA.events, era, "injury", act, conditionsOf(f))), out = [];
@@ -1418,8 +1495,9 @@ function makeTravelDay(DATA, RULES, env = {}){
       .map(f => `${f.name} finished its ${WK.camps[f.camp.kind].name.toLowerCase()} at ${clock(f.used, f.day)} the evening before.`)
       .concat(siegeNight(c));
     for (const f of forcesHere()) if (f.day === c.day) endDay(f);
+    const asked = forcesHere().filter(f => f.choice && f.choice.day === c.day).map(f => `${f.name} must choose: ${choiceDef(f.choice).ask}`);
     c.day += 1; c.used = 0;
-    return done;
+    return done.concat(asked);
   }
   function tickClock(c, dt, seen, moved){        // every force for dt hours: marching orders march, the rest wait -> events [text]
     const t = { day: c.day, used: c.used + dt }, wasBusy = forcesHere().filter(f => busy(f, c));
@@ -2108,7 +2186,7 @@ function makeTravelDay(DATA, RULES, env = {}){
   const esc = s => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
   function byId(id){ return forcesHere().find(o => o.id === id) }
 
-  return { SIDE_NAMES, sidesAround, sideToward, cameFrom, nearWoods, campPerimeter, campHours, KEY, S, save, restore, baseMap, curMap, sameHex, forcesHere, newForce, selForce, sides, MONTHS, WEEKDAYS, win, hpdOf, hpdList, clock, dateText, wxState, dayWeather, regroundFrom, rerollDay, setDay, groundOf, knownGround, healthOf, fitOf, horsesOf, horsePct, speedOf, loadEraOf, loadOrder, forceBands, loadPct, loadOptions, marchedKm, loadTire, blisters, packsLost, groundText, wxLine, localTongues, speaksLocal, tongueNames, interpHere, forageTongue, foraged, USES, bestTalk, billetCheck, hostFeeds, huntNight, animalRow, wheelsToday, fodderNight, wayToday, amongNight, endDay, supOf, waterHere, supplyNight, depotHere, trainHere, refillForce, rationCost, buyRations, supplyHtml, BED_TERRAIN, fedByArmy, keepLedger, keepWants, keepMan, keepNight, keepText, forceEra, eventsOn, hungryNow, conditionsOf, eventsNight, contactSuggested, contactOf, contactName, campNight, courtMartial, peopled, localsPlace, standingAt, localsHere, localsMod, moveLocals, namedAccidents, dzName, dzShort, tallyText, nightHardness, nightHard, healthNight, NAMED_KEY, readNamed, writeNamed, namedWith, hasWagons, riskGround, sweptOff, fordMan, fordAt, fordsCrossed, strainNight, hasCases, kitNight, mendDay, awayNight, xpNight, drillWeek, clothedCtx, namedNight, namedEnd, namedDay, namedWeek, ableNow, nursesNow, bestSkill, rollerFor, councilForces, councilView, councilRole, councilRollBy, councilStanding, councilHeld, namedLine, weekFactorsFor, healthWeekFor, fmtH, placeAt, where, refusal, leaderOf, columnOf, colType, colSpeed, colMen, colTools, colFit, colDiggers, colName, colRefusal, joinOptions, joinColumn, leaveColumn, replan, addWaypoint, noMarchText, NIGHT, nightHoursOf, dayEnd, isNight, nightWay, march, followLeader, CLOCK_STEP, CLOCK_LEAST, nextTick, atOrAfter, busy, waitUntil, clockNow, marching, pairKey, meetings, nightFalls, tickClock, marchAll, newMeetings, marchLogs, anyAtWork, passNight, clockStep, runClock, moveClock, setOrder, hexDist, campHere, campCost, makeCamp, campOption, campText, esc, byId, restColumn, marchStep, orderText, marchSummary, campStatus, planFor, fightOptions, nearFields, surpriseFor, rollSurprise, sendFightTo, sendField, battleTime, fieldSupplies, applyFieldResult, fightsOnOffer, sendFightFor, takeBattle, orderChoices, routeText, giveOrder, seatView, hexChoice, mapChoices, setMap, sightOf, airUp, deviceKm, sightings, fortresses, siegeState, siegeNight, walledOff, termsChance, summon, noQuarterIn, sortie, buryDead, deadNow, hygieneOf, fireMine, countermine, stormWon, callOffSack, sacking, noteSightings, fogView, roll100, setCommander, stanceOf, command, seenFoes, CMD, commanderFight, commanderFightSaved, commandView };
+  return { SIDE_NAMES, sidesAround, sideToward, cameFrom, nearWoods, campPerimeter, campHours, KEY, S, save, restore, baseMap, curMap, sameHex, forcesHere, newForce, selForce, sides, MONTHS, WEEKDAYS, win, hpdOf, hpdList, clock, dateText, wxState, dayWeather, regroundFrom, rerollDay, setDay, groundOf, knownGround, healthOf, fitOf, horsesOf, horsePct, speedOf, loadEraOf, loadOrder, forceBands, loadPct, loadOptions, marchedKm, loadTire, blisters, packsLost, groundText, wxLine, localTongues, speaksLocal, tongueNames, interpHere, forageTongue, foraged, USES, bestTalk, billetCheck, hostFeeds, huntNight, animalRow, wheelsToday, fodderNight, wayToday, amongNight, endDay, supOf, waterHere, supplyNight, depotHere, trainHere, refillForce, rationCost, buyRations, supplyHtml, BED_TERRAIN, fedByArmy, keepLedger, keepWants, keepMan, keepNight, keepText, forceEra, eventsOn, hungryNow, conditionsOf, eventsNight, contactSuggested, contactOf, contactName, campNight, courtMartial, chooserOf, choiceView, answerChoice, peopled, localsPlace, standingAt, localsHere, localsMod, moveLocals, namedAccidents, dzName, dzShort, tallyText, nightHardness, nightHard, healthNight, NAMED_KEY, readNamed, writeNamed, namedWith, hasWagons, riskGround, sweptOff, fordMan, fordAt, fordsCrossed, strainNight, hasCases, kitNight, mendDay, awayNight, xpNight, drillWeek, clothedCtx, namedNight, namedEnd, namedDay, namedWeek, ableNow, nursesNow, bestSkill, rollerFor, councilForces, councilView, councilRole, councilRollBy, councilStanding, councilHeld, namedLine, weekFactorsFor, healthWeekFor, fmtH, placeAt, where, refusal, leaderOf, columnOf, colType, colSpeed, colMen, colTools, colFit, colDiggers, colName, colRefusal, joinOptions, joinColumn, leaveColumn, replan, addWaypoint, noMarchText, NIGHT, nightHoursOf, dayEnd, isNight, nightWay, march, followLeader, CLOCK_STEP, CLOCK_LEAST, nextTick, atOrAfter, busy, waitUntil, clockNow, marching, pairKey, meetings, nightFalls, tickClock, marchAll, newMeetings, marchLogs, anyAtWork, passNight, clockStep, runClock, moveClock, setOrder, hexDist, campHere, campCost, makeCamp, campOption, campText, esc, byId, restColumn, marchStep, orderText, marchSummary, campStatus, planFor, fightOptions, nearFields, surpriseFor, rollSurprise, sendFightTo, sendField, battleTime, fieldSupplies, applyFieldResult, fightsOnOffer, sendFightFor, takeBattle, orderChoices, routeText, giveOrder, seatView, hexChoice, mapChoices, setMap, sightOf, airUp, deviceKm, sightings, fortresses, siegeState, siegeNight, walledOff, termsChance, summon, noQuarterIn, sortie, buryDead, deadNow, hygieneOf, fireMine, countermine, stormWon, callOffSack, sacking, noteSightings, fogView, roll100, setCommander, stanceOf, command, seenFoes, CMD, commanderFight, commanderFightSaved, commandView };
 }
 
 if (typeof module !== "undefined") module.exports = makeTravelDay;   // Node (the tests); the page has no `module`

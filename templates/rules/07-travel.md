@@ -44,7 +44,10 @@ man's back goes on his wound track: 175 lashes keep him unfit for a week or two.
 town and village stand **good**, **uneasy** or **hostile** toward each side: plunder and outrages
 turn them, and a town sacked hates the side that sacked it. Their standing adds +10 or -10 to
 finding billets and foraging among them, and decides which camp events can come (good hosts only
-among friends). Near contact it is rolled each night (a false alarm, plunder and
+among friends). Some events are **choices** for the force's leader, shown on its panel with
+one button an option: lend the pay-sergeant the £31 he lost or report him, buy the enemy picket's
+brandy or send them off, plead with the colonel for a man to be flogged. An option may need a
+check or carry a risk. Left unanswered until the next night, a choice takes its default. Near contact it is rolled each night (a false alarm, plunder and
 the provost, deserters with news) and in contact too (frozen trenches, the pickets trading
 brandy, a burial party). Some events give the named men Strain or a day's rest, put the pay in
 arrears or leave the force short of food; the rest end in a hook for the GM. So far the

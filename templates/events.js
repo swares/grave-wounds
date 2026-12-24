@@ -110,3 +110,22 @@ function evLocalsMove(EV, standing, step){
   const S = EV.locals.steps;
   return S[Math.max(0, Math.min(S.length - 1, S.indexOf(standing) + step))];
 }
+/* Camp choices (as gravewounds/events.py resolve, halve): an option's own effects, then its check
+   (skillCheck, ranks.js; no one to make it is a failure), then each of its rolls. */
+const EV_EFFECTS = ["text", "money", "rest", "stress", "lose", "unpaid", "hungry", "locals", "court_martial", "halve", "fatigue"];
+const evEffects = x => Object.fromEntries(EV_EFFECTS.filter(k => k in x).map(k => [k, x[k]]));
+function evResolve(opt, skill, rng){
+  const out = { effects: [evEffects(opt)], check: null }, c = opt.check;
+  if (c){
+    const roll = rng();
+    const k = skill === null || skill === undefined ? { target: 0, roll, success: false, critical: false, fumble: false, margin: null } : skillCheck(skill || 0, c.diff || "ordinary", roll);
+    out.check = k;
+    out.effects.push(evEffects((k.success ? c.success : c.failure) || {}));
+  }
+  for (const r of opt.rolls || []) out.effects.push(evEffects((rng() <= r.chance ? r.yes : r.no) || {}));
+  return out;
+}
+function evHalve(EV, DZ, trial, rng){            // a plea won: half the lashes, his back on the wound track again for them
+  const given = Math.floor(trial.given / 2);
+  return { ...trial, given, case: evFlogCase(EV, DZ, given, rng) };
+}

@@ -64,7 +64,8 @@ with sync_playwright() as p:
     check(once["week"] == 6 and once["log"] == 0, f"out of contact, six nights roll nothing ({once})")
 
     lines = weeks(pg, 300, "out")
-    check(len(lines) > 100 and all(": out of contact: " in x for x in lines if "Nerve" not in x and "tried for" not in x), f"out of contact, a roll a week: {len(lines)} events in 300 weeks")
+    rolled = [x for x in lines if ": out of contact: " in x]
+    check(len(rolled) > 100 and not any(": near contact: " in x or ": in contact: " in x for x in lines), f"out of contact, a roll a week: {len(rolled)} events in 300 weeks")
     pen = pg.evaluate(PENINSULA_ONLY)
     seen = [t for t in pen if any(t in x for x in lines)]
     check(seen, f"on a Peninsula map its own rows come up ({len(seen)} of {len(pen)} seen)")
@@ -80,14 +81,15 @@ with sync_playwright() as p:
       const backs = [], own = [];
       for (let i = 0; i < 40; i++){                // each trial on whole men: the backs counted, then healed
         courtMartial(f, 'horse_musket');
+        if (f.choice?.kind === 'plea') answerChoice(f, 'stand');   // the sentence stands: the flogging carried out
         const after = readNamed();
         for (const n of Object.values(after)){ backs.push(...(n.health?.cases || []).filter(c => c.flogged)); own.push(...(n.log || [])); n.health = newHealth(); n.log = [] }
         localStorage.setItem(NAMED_KEY, JSON.stringify(after));
       }
       return { log: f.log, backs, own } }""")
-    tried = [x for x in cm["log"] if "tried for" in x]
+    tried = [x for x in cm["log"] if "tried for" in x and "flogged," not in x]   # each trial once: its sentence, or confined
     check(len(tried) == 40 and all("Rifleman" in x for x in tried), f"every trial falls on one of the three named men ({len(tried)} trials)")
-    flogged = [x for x in tried if "flogged," in x]
+    flogged = [x for x in cm["log"] if "tried for" in x and "flogged," in x]
     check(len(cm["backs"]) == len(flogged) > 0, f"each named man flogged has his back on the wound track ({len(cm['backs'])} backs, {len(flogged)} floggings)")
     check(any("lashes" in x for x in cm["own"]), "a flogged man's own log records it")
     check(any("confined" in x for x in tried), "some trials end without a flogging")
@@ -110,6 +112,41 @@ with sync_playwright() as p:
     check(loc["after"]["france"] == "hostile", "the French were hostile there from the start, and stay so")
     check(not loc["hostileHasHosts"] and loc["hostileHasBillet"], "among hostile people: billet trouble, never good hosts")
     check(loc["goodHasHosts"] and not loc["goodHasBillet"], f"among friends: good hosts, never billet trouble ({loc['goodHasHosts']}, {loc['goodHasBillet']})")
+    # Choices: the pay-sergeant's £31 on a force of three named men, its chooser the man of best
+    # Command; lending is closed to an empty purse and open to a full one; looking away costs a man
+    # and the pay; a choice left open a night takes its default; the clock stops on one; a plea
+    # before a flogging; a force the commander moves takes the default without asking.
+    ch = pg.evaluate("""() => { const f = selForce(); f.men = 20; f.log = []; f.choice = null; f.unpaid = false; f.health = newHealth();
+      const all = {}; for (const k of [1, 2, 3]) all['c' + k] = { name: 'Sergeant ' + k, map: S.mapId, force: f.id, pid: 'p' + k, skills: { command: 10 * k, persuade: 90 } };
+      localStorage.setItem(NAMED_KEY, JSON.stringify(all)); localStorage.setItem('gravewounds-purses', '{}');
+      const ask = () => { f.choice = { kind: 'row', era: 'horse_musket', id: 'paysergeant', text: 'The pay-sergeant...', day: f.day } };
+      ask(); const poor = choiceView(f);
+      localStorage.setItem('gravewounds-purses', JSON.stringify({ p3: { name: 'Sergeant 3', era: 'horse_musket', region: 'british_pen', start: 1000, ledger: [] } }));
+      const rich = choiceView(f);
+      const men0 = f.men; answerChoice(f, 'look'); const look = { men: men0 - f.men, unpaid: f.unpaid, open: !!f.choice, log: f.log[0] };
+      ask(); f.choice.day = f.day - 1; f.contact = 'out'; f.campWeek = 0; campNight(f); const skipped = { open: !!f.choice, log: f.log.find(x => x.includes('look away')) };
+      ask(); answerChoice(f, 'lend'); const left = JSON.parse(localStorage.getItem('gravewounds-purses')).p3; const lend = { left: 1000 + left.ledger.reduce((a, e) => a + e.days, 0), log: f.log.find(x => x.includes('lend him')) };
+      ask(); const c = clockNow(); const said = nightFalls(c); c.day -= 1;
+      return { poor, rich, look, skipped, lend, said, who: poor.who } }""")
+    check(ch["who"] == "Sergeant 3", f"the chooser is the named man of best Command ({ch['who']})")
+    lend_poor = next(o for o in ch["poor"]["options"] if o["id"] == "lend")
+    lend_rich = next(o for o in ch["rich"]["options"] if o["id"] == "lend")
+    check(lend_poor["why"] and not lend_rich["why"], f"lending £31 is closed to an empty purse and open to 1,000 Days ({lend_poor['why']})")
+    check(ch["look"]["men"] == 1 and ch["look"]["unpaid"] and not ch["look"]["open"], f"looking away: a man gone, the pay lost, the choice closed ({ch['look']['log']})")
+    check(not ch["skipped"]["open"] and ch["skipped"]["log"], "a choice left open a night takes its default")
+    check(ch["lend"]["left"] in (380, 1000) and ch["lend"]["log"], f"lending takes 620 Days, given back if he repays ({ch['lend']['left']} left)")
+    check(any("must choose" in x for x in ch["said"]), f"the clock stops on a choice: {ch['said']}")
+    plea = pg.evaluate("""() => { const f = selForce(); f.choice = null; f.log = [];
+      let tries = 0; while (!f.choice && tries++ < 200){ courtMartial(f, 'horse_musket'); for (const n of Object.values(readNamed())) n.health = newHealth() }
+      const offered = f.choice?.kind, sentenced = f.choice?.trial.sentenced, given = f.choice?.trial.given;
+      answerChoice(f, 'plead');
+      return { offered, sentenced, given, log: f.log.slice(0, 3) } }""")
+    check(plea["offered"] == "plea", f"a flogging sentence offers the plea ({plea['offered']})")
+    check(any("plead for him" in x and "Persuade" in x for x in plea["log"]) and any("lashes" in x for x in plea["log"]), f"the plea is rolled, then the flogging carried out: {plea['log'][:2]}")
+    ai = pg.evaluate("""() => { const f = selForce(); f.choice = null; f.log = []; (S.cmd[S.mapId] ||= {})[f.side] = 'hold';
+      for (let i = 0; i < 60; i++) courtMartial(f, 'horse_musket');
+      const out = { open: !!f.choice, flogged: f.log.filter(x => x.includes('flogged,')).length }; delete S.cmd[S.mapId][f.side]; return out }""")
+    check(not ai["open"] and ai["flogged"] > 0, f"a force the commander moves is never asked: sentences carried out ({ai['flogged']} floggings)")
     pg.select_option("#sel-map", "lundys-lane-1814")
     pg.evaluate("() => { const f = forcesHere()[0]; S.sel[S.mapId] = f.id }")
     other = weeks(pg, 400, "out")
