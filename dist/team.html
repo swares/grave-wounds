@@ -4229,15 +4229,17 @@ function svcFlogStress(men, accused, FL, lines){    // the flogged man takes the
    closed, with why. Answered (or at End of season, its default): its effects in order. */
 const svcChoiceDef = ch => (ch.kind === "plea" ? TD.events.flogging.plea : TD.events.eras[ch.era].choices[ch.id]);
 function svcOffer(ch, lines){
-  (S.svcChoices ||= []).push(ch);
+  S.svcChoices = S.svcChoices || [];
+  S.svcChoices.push(ch);
   const who = svcChooser(svcMenNow());
   lines.push(`${who ? who.name + " must choose" : "A choice"}: ${svcChoiceDef(ch).ask} (on the season panel; End of season takes its default)`);
 }
 function svcOptWhy(opt, who){                       // why an option is closed ("" if open): it costs more than the chooser has
   const cost = opt.money < 0 ? -opt.money : 0;
   if (!cost) return "";
-  const have = who ? purseLeft(readPurses()[who.pid]) : 0;
-  return have + 1e-9 < cost ? `it costs ${cost} Days and ${who ? who.name : "no one"} has ${Math.floor(have)}` : "";
+  if (!who) return `it costs ${cost} Days and no one has them`;
+  const have = purseLeft(readPurses()[who.pid]);
+  return have + 1e-9 < cost ? `it costs ${cost} Days and ${who.name} has ${Math.floor(have)}` : "";
 }
 function svcChoicesHtml(){                           // the choices waiting on the team
   const L = S.svcChoices || [];
@@ -4245,7 +4247,7 @@ function svcChoicesHtml(){                           // the choices waiting on t
   const who = svcChooser(svcMenNow());
   const one = (ch, k) => {
     const def = svcChoiceDef(ch), whom = ch.kind === "plea" ? ` <span class="muted">(${esc(svcAccusedName(ch))}, ${ch.trial.sentenced} lashes)</span>` : "";
-    const btns = def.options.map(o => { const why = svcOptWhy(o, who); return `<button class="small" data-svchoice="${k}" data-opt="${o.id}"${why ? ` disabled title="${esc(why)}"` : ""}>${esc(o.label)}${o.id === def.default ? " (default)" : ""}</button>` }).join(" ");
+    const btns = def.options.map(o => svcOptButton(k, o, def, svcOptWhy(o, who))).join(" ");
     return `<li>${ch.text ? esc(ch.text) + " " : ""}<b>${esc(def.ask)}</b>${whom}<div class="spend">${btns}</div></li>`;
   };
   return `<h4>Choices in camp</h4><p class="muted note">${who ? esc(who.name) + ", the team's man of best Command, answers." : "No one to answer: each takes its default."} End of season takes the default of any left open.</p><ul class="xp">${L.map(one).join("")}</ul>`;
@@ -4269,15 +4271,22 @@ function svcAnswer(k, id){                          // a choice answered (or its
   if (ch.kind === "plea") svcFlog(ch.era, trial, S.team.find(c => c.pid === ch.accused) || null, men, lines);
   return lines;
 }
-function svcChoiceEffect(ch, e, who, men, lines){   // one set of a choice's effects: the company's in the log, the chooser's purse, rest and Strain, a trial
-  if (e.unpaid !== undefined) lines.push(e.unpaid ? "The pay is in arrears." : "The men are paid.");
-  if (e.lose) lines.push(`${e.lose} man of the company lost.`);
-  if (who && e.money){
+function svcOptButton(k, o, def, why){              // an option's button: closed, with why, if he cannot pay
+  const shut = why ? ` disabled title="${esc(why)}"` : "", mark = o.id === def.default ? " (default)" : "";
+  return `<button class="small" data-svchoice="${k}" data-opt="${o.id}"${shut}>${esc(o.label)}${mark}</button>`;
+}
+function svcChooserEffects(e, who, lines){          // a choice's effects on its chooser: his purse, his rest and Strain
+  if (e.money){
     const purses = readPurses(), p = purses[who.pid];
     if (p){ p.ledger.push({ days: e.money, what: e.money < 0 ? "Lent or spent in camp" : "Paid back in camp" }); writePurses(purses) }
   }
-  if (who && e.rest) xpStressDo(who.pid, st => stRest(st, e.rest));
-  if (who && e.stress) svcStressed(who, e.stress, "a choice in camp", lines);
+  if (e.rest) xpStressDo(who.pid, st => stRest(st, e.rest));
+  if (e.stress) svcStressed(who, e.stress, "a choice in camp", lines);
+}
+function svcChoiceEffect(ch, e, who, men, lines){   // one set of a choice's effects: the company's in the log, the chooser's, a trial
+  if (e.unpaid !== undefined) lines.push(e.unpaid ? "The pay is in arrears." : "The men are paid.");
+  if (e.lose) lines.push(`${e.lose} man of the company lost.`);
+  if (who) svcChooserEffects(e, who, lines);
   if (!e.court_martial) return;
   const t = evTrial(TD.events, TD.service.rules.disease, ch.era, 1, e.court_martial === "chooser" && who ? 1 : 0, svcD100);
   svcTrial(ch.era, t, men, lines, { accused: t.who === 0 ? who : null, plea: false });

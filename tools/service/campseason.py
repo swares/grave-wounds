@@ -66,6 +66,7 @@ def run(pw):
     panel = pg.inner_text("#service")
     check("Choices in camp" in panel and "Plead for him" in panel and "Let it stand (default)" in panel,
           "the plea waits on the season panel, a button an option")
+    pg.evaluate("() => { svcChooser(svcMenNow()).skills.persuade = 60 }")   # a man who can plead (the team is rolled at random)
     pg.evaluate(SCRIPTED, [1, 1])
     pg.click("button[data-svchoice='0'][data-opt='plead']")
     log = pg.evaluate("() => S.svclog.join(' | ')")
