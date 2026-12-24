@@ -417,6 +417,32 @@ Each table has a % chance and d100 rows, as the incidents have (`types`, `min_me
 - move the standing of the people where the force is (`locals`: -1 or +1), or come only at some
   standings (`if_locals`).
 
+**Choices** (the era's `choices`, a row's `choice`, and `flogging.plea`; `events.resolve` and
+`evResolve`). Some events ask the force's **chooser** to decide: the council's leader, else its
+named man of best Command. The force panel shows the question with a button for each option; an
+option that costs more than the chooser's purse holds is greyed out, with the reason. The clock
+stops on a new choice. A choice still open at the next night takes its **default**, and so does a
+force with no named man, or one the enemy commander moves.
+
+Each option has its own effects, then:
+- a **check** of the chooser's skill, with effects for success and failure;
+- **rolls**, each a d100 at or under its chance, with effects for yes and no.
+
+Besides a camp row's effects, a choice can:
+- take Days from or give them to the chooser's purse (`money`);
+- try the chooser or another man before a court-martial (`court_martial`);
+- halve the lashes of a sentence (`halve`).
+
+The log says what was chosen, any roll, and what came of it.
+
+| Choice | Options (default last) |
+|---|---|
+| The pay-sergeant has lost the men's £31 and means to desert (Costello, 1813) | lend it (620 Days; he repays on 60%; it comes out on 20%, and the chooser is tried) / report him (he is tried) / look away (he deserts, the pay is lost) |
+| The enemy's picket will sell brandy (Costello, Christmas 1813) | buy it (2 Days, a day's rest; the officer hears of it on 25%, a trial) / send them off |
+| A man of the force is sentenced to a flogging | plead for him (Persuade, hard: half the lashes) / let it stand |
+
+The chances are design estimates.
+
 **The people** (`locals`). Each town, village and fortress town keeps a standing toward each side:
 **hostile**, **uneasy** or **good**. A force is among the people of the nearest one within
 `reach_km` (5 km). Each starts at its map's figure for the side (on the Peninsula's four maps

@@ -218,6 +218,19 @@ def health_case(d, t):
                               dz.leech_bonus(d, leech)]}}
 
 
+def choice_case(d, t, tr, rng):
+    """A random camp choice's option resolved (with or without a chooser's skill), and a plea's halving
+    of a flogged trial, on the case's dice."""
+    E = d.events
+    opts = [o for x in E["eras"].values() for c in (x.get("choices") or {}).values() for o in c["options"]]
+    opts += (E.get("flogging") or {}).get("plea", {}).get("options", [])
+    opt = t.pick(opts) if opts else None
+    skill = t.pick([None, t.int(0, 100)])
+    res = ev.resolve(d, opt, skill, rng) if opt else None
+    halved = ev.halve(d, tr, rng) if tr["flogged"] else None
+    return opt, skill, res, halved
+
+
 def events_case(d, t):
     """A night's events (events.day) and a camp roll (events.camp) for a random force, era and state."""
     E = d.events
@@ -244,10 +257,13 @@ def events_case(d, t):
     tr = ev.trial(d, tera, men, named, rng)
     cm = E["eras"][tera].get("court_martial") or {}
     text = ev.trial_text(tr, "Private Test", cm) if tr["offence"] else None
+    used_trial = rng.used
+    opt, skill, res, halved = choice_case(d, t, tr, rng)
     return {"kind": "events", "era": era, "ftype": ftype, "men": men, "act": act, "conds": conds, "horses": horses,
+            "opt": opt, "skill": skill, "res": res, "halved": halved, "used_all": rng.used,
             "cera": cera, "state": state, "wars": wars, "standing": standing, "mid": mid, "side": side, "tera": tera, "named": named, "rolls": rng.rolls,
             "out": {"day": day, "used_day": used_day, "camp": camp, "camp_text": ev.camp_text(camp), "used_camp": used_camp,
-                    "trial": tr, "trial_text": text, "used": rng.used, "start": start, "moves": moves}}
+                    "trial": tr, "trial_text": text, "used": used_trial, "start": start, "moves": moves}}
 
 
 FORD_KEYS: set = set()

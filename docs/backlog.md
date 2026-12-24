@@ -112,9 +112,12 @@ not this repository.
   horse-and-musket tables from the Peninsula, with Strain, rest, fatigue, men lost, pay and food
   as their only effects; courts-martial with flogging on the wound track (the trial and the
   flogging live with the camp events, not the hazards, since only a camp event rolls them); and
-  the people of each town and village, good, uneasy or hostile toward each side. Still
+  the people of each town and village, good, uneasy or hostile toward each side; and the first
+  choices (the pay-sergeant's £31, the picket's brandy, a plea against a flogging). Patron standing
+  is in the team builder's own state, out of the travel map's reach, so no choice moves it yet. Still
   to come, as decided with the user:
-  - choices where the sources show a real dilemma (the pay-sergeant's £31, trading with the pickets, joining the sack, a junior leader pleading for a man to be flogged);
+  - more choices: the starving woman's loaf, forcing a billet, the courting man (designed; not
+    picked for the first set), joining the sack;
   - the season roll drawing camp events into the journal;
   - paper tables in the period book;
   - the other eras' tables (the Wars of the Roses, the Western Front, the Civil War, Italy);

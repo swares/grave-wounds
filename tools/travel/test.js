@@ -19,7 +19,7 @@ if (process.env.TRAVEL_PARITY !== "1" || !fs.existsSync(path.join(CACHE, "cases.
   process.exit(1);
 }
 const DATA = readJson(path.join(CACHE, "data.json"));
-globalThis.TD = { hazards: DATA.hazards };          // ranks.js reads its data from TD, as on the page
+globalThis.TD = { hazards: DATA.hazards, checks: DATA.checks };          // ranks.js reads its data from TD, as on the page
 const R = makeTravelRules(DATA, ranks);
 
 let failed = 0, passed = 0;
@@ -125,6 +125,9 @@ function events(c){                                 // a night's events and a ca
   const t = EVJS.evTrial(DATA.events, DATA.disease, c.tera, c.men, c.named, rng), cm = DATA.events.eras[c.tera].court_martial || {};
   same(t, o.trial, "trial"); same(t.offence ? EVJS.evTrialText(t, "Private Test", cm) : null, o.trial_text, "trial text");
   same(rng.used(), o.used, "dice used");
+  if (c.opt) same(EVJS.evResolve(c.opt, c.skill, rng), c.res, "a choice's option");
+  if (c.halved) same(EVJS.evHalve(DATA.events, DATA.disease, t, rng), c.halved, "a plea won");
+  same(rng.used(), c.used_all, "dice used by the choices");
   const start = EVJS.evLocalsStart(DATA.events, c.mid, c.side);
   same(start, o.start, "the locals' start");
   if (o.moves.length) same([-2, -1, 1, 2].map(k => EVJS.evLocalsMove(DATA.events, start, k)), o.moves, "the locals' moves");

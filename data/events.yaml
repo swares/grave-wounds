@@ -111,7 +111,7 @@ locals:
 #             given (about half were let off, on average); the lashes given set where his back starts
 #             on the wound track (`bands`: the most lashes, then its step and infection risk), with a
 #             wound-fever day as any wound's. He takes the stress event `stress`, and the named men
-#             with the force who watch take `watched`. Calibrated on the wound track: a grave start
+#             with the force who watch take `watched`; `plea` is the choice of pleading for him. Calibrated on the wound track: a grave start
 #             heals in about two weeks, often three (Lawrence, 175 lashes: "in hospital nearly three
 #             weeks", Oman ch. XIV); serious in about one. The bands are design estimates.
 flogging:
@@ -122,6 +122,16 @@ flogging:
     - {lashes: 1000, step: grave, inf: medium}
   stress: wounded
   watched: hard_sight
+  plea:
+    ask: "Plead for him with the colonel, or let the sentence stand?"
+    default: stand
+    options:
+      - id: plead
+        label: "Plead for him"
+        check: {skill: persuade, diff: hard, success: {halve: true, text: "The colonel remits half the lashes."}, failure: {text: "The colonel will not hear it."}}
+      - id: stand
+        label: "Let it stand"
+        text: "The sentence stands."
   approx: true
   source: {url: "https://gutenberg.org/cache/epub/56318/pg56318-images.html", note: "Oman, Wellington's Army, ch. XIV: Lawrence, 175 of 400 lashes, nearly three weeks in hospital; White (2021): about half of all lashes sentenced were not given"}
 
@@ -205,6 +215,7 @@ eras:
           - {to: 80, text: "A soldier kills a local man or woman over a trifle.", stress: hard_sight, hook: "The provost wants him, and the village wants him more.", locals: -1, source: {url: "https://gutenberg.org/cache/epub/75413/pg75413-images.html", note: "Larpent, February 1813: a girl shot over chestnuts; Costello ch. XXI: Tarbes, 1814"}}
           - {to: 81, text: "A man shoots his officer after a reprimand.", stress: hard_sight, source: {url: "https://gutenberg.org/cache/epub/75413/pg75413-images.html", note: "Larpent, March and April 1813: two cases; rare"}}
           - {to: 86, text: "A quarrel is settled with fists behind the lines.", hook: "Bruises, and a grudge that outlasts them.", source: {url: "https://gutenberg.org/cache/epub/50181/pg50181-images.html", note: "Costello ch. VII: two men fought tied to a barrel on Belem quay"}}
+          - {to: 89, text: "The company's pay-sergeant has lost the men's pay, £31, while drunk, and means to desert before it is found out.", choice: paysergeant, source: {url: "https://gutenberg.org/cache/epub/50181/pg50181-images.html", note: "Costello ch. XIX: 25 August 1813, a pay-sergeant lost £31 while drunk and planned to desert; Costello lent him the money"}}
           - {to: 100, text: "Drill, fatigues and boredom.", quiet: true}
       near:
         chance: 10
@@ -231,7 +242,7 @@ eras:
         note: "each day in the line, the outposts or the siege works, beside its fighting: an estimate"
         rows:
           - {to: 12, text: "The pickets are on speaking terms: civilities across the stream.", hook: "A French sentry's stray ball hit a British fire; next morning they sent a flag of truce to apologise.", source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. III: Santarém, winter 1810-11"}}
-          - {to: 20, text: "The enemy's picket will sell brandy, for coin or tobacco.", hook: "Against orders, and the officer of the picket is new.", source: {url: "https://gutenberg.org/cache/epub/50181/pg50181-images.html", note: "Costello ch. XXI: Christmas night 1813"}}
+          - {to: 20, text: "The enemy's picket will sell brandy, for coin or tobacco, against orders.", choice: brandy, source: {url: "https://gutenberg.org/cache/epub/50181/pg50181-images.html", note: "Costello ch. XXI: Christmas night 1813"}}
           - {to: 25, text: "An enemy sentry crosses to ask for a light for his pipe.", hook: "Send him back, or keep him?", source: {url: "https://gutenberg.org/cache/epub/50181/pg50181-images.html", note: "Costello ch. XI: Fuentes de Oñoro, May 1811"}}
           - {to: 31, text: "Both sides' foragers share a field between the lines.", hook: "In the greatest good humour, until someone's officer comes.", source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid: Vera, 1813"}}
           - {to: 35, text: "A band plays across the lines, and the enemy's band answers.", source: {url: "https://gutenberg.org/cache/epub/70866/pg70866-images.html", note: "Donaldson ch. IX: Toulouse, April 1814"}}
@@ -243,6 +254,48 @@ eras:
           - {to: 76, text: "A flag of truce: officers of both sides dine together for an afternoon.", source: {url: "https://gutenberg.org/cache/epub/75413/pg75413-images.html", note: "Larpent, March 1813"}}
           - {to: 81, text: "A deserter crosses at the outposts, then turns and fires on his old comrades.", hook: "Is the next one to be trusted?", source: {url: "https://gutenberg.org/cache/epub/50181/pg50181-images.html", note: "Costello ch. IX: Redinha, 1811"}}
           - {to: 100, text: "Watching, digging and waiting.", quiet: true}
+    # Choices (camp rows with `choice`, and the plea after a flogging sentence: `flogging.plea`): the
+    # GM or the player answers on the force panel; a force with no named man, or one the enemy
+    # commander moves, takes the `default`, as does one whose choice is still open at the next
+    # night. Each option has effects (as a camp row's, and `money`: Days from or to the chooser's
+    # purse; `court_martial`: "chooser" or "other", a trial of him or of another man; `halve`: the
+    # lashes halved), then a `check` of the chooser's skill (`success` and `failure` effects) and
+    # `rolls` (d100 at or under `chance`: `yes`, else `no`). Chances are design estimates.
+    choices:
+      paysergeant:
+        ask: "Lend him the money, report him, or look away?"
+        default: look
+        options:
+          - id: lend
+            label: "Lend him the £31"
+            money: -620
+            text: "You make up the £31 from your own purse."
+            rolls:
+              - {chance: 60, yes: {money: 620, text: "He pays it back, a little each pay day."}, no: {text: "He never pays it back."}}
+              - {chance: 20, yes: {court_martial: chooser, text: "It comes out, and you stand before the court with him."}}
+          - id: report
+            label: "Report him"
+            court_martial: other
+            text: "He is tried; the company knows who spoke."
+          - id: look
+            label: "Look away"
+            lose: 1
+            unpaid: true
+            text: "He is gone by morning, and the pay with him."
+      brandy:
+        ask: "Buy from them, or send them off?"
+        default: refuse
+        options:
+          - id: buy
+            label: "Buy the brandy"
+            money: -2
+            rest: 1
+            text: "A night's brandy at the fire."
+            rolls:
+              - {chance: 25, yes: {court_martial: chooser, text: "The officer of the picket hears of it."}, no: {text: "No one hears of it."}}
+          - id: refuse
+            label: "Send them off"
+            text: "You send them back across the stream."
     # A regimental court-martial (the camp row with court_martial): the accused is one of the force's fit
     # men, a named man as often as they are among them. Offence on d100, then flogged or not, then
     # the lashes (`flogging`, above).

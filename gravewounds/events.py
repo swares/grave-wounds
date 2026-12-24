@@ -229,3 +229,37 @@ def locals_move(d: Data, standing: str, step: int) -> str:
     """A standing moved `step` steps along locals.steps, held at the ends."""
     S = d.events["locals"]["steps"]
     return S[max(0, min(len(S) - 1, S.index(standing) + step))]
+
+
+CHOICE_EFFECTS = ("text", "money", "rest", "stress", "lose", "unpaid", "hungry", "locals", "court_martial", "halve", "fatigue")
+
+
+def _effects(x: dict) -> dict:
+    """The effects of an option, a check's outcome or a roll's: only the effect keys."""
+    return {k: x[k] for k in CHOICE_EFFECTS if k in x}
+
+
+def resolve(d: Data, opt: dict, skill: int | None, rng) -> dict:
+    """One option of a camp choice played out: its own effects; then its check (the chooser's `skill`
+    against its difficulty, None for no one to make it: a failure) adds `success` or `failure`; then
+    each of its `rolls` (d100 at or under `chance`) adds `yes` or `no`. Dice: the check's, then each
+    roll's, in order. -> {"effects": [effects dicts, in order], "check": the check, or None}"""
+    from .checks import check
+    out = {"effects": [_effects(opt)], "check": None}
+    c = opt.get("check")
+    if c:
+        roll = rng()
+        k = check(d, skill or 0, c.get("diff", "ordinary"), roll) if skill is not None else {"target": 0, "roll": roll, "success": False, "critical": False, "fumble": False, "margin": None}
+        out["check"] = k
+        out["effects"].append(_effects(c.get("success" if k["success"] else "failure") or {}))
+    for r in opt.get("rolls") or []:
+        out["effects"].append(_effects(r.get("yes" if rng() <= r["chance"] else "no") or {}))
+    return out
+
+
+def halve(d: Data, trial: dict, rng) -> dict:
+    """A plea won: the lashes given halved (rounded down), his back on the wound track again for them."""
+    t = dict(trial)
+    t["given"] = trial["given"] // 2
+    t["case"] = flog_case(d, t["given"], rng)
+    return t
