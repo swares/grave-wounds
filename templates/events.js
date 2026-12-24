@@ -60,12 +60,13 @@ function evDayText(r){                            // the night's events in words
 }
 /* Camp events by contact state (as gravewounds/events.py camp): `out` rolled once a week, `near`
    and `in` each day. Dice: the state's chance, then the row, then the men it costs. */
-function evCamp(EV, era, state, ftype, men, rng, wars = []){
+function evCamp(EV, era, state, ftype, men, rng, wars = [], standing = null){
   const out = { row: null, lost: 0, fatigue: 0 }, T = EV.eras[era]?.camp?.[state];
   if (!T || rng() > (T.chance || 0)) return out;
   const roll = rng(), row = T.rows.find(r => roll <= r.to);
   const fits = (!row.types?.length || row.types.includes(ftype)) && men >= (row.min_men ?? 0) && men <= (row.max_men ?? 1e9)
-    && (!row.wars?.length || wars.some(w => row.wars.includes(w)));
+    && (!row.wars?.length || wars.some(w => row.wars.includes(w)))
+    && (!row.if_locals?.length || row.if_locals.includes(standing || EV.locals?.start));
   if (!fits) return out;
   out.row = row;
   if (row.lose) out.lost = Math.min(Math.max(0, men), evPick(row.lose[0], row.lose[1], rng));
@@ -101,4 +102,10 @@ function evTrial(EV, DZ, era, men, named, rng){
 function evTrialText(t, who, cm){                 // a trial in words, for the force's log
   if (!t.flogged) return `${who}, tried for ${t.offence}: ${cm.otherwise || "not flogged"}`;
   return `${who}, tried for ${t.offence}: flogged, ${t.given} of ${t.sentenced} lashes`;
+}
+/* The people of a map's towns and villages (as gravewounds/events.py locals_start, locals_move). */
+const evLocalsStart = (EV, mapId, side) => EV.locals?.maps?.[mapId]?.[side] || EV.locals?.start || "uneasy";
+function evLocalsMove(EV, standing, step){
+  const S = EV.locals.steps;
+  return S[Math.max(0, Math.min(S.length - 1, S.indexOf(standing) + step))];
 }

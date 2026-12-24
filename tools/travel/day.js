@@ -455,6 +455,7 @@ check("sieges: a storm won takes the place; refused terms after the breach, the 
   const s1 = D.forcesHere().find(f => f.id === siege[0].id);
   assert.ok(D.sacking(s1), "the stormers are sacking");
   assert.ok(D.conditionsOf(s1).includes("sacking"), "desertion and straggling doubled");
+  assert.equal(D.standingAt(pl, siege[0].side), "hostile", "its people turn hostile to the side that sacked it");
   for (let n = 0; n < DATA.terrain.siege.sack_days; n++){ const c = D.clockNow(); D.siegeNight(c); c.day += 1 }
   assert.ok(!D.sacking(s1), `over after ${DATA.terrain.siege.sack_days} days`);
 });

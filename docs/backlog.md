@@ -110,10 +110,10 @@ not this repository.
   docs/travel.md, *Events on the march*). In: the three states, the map's suggestion and the
   GM's Contact box, the roll (out of contact weekly, near and in contact nightly), and the
   horse-and-musket tables from the Peninsula, with Strain, rest, fatigue, men lost, pay and food
-  as their only effects, and courts-martial with flogging on the wound track (the trial and the
-  flogging live with the camp events, not the hazards, since only a camp event rolls them). Still
+  as their only effects; courts-martial with flogging on the wound track (the trial and the
+  flogging live with the camp events, not the hazards, since only a camp event rolls them); and
+  the people of each town and village, good, uneasy or hostile toward each side. Still
   to come, as decided with the user:
-  - a standing with the locals for each place (good, uneasy, hostile), moving the billet and forage rolls;
   - choices where the sources show a real dilemma (the pay-sergeant's £31, trading with the pickets, joining the sack, a junior leader pleading for a man to be flogged);
   - the season roll drawing camp events into the journal;
   - paper tables in the period book;

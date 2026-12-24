@@ -77,7 +77,9 @@ horses_march:
 #             (a stress.yaml event for each named man with the force), `rest` (days of rest for
 #             them), `unpaid` (true or false: the force's pay in arrears or paid) and `hungry` (the
 #             force short of food) and `court_martial` (a man of the force tried: the era's
-#             `court_martial` and `flogging`, below). The GM can set a force's state by hand.
+#             `court_martial` and `flogging`, below); `locals` (-1 or +1: the standing of the people
+#             where it is) and `if_locals` (the standings it comes at). The GM can set a force's
+#             state by hand.
 camp:
   week: 7
   near_days: 1
@@ -85,6 +87,25 @@ camp:
     out:  {name: "Out of contact", note: "quarters, garrison, rest: rolled once a week"}
     near: {name: "Near contact", note: "an enemy force within a day's march: rolled each day"}
     in:   {name: "In contact", note: "in the line, the outposts or the siege works: rolled each day"}
+
+# locals    - how the people of each town and village stand to each side: `steps` from worst to best.
+#             A force is among the people of the nearest town or village within `reach_km`. Each
+#             place starts at its map's figure for the side (`maps`), else `start`; camp rows move it
+#             (`locals`: -1 or +1) or come only at some standings (`if_locals`), and a town sacked
+#             turns hostile to the side that sacked it. A standing adds `mods` to the force's
+#             Finding billets and Foraging rolls. Design estimates throughout.
+locals:
+  steps: [hostile, uneasy, good]
+  start: uneasy
+  reach_km: 5
+  mods: {hostile: -10, uneasy: 0, good: 10}
+  maps:
+    albuera-1811: {Allies: good, France: hostile}
+    badajoz-1812: {Allies: good, France: hostile}
+    burgos-1812: {Allies: good, France: hostile}
+    ciudad-rodrigo-1812: {Allies: good, France: hostile}
+  approx: true
+  note: "the Peninsula: Spain and Portugal at war with the French, and the guerrilla war against them; the British lived among them as allies, with the frictions the memoirs tell"
 
 # flogging  - a man flogged after a court-martial (camp events): of the lashes sentenced, d100 % are
 #             given (about half were let off, on average); the lashes given set where his back starts
@@ -173,15 +194,15 @@ eras:
           - {to: 35, text: "Cards at every halt: someone in the team wins, or loses more than he has.", hook: "A debt in the company is a quarrel waiting.", source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid: the men 'invariably group themselves in card-parties'"}}
           - {to: 40, text: "Theatricals in a borrowed chapel; the bishop curses the players from the altar.", rest: 1, wars: [peninsula], source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. XII and Larpent, January 1813: the Light Division's theatre at Galegos"}}
           - {to: 43, text: "Coursing hares on the plains, or a day with the headquarters' foxhounds.", rest: 1, wars: [peninsula], source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. XII; Larpent: the hounds 'have only killed one fox this year'"}}
-          - {to: 48, text: "A dance with the village: fiddles, wine and the local girls.", rest: 1, hook: "Someone in the team is taken with someone.", source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. VIII and X: evening dances with the villagers"}}
-          - {to: 53, text: "Trouble at a billet: the householder will not have soldiers, and finds reasons.", hook: "Force the billet, or find another? The street is watching.", source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. IX: a feigned fever at Elvas, March 1812"}}
-          - {to: 58, text: "Good hosts: the family takes the men in almost as their own.", rest: 1, source: {url: "https://gutenberg.org/cache/epub/70866/pg70866-images.html", note: "Donaldson ch. III: Robleda, September 1811"}}
-          - {to: 61, text: "One of the men is courting a local woman, and talks of staying behind.", hook: "Desertion for love was not rare: who knows, and who will tell?", source: {url: "https://gutenberg.org/cache/epub/56211/pg56211-images.html", note: "Harris ch. VII (Lisbon 1808, an offer refused); Larpent, early 1813: a man 'deserted for love to the Spaniards'"}}
+          - {to: 48, text: "A dance with the village: fiddles, wine and the local girls.", rest: 1, hook: "Someone in the team is taken with someone.", if_locals: [good, uneasy], source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. VIII and X: evening dances with the villagers"}}
+          - {to: 53, text: "Trouble at a billet: the householder will not have soldiers, and finds reasons.", hook: "Force the billet, or find another? The street is watching.", if_locals: [uneasy, hostile], source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. IX: a feigned fever at Elvas, March 1812"}}
+          - {to: 58, text: "Good hosts: the family takes the men in almost as their own.", rest: 1, if_locals: [good], source: {url: "https://gutenberg.org/cache/epub/70866/pg70866-images.html", note: "Donaldson ch. III: Robleda, September 1811"}}
+          - {to: 61, text: "One of the men is courting a local woman, and talks of staying behind.", hook: "Desertion for love was not rare: who knows, and who will tell?", if_locals: [good, uneasy], source: {url: "https://gutenberg.org/cache/epub/56211/pg56211-images.html", note: "Harris ch. VII (Lisbon 1808, an offer refused); Larpent, early 1813: a man 'deserted for love to the Spaniards'"}}
           - {to: 64, text: "A Methodist meeting in a wine-press, a hundred men and more.", rest: 1, source: {url: "https://gutenberg.org/cache/epub/56318/pg56318-images.html", note: "Oman ch. XX: three meetings in the 1st Division"}}
           - {to: 69, text: "A draft comes up from the depot: fewer than were sent, and some have sold their blankets.", hook: "29 of 41 arrived; 14 of 20 had sold their blankets. Who takes the new men in hand?", source: {url: "https://gutenberg.org/cache/epub/56318/pg56318-images.html", note: "Oman ch. XIV"}}
           - {to: 73, text: "Sickness runs through the quarters: men go to the rear by the score.", hook: "Treat the week's hygiene as poor on the camp disease roll.", source: {url: "https://gutenberg.org/cache/epub/70866/pg70866-images.html", note: "Donaldson: 80-90 men of the 94th to the rear sick at Robleda, 1811"}}
           - {to: 78, text: "News from home, and rumour: a revolution in France, a peace, a new general.", hook: "Most of it is wrong.", source: {url: "https://gutenberg.org/cache/epub/75413/pg75413-images.html", note: "Larpent, February and November 1813"}}
-          - {to: 80, text: "A soldier kills a local man or woman over a trifle.", stress: hard_sight, hook: "The provost wants him, and the village wants him more.", source: {url: "https://gutenberg.org/cache/epub/75413/pg75413-images.html", note: "Larpent, February 1813: a girl shot over chestnuts; Costello ch. XXI: Tarbes, 1814"}}
+          - {to: 80, text: "A soldier kills a local man or woman over a trifle.", stress: hard_sight, hook: "The provost wants him, and the village wants him more.", locals: -1, source: {url: "https://gutenberg.org/cache/epub/75413/pg75413-images.html", note: "Larpent, February 1813: a girl shot over chestnuts; Costello ch. XXI: Tarbes, 1814"}}
           - {to: 81, text: "A man shoots his officer after a reprimand.", stress: hard_sight, source: {url: "https://gutenberg.org/cache/epub/75413/pg75413-images.html", note: "Larpent, March and April 1813: two cases; rare"}}
           - {to: 86, text: "A quarrel is settled with fists behind the lines.", hook: "Bruises, and a grudge that outlasts them.", source: {url: "https://gutenberg.org/cache/epub/50181/pg50181-images.html", note: "Costello ch. VII: two men fought tied to a barrel on Belem quay"}}
           - {to: 100, text: "Drill, fatigues and boredom.", quiet: true}
@@ -190,17 +211,17 @@ eras:
         approx: true
         note: "each day on campaign within a day's march of the enemy: an estimate, above the march's incident"
         rows:
-          - {to: 12, text: "Men caught plundering; the provost is close behind the column.", hook: "Stealing from a convoy was 'worth about 500 lashes'. Who of the team was with them?", source: {url: "https://gutenberg.org/cache/epub/56318/pg56318-images.html", note: "Oman ch. XIV"}}
-          - {to: 20, text: "Hungry men pull turnips from a field; the general sees, and lets it pass.", hook: "Next time it may be another general.", source: {url: "https://gutenberg.org/cache/epub/56211/pg56211-images.html", note: "Harris ch. XII: Craufurd on the Corunna retreat"}}
+          - {to: 12, text: "Men caught plundering; the provost is close behind the column.", hook: "Stealing from a convoy was 'worth about 500 lashes'. Who of the team was with them?", locals: -1, source: {url: "https://gutenberg.org/cache/epub/56318/pg56318-images.html", note: "Oman ch. XIV"}}
+          - {to: 20, text: "Hungry men pull turnips from a field; the general sees, and lets it pass.", hook: "Next time it may be another general.", locals: -1, source: {url: "https://gutenberg.org/cache/epub/56211/pg56211-images.html", note: "Harris ch. XII: Craufurd on the Corunna retreat"}}
           - {to: 27, text: "Two hanged men by the road, an example to the column.", stress: hard_sight, source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. III: Leiria, October 1810"}}
           - {to: 35, text: "Rations meant for five days are eaten in two.", hungry: true, source: {url: "https://gutenberg.org/cache/epub/50181/pg50181-images.html", note: "Costello ch. VII, October 1810"}}
           - {to: 42, text: "A wine store or rum found in an abandoned town: the streets run with it.", lose: [0, 3], min_men: 40, hook: "Some of the men will not be found by morning.", source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. III: Condeixa, 'ankle deep with rum'"}}
           - {to: 52, text: "A false alarm in the night: the brigade stands to arms in the rain for nothing.", fatigue: 1, source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. VII: stampeding bullocks taken for French cavalry, 1811"}}
           - {to: 60, text: "To the alarm post two hours before daylight, every morning.", fatigue: 1, source: {url: "https://gutenberg.org/cache/epub/70866/pg70866-images.html", note: "Donaldson ch. IX: Hasparren, winter 1813-14"}}
-          - {to: 66, text: "Quarters in an empty village: the people have fled with their keys.", hook: "The houses are full of what they left behind.", source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. III: Arruda, October 1810"}}
+          - {to: 66, text: "Quarters in an empty village: the people have fled with their keys.", hook: "The houses are full of what they left behind.", if_locals: [uneasy, hostile], source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. III: Arruda, October 1810"}}
           - {to: 71, text: "A soldier's wife is brought to bed on the march.", hook: "Mother and child must keep up, or be left.", source: {url: "https://gutenberg.org/cache/epub/56211/pg56211-images.html", note: "Harris ch. IX and XII: the Corunna retreat"}}
           - {to: 76, text: "Captured baggage is sold by auction: a few dollars a man.", source: {url: "https://gutenberg.org/cache/epub/50181/pg50181-images.html", note: "Costello ch. IX: Pombal, March 1811, 'six dollars to each man of the company'"}}
-          - {to: 80, text: "Men pass flattened buttons as coin at the wine shops.", hook: "The general threatens a flogging for it.", source: {url: "https://gutenberg.org/cache/epub/56211/pg56211-images.html", note: "Harris ch. IX"}}
+          - {to: 80, text: "Men pass flattened buttons as coin at the wine shops.", hook: "The general threatens a flogging for it.", locals: -1, source: {url: "https://gutenberg.org/cache/epub/56211/pg56211-images.html", note: "Harris ch. IX"}}
           - {to: 86, text: "Deserters from the enemy are brought in, with news of his strength.", hook: "Some of it is true.", source: {url: "https://gutenberg.org/cache/epub/75413/pg75413-images.html", note: "Larpent, February-March 1813: German and Polish deserters"}}
           - {to: 90, text: "A rumour runs down the column of the enemy's numbers.", hook: "Ninety thousand, with nine thousand horse, they say.", source: {url: "https://gutenberg.org/cache/epub/75413/pg75413-images.html", note: "Larpent, November 1812"}}
           - {to: 100, text: "Nothing but the road and the rumours.", quiet: true}

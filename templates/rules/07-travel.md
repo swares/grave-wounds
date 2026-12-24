@@ -40,7 +40,11 @@ at its outposts). The map suggests which, and the GM can set it. Out of contact 
 table is rolled once a week: a court-martial, pay at last, a dance with the village, trouble at a
 billet, a draft from the depot. A court-martial tries one of the force's men, picked at random, so a
 named man is tried as often as his share of the force. Most trials end in a flogging, and a flogged
-man's back goes on his wound track: 175 lashes keep him unfit for a week or two. Near contact it is rolled each night (a false alarm, plunder and
+man's back goes on his wound track: 175 lashes keep him unfit for a week or two. The people of each
+town and village stand **good**, **uneasy** or **hostile** toward each side: plunder and outrages
+turn them, and a town sacked hates the side that sacked it. Their standing adds +10 or -10 to
+finding billets and foraging among them, and decides which camp events can come (good hosts only
+among friends). Near contact it is rolled each night (a false alarm, plunder and
 the provost, deserters with news) and in contact too (frozen trenches, the pickets trading
 brandy, a burial party). Some events give the named men Strain or a day's rest, put the pay in
 arrears or leave the force short of food; the rest end in a hook for the GM. So far the

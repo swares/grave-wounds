@@ -94,9 +94,9 @@ function makeTravelDay(DATA, RULES, env = {}){
   }
 
   const KEY = "gravewounds-travel";
-  const S = { mapId: Object.keys(DATA.maps)[0], edits: {}, forces: {}, sel: {}, mode: "plan", paint: "forest", seq: 1, msg: "", wx: {}, plague: {}, fought: [], clock: {}, seen: {}, sieges: {}, dead: {}, cmd: {}, sent: {} };
-  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({ mapId: S.mapId, edits: S.edits, forces: S.forces, sel: S.sel, seq: S.seq, paint: S.paint, wx: S.wx, plague: S.plague, fought: S.fought, clock: S.clock, seen: S.seen, sieges: S.sieges, dead: S.dead, cmd: S.cmd, sent: S.sent })) }catch(e){} }
-  function restore(){ try{ const j = JSON.parse(localStorage.getItem(KEY) || "null"); if (j?.mapId && DATA.maps[j.mapId]) Object.assign(S, j, { plague: j.plague || {}, fought: j.fought || [], clock: j.clock || {}, seen: j.seen || {}, sieges: j.sieges || {}, dead: j.dead || {}, cmd: j.cmd || {}, sent: j.sent || {} }) }catch(e){ /* nothing saved, or unreadable: start fresh */ } }
+  const S = { mapId: Object.keys(DATA.maps)[0], edits: {}, forces: {}, sel: {}, mode: "plan", paint: "forest", seq: 1, msg: "", wx: {}, plague: {}, fought: [], clock: {}, seen: {}, sieges: {}, dead: {}, cmd: {}, sent: {}, locals: {} };
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({ mapId: S.mapId, edits: S.edits, forces: S.forces, sel: S.sel, seq: S.seq, paint: S.paint, wx: S.wx, plague: S.plague, fought: S.fought, clock: S.clock, seen: S.seen, sieges: S.sieges, dead: S.dead, cmd: S.cmd, sent: S.sent, locals: S.locals })) }catch(e){} }
+  function restore(){ try{ const j = JSON.parse(localStorage.getItem(KEY) || "null"); if (j?.mapId && DATA.maps[j.mapId]) Object.assign(S, j, { plague: j.plague || {}, fought: j.fought || [], clock: j.clock || {}, seen: j.seen || {}, sieges: j.sieges || {}, dead: j.dead || {}, cmd: j.cmd || {}, sent: j.sent || {}, locals: j.locals || {} }) }catch(e){ /* nothing saved, or unreadable: start fresh */ } }
   const baseMap = () => DATA.maps[S.mapId];
   function curMap(){                           // the map with any painting applied
     const b = baseMap();
@@ -260,7 +260,7 @@ function makeTravelDay(DATA, RULES, env = {}){
   function foraged(f){                          // a named man's Fieldcraft roll finds fresh food on the day's march
     const [skill, who, pid] = rollerFor([f], "forage", "fieldcraft");
     if (!skill) return false;
-    const [mod, why] = forageTongue(f), target = Math.max(0, skill + mod);
+    const [mod, why0] = forageTongue(f), lm = localsMod(f), why = why0 + localsWhy(lm), target = Math.max(0, skill + mod + lm);
     const roll = roll100(), ok = roll <= target;
     if (ok) xpTick(pid, "fieldcraft", "foraging on the march");
     if (ok) f.log.unshift(`${dateText(f.day, true)}: ${who} foraged fresh food on the march (Fieldcraft ${target}${why}, rolled ${roll}).`);
@@ -286,9 +286,9 @@ function makeTravelDay(DATA, RULES, env = {}){
   function billetCheck(f){                       // null if billeted; else why not (a force its army does not feed must find its own)
     const U = USES().billet;
     if (!U || fedByArmy(f) || !namedWith(readNamed(), f).length) return null;
-    const [v, who, pid] = bestTalk(f, U.skill, "billet"), k = skillCheck(v, U.difficulty, roll100());
-    if (k.success){ xpTick(pid, U.skill, "finding billets"); f.log.unshift(`${dateText(f.day, true)}: ${who} finds them billets (Persuade ${k.target}, rolled ${k.roll}).`); return null }
-    return `no one will take them in (${who || "no one"}'s Persuade ${k.target}, rolled ${k.roll})`;
+    const [v, who, pid] = bestTalk(f, U.skill, "billet"), lm = localsMod(f), k = skillCheck(v + lm, U.difficulty, roll100());
+    if (k.success){ xpTick(pid, U.skill, "finding billets"); f.log.unshift(`${dateText(f.day, true)}: ${who} finds them billets (Persuade ${k.target}${localsWhy(lm)}, rolled ${k.roll}).`); return null }
+    return `no one will take them in (${who || "no one"}'s Persuade ${k.target}${localsWhy(lm)}, rolled ${k.roll})`;
   }
   const hostFeeds = (camp, era) => !!camp && camp.kind === "quartered" && (USES().billet?.feeds || []).includes(era);
   function huntNight(f){                         // Hunt for the pot: how many men the game feeds tonight
@@ -567,7 +567,7 @@ function makeTravelDay(DATA, RULES, env = {}){
       if (f.campWeek < (CAMP().week ?? 7)) return 0;
     }
     f.campWeek = 0;
-    const r = evCamp(EV, era, state, f.type, fitOf(f).fit, roll100, DATA.map_wars?.[S.mapId] || []);
+    const r = evCamp(EV, era, state, f.type, fitOf(f).fit, roll100, DATA.map_wars?.[S.mapId] || [], localsHere(f));
     if (r.row) campEvent(f, r, state, era);
     return r.fatigue;
   }
@@ -579,6 +579,33 @@ function makeTravelDay(DATA, RULES, env = {}){
     if (text) f.log.unshift(`${dateText(f.day, true)}: ${contactName(state).toLowerCase()}: ${text}.${hook}`);
     if ((row.stress || row.rest) && DATA.stress) campStress(f, row);
     if (row.court_martial) courtMartial(f, era);
+    if (row.locals) moveLocals(f, row.locals);
+  }
+  /* The people of the towns and villages (events.js evLocalsStart, evLocalsMove; data DATA.events.locals):
+     a force is among those of the nearest town or village within reach; each place keeps a standing
+     for each side, moved by camp events and a sack, which adds to Finding billets and Foraging. */
+  const LOC = () => DATA.events?.locals;
+  const peopled = p => ["town", "village"].includes(p.kind) || !!p.fortress;   // a place people live in: a town, a village or a fortress town
+  function localsPlace(f){                       // the nearest town or village within reach, or null
+    if (!LOC() || !placed(f)) return null;
+    const km = h => hexDistance(f.pos, h) * curMap().hex_km;
+    const near = (baseMap().places || []).filter(p => peopled(p) && km(p.hex) <= LOC().reach_km + 1e-9);
+    return near.sort((a, b) => km(a.hex) - km(b.hex))[0] || null;
+  }
+  const standingAt = (place, side) => S.locals[S.mapId]?.[place.name]?.[side] || evLocalsStart(DATA.events, S.mapId, side);
+  function setStanding(place, side, st){
+    ((S.locals[S.mapId] ||= {})[place.name] ||= {})[side] = st;
+  }
+  const localsHere = f => { const p = localsPlace(f); return p ? standingAt(p, f.side) : evLocalsStart(DATA.events, S.mapId, f.side) };
+  const localsMod = f => { const p = localsPlace(f); return p ? LOC().mods[standingAt(p, f.side)] || 0 : 0 };
+  const localsWhy = m => (m ? `, ${m > 0 ? "+" : ""}${m} for the locals` : "");
+  function moveLocals(f, step){                  // a camp event moves the people's standing to f's side where it is
+    const p = localsPlace(f);
+    if (!p) return;
+    const was = standingAt(p, f.side), now = evLocalsMove(DATA.events, was, step);
+    if (now === was) return;
+    setStanding(p, f.side, now);
+    f.log.unshift(`${dateText(f.day, true)}: the people of ${p.name} are now ${now} toward ${f.side} (were ${was}).`);
   }
   function stressOn(f, n, kind, why){             // one named man takes a stress event; its results in the force's log
     const era = forceEra(f);
@@ -1298,6 +1325,7 @@ function makeTravelDay(DATA, RULES, env = {}){
     let line = `${pl.name} is stormed and taken by ${s.held}${taken ? `: ${taken} of its garrison taken` : ""}.`;
     if (wants && may){
       s.sack = { until: c.day + (TER.siege?.sack_days ?? 3), by: by.map(f => f.id) };
+      if (LOC() && peopled(pl)) setStanding(pl, s.held, LOC().steps[0]);   // a sacked town hates its sackers
       for (const f of by) setOrder(leaderOf(f), "halt");
       line += ` It is sacked: for ${TER.siege?.sack_days ?? 3} days ${namesList(by.map(f => f.name))} do not march, and more of them desert and straggle. Their named men may roll the sack's loot in the roller ("A town stormed: the sack"); after it is called off, plunder is the provost's.`;
     }
@@ -2073,7 +2101,7 @@ function makeTravelDay(DATA, RULES, env = {}){
   const esc = s => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
   function byId(id){ return forcesHere().find(o => o.id === id) }
 
-  return { SIDE_NAMES, sidesAround, sideToward, cameFrom, nearWoods, campPerimeter, campHours, KEY, S, save, restore, baseMap, curMap, sameHex, forcesHere, newForce, selForce, sides, MONTHS, WEEKDAYS, win, hpdOf, hpdList, clock, dateText, wxState, dayWeather, regroundFrom, rerollDay, setDay, groundOf, knownGround, healthOf, fitOf, horsesOf, horsePct, speedOf, loadEraOf, loadOrder, forceBands, loadPct, loadOptions, marchedKm, loadTire, blisters, packsLost, groundText, wxLine, localTongues, speaksLocal, tongueNames, interpHere, forageTongue, foraged, USES, bestTalk, billetCheck, hostFeeds, huntNight, animalRow, wheelsToday, fodderNight, wayToday, amongNight, endDay, supOf, waterHere, supplyNight, depotHere, trainHere, refillForce, rationCost, buyRations, supplyHtml, BED_TERRAIN, fedByArmy, keepLedger, keepWants, keepMan, keepNight, keepText, forceEra, eventsOn, hungryNow, conditionsOf, eventsNight, contactSuggested, contactOf, contactName, campNight, courtMartial, namedAccidents, dzName, dzShort, tallyText, nightHardness, nightHard, healthNight, NAMED_KEY, readNamed, writeNamed, namedWith, hasWagons, riskGround, sweptOff, fordMan, fordAt, fordsCrossed, strainNight, hasCases, kitNight, mendDay, awayNight, xpNight, drillWeek, clothedCtx, namedNight, namedEnd, namedDay, namedWeek, ableNow, nursesNow, bestSkill, rollerFor, councilForces, councilView, councilRole, councilRollBy, councilStanding, councilHeld, namedLine, weekFactorsFor, healthWeekFor, fmtH, placeAt, where, refusal, leaderOf, columnOf, colType, colSpeed, colMen, colTools, colFit, colDiggers, colName, colRefusal, joinOptions, joinColumn, leaveColumn, replan, addWaypoint, noMarchText, NIGHT, nightHoursOf, dayEnd, isNight, nightWay, march, followLeader, CLOCK_STEP, CLOCK_LEAST, nextTick, atOrAfter, busy, waitUntil, clockNow, marching, pairKey, meetings, nightFalls, tickClock, marchAll, newMeetings, marchLogs, anyAtWork, passNight, clockStep, runClock, moveClock, setOrder, hexDist, campHere, campCost, makeCamp, campOption, campText, esc, byId, restColumn, marchStep, orderText, marchSummary, campStatus, planFor, fightOptions, nearFields, surpriseFor, rollSurprise, sendFightTo, sendField, battleTime, fieldSupplies, applyFieldResult, fightsOnOffer, sendFightFor, takeBattle, orderChoices, routeText, giveOrder, seatView, hexChoice, mapChoices, setMap, sightOf, airUp, deviceKm, sightings, fortresses, siegeState, siegeNight, walledOff, termsChance, summon, noQuarterIn, sortie, buryDead, deadNow, hygieneOf, fireMine, countermine, stormWon, callOffSack, sacking, noteSightings, fogView, roll100, setCommander, stanceOf, command, seenFoes, CMD, commanderFight, commanderFightSaved, commandView };
+  return { SIDE_NAMES, sidesAround, sideToward, cameFrom, nearWoods, campPerimeter, campHours, KEY, S, save, restore, baseMap, curMap, sameHex, forcesHere, newForce, selForce, sides, MONTHS, WEEKDAYS, win, hpdOf, hpdList, clock, dateText, wxState, dayWeather, regroundFrom, rerollDay, setDay, groundOf, knownGround, healthOf, fitOf, horsesOf, horsePct, speedOf, loadEraOf, loadOrder, forceBands, loadPct, loadOptions, marchedKm, loadTire, blisters, packsLost, groundText, wxLine, localTongues, speaksLocal, tongueNames, interpHere, forageTongue, foraged, USES, bestTalk, billetCheck, hostFeeds, huntNight, animalRow, wheelsToday, fodderNight, wayToday, amongNight, endDay, supOf, waterHere, supplyNight, depotHere, trainHere, refillForce, rationCost, buyRations, supplyHtml, BED_TERRAIN, fedByArmy, keepLedger, keepWants, keepMan, keepNight, keepText, forceEra, eventsOn, hungryNow, conditionsOf, eventsNight, contactSuggested, contactOf, contactName, campNight, courtMartial, peopled, localsPlace, standingAt, localsHere, localsMod, moveLocals, namedAccidents, dzName, dzShort, tallyText, nightHardness, nightHard, healthNight, NAMED_KEY, readNamed, writeNamed, namedWith, hasWagons, riskGround, sweptOff, fordMan, fordAt, fordsCrossed, strainNight, hasCases, kitNight, mendDay, awayNight, xpNight, drillWeek, clothedCtx, namedNight, namedEnd, namedDay, namedWeek, ableNow, nursesNow, bestSkill, rollerFor, councilForces, councilView, councilRole, councilRollBy, councilStanding, councilHeld, namedLine, weekFactorsFor, healthWeekFor, fmtH, placeAt, where, refusal, leaderOf, columnOf, colType, colSpeed, colMen, colTools, colFit, colDiggers, colName, colRefusal, joinOptions, joinColumn, leaveColumn, replan, addWaypoint, noMarchText, NIGHT, nightHoursOf, dayEnd, isNight, nightWay, march, followLeader, CLOCK_STEP, CLOCK_LEAST, nextTick, atOrAfter, busy, waitUntil, clockNow, marching, pairKey, meetings, nightFalls, tickClock, marchAll, newMeetings, marchLogs, anyAtWork, passNight, clockStep, runClock, moveClock, setOrder, hexDist, campHere, campCost, makeCamp, campOption, campText, esc, byId, restColumn, marchStep, orderText, marchSummary, campStatus, planFor, fightOptions, nearFields, surpriseFor, rollSurprise, sendFightTo, sendField, battleTime, fieldSupplies, applyFieldResult, fightsOnOffer, sendFightFor, takeBattle, orderChoices, routeText, giveOrder, seatView, hexChoice, mapChoices, setMap, sightOf, airUp, deviceKm, sightings, fortresses, siegeState, siegeNight, walledOff, termsChance, summon, noQuarterIn, sortie, buryDead, deadNow, hygieneOf, fireMine, countermine, stormWon, callOffSack, sacking, noteSightings, fogView, roll100, setCommander, stanceOf, command, seenFoes, CMD, commanderFight, commanderFightSaved, commandView };
 }
 
 if (typeof module !== "undefined") module.exports = makeTravelDay;   // Node (the tests); the page has no `module`
