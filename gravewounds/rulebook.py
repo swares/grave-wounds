@@ -645,18 +645,18 @@ def _camp_era_events(d: Data, camp: dict) -> str:
     return "\n\n".join(parts)
 
 
-def _cm_rows(C: dict) -> list:
+def _cm_rows(cm: dict) -> list:
     """An era's offences, d100, with its flogged chance and what else a trial ends in."""
     rows, lo = [], 1
-    for o in C["offences"]:
-        rows.append([_span(lo, o["to"]), o["name"].capitalize(), f"{C['flogged']}%", f"{o['lashes'][0]}–{o['lashes'][1]}", C.get("otherwise", "not flogged")])
+    for o in cm["offences"]:
+        rows.append([_span(lo, o["to"]), o["name"].capitalize(), f"{cm['flogged']}%", f"{o['lashes'][0]}–{o['lashes'][1]}", cm.get("otherwise", "not flogged")])
         lo = o["to"] + 1
     return rows
 
 
-def _flogging_table(FL: dict) -> str:
+def _flogging_table(flog: dict) -> str:
     lo, rows = 1, []
-    for b in FL["bands"]:
+    for b in flog["bands"]:
         rows.append([f"{lo}–{b['lashes']}", b["step"].capitalize(), b["inf"]])
         lo = b["lashes"] + 1
     return _md(["Lashes given", "His back on the wound track", "Infection risk"], rows)
