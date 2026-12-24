@@ -2053,6 +2053,8 @@ def _option_check_errors(d: Data, at: str, c: dict, stress: set) -> list[str]:
 def _option_roll_errors(at: str, r: dict, stress: set) -> list[str]:
     """One of an option's rolls: a % chance, and sound yes and no effects."""
     errors = [] if isinstance(r.get("chance"), (int, float)) and 0 <= r["chance"] <= 100 else [f"{at}: a roll's chance must be a % 0-100"]
+    if set(r) - {"chance", "yes", "no"} or not (r.get("yes") or r.get("no")):
+        errors.append(f'{at}: a roll takes chance, "yes" and "no" only, and at least one of them (quote "yes" and "no": YAML reads them bare as true and false)')
     for k in ("yes", "no"):
         errors += _effects_errors(f"{at} {k}", r.get(k) or {}, stress)
     return errors

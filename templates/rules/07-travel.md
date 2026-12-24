@@ -34,26 +34,28 @@ peasants, a bridge down, a convoy ambushed, a mine in the road. The travel map r
 the rates and how horses and wagons are counted are in [On the road in full](#events-full).
 
 **Camp events.** Most of a soldier's time was spent out of contact with the enemy, and that is
-where much of camp life happened. Each force on the map is **out of contact** (quarters, rest),
-**near contact** (an enemy force within a day's march) or **in contact** (in the line, or the enemy
-at its outposts). The map suggests which, and the GM can set it. Out of contact the era's camp
-table is rolled once a week: a court-martial, pay at last, a dance with the village, trouble at a
-billet, a draft from the depot. A court-martial tries one of the force's men, picked at random, so a
-named man is tried as often as his share of the force. Most trials end in a flogging, and a flogged
-man's back goes on his wound track: 175 lashes keep him unfit for a week or two. The people of each
-town and village stand **good**, **uneasy** or **hostile** toward each side: plunder and outrages
-turn them, and a town sacked hates the side that sacked it. Their standing adds +10 or -10 to
-finding billets and foraging among them, and decides which camp events can come (good hosts only
-among friends). Some events are **choices** for the force's leader, shown on its panel with
-one button an option: lend the pay-sergeant the £31 he lost or report him, buy the enemy picket's
-brandy or send them off, plead with the colonel for a man to be flogged. An option may need a
-check or carry a risk. Left unanswered until the next night, a choice takes its default. Near contact it is rolled each night (a false alarm, plunder and
-the provost, deserters with news) and in contact too (frozen trenches, the pickets trading
+where much of camp life happened. Each force is **out of contact** (quarters, rest), **near
+contact** (an enemy force within a day's march) or **in contact** (in the line, or the enemy at
+its outposts). The map suggests which, and the GM can set it. Out of contact the era's camp table
+is rolled once a week: a court-martial, pay at last, a dance with the village, trouble at a
+billet, a draft from the depot. Near contact it is rolled each night (a false alarm, plunder and
+the provost, deserters with news), and in contact too (frozen trenches, the pickets trading
 brandy, a burial party). Some events give the named men Strain or a day's rest, put the pay in
-arrears or leave the force short of food; the rest end in a hook for the GM. So far the
-horse-and-musket era has camp tables, drawn from the Peninsula. A season with the battalion draws a few of
-the same events into its journal: three in quarters, two on campaign, on the march or at a siege. Its choices wait on the season panel, and End of season takes the
-default of any left open.
+arrears or leave the force short of food; the rest end in a hook for the GM.
+
+A court-martial tries one of the force's men, picked at random, so a named man is tried as often
+as his share of the force. Most trials end in a flogging, and a flogged man's back goes on his
+wound track: 175 lashes keep him unfit for a week or two. The people of each town and village
+stand **good**, **uneasy** or **hostile** toward each side: plunder and outrages turn them, and a
+town sacked hates the side that sacked it. Their standing changes finding billets and foraging
+among them, and decides which camp events can come (good hosts only among friends). Some events
+are **choices** for the force's leader: lend the pay-sergeant the £31 he lost or report him, buy
+the enemy picket's brandy or send them off, plead with the colonel for a man to be flogged. An
+option may need a check or carry a risk; left unanswered until the next night, a choice takes its
+default. A season with the battalion draws a few of the same events: {{cv_draw_out}} in
+quarters, {{cv_draw_near}} on campaign or the march, {{cv_draw_in}} at a siege. So far the
+horse-and-musket era has camp tables, drawn from the Peninsula. The tables and how to roll them
+on paper are in [Camp events in full](#camp-full).
 
 ## Loads {#loads}
 

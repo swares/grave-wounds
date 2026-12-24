@@ -276,8 +276,8 @@ eras:
             money: -620
             text: "You make up the £31 from your own purse."
             rolls:
-              - {chance: 60, yes: {money: 620, text: "He pays it back, a little each pay day."}, no: {text: "He never pays it back."}}
-              - {chance: 20, yes: {court_martial: chooser, text: "It comes out, and you stand before the court with him."}}
+              - {chance: 60, "yes": {money: 620, text: "He pays it back, a little each pay day."}, "no": {text: "He never pays it back."}}
+              - {chance: 20, "yes": {court_martial: chooser, text: "It comes out, and you stand before the court with him."}}
           - id: report
             label: "Report him"
             court_martial: other
@@ -297,7 +297,7 @@ eras:
             rest: 1
             text: "A night's brandy at the fire."
             rolls:
-              - {chance: 25, yes: {court_martial: chooser, text: "The officer of the picket hears of it."}, no: {text: "No one hears of it."}}
+              - {chance: 25, "yes": {court_martial: chooser, text: "The officer of the picket hears of it."}, "no": {text: "No one hears of it."}}
           - id: refuse
             label: "Send them off"
             text: "You send them back across the stream."

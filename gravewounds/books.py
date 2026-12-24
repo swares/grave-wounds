@@ -100,8 +100,8 @@ def _pointer(name: str, books: dict, others: list) -> str:
 
 def _era_block(d: Data, name: str, tabs: dict, eras: list, prefix: str) -> str:
     """An era table's rows for these eras; prices as one section an era."""
-    if name == "prices":
-        parts = [f"### {d.teams[e]['name']} {{#{prefix}-prices-{e}}}\n\n{tabs[f'prices_{e}']}" for e in eras if f"prices_{e}" in tabs]
+    if name in ("prices", "camp_events"):
+        parts = [f"### {d.teams[e]['name']} {{#{prefix}-{name.replace('_', '-')}-{e}}}\n\n{tabs[f'{name}_{e}']}" for e in eras if f"{name}_{e}" in tabs]
         return "\n\n".join(parts) or "None."
     t = tabs.get(name, "")
     if t.count("\n") <= 1:
