@@ -10,7 +10,7 @@ upstream, are ours.
 
 **Read this out.** *It is dark and bitterly cold. You've been set to watch a ford a bowshot from the broken bridge, in case
 anyone tries to come round. Then the shouting starts behind you at the bridge, and men with no badges you can see come
-wading out of the dark.*
+down to the water out of the dark.*
 
 {{pt:map}}
 
