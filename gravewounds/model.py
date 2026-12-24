@@ -1956,14 +1956,21 @@ def _camp_errors(d: Data, events: dict, eras: dict, ftypes: set) -> list[str]:
         errors.append(f"{where}: week and near_days must be more than 0")
     stress, wars = set((d.stress or {}).get("sources") or {}), set(d.service or {})
     for e, x in eras.items():
-        for st, table in (x.get("camp") or {}).items():
-            at = f"{where}: {e} {st}"
-            if st not in CAMP_STATES:
-                errors.append(f"{at}: unknown state")
-                continue
-            errors += _camp_table_errors(at, table)
-            for r in table.get("rows") or []:
-                errors += _camp_row_errors(at, r, ftypes, wars, stress)
+        errors += _camp_era_errors(f"{where}: {e}", x.get("camp") or {}, ftypes, wars, stress)
+    return errors
+
+
+def _camp_era_errors(where: str, camp: dict, ftypes: set, wars: set, stress: set) -> list[str]:
+    """One era's camp tables: known states, each table and its rows."""
+    errors = []
+    for st, table in camp.items():
+        at = f"{where} {st}"
+        if st not in CAMP_STATES:
+            errors.append(f"{at}: unknown state")
+            continue
+        errors += _camp_table_errors(at, table)
+        for r in table.get("rows") or []:
+            errors += _camp_row_errors(at, r, ftypes, wars, stress)
     return errors
 
 
