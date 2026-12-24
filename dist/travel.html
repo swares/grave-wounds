@@ -1186,7 +1186,8 @@ function evDayText(r){                            // the night's events in words
 }
 /* Camp events by contact state (as gravewounds/events.py camp): `out` rolled once a week, `near`
    and `in` each day. Dice: the state's chance, then the row, then the men it costs. */
-function evCamp(EV, era, state, ftype, men, rng, wars = [], standing = null){
+function evCamp(EV, era, state, ftype, men, rng, where = {}){   // where: {wars (the service wars it is in), standing (of the people there)}
+  const wars = where.wars || [], standing = where.standing ?? null;
   const out = { row: null, lost: 0, fatigue: 0 }, T = EV.eras[era]?.camp?.[state];
   if (!T || rng() > (T.chance || 0)) return out;
   const roll = rng(), row = T.rows.find(r => roll <= r.to);
@@ -2687,7 +2688,7 @@ function makeTravelDay(DATA, RULES, env = {}){
       if (f.campWeek < (CAMP().week ?? 7)) return 0;
     }
     f.campWeek = 0;
-    const r = evCamp(EV, era, state, f.type, fitOf(f).fit, roll100, DATA.map_wars?.[S.mapId] || [], localsHere(f));
+    const r = evCamp(EV, era, state, f.type, fitOf(f).fit, roll100, { wars: DATA.map_wars?.[S.mapId] || [], standing: localsHere(f) });
     if (r.row) campEvent(f, r, state, era);
     return r.fatigue;
   }
@@ -2714,11 +2715,18 @@ function makeTravelDay(DATA, RULES, env = {}){
   }
   const standingAt = (place, side) => S.locals[S.mapId]?.[place.name]?.[side] || evLocalsStart(DATA.events, S.mapId, side);
   function setStanding(place, side, st){
-    ((S.locals[S.mapId] ||= {})[place.name] ||= {})[side] = st;
+    S.locals[S.mapId] = S.locals[S.mapId] || {};
+    const here = S.locals[S.mapId];
+    here[place.name] = here[place.name] || {};
+    here[place.name][side] = st;
   }
   const localsHere = f => { const p = localsPlace(f); return p ? standingAt(p, f.side) : evLocalsStart(DATA.events, S.mapId, f.side) };
   const localsMod = f => { const p = localsPlace(f); return p ? LOC().mods[standingAt(p, f.side)] || 0 : 0 };
-  const localsWhy = m => (m ? `, ${m > 0 ? "+" : ""}${m} for the locals` : "");
+  function localsWhy(m){                         // ", +10 for the locals", or "" for none
+    if (!m) return "";
+    const sign = m > 0 ? "+" : "";
+    return `, ${sign}${m} for the locals`;
+  }
   function moveLocals(f, step){                  // a camp event moves the people's standing to f's side where it is
     const p = localsPlace(f);
     if (!p) return;
@@ -4438,10 +4446,7 @@ function renderHealth(f){
   $("#chk-named-acc").checked = !!f.namedAccidents;
   $("#chk-hungry").checked = !!f.shortFood;
   $("#chk-inline").checked = !!f.inLine;
-  $("#sel-contact").innerHTML = [["", `Auto (now: ${contactName(contactSuggested(f)).toLowerCase()})`], ...["out", "near", "in"].map(k => [k, contactName(k)])]
-    .map(([v, t]) => `<option value="${v}" ${(f.contact || "") === v ? "selected" : ""}>${t}</option>`).join("");
-  const lp = localsPlace(f);
-  $("#locals-note").textContent = lp ? `The people of ${lp.name}: ${standingAt(lp, f.side)} toward ${f.side}` : "";
+  renderContact(f);
   $("#chk-riskford").checked = !!f.riskFord;
   $("#chk-night").checked = !!leaderOf(f).nightMarch;
   $("#chk-hunt").checked = !!f.hunt;
@@ -4729,10 +4734,23 @@ function commanderFights(){                     // after a press: a commander at
   location.href = sendFightTo(p, cf.on);
   return true;
 }
+function renderContact(f){                     // the Contact box (Auto names the map's suggestion) and the people where f is
+  const opts = [["", `Auto (now: ${contactName(contactSuggested(f)).toLowerCase()})`], ...["out", "near", "in"].map(k => [k, contactName(k)])];
+  $("#sel-contact").innerHTML = opts.map(([v, t]) => `<option value="${v}" ${(f.contact || "") === v ? "selected" : ""}>${t}</option>`).join("");
+  const lp = localsPlace(f);
+  $("#locals-note").textContent = lp ? `The people of ${lp.name}: ${standingAt(lp, f.side)} toward ${f.side}` : "";
+}
+function hoverText(h){                         // "12,7 · Open ground (×1) · Albuera (its people: ...)"
+  const t = terrainAt(curMap(), h), p = placeAt(h);
+  const cost = t.cost === null ? " (impassable)" : " (×" + t.cost + ")";
+  const place = p ? " · " + p.name + peopleOf(p) : "";
+  return `${h[0] + 1},${h[1] + 1} · ${t.name}${cost}${place}`;
+}
 function peopleOf(p){                          // " (its people: good toward Allies, hostile toward France)" for a town or village
   if (!DATA.events?.locals || !peopled(p)) return "";
   const sides = [...new Set(forcesHere().map(f => f.side))];
-  return sides.length ? ` (its people: ${sides.map(sd => `${standingAt(p, sd)} toward ${sd}`).join(", ")})` : "";
+  const each = sides.map(sd => standingAt(p, sd) + " toward " + sd).join(", ");
+  return sides.length ? ` (its people: ${each})` : "";
 }
 function render(){
   renderMap(); renderSide(); renderWeather(); renderMovedBy();
@@ -4911,7 +4929,7 @@ function init(){
   mapEl.addEventListener("pointerdown", e => { if (S.mode !== "paint") return; const h = hexFrom(e); if (!h) return; painting = true; e.preventDefault(); if (paintHex(h)) renderMap() });
   mapEl.addEventListener("pointermove", e => {
     const h = hexFrom(e);
-    if (h){ const t = terrainAt(curMap(), h), p = placeAt(h); $("#hover").textContent = `${h[0] + 1},${h[1] + 1} · ${t.name}${t.cost === null ? " (impassable)" : ` (×${t.cost})`}${p ? " · " + p.name + peopleOf(p) : ""}` }
+    if (h) $("#hover").textContent = hoverText(h);
     if (!painting) return;
     const el = document.elementFromPoint(e.clientX, e.clientY), hh = el && el.closest && el.closest(".hx");
     if (hh && paintHex(hh.dataset.h.split(",").map(Number))) renderMap();

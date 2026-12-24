@@ -60,7 +60,8 @@ function evDayText(r){                            // the night's events in words
 }
 /* Camp events by contact state (as gravewounds/events.py camp): `out` rolled once a week, `near`
    and `in` each day. Dice: the state's chance, then the row, then the men it costs. */
-function evCamp(EV, era, state, ftype, men, rng, wars = [], standing = null){
+function evCamp(EV, era, state, ftype, men, rng, where = {}){   // where: {wars (the service wars it is in), standing (of the people there)}
+  const wars = where.wars || [], standing = where.standing ?? null;
   const out = { row: null, lost: 0, fatigue: 0 }, T = EV.eras[era]?.camp?.[state];
   if (!T || rng() > (T.chance || 0)) return out;
   const roll = rng(), row = T.rows.find(r => roll <= r.to);

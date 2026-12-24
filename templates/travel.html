@@ -419,10 +419,7 @@ function renderHealth(f){
   $("#chk-named-acc").checked = !!f.namedAccidents;
   $("#chk-hungry").checked = !!f.shortFood;
   $("#chk-inline").checked = !!f.inLine;
-  $("#sel-contact").innerHTML = [["", `Auto (now: ${contactName(contactSuggested(f)).toLowerCase()})`], ...["out", "near", "in"].map(k => [k, contactName(k)])]
-    .map(([v, t]) => `<option value="${v}" ${(f.contact || "") === v ? "selected" : ""}>${t}</option>`).join("");
-  const lp = localsPlace(f);
-  $("#locals-note").textContent = lp ? `The people of ${lp.name}: ${standingAt(lp, f.side)} toward ${f.side}` : "";
+  renderContact(f);
   $("#chk-riskford").checked = !!f.riskFord;
   $("#chk-night").checked = !!leaderOf(f).nightMarch;
   $("#chk-hunt").checked = !!f.hunt;
@@ -710,10 +707,23 @@ function commanderFights(){                     // after a press: a commander at
   location.href = sendFightTo(p, cf.on);
   return true;
 }
+function renderContact(f){                     // the Contact box (Auto names the map's suggestion) and the people where f is
+  const opts = [["", `Auto (now: ${contactName(contactSuggested(f)).toLowerCase()})`], ...["out", "near", "in"].map(k => [k, contactName(k)])];
+  $("#sel-contact").innerHTML = opts.map(([v, t]) => `<option value="${v}" ${(f.contact || "") === v ? "selected" : ""}>${t}</option>`).join("");
+  const lp = localsPlace(f);
+  $("#locals-note").textContent = lp ? `The people of ${lp.name}: ${standingAt(lp, f.side)} toward ${f.side}` : "";
+}
+function hoverText(h){                         // "12,7 · Open ground (×1) · Albuera (its people: ...)"
+  const t = terrainAt(curMap(), h), p = placeAt(h);
+  const cost = t.cost === null ? " (impassable)" : " (×" + t.cost + ")";
+  const place = p ? " · " + p.name + peopleOf(p) : "";
+  return `${h[0] + 1},${h[1] + 1} · ${t.name}${cost}${place}`;
+}
 function peopleOf(p){                          // " (its people: good toward Allies, hostile toward France)" for a town or village
   if (!DATA.events?.locals || !peopled(p)) return "";
   const sides = [...new Set(forcesHere().map(f => f.side))];
-  return sides.length ? ` (its people: ${sides.map(sd => `${standingAt(p, sd)} toward ${sd}`).join(", ")})` : "";
+  const each = sides.map(sd => standingAt(p, sd) + " toward " + sd).join(", ");
+  return sides.length ? ` (its people: ${each})` : "";
 }
 function render(){
   renderMap(); renderSide(); renderWeather(); renderMovedBy();
@@ -892,7 +902,7 @@ function init(){
   mapEl.addEventListener("pointerdown", e => { if (S.mode !== "paint") return; const h = hexFrom(e); if (!h) return; painting = true; e.preventDefault(); if (paintHex(h)) renderMap() });
   mapEl.addEventListener("pointermove", e => {
     const h = hexFrom(e);
-    if (h){ const t = terrainAt(curMap(), h), p = placeAt(h); $("#hover").textContent = `${h[0] + 1},${h[1] + 1} · ${t.name}${t.cost === null ? " (impassable)" : ` (×${t.cost})`}${p ? " · " + p.name + peopleOf(p) : ""}` }
+    if (h) $("#hover").textContent = hoverText(h);
     if (!painting) return;
     const el = document.elementFromPoint(e.clientX, e.clientY), hh = el && el.closest && el.closest(".hx");
     if (hh && paintHex(hh.dataset.h.split(",").map(Number))) renderMap();

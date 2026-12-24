@@ -1976,23 +1976,31 @@ def _tries_without_court(e: str, x: dict) -> list[str]:
     return [f"events: {e}: a camp row tries a man, but the era has no court_martial"] if tries and not x.get("court_martial") else []
 
 
-def _locals_errors(d: Data, L: dict | None) -> list[str]:
+def _locals_errors(d: Data, loc: dict | None) -> list[str]:
     """events.yaml locals: steps; a start, the maps' figures and the mods all of them; a reach; known maps."""
-    if not L:
+    if not loc:
         return []
-    errors, where, steps = [], "events: locals", L.get("steps") or []
-    if len(steps) < 2 or L.get("start") not in steps:
+    errors, where, steps = [], "events: locals", loc.get("steps") or []
+    if len(steps) < 2 or loc.get("start") not in steps:
         errors.append(f"{where}: needs steps, and a start among them")
-    if sorted(L.get("mods") or {}) != sorted(steps) or not all(isinstance(v, int) for v in (L.get("mods") or {}).values()):
+    mods = loc.get("mods") or {}
+    if sorted(mods) != sorted(steps) or not all(isinstance(v, int) for v in mods.values()):
         errors.append(f"{where}: mods must give each step a whole number")
-    if not (isinstance(L.get("reach_km"), (int, float)) and L["reach_km"] > 0):
+    if not (isinstance(loc.get("reach_km"), (int, float)) and loc["reach_km"] > 0):
         errors.append(f"{where}: reach_km must be more than 0")
-    for mid, sides in (L.get("maps") or {}).items():
+    errors += _locals_maps_errors(d, where, loc.get("maps") or {}, steps)
+    if not loc.get("approx") and not loc.get("source"):
+        errors.append(f"{where}: needs a source, or approx: true")
+    return errors
+
+
+def _locals_maps_errors(d: Data, where: str, maps: dict, steps: list) -> list[str]:
+    """The maps' starting standings: known maps, known standings."""
+    errors = []
+    for mid, sides in maps.items():
         if mid not in d.maps:
             errors.append(f"{where}: unknown map {mid}")
         errors += [f"{where}: {mid} {side} names unknown standing {v}" for side, v in sides.items() if v not in steps]
-    if not L.get("approx") and not L.get("source"):
-        errors.append(f"{where}: needs a source, or approx: true")
     return errors
 
 

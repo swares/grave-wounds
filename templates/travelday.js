@@ -567,7 +567,7 @@ function makeTravelDay(DATA, RULES, env = {}){
       if (f.campWeek < (CAMP().week ?? 7)) return 0;
     }
     f.campWeek = 0;
-    const r = evCamp(EV, era, state, f.type, fitOf(f).fit, roll100, DATA.map_wars?.[S.mapId] || [], localsHere(f));
+    const r = evCamp(EV, era, state, f.type, fitOf(f).fit, roll100, { wars: DATA.map_wars?.[S.mapId] || [], standing: localsHere(f) });
     if (r.row) campEvent(f, r, state, era);
     return r.fatigue;
   }
@@ -594,11 +594,18 @@ function makeTravelDay(DATA, RULES, env = {}){
   }
   const standingAt = (place, side) => S.locals[S.mapId]?.[place.name]?.[side] || evLocalsStart(DATA.events, S.mapId, side);
   function setStanding(place, side, st){
-    ((S.locals[S.mapId] ||= {})[place.name] ||= {})[side] = st;
+    S.locals[S.mapId] = S.locals[S.mapId] || {};
+    const here = S.locals[S.mapId];
+    here[place.name] = here[place.name] || {};
+    here[place.name][side] = st;
   }
   const localsHere = f => { const p = localsPlace(f); return p ? standingAt(p, f.side) : evLocalsStart(DATA.events, S.mapId, f.side) };
   const localsMod = f => { const p = localsPlace(f); return p ? LOC().mods[standingAt(p, f.side)] || 0 : 0 };
-  const localsWhy = m => (m ? `, ${m > 0 ? "+" : ""}${m} for the locals` : "");
+  function localsWhy(m){                         // ", +10 for the locals", or "" for none
+    if (!m) return "";
+    const sign = m > 0 ? "+" : "";
+    return `, ${sign}${m} for the locals`;
+  }
   function moveLocals(f, step){                  // a camp event moves the people's standing to f's side where it is
     const p = localsPlace(f);
     if (!p) return;

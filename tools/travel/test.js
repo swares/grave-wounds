@@ -120,7 +120,7 @@ function events(c){                                 // a night's events and a ca
   const rng = scripted(c.rolls), o = c.out;
   same(EVJS.evDay(DATA.events, DATA.disease, c.era, c.ftype, c.men, c.act, rng, orNone(c.horses), c.conds), o.day, "night's events");
   same(rng.used(), o.used_day, "dice used by the night");
-  const r = EVJS.evCamp(DATA.events, c.cera, c.state, c.ftype, c.men, rng, c.wars, c.standing);
+  const r = EVJS.evCamp(DATA.events, c.cera, c.state, c.ftype, c.men, rng, { wars: c.wars, standing: c.standing });
   same(r, o.camp, "camp roll"); same(EVJS.evCampText(r), o.camp_text, "camp text"); same(rng.used(), o.used_camp, "dice used by the camp roll");
   const t = EVJS.evTrial(DATA.events, DATA.disease, c.tera, c.men, c.named, rng), cm = DATA.events.eras[c.tera].court_martial || {};
   same(t, o.trial, "trial"); same(t.offence ? EVJS.evTrialText(t, "Private Test", cm) : null, o.trial_text, "trial text");
