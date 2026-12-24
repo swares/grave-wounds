@@ -34,10 +34,10 @@ weapon_mix:
   - {weapon: mine_ied, pct: 4.0}
 
 states:
-  line:    {name: "Holding the line", care: field, marched: false, staying: true}
-  battle:  {name: "In a battle", care: field, marched: false, staying: false}
-  pursuit: {name: "On the move", care: field, marched: true, staying: false}
-  rest:    {name: "Out at rest", care: shelter, marched: false, staying: true}
+  line:    {name: "Holding the line", contact: in, care: field, marched: false, staying: true}
+  battle:  {name: "In a battle", contact: in, care: field, marched: false, staying: false}
+  pursuit: {name: "On the move", contact: near, care: field, marched: true, staying: false}
+  rest:    {name: "Out at rest", contact: out, care: shelter, marched: false, staying: true}
 
 positions:
   reserve: {name: "In reserve", mult: 0.25}

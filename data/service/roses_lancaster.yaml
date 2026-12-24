@@ -33,13 +33,13 @@ weapon_mix:
   - {weapon: crossbow, pct: 3}
 
 states:
-  household: {name: "At home in the household", care: shelter, marched: false, staying: true}
-  campaign:  {name: "On campaign", care: field, marched: true, staying: false}
-  march:     {name: "On the march", care: field, marched: true, staying: false}
-  border:    {name: "In the north, with the Scots", care: shelter, marched: false, staying: true}
-  garrison:  {name: "In a castle's garrison", care: shelter, marched: false, staying: true}
-  besieged:  {name: "Besieged", care: shelter, marched: false, staying: true}
-  siege:     {name: "At a siege", care: field, marched: false, staying: true}
+  household: {name: "At home in the household", contact: out, care: shelter, marched: false, staying: true}
+  campaign:  {name: "On campaign", contact: near, care: field, marched: true, staying: false}
+  march:     {name: "On the march", contact: near, care: field, marched: true, staying: false}
+  border:    {name: "In the north, with the Scots", contact: near, care: shelter, marched: false, staying: true}
+  garrison:  {name: "In a castle's garrison", contact: out, care: shelter, marched: false, staying: true}
+  besieged:  {name: "Besieged", contact: in, care: shelter, marched: false, staying: true}
+  siege:     {name: "At a siege", contact: in, care: field, marched: false, staying: true}
 
 positions:
   reserve: {name: "In the rearward", mult: 0.25}

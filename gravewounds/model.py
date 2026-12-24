@@ -1959,6 +1959,9 @@ def _camp_errors(d: Data, events: dict, eras: dict, ftypes: set) -> list[str]:
     week, near = cfg.get("week"), cfg.get("near_days")
     if not (isinstance(week, int) and week > 0) or not (isinstance(near, (int, float)) and near > 0):
         errors.append(f"{where}: week and near_days must be more than 0")
+    draws = (cfg.get("season") or {}).get("draws") or {}
+    if sorted(draws) != sorted(CAMP_STATES) or not all(isinstance(v, int) and v >= 0 for v in draws.values()):
+        errors.append(f"{where}: season draws must give out, near and in a whole number of 0 or more")
     stress, wars = set((d.stress or {}).get("sources") or {}), set(d.service or {})
     steps = tuple((events.get("locals") or {}).get("steps") or ())
     errors += _locals_errors(d, events.get("locals"))
@@ -2375,6 +2378,8 @@ def _service_errors(d: Data, W: dict) -> list[str]:
         if st.get("care") not in d.disease["recovery"]["care"]:
             errors.append(f"{where}: state {k}: care must be one of {list(d.disease['recovery']['care'])}")
         errors += [f"{where}: state {k}: {f} must be true or false" for f in ("marched", "staying") if not isinstance(st.get(f), bool)]
+        if st.get("contact") not in CAMP_STATES:
+            errors.append(f"{where}: state {k}: contact must be one of {list(CAMP_STATES)}")
     errors += [f"{where}: position {k}: mult must be a number" for k, p in pos.items() if not isinstance(p.get("mult"), (int, float))]
     if "line" not in pos:
         errors.append(f"{where}: positions need a line")

@@ -406,6 +406,9 @@ enemy:
 The **Contact** box on the health panel shows the map's suggestion (Auto) and lets the GM set the
 state by hand. **Events on the march and in camp** turns these off with the rest.
 
+A season of service in the team builder draws from the same tables, a few rows a season by its
+state's contact (docs/team.md, *A season with the battalion*).
+
 Each table has a % chance and d100 rows, as the incidents have (`types`, `min_men`, `max_men`,
 `lose`, `fatigue`, `hook`). A row may also:
 - name the wars it fits (`wars`: the service wars in `data/service`; a map is in the war, or

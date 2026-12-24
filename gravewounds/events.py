@@ -142,15 +142,16 @@ def wars_of(d: Data, map_id: str | None) -> list:
             if any(a.get("field") == map_id for a in (W.get("actions") or {}).values())]
 
 
-def camp(d: Data, era: str, state: str, ftype: str, men: int, rng, wars=(), standing: str | None = None) -> dict:
+def camp(d: Data, era: str, state: str, ftype: str, men: int, rng, wars=(), standing: str | None = None, sure: bool = False) -> dict:
     """One roll of the era's camp table for `state` (out, near or in contact), for a force of `men`
     fit men of type `ftype`, in `wars` (the service wars it is in: none known, empty), among people of
     `standing` (locals.steps; None: the default start). The caller rolls `out` once a week and
-    `near` and `in` each day. Dice: the state's chance, then the row, then the men it costs.
+    `near` and `in` each day. Dice: the state's chance (none if `sure`: a season's draw), then the
+    row, then the men it costs.
     -> {"row" (the row, or None), "lost", "fatigue"}"""
     out = {"row": None, "lost": 0, "fatigue": 0}
     T = ((d.events.get("eras") or {}).get(era) or {}).get("camp", {}).get(state)
-    if not T or rng() > T.get("chance", 0):
+    if not T or (not sure and rng() > T.get("chance", 0)):
         return out
     roll = rng()
     row = next(r for r in T["rows"] if roll <= r["to"])
@@ -254,6 +255,37 @@ def resolve(d: Data, opt: dict, skill: int | None, rng) -> dict:
         out["effects"].append(_effects(c.get("success" if k["success"] else "failure") or {}))
     for r in opt.get("rolls") or []:
         out["effects"].append(_effects(r.get("yes" if rng() <= r["chance"] else "no") or {}))
+    return out
+
+
+def season(d: Data, era: str, state: str, men: int, named: int, rng, wars=(), chooser: bool = False) -> list[dict]:
+    """A season of service's camp events: camp.season.draws[state] rows of the era's `state` table
+    (out, near or in contact), no chance rolled, for a team of `men` (the first `named` its named men)
+    on foot among people at the default standing. A quiet row, or one that does not fit, gives
+    nothing. A row's court-martial tries one of the men (trial); a choice takes its default
+    (resolve, no one making its check), and a court-martial in what comes of it tries another man of
+    the company ("other") or the chooser (`chooser`: the team has one). Dice, draw by draw: the row
+    and the men it costs (camp); the trial's; the choice's, then its trials'.
+    -> [{"row", "lost", "trial" (or None), "choice" ({"id", "option", "resolved", "trials"}) or None}]"""
+    n = ((d.events.get("camp") or {}).get("season") or {}).get("draws", {}).get(state, 0)
+    E = (d.events.get("eras") or {}).get(era) or {}
+    out = []
+    for _ in range(n):
+        r = camp(d, era, state, "foot", men, rng, wars, None, sure=True)
+        row = r["row"]
+        if not row or row.get("quiet"):
+            continue
+        item = {"row": row, "lost": r["lost"], "trial": None, "choice": None}
+        if row.get("court_martial"):
+            item["trial"] = trial(d, era, men, named, rng)
+        if row.get("choice"):
+            C = E["choices"][row["choice"]]
+            opt = next(o for o in C["options"] if o["id"] == C["default"])
+            res = resolve(d, opt, None, rng)
+            trials = [trial(d, era, 1, 1 if e["court_martial"] == "chooser" and chooser else 0, rng)
+                      for e in res["effects"] if e.get("court_martial")]
+            item["choice"] = {"id": row["choice"], "option": opt["id"], "resolved": res, "trials": trials}
+        out.append(item)
     return out
 
 

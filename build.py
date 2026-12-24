@@ -2258,7 +2258,7 @@ def team_bundle(d) -> dict:
     eras = {eid: {"era": d.teams[eid], "ranges": old_wound_ranges(d, eid), "equip": equip_bundle(d, eid), "jobs": jobs_bundle(d, eid), "keep": keep_bundle(d, eid), "repl": d.replacements.get(eid)} for eid in team_eras(d)}
     first = team_eras(d)[0]
     return {"eras": eras, "era": eras[first]["era"], "ranges": eras[first]["ranges"], "equip": eras[first]["equip"], "money": d.money, "xp": d.experience, "checks": d.checks, "ranks": d.ranks, "training": d.training, "ageing": d.ageing, "loads": d.loads, "weights": d.weights, "kit": d.kit, "stress": d.stress, "prisoners": d.prisoners, "hazards": d.hazards, "languages": d.languages, "patrons": d.patrons,
-            "papers": (d.papers or {}).get("eras", {}), "followers": d.followers, "service": service_bundle(d),
+            "papers": (d.papers or {}).get("eras", {}), "followers": d.followers, "service": service_bundle(d), "events": d.events,
             "locs": {l["id"]: {"name": l["name"], "zone": l["zone"], "class": l["class"]} for l in d.locations},
             "kits": {k: d.armor["kits"][k] for k in sorted(kits)},
             "fight": {"blood_pool": d.wounds["tracking"]["blood_pool"], "chr": d.wounds["combat"]["characteristics"]},
@@ -2327,7 +2327,7 @@ def main() -> int:
     team_js = (ROOT / "templates" / "team.js").read_text(encoding="utf-8")
     gtpl = (ROOT / "templates" / "team.html").read_text(encoding="utf-8")
     ghtml = gtpl.replace("/*__FIGURE_JS__*/", fig_js.replace("</script>", "<\\/script>")).replace("/*__LETHAL_JS__*/", lethal_js).replace("/*__PURSE_JS__*/", purse_js).replace("/*__TEAM_JS__*/", team_js)
-    ghtml = ghtml.replace("/*__SERVICE_JS__*/", (ROOT / "templates" / "travelrules.js").read_text(encoding="utf-8") + "\n" + (ROOT / "templates" / "service.js").read_text(encoding="utf-8"))   # a season of service and the disease track it runs
+    ghtml = ghtml.replace("/*__SERVICE_JS__*/", (ROOT / "templates" / "travelrules.js").read_text(encoding="utf-8") + "\n" + (ROOT / "templates" / "service.js").read_text(encoding="utf-8") + "\n" + events_js)   # a season of service, the disease track it runs and its camp events
     (DIST / "team.html").write_text(ghtml.replace("/*__TEAM_DATA__*/null", json.dumps(team_bundle(d), separators=(",", ":"))), encoding="utf-8")
     from gravewounds.books import render_all as rule_books
     for name, page in rule_books(d, ROOT).items():     # the Rules and each period book (data/books.yaml)

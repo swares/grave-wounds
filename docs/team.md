@@ -1028,6 +1028,20 @@ for each man whether he serves and where he stands, and the team's **posture** f
   No two men of the team share a name: a named man rolled with the team, rerolled or taken on as
   a replacement, and a follower rolled or drafted, whose name another man of the team has is
   named again. The End of season drift by Presence still follows.
+- **Camp events** (`data/events.yaml` `camp.season`; `events.season` and `evSeason`; docs/travel.md,
+  *Camp events by contact state*). Each of the war's states has a `contact`: quarters, a garrison,
+  a household, exile and rest are out of contact; campaign, the march, a pursuit and the northern
+  border near contact; a siege, being besieged, the line, the trenches and a battle in contact.
+  After the season's own dice, it draws rows of that state's camp table, no chance rolled: 3 out
+  of contact, 2 near and 2 in contact (ours). A quiet row, or one that does not fit the war or the
+  people's default standing, gives nothing. Each row goes to the log and the journal, with its
+  hook. Its stress event or rest goes to each man with the battalion. A court-martial tries one of
+  the team or its followers (a named man as often as his share): a named man flogged takes his back
+  onto his wound track into the next season, and he and the men watching take the flogging's
+  stress events. Men a row costs come off the followers, the last first. A choice falls to its
+  default at the season's end, with the team's man of best Command named as the chooser; the
+  choices themselves in the season panel are still to come. So far only the horse-and-musket
+  era has camp tables, so only the Peninsula draws them.
 
   The Peninsula's eight, each from dated instances in the accounts (Cope's history of the Rifle
   Brigade, Kincaid, Costello, Rickard's historyofwar.org, Urban): a picket attacked at night (Barba

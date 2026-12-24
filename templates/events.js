@@ -60,10 +60,10 @@ function evDayText(r){                            // the night's events in words
 }
 /* Camp events by contact state (as gravewounds/events.py camp): `out` rolled once a week, `near`
    and `in` each day. Dice: the state's chance, then the row, then the men it costs. */
-function evCamp(EV, era, state, ftype, men, rng, where = {}){   // where: {wars (the service wars it is in), standing (of the people there)}
+function evCamp(EV, era, state, ftype, men, rng, where = {}){   // where: {wars (the service wars it is in), standing (of the people there), sure (a season's draw: no chance rolled)}
   const wars = where.wars || [], standing = where.standing ?? null;
   const out = { row: null, lost: 0, fatigue: 0 }, T = EV.eras[era]?.camp?.[state];
-  if (!T || rng() > (T.chance || 0)) return out;
+  if (!T || (!where.sure && rng() > (T.chance || 0))) return out;
   const roll = rng(), row = T.rows.find(r => roll <= r.to);
   const fits = (!row.types?.length || row.types.includes(ftype)) && men >= (row.min_men ?? 0) && men <= (row.max_men ?? 1e9)
     && (!row.wars?.length || wars.some(w => row.wars.includes(w)))
@@ -123,6 +123,25 @@ function evResolve(opt, skill, rng){
     out.effects.push(evEffects((k.success ? c.success : c.failure) || {}));
   }
   for (const r of opt.rolls || []) out.effects.push(evEffects((rng() <= r.chance ? r.yes : r.no) || {}));
+  return out;
+}
+/* A season of service's camp events (as gravewounds/events.py season): camp.season.draws[state] rows,
+   no chance rolled; a row's court-martial tries one of the team, a choice takes its default. */
+function evSeasonChoice(EV, DZ, era, id, chooser, rng){
+  const C = EV.eras[era].choices[id], opt = C.options.find(o => o.id === C.default), resolved = evResolve(opt, null, rng);
+  const trials = resolved.effects.filter(e => e.court_martial).map(e => evTrial(EV, DZ, era, 1, e.court_martial === "chooser" && chooser ? 1 : 0, rng));
+  return { id, option: opt.id, resolved, trials };
+}
+function evSeason(EV, DZ, era, state, men, named, rng, wars = [], chooser = false){
+  const n = EV.camp?.season?.draws?.[state] || 0, out = [];
+  for (let k = 0; k < n; k++){
+    const r = evCamp(EV, era, state, "foot", men, rng, { wars, sure: true }), row = r.row;
+    if (!row || row.quiet) continue;
+    const item = { row, lost: r.lost, trial: null, choice: null };
+    if (row.court_martial) item.trial = evTrial(EV, DZ, era, men, named, rng);
+    if (row.choice) item.choice = evSeasonChoice(EV, DZ, era, row.choice, chooser, rng);
+    out.push(item);
+  }
   return out;
 }
 function evHalve(EV, DZ, trial, rng){            // a plea won: half the lashes, his back on the wound track again for them

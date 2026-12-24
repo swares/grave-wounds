@@ -51,7 +51,8 @@ check or carry a risk. Left unanswered until the next night, a choice takes its 
 the provost, deserters with news) and in contact too (frozen trenches, the pickets trading
 brandy, a burial party). Some events give the named men Strain or a day's rest, put the pay in
 arrears or leave the force short of food; the rest end in a hook for the GM. So far the
-horse-and-musket era has camp tables, drawn from the Peninsula.
+horse-and-musket era has camp tables, drawn from the Peninsula. A season with the battalion draws a few of
+the same events into its journal: three in quarters, two on campaign, on the march or at a siege.
 
 ## Loads {#loads}
 

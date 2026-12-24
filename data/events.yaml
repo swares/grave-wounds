@@ -80,6 +80,10 @@ horses_march:
 #             `court_martial` and `flogging`, below); `locals` (-1 or +1: the standing of the people
 #             where it is) and `if_locals` (the standings it comes at). The GM can set a force's
 #             state by hand.
+#             `season`: a season of service (data/service) draws `draws` rows of its state's table
+#             (the war's state's `contact`), no chance rolled; a quiet row gives nothing. A choice
+#             takes its default there. The counts are ours: about the rows a week's or a day's
+#             chance gives, cut down to the few a season's journal can hold.
 camp:
   week: 7
   near_days: 1
@@ -87,6 +91,7 @@ camp:
     out:  {name: "Out of contact", note: "quarters, garrison, rest: rolled once a week"}
     near: {name: "Near contact", note: "an enemy force within a day's march: rolled each day"}
     in:   {name: "In contact", note: "in the line, the outposts or the siege works: rolled each day"}
+  season: {draws: {out: 3, near: 2, in: 2}}
 
 # locals    - how the people of each town and village stand to each side: `steps` from worst to best.
 #             A force is among the people of the nearest town or village within `reach_km`. Each

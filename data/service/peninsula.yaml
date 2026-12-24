@@ -8,7 +8,9 @@
 # picks the weapon a hit comes from), season_days.
 # states   - what the battalion does in a season, for sickness: care (none, field, shelter: the
 #            disease track's), marched (he marches: worse recovery), staying (the battalion stays in
-#            one place: the disease track's "staying" factor, and "crowded" with poor hygiene).
+#            one place: the disease track's "staying" factor, and "crowded" with poor hygiene); and
+#            contact (out, near or in: the camp events table its season draws from, events.yaml
+#            camp.season; ours).
 # positions - where his company stands in an unplayed action: the army's share lost times `mult`
 #            (ours), at most `cap` %. Calibrated on Albuera: the Anglo-Portuguese lost about 22%,
 #            the 1/57th, in the thick of it, 66% (three times).
@@ -51,10 +53,10 @@ table: peninsular-1808-14-officers
 season_days: 91
 
 states:
-  quarters: {name: "In quarters", care: shelter, marched: false, staying: true}
-  campaign: {name: "On campaign", care: field, marched: true, staying: false}
-  march:    {name: "On the march", care: field, marched: true, staying: false}
-  siege:    {name: "At a siege", care: field, marched: false, staying: true}
+  quarters: {name: "In quarters", contact: out, care: shelter, marched: false, staying: true}
+  campaign: {name: "On campaign", contact: near, care: field, marched: true, staying: false}
+  march:    {name: "On the march", contact: near, care: field, marched: true, staying: false}
+  siege:    {name: "At a siege", contact: in, care: field, marched: false, staying: true}
 
 positions:
   reserve: {name: "In reserve", mult: 0.25}
