@@ -1951,9 +1951,23 @@ def _camp_table_errors(at: str, table: dict) -> list[str]:
 def _camp_errors(d: Data, events: dict, eras: dict, ftypes: set) -> list[str]:
     """events.yaml camp: the states named, a week of days; each era's tables (_camp_table_errors)
     and their rows (_camp_row_errors)."""
-    errors, where, cfg = [], "events: camp", events.get("camp")
+    where, cfg = "events: camp", events.get("camp")
     if not cfg:
-        return errors
+        return []
+    errors = _camp_cfg_errors(where, cfg)
+    stress, wars = set((d.stress or {}).get("sources") or {}), set(d.service or {})
+    steps = tuple((events.get("locals") or {}).get("steps") or ())
+    errors += _locals_errors(d, events.get("locals"))
+    for e, x in eras.items():
+        errors += _camp_era_errors(f"{where}: {e}", x.get("camp") or {}, ftypes, wars, stress, steps)
+        errors += _era_court_and_choices(d, e, x, stress)
+    errors += _flogging_errors(d, events.get("flogging"), stress)
+    return errors
+
+
+def _camp_cfg_errors(where: str, cfg: dict) -> list[str]:
+    """events.yaml camp's own settings: the three states, a week of days, a season's draws."""
+    errors = []
     if sorted(cfg.get("states") or {}) != sorted(CAMP_STATES):
         errors.append(f"{where}: states must be out, near and in")
     week, near = cfg.get("week"), cfg.get("near_days")
@@ -1962,13 +1976,6 @@ def _camp_errors(d: Data, events: dict, eras: dict, ftypes: set) -> list[str]:
     draws = (cfg.get("season") or {}).get("draws") or {}
     if sorted(draws) != sorted(CAMP_STATES) or not all(isinstance(v, int) and v >= 0 for v in draws.values()):
         errors.append(f"{where}: season draws must give out, near and in a whole number of 0 or more")
-    stress, wars = set((d.stress or {}).get("sources") or {}), set(d.service or {})
-    steps = tuple((events.get("locals") or {}).get("steps") or ())
-    errors += _locals_errors(d, events.get("locals"))
-    for e, x in eras.items():
-        errors += _camp_era_errors(f"{where}: {e}", x.get("camp") or {}, ftypes, wars, stress, steps)
-        errors += _era_court_and_choices(d, e, x, stress)
-    errors += _flogging_errors(d, events.get("flogging"), stress)
     return errors
 
 

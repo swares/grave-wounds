@@ -268,7 +268,6 @@ def season(d: Data, era: str, state: str, men: int, named: int, rng, wars=(), ch
     and the men it costs (camp); the trial's; the choice's, then its trials'.
     -> [{"row", "lost", "trial" (or None), "choice" ({"id", "option", "resolved", "trials"}) or None}]"""
     n = ((d.events.get("camp") or {}).get("season") or {}).get("draws", {}).get(state, 0)
-    E = (d.events.get("eras") or {}).get(era) or {}
     out = []
     for _ in range(n):
         r = camp(d, era, state, "foot", men, rng, wars, None, sure=True)
@@ -279,14 +278,20 @@ def season(d: Data, era: str, state: str, men: int, named: int, rng, wars=(), ch
         if row.get("court_martial"):
             item["trial"] = trial(d, era, men, named, rng)
         if row.get("choice"):
-            C = E["choices"][row["choice"]]
-            opt = next(o for o in C["options"] if o["id"] == C["default"])
-            res = resolve(d, opt, None, rng)
-            trials = [trial(d, era, 1, 1 if e["court_martial"] == "chooser" and chooser else 0, rng)
-                      for e in res["effects"] if e.get("court_martial")]
-            item["choice"] = {"id": row["choice"], "option": opt["id"], "resolved": res, "trials": trials}
+            item["choice"] = _season_choice(d, era, row["choice"], chooser, rng)
         out.append(item)
     return out
+
+
+def _season_choice(d: Data, era: str, cid: str, chooser: bool, rng) -> dict:
+    """A choice in a season at its default: resolved with no one making its check, then the trials
+    what came of it asks for (the chooser, if the team has one, or another man of the company)."""
+    C = d.events["eras"][era]["choices"][cid]
+    opt = next(o for o in C["options"] if o["id"] == C["default"])
+    res = resolve(d, opt, None, rng)
+    trials = [trial(d, era, 1, 1 if e["court_martial"] == "chooser" and chooser else 0, rng)
+              for e in res["effects"] if e.get("court_martial")]
+    return {"id": cid, "option": opt["id"], "resolved": res, "trials": trials}
 
 
 def halve(d: Data, trial: dict, rng) -> dict:
