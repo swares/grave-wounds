@@ -317,7 +317,7 @@ the clock to reach the next morning).
 - **The night:** a bad night +1; poor 0; fair −1; good −2.
 
 Then, after the night's rest:
-- **The night's events** (with **Events on the march**): what desertion, straggling, injuries,
+- **The night's events** (with **Events on the march and in camp**): what desertion, straggling, injuries,
   horses and incidents add (see [travel.md](travel.md#events-on-the-march)).
 - **Load:** a force carrying more than its usual load takes a step for every 20 km (12 miles)
   marched under a medium load, 12 km heavy, 6 km overloaded or 2 km immobile, less what its usual

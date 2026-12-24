@@ -106,6 +106,21 @@ not this repository.
 
 ## Deferred work
 
+- **Camp events by contact state: the rest of the design** (project doc "camp-events-design";
+  docs/travel.md, *Events on the march*). In: the three states, the map's suggestion and the
+  GM's Contact box, the roll (out of contact weekly, near and in contact nightly), and the
+  horse-and-musket tables from the Peninsula, with Strain, rest, fatigue, men lost, pay and food
+  as their only effects. Still to come, as decided with the user:
+  - courts-martial on the team, and flogging as a hazard on the wound system;
+  - a standing with the locals for each place (good, uneasy, hostile), moving the billet and forage rolls;
+  - choices where the sources show a real dilemma (the pay-sergeant's £31, trading with the pickets, joining the sack);
+  - the season roll drawing camp events into the journal;
+  - paper tables in the period book;
+  - the other eras' tables (the Wars of the Roses, the Western Front, the Civil War, Italy);
+  - a solo playtest of a winter in quarters.
+
+  Until then most rows end in a hook for the GM.
+
 - **Between the battles: seasons of service, first cut** (`data/service/`; docs/team.md, *A season
   with the battalion*; project doc "between-battles-design"). The Peninsula is in: a line
   battalion's 24 seasons, its actions' shares lost, sickness on the disease track, hits sent to the

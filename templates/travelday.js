@@ -367,7 +367,7 @@ function makeTravelDay(DATA, RULES, env = {}){
     if (sore.length) f.log.unshift(`${dateText(f.day, true)}: ${sore.join("; ")}.`);
     const nightTire = NIGHT() && (f.nightMarched || 0) >= NIGHT().min_hours ? NIGHT().fatigue : 0;   // a long night march
     if (nightTire) f.log.unshift(`${dateText(f.day, true)}: marched ${Math.round(f.nightMarched * 4) / 4} hours by night.`);
-    const tire = eventsNight(f) + loadTire(f) + (lostPacks ? 1 : 0) + thirst + nightTire;
+    const tire = eventsNight(f) + campNight(f) + loadTire(f) + (lostPacks ? 1 : 0) + thirst + nightTire;
     healthNight(f, today, camp);
     f.fatigue = Math.min(L.length - 1, after + tire); f.day += 1; f.used = 0; f.marched = 0; f.packsNight = false; f.huntFed = false; f.thirsty = false; f.nightMarched = 0;
   }
@@ -538,6 +538,53 @@ function makeTravelDay(DATA, RULES, env = {}){
     if (f.namedAccidents) bits.push(...namedAccidents(f, era, act));
     if (bits.length) f.log.unshift(`${dateText(f.day, true)}: ${bits.join("; ")}.${r.incident?.hook ? " (" + r.incident.hook + ")" : ""}`);
     return r.fatigue || 0;
+  }
+  /* Camp events by contact state (events.js evCamp; data DATA.events.camp, each era's `camp`): out of
+     contact once a week, near or in contact each night. The map suggests the state; the GM may set it. */
+  const CAMP = () => DATA.events?.camp;
+  function contactSuggested(f){                  // "in": In the line, or an enemy force within the outposts' reach; "near": within its own day's march; else "out"
+    if (f.inLine) return "in";
+    if (!placed(f)) return "out";
+    const C = CAMP() || {}, contact = SIGHT.contact_km ?? 1;
+    let state = "out";
+    for (const e of forcesHere()){
+      if (e.side === f.side || !placed(e) || e === f) continue;
+      const km = hexDistance(f.pos, e.pos) * curMap().hex_km;
+      if (km <= contact + 1e-9) return "in";
+      const reach = (FT[e.type]?.kmh ?? FT.foot.kmh) * TER.hours_per_day * (C.near_days ?? 1);
+      if (km <= reach + 1e-9) state = "near";
+    }
+    return state;
+  }
+  const contactOf = f => f.contact || contactSuggested(f);
+  const contactName = st => CAMP()?.states?.[st]?.name || st;
+  function campNight(f){                         // tonight's camp event, if any -> fatigue steps added
+    const EV = DATA.events, era = EV && eventsOn(f) ? forceEra(f) : null;
+    if (!era || !CAMP() || !EV.eras[era]?.camp) return 0;
+    const state = contactOf(f);
+    if (state === "out"){                        // a week out of contact: one roll
+      f.campWeek = (f.campWeek || 0) + 1;
+      if (f.campWeek < (CAMP().week ?? 7)) return 0;
+    }
+    f.campWeek = 0;
+    const r = evCamp(EV, era, state, f.type, fitOf(f).fit, roll100, DATA.map_wars?.[S.mapId] || []);
+    if (!r.row) return 0;
+    if (r.lost) f.men = Math.max(0, f.men - r.lost);
+    if (r.row.unpaid !== undefined) f.unpaid = !!r.row.unpaid;
+    if (r.row.hungry) f.shortFood = true;
+    const text = evCampText(r);
+    if (text) f.log.unshift(`${dateText(f.day, true)}: ${contactName(state).toLowerCase()}: ${text}.${r.row.hook ? " (" + r.row.hook + ")" : ""}`);
+    if ((r.row.stress || r.row.rest) && DATA.stress) campStress(f, r.row);
+    return r.fatigue;
+  }
+  function campStress(f, row){                   // the event's Strain (a stress event) or rest for each named man with the force
+    const era = forceEra(f);
+    for (const [, n] of namedWith(readNamed(), f)){
+      if (!n.pid || n.dead || !ableNow(n)) continue;
+      if (row.rest) xpStressDo(n.pid, st => stRest(st, row.rest));
+      if (row.stress) for (const e of xpStress(n.pid, row.stress, n.nerve ?? 50, row.text.replace(/\.$/, "").toLowerCase(), [], dayDice).filter(x => !x.held))
+        f.log.unshift(`${dateText(f.day, true)}: ${n.name}: ${stName(era, e.result)} (Nerve ${e.target}, rolled ${e.roll}).`);
+    }
   }
   function namedAccidents(f, era, act){          // the GM's option: each named man with the force takes the injury chance too
     const all = readNamed(), t = evThreshold(evRate(DATA.events, era, "injury", act, conditionsOf(f))), out = [];
@@ -1994,7 +2041,7 @@ function makeTravelDay(DATA, RULES, env = {}){
   const esc = s => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
   function byId(id){ return forcesHere().find(o => o.id === id) }
 
-  return { SIDE_NAMES, sidesAround, sideToward, cameFrom, nearWoods, campPerimeter, campHours, KEY, S, save, restore, baseMap, curMap, sameHex, forcesHere, newForce, selForce, sides, MONTHS, WEEKDAYS, win, hpdOf, hpdList, clock, dateText, wxState, dayWeather, regroundFrom, rerollDay, setDay, groundOf, knownGround, healthOf, fitOf, horsesOf, horsePct, speedOf, loadEraOf, loadOrder, forceBands, loadPct, loadOptions, marchedKm, loadTire, blisters, packsLost, groundText, wxLine, localTongues, speaksLocal, tongueNames, interpHere, forageTongue, foraged, USES, bestTalk, billetCheck, hostFeeds, huntNight, animalRow, wheelsToday, fodderNight, wayToday, amongNight, endDay, supOf, waterHere, supplyNight, depotHere, trainHere, refillForce, rationCost, buyRations, supplyHtml, BED_TERRAIN, fedByArmy, keepLedger, keepWants, keepMan, keepNight, keepText, forceEra, eventsOn, hungryNow, conditionsOf, eventsNight, namedAccidents, dzName, dzShort, tallyText, nightHardness, nightHard, healthNight, NAMED_KEY, readNamed, writeNamed, namedWith, hasWagons, riskGround, sweptOff, fordMan, fordAt, fordsCrossed, strainNight, hasCases, kitNight, mendDay, awayNight, xpNight, drillWeek, clothedCtx, namedNight, namedEnd, namedDay, namedWeek, ableNow, nursesNow, bestSkill, rollerFor, councilForces, councilView, councilRole, councilRollBy, councilStanding, councilHeld, namedLine, weekFactorsFor, healthWeekFor, fmtH, placeAt, where, refusal, leaderOf, columnOf, colType, colSpeed, colMen, colTools, colFit, colDiggers, colName, colRefusal, joinOptions, joinColumn, leaveColumn, replan, addWaypoint, noMarchText, NIGHT, nightHoursOf, dayEnd, isNight, nightWay, march, followLeader, CLOCK_STEP, CLOCK_LEAST, nextTick, atOrAfter, busy, waitUntil, clockNow, marching, pairKey, meetings, nightFalls, tickClock, marchAll, newMeetings, marchLogs, anyAtWork, passNight, clockStep, runClock, moveClock, setOrder, hexDist, campHere, campCost, makeCamp, campOption, campText, esc, byId, restColumn, marchStep, orderText, marchSummary, campStatus, planFor, fightOptions, nearFields, surpriseFor, rollSurprise, sendFightTo, sendField, battleTime, fieldSupplies, applyFieldResult, fightsOnOffer, sendFightFor, takeBattle, orderChoices, routeText, giveOrder, seatView, hexChoice, mapChoices, setMap, sightOf, airUp, deviceKm, sightings, fortresses, siegeState, siegeNight, walledOff, termsChance, summon, noQuarterIn, sortie, buryDead, deadNow, hygieneOf, fireMine, countermine, stormWon, callOffSack, sacking, noteSightings, fogView, roll100, setCommander, stanceOf, command, seenFoes, CMD, commanderFight, commanderFightSaved, commandView };
+  return { SIDE_NAMES, sidesAround, sideToward, cameFrom, nearWoods, campPerimeter, campHours, KEY, S, save, restore, baseMap, curMap, sameHex, forcesHere, newForce, selForce, sides, MONTHS, WEEKDAYS, win, hpdOf, hpdList, clock, dateText, wxState, dayWeather, regroundFrom, rerollDay, setDay, groundOf, knownGround, healthOf, fitOf, horsesOf, horsePct, speedOf, loadEraOf, loadOrder, forceBands, loadPct, loadOptions, marchedKm, loadTire, blisters, packsLost, groundText, wxLine, localTongues, speaksLocal, tongueNames, interpHere, forageTongue, foraged, USES, bestTalk, billetCheck, hostFeeds, huntNight, animalRow, wheelsToday, fodderNight, wayToday, amongNight, endDay, supOf, waterHere, supplyNight, depotHere, trainHere, refillForce, rationCost, buyRations, supplyHtml, BED_TERRAIN, fedByArmy, keepLedger, keepWants, keepMan, keepNight, keepText, forceEra, eventsOn, hungryNow, conditionsOf, eventsNight, contactSuggested, contactOf, contactName, campNight, namedAccidents, dzName, dzShort, tallyText, nightHardness, nightHard, healthNight, NAMED_KEY, readNamed, writeNamed, namedWith, hasWagons, riskGround, sweptOff, fordMan, fordAt, fordsCrossed, strainNight, hasCases, kitNight, mendDay, awayNight, xpNight, drillWeek, clothedCtx, namedNight, namedEnd, namedDay, namedWeek, ableNow, nursesNow, bestSkill, rollerFor, councilForces, councilView, councilRole, councilRollBy, councilStanding, councilHeld, namedLine, weekFactorsFor, healthWeekFor, fmtH, placeAt, where, refusal, leaderOf, columnOf, colType, colSpeed, colMen, colTools, colFit, colDiggers, colName, colRefusal, joinOptions, joinColumn, leaveColumn, replan, addWaypoint, noMarchText, NIGHT, nightHoursOf, dayEnd, isNight, nightWay, march, followLeader, CLOCK_STEP, CLOCK_LEAST, nextTick, atOrAfter, busy, waitUntil, clockNow, marching, pairKey, meetings, nightFalls, tickClock, marchAll, newMeetings, marchLogs, anyAtWork, passNight, clockStep, runClock, moveClock, setOrder, hexDist, campHere, campCost, makeCamp, campOption, campText, esc, byId, restColumn, marchStep, orderText, marchSummary, campStatus, planFor, fightOptions, nearFields, surpriseFor, rollSurprise, sendFightTo, sendField, battleTime, fieldSupplies, applyFieldResult, fightsOnOffer, sendFightFor, takeBattle, orderChoices, routeText, giveOrder, seatView, hexChoice, mapChoices, setMap, sightOf, airUp, deviceKm, sightings, fortresses, siegeState, siegeNight, walledOff, termsChance, summon, noQuarterIn, sortie, buryDead, deadNow, hygieneOf, fireMine, countermine, stormWon, callOffSack, sacking, noteSightings, fogView, roll100, setCommander, stanceOf, command, seenFoes, CMD, commanderFight, commanderFightSaved, commandView };
 }
 
 if (typeof module !== "undefined") module.exports = makeTravelDay;   // Node (the tests); the page has no `module`

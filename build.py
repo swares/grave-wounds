@@ -16,6 +16,7 @@ from datetime import date
 from pathlib import Path
 
 from gravewounds import load, DataError
+from gravewounds.events import wars_of as events_wars_of
 from gravewounds.engine import aimed_ranges, table_ranges, mechanism_ranges, severity_ranges, compose_wound, weapon_mix_ranges
 from gravewounds.model import MECHANISMS, SEVERITIES, THREATS, available_weapons, commons_url, resolve_table, slot_layers, periods
 from gravewounds.rulebook import ask_tables
@@ -1075,7 +1076,8 @@ def travel_bundle(d) -> dict:
         "battlefields": {fid: {"name": f["name"], **f["travel"]} for fid, f in d.fields.items() if f.get("travel")},
         "keep": {eid: keep_bundle(d, eid) for eid in team_eras(d)},
         "sack_eras": [e for e, L in (d.ranks.get("loot") or {}).items() if (L.get("sack") or {}).get("allowed")],   # eras in which a town stormed may be sacked (ranks.yaml loot; the travel map's sieges)
-        "events": d.events,   # events on the march and in camp (events.js)   # what a named man pays a day when his force is not fed by its army
+        "events": d.events,   # events on the march and in camp (events.js)
+        "map_wars": {mid: w for mid in d.maps if (w := events_wars_of(d, mid))},   # the service wars each map belongs to, for the camp rows that name one   # what a named man pays a day when his force is not fed by its army
     }
 
 

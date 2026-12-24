@@ -1,6 +1,6 @@
 # Hit Location & Wound Tables
 
-Generated 2026-11-10 from the data folder. Roll d100 (00 = 100).
+Generated 2026-12-24 from the data folder. Roll d100 (00 = 100).
 
 © 2026 Scott Wares. All rights reserved.
 
@@ -32,16 +32,16 @@ Sources: Mikulski R.N.R. et al., 'Weapon injuries in the crusader mass graves fr
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.25, veterans x0.73; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.26, veterans x0.74; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Mail hauberk and helm (c.1100-1300) | Gambeson and cap | Unarmoured | Hardened leather |
 |---|---|---|---|---|
-| Sword (arming sword) | 1 / 2 / 4 / 6 | 5 / 11 / 18 / 30 | 6 / 13 / 23 / 34 | 6 / 12 / 19 / 29 |
-| Bow (war arrows) | 2 / 4 / 8 / 15 | 6 / 13 / 22 / 33 | 6 / 13 / 23 / 33 | 6 / 13 / 22 / 33 |
-| Axe (hand or long-hafted) | 2 / 5 / 8 / 16 | 6 / 14 / 22 / 33 | 5 / 14 / 23 / 35 | 6 / 13 / 23 / 34 |
-| Crossbow (bolts) | 6 / 13 / 23 / 31 | 5 / 14 / 24 / 34 | 6 / 13 / 23 / 35 | 5 / 13 / 22 / 33 |
-| Spear / lance | 3 / 6 / 11 / 16 | 5 / 13 / 19 / 30 | 5 / 14 / 20 / 30 | 5 / 13 / 20 / 28 |
-| Spiked club / morning star (knout) | 4 / 9 / 15 / 23 | 4 / 9 / 17 / 26 | 5 / 14 / 21 / 31 | 5 / 12 / 22 / 31 |
+| Sword (arming sword) | 1 / 2 / 4 / 6 | 5 / 11 / 19 / 30 | 6 / 14 / 23 / 34 | 5 / 11 / 19 / 30 |
+| Bow (war arrows) | 2 / 4 / 8 / 15 | 6 / 13 / 22 / 33 | 6 / 13 / 22 / 33 | 6 / 13 / 22 / 33 |
+| Axe (hand or long-hafted) | 2 / 4 / 8 / 16 | 6 / 13 / 22 / 33 | 6 / 14 / 23 / 34 | 6 / 14 / 23 / 34 |
+| Crossbow (bolts) | 4 / 9 / 15 / 25 | 6 / 13 / 22 / 33 | 6 / 13 / 22 / 33 | 6 / 13 / 22 / 33 |
+| Spear / lance | 3 / 6 / 11 / 16 | 5 / 12 / 20 / 29 | 5 / 13 / 21 / 30 | 5 / 12 / 20 / 29 |
+| Spiked club / morning star (knout) | 4 / 9 / 16 / 24 | 4 / 10 / 16 / 25 | 5 / 13 / 21 / 31 | 5 / 13 / 21 / 31 |
 
 ## Sidon, mid-13th century - crusader mass graves (bone evidence)
 
@@ -220,15 +220,15 @@ Sources: Swedish History Museum, 'Skull from the Battle of Visby'. Medievalists.
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.31, veterans x0.72; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.29, veterans x0.71; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Gotland levy: mail coif, padded coat | Gotland, better equipped: coif, coat of plates | Danish man-at-arms (1361) | Coat of plates and mail (c.1350) |
 |---|---|---|---|---|
-| Spear / lance | 4 / 10 / 17 / 26 | 4 / 9 / 14 / 21 | 2 / 3 / 6 / 9 | 1 / 3 / 5 / 11 |
-| Axe (hand or long-hafted) | 4 / 10 / 18 / 27 | 4 / 9 / 16 / 23 | 2 / 3 / 7 / 11 | 2 / 3 / 7 / 11 |
-| Sword (arming sword) | 4 / 8 / 14 / 22 | 3 / 8 / 12 / 20 | 1 / 2 / 5 / 7 | 1 / 2 / 5 / 7 |
-| Spiked club / morning star (knout) | 5 / 12 / 20 / 30 | 5 / 11 / 17 / 26 | 3 / 5 / 11 / 19 | 3 / 5 / 11 / 19 |
-| Crossbow (bolts) | 6 / 13 / 22 / 30 | 6 / 12 / 21 / 29 | 4 / 8 / 13 / 23 | 3 / 7 / 14 / 22 |
+| Spear / lance | 4 / 10 / 17 / 26 | 4 / 9 / 15 / 22 | 2 / 3 / 6 / 10 | 2 / 3 / 6 / 10 |
+| Axe (hand or long-hafted) | 5 / 11 / 18 / 26 | 4 / 9 / 16 / 24 | 2 / 3 / 7 / 12 | 2 / 3 / 7 / 12 |
+| Sword (arming sword) | 4 / 9 / 15 / 22 | 3 / 8 / 13 / 20 | 1 / 2 / 5 / 7 | 1 / 2 / 5 / 7 |
+| Spiked club / morning star (knout) | 5 / 12 / 20 / 29 | 4 / 10 / 18 / 26 | 3 / 6 / 11 / 19 | 3 / 6 / 11 / 19 |
+| Crossbow (bolts) | 5 / 13 / 21 / 30 | 4 / 10 / 16 / 24 | 2 / 3 / 6 / 10 | 2 / 3 / 6 / 10 |
 
 ## Visby 1361 - bone evidence
 
@@ -406,13 +406,13 @@ Sources: Monteiro J.G., Aljubarrota Revisitada (Coimbra, 2001; open access), and
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.36, veterans x0.75; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.29, veterans x0.71; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Gambeson and cap | Coat of plates and mail (c.1350) | Mail hauberk and helm (c.1100-1300) |
 |---|---|---|---|
-| Longbow (English war bow, bodkin and broadhead arrows) | 6 / 13 / 19 / 30 | 5 / 12 / 20 / 28 | 5 / 12 / 19 / 30 |
-| Spear / lance | 6 / 12 / 21 / 29 | 1 / 2 / 4 / 11 | 4 / 8 / 13 / 20 |
-| Crossbow (bolts) | 6 / 14 / 21 / 30 | 5 / 12 / 20 / 30 | 5 / 13 / 21 / 30 |
+| Longbow (English war bow, bodkin and broadhead arrows) | 5 / 13 / 21 / 30 | 2 / 2 / 5 / 12 | 5 / 13 / 21 / 29 |
+| Spear / lance | 5 / 12 / 20 / 29 | 1 / 2 / 5 / 11 | 4 / 7 / 13 / 21 |
+| Crossbow (bolts) | 5 / 13 / 21 / 30 | 2 / 2 / 5 / 13 | 5 / 13 / 21 / 30 |
 
 ## Aljubarrota 1385 - the São Jorge ossuary (bone evidence)
 
@@ -492,14 +492,14 @@ Sources: Fiorato V., Boylston A. and Knüsel C. (eds), Blood Red Roses: the arch
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.28, veterans x0.71; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.28, veterans x0.72; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Full plate harness (c.1450) | Jack and sallet (archer or billman, c.1460) | Brigandine, sallet and arm splints (c.1460) |
 |---|---|---|---|
-| Poleaxe (axe, hammer and spike) | 3 / 6 / 11 / 18 | 4 / 9 / 16 / 23 | 4 / 8 / 16 / 22 |
-| Longbow (English war bow, bodkin and broadhead arrows) | 2 / 2 / 5 / 13 | 3 / 7 / 12 / 20 | 3 / 6 / 11 / 19 |
-| Bill (English bill, hooked polearm) | 0 / 0 / 0 / 1 | 2 / 5 / 9 / 12 | 2 / 4 / 7 / 10 |
-| Sword (arming sword) | 0 / 0 / 0 / 0 | 2 / 5 / 9 / 12 | 2 / 4 / 6 / 9 |
+| Poleaxe (axe, hammer and spike) | 3 / 7 / 11 / 18 | 4 / 9 / 15 / 23 | 4 / 9 / 15 / 23 |
+| Longbow (English war bow, bodkin and broadhead arrows) | 0 / 0 / 0 / 0 | 2 / 6 / 10 / 14 | 2 / 4 / 7 / 11 |
+| Bill (English bill, hooked polearm) | 1 / 1 / 2 / 5 | 3 / 6 / 10 / 16 | 2 / 4 / 8 / 13 |
+| Sword (arming sword) | 0 / 0 / 0 / 0 | 2 / 5 / 8 / 12 | 2 / 3 / 6 / 9 |
 
 ## Towton 1461 - mass grave (bone evidence)
 
@@ -672,14 +672,14 @@ Sources: Cooper C., Forensisch-anthropologische und traumatologische Untersuchun
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.25, veterans x0.70; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.28, veterans x0.72; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Brigandine, sallet and arm splints (c.1460) | Jack and sallet (archer or billman, c.1460) | Unarmoured | Full plate harness (c.1450) |
 |---|---|---|---|---|
 | Pike (long infantry pike, 1450s-1700) | 0 / 1 / 2 / 3 | 0 / 1 / 2 / 3 | 5 / 13 / 21 / 30 | 0 / 0 / 0 / 1 |
-| Halberd (axe blade, spike and hook) | 1 / 2 / 4 / 8 | 1 / 2 / 4 / 7 | 5 / 13 / 21 / 30 | 1 / 1 / 2 / 6 |
-| Handgun (early arquebus, c.1450-1520) | 9 / 19 / 29 / 37 | 10 / 18 / 27 / 37 | 10 / 18 / 28 / 36 | 10 / 18 / 27 / 37 |
-| Sword (arming sword) | 0 / 1 / 2 / 2 | 0 / 1 / 1 / 2 | 5 / 13 / 21 / 29 | 0 / 0 / 0 / 0 |
+| Halberd (axe blade, spike and hook) | 1 / 2 / 4 / 7 | 1 / 2 / 4 / 8 | 5 / 13 / 21 / 30 | 1 / 1 / 2 / 6 |
+| Handgun (early arquebus, c.1450-1520) | 10 / 19 / 28 / 37 | 10 / 19 / 28 / 37 | 10 / 19 / 28 / 37 | 10 / 19 / 28 / 37 |
+| Sword (arming sword) | 0 / 1 / 2 / 2 | 0 / 1 / 2 / 2 | 5 / 13 / 21 / 30 | 0 / 0 / 0 / 0 |
 
 ## Dornach 1499 - the ossuary crania (bone evidence)
 
@@ -838,14 +838,14 @@ Sources: Nicklisch et al., PLoS ONE 12(5): e0178252 (2017): the Lützen mass gra
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.27, veterans x0.74; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.27, veterans x0.73; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Unarmoured | Pikeman: morion and corslet | Harquebusier: buff coat, breastplate, pot helmet | Cuirassier, three-quarter armour (1630s) |
 |---|---|---|---|---|
-| Matchlock musket | 9 / 18 / 27 / 39 | 8 / 16 / 25 / 34 | 9 / 17 / 24 / 34 | 8 / 16 / 23 / 34 |
-| Spear / lance | 6 / 13 / 22 / 33 | 2 / 7 / 12 / 18 | 2 / 5 / 9 / 14 | 1 / 2 / 5 / 7 |
-| Sabre or broadsword | 5 / 13 / 20 / 31 | 4 / 8 / 13 / 18 | 3 / 4 / 9 / 16 | 1 / 2 / 3 / 5 |
-| Wheellock pistol or carbine (cavalry) | 9 / 18 / 27 / 37 | 4 / 9 / 16 / 22 | 4 / 8 / 16 / 24 | 1 / 5 / 12 / 19 |
+| Matchlock musket | 9 / 18 / 27 / 37 | 8 / 16 / 25 / 34 | 8 / 16 / 25 / 35 | 8 / 16 / 25 / 34 |
+| Spear / lance | 6 / 13 / 22 / 33 | 3 / 7 / 12 / 17 | 2 / 5 / 9 / 14 | 1 / 3 / 5 / 6 |
+| Sabre or broadsword | 5 / 13 / 21 / 30 | 3 / 8 / 13 / 18 | 2 / 5 / 9 / 15 | 1 / 2 / 3 / 4 |
+| Wheellock pistol or carbine (cavalry) | 9 / 18 / 27 / 37 | 4 / 8 / 16 / 23 | 4 / 8 / 17 / 24 | 1 / 5 / 12 / 18 |
 
 ## Lützen 1632 - mass grave (bone evidence)
 
@@ -1031,15 +1031,15 @@ Sources: Peckham, The Toll of Independence (1974), via Journal of the American R
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.24, veterans x0.74; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.25, veterans x0.75; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Unarmoured | Dragoon or light dragoon helmet |
 |---|---|---|
-| Smoothbore musket (Brown Bess, Charleville) | 6 / 13 / 22 / 33 | 5 / 12 / 22 / 33 |
-| Flintlock rifle (Pennsylvania, Baker, Jäger) | 5 / 13 / 23 / 33 | 5 / 12 / 23 / 31 |
-| Sabre or broadsword | 5 / 14 / 21 / 31 | 3 / 8 / 14 / 21 |
-| Bayonet (musket or rifle) | 5 / 14 / 22 / 33 | 5 / 13 / 20 / 29 |
-| Axe (hand or long-hafted) | 6 / 14 / 20 / 30 | 5 / 10 / 19 / 28 |
+| Smoothbore musket (Brown Bess, Charleville) | 5 / 13 / 22 / 32 | 5 / 13 / 22 / 32 |
+| Flintlock rifle (Pennsylvania, Baker, Jäger) | 5 / 13 / 22 / 32 | 5 / 13 / 22 / 32 |
+| Sabre or broadsword | 5 / 13 / 21 / 30 | 4 / 9 / 14 / 21 |
+| Bayonet (musket or rifle) | 5 / 13 / 22 / 32 | 5 / 12 / 20 / 30 |
+| Axe (hand or long-hafted) | 5 / 13 / 21 / 30 | 5 / 11 / 19 / 28 |
 
 ## American Revolution 1775-83 - disabled veterans' wounds
 
@@ -1233,14 +1233,14 @@ Sources: Planas Campos and Grajal de Blas, British Journal for Military History 
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.24, veterans x0.76; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.26, veterans x0.74; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Unarmoured | Cuirassier: steel cuirass and helmet | Dragoon or light dragoon helmet |
 |---|---|---|---|
-| Smoothbore musket (Brown Bess, Charleville) | 4 / 10 / 20 / 29 | 3 / 10 / 18 / 26 | 4 / 11 / 20 / 29 |
-| Sabre or broadsword | 5 / 12 / 20 / 30 | 3 / 8 / 13 / 21 | 4 / 8 / 14 / 20 |
-| Cavalry lance | 6 / 13 / 22 / 32 | 4 / 9 / 16 / 22 | 6 / 12 / 18 / 31 |
-| Flintlock rifle (Pennsylvania, Baker, Jäger) | 4 / 11 / 19 / 29 | 3 / 10 / 18 / 26 | 4 / 10 / 19 / 28 |
+| Smoothbore musket (Brown Bess, Charleville) | 4 / 11 / 19 / 29 | 3 / 9 / 18 / 26 | 4 / 11 / 19 / 29 |
+| Sabre or broadsword | 5 / 13 / 21 / 30 | 3 / 8 / 14 / 20 | 4 / 9 / 14 / 21 |
+| Cavalry lance | 6 / 13 / 22 / 32 | 4 / 9 / 15 / 23 | 5 / 12 / 19 / 29 |
+| Flintlock rifle (Pennsylvania, Baker, Jäger) | 4 / 11 / 19 / 29 | 3 / 9 / 18 / 26 | 4 / 11 / 19 / 29 |
 
 ## Peninsular War 1808-14 - French officers' wounds
 
@@ -1435,11 +1435,11 @@ Sources: No wound-by-location record found for the War of 1812; the table borrow
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.26, veterans x0.78; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.23, veterans x0.77; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Unarmoured |
 |---|---|
-| Smoothbore musket (Brown Bess, Charleville) | 6 / 15 / 24 / 34 |
+| Smoothbore musket (Brown Bess, Charleville) | 6 / 14 / 24 / 34 |
 | Flintlock rifle (Pennsylvania, Baker, Jäger) | 6 / 14 / 24 / 34 |
 | Axe (hand or long-hafted) | 5 / 13 / 21 / 30 |
 
@@ -1566,11 +1566,11 @@ Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no 
 
 | Weapon | Unarmoured |
 |---|---|
-| Rifle-musket (Minie ball) | 5 / 12 / 21 / 30 |
+| Rifle-musket (Minie ball) | 5 / 12 / 21 / 31 |
 | Smoothbore artillery (round shot, canister, grape, shell) | 5 / 12 / 21 / 30 |
-| Sabre or broadsword | 5 / 14 / 21 / 30 |
-| Smoothbore musket (Brown Bess, Charleville) | 5 / 13 / 21 / 31 |
-| Bayonet (musket or rifle) | 6 / 13 / 22 / 31 |
+| Sabre or broadsword | 5 / 13 / 21 / 30 |
+| Smoothbore musket (Brown Bess, Charleville) | 5 / 12 / 21 / 31 |
+| Bayonet (musket or rifle) | 5 / 13 / 22 / 32 |
 
 ## Crimean War 1855-56 - siege of Sevastopol, wounded (surgeons' returns)
 
@@ -1750,13 +1750,13 @@ Sources: Antietam on the Web, 'Saved by his steel vest' (2018): Atwater and G&D 
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.26, veterans x0.76; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.25, veterans x0.75; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Unarmoured | Private steel vest (Civil War, 1862) |
 |---|---|---|
-| Rifle-musket (Minie ball) | 5 / 11 / 21 / 31 | 4 / 13 / 20 / 31 |
+| Rifle-musket (Minie ball) | 5 / 12 / 21 / 31 | 5 / 12 / 21 / 31 |
 | Revolver | 5 / 12 / 21 / 31 | 3 / 10 / 18 / 27 |
-| Sabre or broadsword | 6 / 13 / 21 / 30 | 6 / 13 / 20 / 29 |
+| Sabre or broadsword | 5 / 13 / 21 / 30 | 5 / 13 / 21 / 30 |
 
 ## Civil War 1861-65 - wounded (surgeon's records)
 
@@ -2010,10 +2010,10 @@ Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no 
 
 | Weapon | Rawhide shield, no armour (Plains warrior) | Unarmoured |
 |---|---|---|
-| Bow (war arrows) | 6 / 14 / 23 / 35 | 6 / 14 / 22 / 33 |
-| Spear / lance | 6 / 13 / 23 / 32 | 5 / 13 / 23 / 33 |
-| Revolver | 5 / 13 / 23 / 32 | 6 / 14 / 24 / 34 |
-| Rifle-musket (Minie ball) | 5 / 14 / 23 / 33 | 6 / 13 / 23 / 33 |
+| Bow (war arrows) | 6 / 14 / 23 / 35 | 6 / 14 / 23 / 35 |
+| Spear / lance | 6 / 13 / 22 / 33 | 6 / 13 / 22 / 33 |
+| Revolver | 6 / 13 / 23 / 33 | 6 / 13 / 23 / 33 |
+| Rifle-musket (Minie ball) | 6 / 13 / 23 / 33 | 6 / 13 / 23 / 33 |
 
 ## Indian Wars 1865-71 - arrow wounds (US Army surgeons)
 
@@ -2122,15 +2122,15 @@ Sources: Military Wiki, 'Stahlhelm' (introduction of German and Allied steel hel
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.16, veterans x0.85; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.15, veterans x0.85; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Unarmoured | Steel helmet only (1915-1950s rifleman) | Steel helmet and Sappenpanzer (WWI German sentry) |
 |---|---|---|---|
-| Service rifle (bolt or semi-auto, 1914-53) | 18 / 32 / 45 / 61 | 17 / 31 / 45 / 61 | 16 / 31 / 44 / 60 |
-| Machine gun | 17 / 31 / 46 / 61 | 17 / 32 / 46 / 60 | 16 / 31 / 46 / 59 |
-| Sharpened entrenching tool (spade) | 5 / 13 / 21 / 30 | 4 / 10 / 17 / 25 | 3 / 8 / 13 / 19 |
-| Bayonet (musket or rifle) | 5 / 14 / 21 / 31 | 6 / 13 / 19 / 30 | 4 / 10 / 16 / 25 |
-| Hand grenade | 17 / 31 / 46 / 61 | 16 / 30 / 45 / 60 | 14 / 27 / 42 / 58 |
+| Service rifle (bolt or semi-auto, 1914-53) | 17 / 31 / 46 / 61 | 17 / 31 / 46 / 61 | 16 / 30 / 45 / 60 |
+| Machine gun | 17 / 31 / 46 / 61 | 17 / 31 / 46 / 61 | 16 / 30 / 45 / 60 |
+| Sharpened entrenching tool (spade) | 5 / 13 / 21 / 30 | 4 / 11 / 17 / 26 | 3 / 7 / 13 / 20 |
+| Bayonet (musket or rifle) | 5 / 13 / 22 / 32 | 5 / 12 / 20 / 30 | 4 / 10 / 17 / 25 |
+| Hand grenade | 17 / 31 / 46 / 61 | 16 / 30 / 44 / 59 | 15 / 28 / 42 / 57 |
 
 ## WWI 1914-18 - penetrating wounds
 
@@ -2235,14 +2235,14 @@ Sources: Borden Institute, Weapons Effects and War Wounds, Table 1-1 (Bougainvil
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.05, veterans x0.93; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.06, veterans x0.94; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Steel helmet only (1915-1950s rifleman) | Aircrew flak vest and helmet (WWII bomber crew) | Unarmoured |
 |---|---|---|---|
-| Service rifle (bolt or semi-auto, 1914-53) | 20 / 34 / 48 / 64 | 20 / 34 / 48 / 62 | 19 / 34 / 49 / 65 |
-| Hand grenade | 18 / 32 / 47 / 63 | 11 / 22 / 37 / 48 | 19 / 32 / 50 / 63 |
-| Machine gun | 19 / 34 / 49 / 65 | 20 / 34 / 49 / 64 | 20 / 34 / 49 / 64 |
-| Pistol or submachine gun | 19 / 32 / 47 / 64 | 15 / 26 / 42 / 58 | 20 / 33 / 49 / 63 |
+| Service rifle (bolt or semi-auto, 1914-53) | 19 / 33 / 48 / 63 | 19 / 33 / 48 / 63 | 19 / 33 / 48 / 63 |
+| Hand grenade | 19 / 33 / 48 / 63 | 12 / 22 / 35 / 48 | 19 / 34 / 49 / 63 |
+| Machine gun | 19 / 33 / 48 / 63 | 19 / 33 / 48 / 63 | 19 / 33 / 48 / 63 |
+| Pistol or submachine gun | 19 / 33 / 48 / 63 | 14 / 27 / 42 / 57 | 19 / 33 / 48 / 63 |
 
 ## WWII Italy 1944 - killed in action
 
@@ -2778,12 +2778,12 @@ Sources: Wikipedia, 'M-1952 Flak Jacket'.
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.08, veterans x0.92; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.07, veterans x0.93; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Steel helmet only (1915-1950s rifleman) | M1 helmet, Doron vest (USMC M1951/M1955, 1951-75) | Unarmoured |
 |---|---|---|---|
-| Service rifle (bolt or semi-auto, 1914-53) | 17 / 32 / 47 / 63 | 18 / 33 / 46 / 61 | 19 / 31 / 48 / 61 |
-| Pistol or submachine gun | 17 / 32 / 46 / 62 | 14 / 27 / 40 / 56 | 19 / 32 / 48 / 63 |
+| Service rifle (bolt or semi-auto, 1914-53) | 18 / 32 / 47 / 62 | 18 / 32 / 47 / 62 | 18 / 32 / 47 / 62 |
+| Pistol or submachine gun | 17 / 30 / 45 / 60 | 14 / 27 / 41 / 55 | 18 / 32 / 47 / 62 |
 
 ## Korea 1950-53 - hospitalized wounded
 
@@ -2985,12 +2985,12 @@ Sources: Neel, Medical Support of the U.S. Army in Vietnam (1973), ch. 3, Table 
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.07, veterans x0.92; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.07, veterans x0.93; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | M1 helmet, nylon flak vest (US Army M1952/M69, 1952-75) | M1 helmet, Doron vest (USMC M1951/M1955, 1951-75) | Steel helmet only (1915-1950s rifleman) | Unarmoured |
 |---|---|---|---|---|
-| Assault rifle (M16, AK) | 19 / 31 / 46 / 62 | 19 / 32 / 48 / 62 | 18 / 32 / 46 / 63 | 18 / 32 / 47 / 62 |
-| Mine, booby trap or IED | 15 / 28 / 43 / 57 | 14 / 28 / 44 / 58 | 17 / 29 / 44 / 60 | 17 / 31 / 46 / 61 |
+| Assault rifle (M16, AK) | 18 / 32 / 47 / 62 | 18 / 32 / 47 / 62 | 18 / 32 / 47 / 62 | 18 / 32 / 47 / 62 |
+| Mine, booby trap or IED | 15 / 28 / 43 / 57 | 15 / 28 / 42 / 57 | 16 / 29 / 44 / 59 | 16 / 30 / 45 / 60 |
 
 ## Vietnam 1965-70 - hospitalized wounded
 
@@ -3201,13 +3201,13 @@ Sources: Wikipedia, 'Ranger Body Armor' (front plate only in 1993). Borden Insti
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.14, veterans x0.86; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.13, veterans x0.87; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | PASGT vest and helmet (1980s-90s) | Unarmoured | Steel helmet only (1915-1950s rifleman) | Ranger Body Armor, front plate only (Mogadishu 1993) |
 |---|---|---|---|---|
-| Assault rifle (M16, AK) | 19 / 33 / 48 / 63 | 19 / 33 / 48 / 65 | 20 / 34 / 49 / 63 | 19 / 32 / 47 / 59 |
-| Bayonet (musket or rifle) | 4 / 12 / 19 / 28 | 6 / 13 / 22 / 30 | 5 / 12 / 19 / 30 | 5 / 12 / 19 / 27 |
-| RPG (rocket-propelled grenade) | 13 / 24 / 39 / 50 | 19 / 34 / 49 / 64 | 18 / 30 / 47 / 61 | 12 / 25 / 36 / 50 |
+| Assault rifle (M16, AK) | 19 / 33 / 48 / 63 | 19 / 33 / 48 / 63 | 19 / 33 / 48 / 63 | 18 / 31 / 46 / 60 |
+| Bayonet (musket or rifle) | 5 / 12 / 19 / 28 | 5 / 13 / 22 / 32 | 5 / 12 / 20 / 30 | 5 / 11 / 18 / 27 |
+| RPG (rocket-propelled grenade) | 13 / 24 / 37 / 50 | 19 / 33 / 48 / 63 | 18 / 32 / 47 / 62 | 13 / 24 / 37 / 50 |
 
 ## Northern Ireland - penetrating wounds
 
@@ -3697,12 +3697,12 @@ Sources: Owens et al., J Trauma 2008; Borden Institute, Table 1-1 (DoD Trauma Re
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.06, veterans x0.95; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.06, veterans x0.94; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Interceptor vest, SAPI plates, ACH (2000s) | Plate carrier, ESAPI plates, helmet (2010s-) | PASGT vest and helmet (1980s-90s) | Steel helmet only (1915-1950s rifleman) | Unarmoured |
 |---|---|---|---|---|---|
-| Assault rifle (M16, AK) | 19 / 32 / 47 / 61 | 20 / 31 / 47 / 62 | 19 / 34 / 51 / 65 | 21 / 35 / 48 / 64 | 20 / 34 / 49 / 65 |
-| Mine, booby trap or IED | 14 / 27 / 41 / 55 | 16 / 29 / 44 / 58 | 15 / 27 / 41 / 55 | 17 / 31 / 46 / 60 | 17 / 32 / 48 / 62 |
+| Assault rifle (M16, AK) | 19 / 33 / 47 / 62 | 19 / 33 / 47 / 62 | 20 / 34 / 49 / 64 | 20 / 34 / 49 / 64 | 20 / 34 / 49 / 64 |
+| Mine, booby trap or IED | 15 / 27 / 41 / 54 | 16 / 29 / 43 / 57 | 15 / 27 / 41 / 55 | 17 / 31 / 46 / 61 | 18 / 33 / 48 / 63 |
 
 ## Iraq & Afghanistan 2001-05 - combat wounds
 
@@ -3909,12 +3909,12 @@ Source: Owens et al., 'Combat wounds in Operation Iraqi Freedom and Operation En
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.09, veterans x0.94; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.07, veterans x0.93; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Plate carrier, ESAPI plates, helmet (2010s-) | Concealable soft vest (police IIIA) | Unarmoured |
 |---|---|---|---|
-| Assault rifle (M16, AK) | 16 / 30 / 42 / 58 | 19 / 33 / 47 / 61 | 18 / 32 / 47 / 62 |
-| Pistol or submachine gun | 15 / 26 / 40 / 51 | 13 / 24 / 39 / 52 | 18 / 33 / 47 / 60 |
+| Assault rifle (M16, AK) | 16 / 29 / 43 / 58 | 18 / 32 / 47 / 62 | 18 / 32 / 47 / 62 |
+| Pistol or submachine gun | 14 / 26 / 39 / 52 | 14 / 25 / 39 / 52 | 18 / 32 / 47 / 62 |
 
 ## Baseline - random hit (body surface area)
 
@@ -4015,12 +4015,12 @@ Sources: Karlsson 1998, via forensicmed.co.uk.
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.22, veterans x0.74; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.24, veterans x0.76; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Unarmoured | Concealable soft vest (police IIIA) | Plate carrier, ESAPI plates, helmet (2010s-) |
 |---|---|---|---|
-| Dagger / knife | 6 / 14 / 24 / 34 | 6 / 12 / 23 / 32 | 4 / 10 / 17 / 25 |
-| Bayonet (musket or rifle) | 6 / 14 / 23 / 34 | 6 / 13 / 22 / 34 | 5 / 11 / 17 / 25 |
+| Dagger / knife | 6 / 14 / 23 / 34 | 5 / 12 / 21 / 32 | 4 / 10 / 17 / 26 |
+| Bayonet (musket or rifle) | 6 / 14 / 23 / 35 | 6 / 13 / 22 / 34 | 4 / 10 / 18 / 26 |
 
 ## Knife assault - stab wounds (forensic)
 
@@ -4115,12 +4115,12 @@ Sources: Fightshow, UFC Strike Map.
 
 **Quick-play: men down per 100 tries**
 
-Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.24, veterans x0.71; against a parry, x(1 - parry% x 0.9).
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.28, veterans x0.72; against a parry, x(1 - parry% x 0.9).
 
 | Weapon | Unarmoured |
 |---|---|
-| Punch | 5 / 13 / 21 / 29 |
-| Kick | 5 / 13 / 22 / 30 |
+| Punch | 5 / 13 / 21 / 30 |
+| Kick | 5 / 13 / 21 / 30 |
 
 ## Unarmed - landed strikes (MMA)
 
@@ -6697,7 +6697,7 @@ Penalties add up; each total is capped at -60%.
 
 **A fighter's turn:** stay in place, **advance** up to 4 hexes and still attack, or **run** up to 12 hexes and not attack. He may pass through friends but not stop on them, and cannot enter an enemy's hex.
 
-**Wounds and movement:** the leg and move impairments halve both distances (round down); the collapse and stand impairments leave only a crawl of 1 hex; the breath impairment stops him running. A fighter who is stunned or out of the fight or surprised cannot move. Defend only: he may move but not attack.
+**Wounds and movement:** the leg and move impairments halve both distances (round down); the collapse and stand impairments leave only a crawl of 1 hex; the breath impairment stops him running. A fighter who is stunned or fallen from a ladder or out of the fight or surprised cannot move. Defend only: he may move but not attack.
 
 **Leaving contact:** a fighter who moves more than 1 hex and ends no longer next to an enemy he started beside gives that enemy one free attack, if the enemy is up and able to attack. Stepping back 1 hex is a careful withdrawal and draws none.
 
@@ -6764,7 +6764,7 @@ Penalties add up; each total is capped at -60%.
 
 **In the way:** each fighter standing on the line between a shooter and his target costs the shot 10% (at most 30%). A miss goes into the first man in the way at 50%: roll the hit on him with no attack roll and the severity table. Bows and crossbows loose high over the men in the way: the penalty, but never a stray.
 
-**Surprise:** when a fight is set up from the travel map, d100 against 30% + the camp's shift (no camp +10; bivouac +20, watched camp +0, staked camp -10, fortified camp -20, quartered +0) + 20 if it starts between sunset and sunrise + 20 in fog + the attackers' best Stealth / 5 - the defenders' best Watch / 5 (named characters with the forces), within 5-95%. Surprised: in the wound roller the defenders and their friends cannot act in round 1; on the field map their units start shaken.
+**Surprise:** when a fight is set up from the travel map, d100 against 30% + the camp's shift (no camp +10; bivouac +20, watched camp +0, staked camp -10, fortified camp -20, hedged garden +0, quartered +0) + 20 if it starts between sunset and sunrise + 20 in fog + the attackers' best Stealth / 5 - the defenders' best Watch / 5 (named characters with the forces), within 5-95%. Surprised: in the wound roller the defenders and their friends cannot act in round 1; on the field map their units start shaken.
 
 **Ground:** the GM paints hexes as rocks and rubble, woods and brush, marsh, deep water, road or bridge (roads and bridges are open going). Entering rocks or woods costs +1 hex of movement, marsh +2; no one enters or stands in deep water, though shots cross it. A shot at a man in rocks loses 10% and the rocks hide his legs (the table's behind-cover situation); in woods it loses 20%. Cover from a work counts instead when it is better.
 
@@ -6780,6 +6780,7 @@ Penalties add up; each total is capped at -60%.
 | Watched camp | A cleared site with fires, the baggage drawn up and a sentry roster. | - | 1.0 h | 1.0 h | 1.0 h |
 | Staked camp | A watched camp ringed with sharpened stakes, like archers' stakes set against horse. | tools | 6.8 h | 2.8 h | 1.5 h |
 | Fortified camp | Ditch, bank and palisade all round, with a gate. | tools | 54.9 h | 17.4 h | 6.0 h |
+| Hedged garden | A garden or close already hedged round, held as it stands; nothing is built (Valmont, 1416: Dorset's men held a small hedged garden till nightfall). | - | none | none | none |
 | Quartered | Billeted in the houses of a village or town. | a village or town | 0.5 h | 0.5 h | 0.5 h |
 
 | Work | Lies on | Labour | Crossing | Cover | Close combat | Breach |
@@ -6788,6 +6789,7 @@ Penalties add up; each total is capped at -60%.
 | Earth bank | edge | 1 man-h/m | +1 | -20% (high side) | -10% attacking up | - |
 | Palisade | edge | 1.5 man-h/m (+1 hauled) | blocks | -40% | reach 2 only | 12 man-rounds |
 | Chevaux de frise | edge | 2 man-h/m (+1 hauled) | blocks | -10% | reach 2 only | 24 man-rounds |
+| Hedge | edge | 0 man-h/m | +1 | -10% | - | 4 man-rounds |
 | Gate | edge | 6 man-h each | barred (open: free) | -40% | reach 2 only | 20 man-rounds |
 | Stone wall | edge | not built in the field | blocks | -50% | -20% attacking up; reach 2 only | - |
 | Stakes | hex | 1 man-h (+0.5 hauled) | +1 | - | no horses | 2 man-rounds |
@@ -6998,7 +7000,7 @@ Light wounds and grazes fight on. Serious and critical wounds call for a stop ch
 
 ### Quick-play blows and shellfire
 
-Resolve a striking group's blows on the rankers in one roll instead of one at a time. 1) Count the tries as usual (strikers x tempo, or shooters x rate). 2) Find the men down per 100 tries in the conflict's chart for the weapon against the armour, at the attack % after all modifiers (read between the columns), times the quality factor, times (1 - parry% x 0.9) if the target can parry. 3) The average = tries x that / 100; roll d100 on the chart below, on the nearest average's row, for the men down. Blows that fall on a hero are still rolled one at a time. Shellfire the same way: for one battery's fire on one unit in an exchange, add up the men within reach of each burst times their struck % (as for each man), which is the average; roll d100 on the chart for the men struck. The field page rolls both so when quick-play is ticked, and prints the exact numbers for the battlefield in play (Quick-play sheet).
+Resolve a striking group's blows on the rankers in one roll instead of one at a time (a GM's choice). 1) Count the tries as usual (strikers x tempo, or shooters x rate). 2) Find the men down per 100 tries in the conflict's chart for the weapon against the armour, at the attack % after all modifiers (read between the columns), times the quality factor, times (1 - parry% x 0.9) if the target can parry. 3) The average = tries x that / 100; roll d100 on the chart below, on the nearest average's row, for the men down. Blows that fall on a hero are still rolled one at a time. Shellfire the same way, and this is the standard rule for it: for one battery's fire on one unit in an exchange, group the men within reach of the bursts by their struck % (as for each man: by distance, cut for cover); for each group, its men times its % is the average: roll d100 on the chart for the men struck, and add the groups. For an average under 0.25, roll d1000 (three d10) on the long-odds chart instead: a d100 cannot show a chance under 1%, and small groups at long odds would never put a man down. The field page rolls shellfire so unless its quick-play shellfire box is unticked, and blows so when its quick-play blows box is ticked, reading its curve with a d1000, and prints the exact numbers for the battlefield in play (Quick-play sheet).
 
 **Men down for an average (roll d100)**
 
@@ -7025,6 +7027,21 @@ Resolve a striking group's blows on the rankers in one roll instead of one at a 
 | 50 | 38 | 43 | 45 | 47 | 49 | 51 | 53 | 55 | 57 | 62 |
 | 75 | 61 | 66 | 69 | 72 | 74 | 76 | 78 | 81 | 84 | 89 |
 | 100 | 84 | 90 | 93 | 96 | 99 | 101 | 104 | 107 | 110 | 116 |
+
+**Long odds: an average under 0.25 (roll d1000)**
+
+| Average | One man (d1000 at or under) | Two men (at or under) |
+|---|---|---|
+| 0.01 | 010 | - |
+| 0.02 | 020 | - |
+| 0.05 | 049 | 001 |
+| 0.1 | 095 | 005 |
+| 0.15 | 139 | 010 |
+| 0.2 | 181 | 018 |
+
+### Running on through quiet exchanges
+
+Out of reach, minutes can be played several at a time. A unit is in reach of an enemy when it is in contact, or when it has an enemy it would shoot at now: in its weapon's range, in sight, in front and with a line of fire. While no unit of either side is, 1) give each unit a march hex, or have it hold (a commander's side follows its orders and plan); 2) take the gap between the nearest two enemy units, less the longer reach of the two (a weapon's longest range, or a charge: twice the move and a hex), divided by their two moves added together: that many exchanges (at least 1) is the bound, in which no one can come within reach; cut it short at the first exchange a phase, an arrival, a change of light or weather or a plan's step falls due; 3) move each unit that many moves toward its march hex at once, and count that many exchanges on. Whatever the rules roll out of contact (losing the way in the dark, breaking down on the move) is rolled for each exchange of the bound, and ends it if it comes up. Go back to one exchange at a time as soon as any unit is in reach of an enemy or sees one it had not, anything is shot at or shelled or checks its morale, or a march hex is reached. Nothing else changes: the bound only saves the moves where nothing happens. The field page's Run on goes further, one exchange at a time: since the page rolls the fire, it plays on while units are in reach, and stops for the player only when anything is hit, a morale is checked, units touch, an enemy is newly seen or one of the battle's events comes. The bound is ours.
 
 ## Team generation
 
@@ -7188,7 +7205,7 @@ Resolve a striking group's blows on the rankers in one roll instead of one at a 
 
 | Career | Latin East | Gotland and the Baltic | England | France | Portugal | Castile | Swiss Confederates | Swabian League and Landsknechte | Ayyubids |
 |---|---|---|---|---|---|---|---|---|---|
-| Man-at-arms | Mail hauberk and helm; sword | Danish man-at-arms; sword | Brigandine; sword | Full plate harness; sword | Coat of plates and mail; sword | Coat of plates and mail; sword | Brigandine; halberd | Full plate harness; sword | Mail hauberk and helm; sword |
+| Man-at-arms | Mail hauberk and helm; sword | Danish man-at-arms; sword | Full plate harness; sword | Full plate harness; sword | Coat of plates and mail; sword | Coat of plates and mail; sword | Brigandine; halberd | Full plate harness; sword | Mail hauberk and helm; sword |
 | Archer | Gambeson and cap; bow | Gotland levy: mail coif; bow | Jack and sallet; longbow | Jack and sallet; longbow | Gambeson and cap; longbow | Gambeson and cap; bow | Gambeson and cap; handgun | Gambeson and cap; handgun | Gambeson and cap; bow |
 | Crossbowman | Hardened leather; crossbow | Gotland; crossbow | Gambeson and cap; crossbow | Gambeson and cap; crossbow | Gambeson and cap; crossbow | Gambeson and cap; crossbow | Gambeson and cap; crossbow | Gambeson and cap; crossbow | Gambeson and cap; crossbow |
 | Spearman or billman | Gambeson and cap; spear | Gotland levy: mail coif; spear | Jack and sallet; bill | Jack and sallet; spear | Gambeson and cap; spear | Gambeson and cap; spear | Brigandine; pike | Jack and sallet; pike | Gambeson and cap; spear |
@@ -7205,6 +7222,7 @@ Resolve a striking group's blows on the rankers in one roll instead of one at a 
 | Team | Members (terms) | Followers (quality table) |
 |---|---|---|
 | A lord's retinue | Man-at-arms (3), Archer (2), Archer (1), Spearman or billman (1), Barber-surgeon (1), Servant or groom (1) | 8 archer, 4 spearman or billman, 2 servant or groom (default) |
+| A retinue indented for France (1415-22) | Man-at-arms (3), Archer (2), Archer (1), Spearman or billman (1), Barber-surgeon (1), Servant or groom (1) | 3 man-at-arms, 9 archer, 2 servant or groom (default) |
 | A free company | Mercenary (3), Mercenary (2), Crossbowman (2), Archer (1), Spearman or billman (1) | 6 mercenary, 4 crossbowman, 2 archer (hardened) |
 | A garrison patrol | Mounted sergeant (3), Crossbowman (2), Crossbowman (1), Spearman or billman (1), Clerk or priest (1) | 4 crossbowman, 4 spearman or billman, 2 mounted sergeant (default) |
 | A farmers' muster | Spearman or billman (3), Spearman or billman (1), Spearman or billman (1), Archer (1), Forester or huntsman (1) | 10 spearman or billman, 4 archer (raw) |
@@ -8207,7 +8225,8 @@ Resolve a striking group's blows on the rankers in one roll instead of one at a 
 | Career | d100 | Skill | Event |
 |---|---|---|---|
 | Rifleman | 01-20 | Watch | Stood guard in a foxhole through a cold night. |
-| Rifleman | 21-40 | Fieldcraft | Marched and dug in, and marched again. |
+| Rifleman | 21-30 | Fieldcraft | Marched and dug in, and marched again. |
+| Rifleman | 31-40 | Bayonet | Drilled with the bayonet on the assault course. |
 | Rifleman | 41-55 | Dodge | Lay flat through a mortar stonk. |
 | Rifleman | 56-70 | Stealth | Went out on a night patrol. |
 | Rifleman | 71-85 | Grenade | Cleared houses in a village fight. * |
@@ -8383,7 +8402,8 @@ Resolve a striking group's blows on the rankers in one roll instead of one at a 
 | Career | d100 | Skill | Event |
 |---|---|---|---|
 | Rifleman | 01-20 | Watch | Stood watch in a frozen foxhole through a long night. |
-| Rifleman | 21-40 | Fieldcraft | Climbed ridge after ridge with a full pack. |
+| Rifleman | 21-30 | Fieldcraft | Climbed ridge after ridge with a full pack. |
+| Rifleman | 31-40 | Bayonet | Fixed bayonets for a charge up a ridge. |
 | Rifleman | 41-55 | Dodge | Lay flat while mortar rounds walked across the slope. |
 | Rifleman | 56-70 | Stealth | Went out on a night patrol into the valley. |
 | Rifleman | 71-85 | Grenade | Fought off a night attack with grenades. * |
@@ -8555,7 +8575,8 @@ Resolve a striking group's blows on the rankers in one roll instead of one at a 
 | Career | d100 | Skill | Event |
 |---|---|---|---|
 | Rifleman | 01-20 | Watch | Lay in an ambush by a trail through the night. |
-| Rifleman | 21-40 | Fieldcraft | Carried a heavy pack through the jungle for days. |
+| Rifleman | 21-30 | Fieldcraft | Carried a heavy pack through the jungle for days. |
+| Rifleman | 31-40 | Bayonet | Drilled with the bayonet in basic training. |
 | Rifleman | 41-55 | Dodge | Lay flat in a paddy as fire swept the dike. |
 | Rifleman | 56-70 | Stealth | Crossed a river by night. |
 | Rifleman | 71-85 | Grenade and rocket | Fought through a bunker line in the jungle. * |
@@ -8726,7 +8747,8 @@ Resolve a striking group's blows on the rankers in one roll instead of one at a 
 | Career | d100 | Skill | Event |
 |---|---|---|---|
 | Rifleman | 01-20 | Watch | Stood sentry on a wall through a long night. |
-| Rifleman | 21-40 | Fieldcraft | Patrolled on foot through villages and fields. |
+| Rifleman | 21-30 | Fieldcraft | Patrolled on foot through villages and fields. |
+| Rifleman | 31-40 | Bayonet | Fixed bayonets for an assault on an enemy position. |
 | Rifleman | 41-55 | Dodge | Went to ground as a burst cracked overhead. |
 | Rifleman | 56-70 | Stealth | Moved into an overwatch position before dawn. |
 | Rifleman | 71-85 | Grenade and rocket | Cleared rooms in a street fight. * |
@@ -9323,7 +9345,7 @@ Speeds are for a small, fit band. A large army's column made less ground a day; 
 | Rifle plate (SAPI) | 3 | 3 | 1 | 3 | 3 | 2 | 0 |
 | AP rifle plate (ESAPI) | 3 | 3 | 1 | 3 | 3 | 2 | 2 |
 
-Weapon armour defeat: Axe (hand or long-hafted): -1 vs cut; Spiked club / morning star (knout): -1 vs pierce; Poleaxe (axe, hammer and spike): -1 vs crush, -1 vs pierce; Halberd (axe blade, spike and hook): -1 vs pierce; Longbow (English war bow, bodkin and broadhead arrows): -1 vs pierce; Crossbow (bolts): -1 vs pierce
+Weapon armour defeat: Axe (hand or long-hafted): -1 vs cut; Spiked club / morning star (knout): -1 vs pierce; Bill (English bill, hooked polearm): -1 vs pierce; Poleaxe (axe, hammer and spike): -1 vs crush, -1 vs pierce; Halberd (axe blade, spike and hook): -1 vs pierce; Longbow (English war bow, bodkin and broadhead arrows): -1 vs pierce; Crossbow (bolts): -1 vs pierce
 
 ### Armour Kits: Visby 1361
 
@@ -9363,21 +9385,21 @@ Weapon armour defeat: Axe (hand or long-hafted): -1 vs cut; Spiked club / mornin
 
 ### Armour Kits: Medieval, generic
 
-| Slot (covers) | Rawhide shield, no armour (Plains warrior) | Gambeson and cap | Hardened leather | Mail hauberk and helm (c.1100-1300) | Coat of plates and mail (c.1350) | Full plate harness (c.1450) |
-|---|---|---|---|---|---|---|
-| helm (Skull) | - | Padded | Hardened leather | Plate | Plate | Plate |
-| visor (Face) | - | - | - | - | - | Plate |
-| gorget (Neck) | - | - | - | Mail | Mail | Plate |
-| torso_upper (Chest, upper back) | - | Padded | Hardened leather | Mail over padding | Coat of plates / brigandine | Plate |
-| torso_lower (Abdomen, lower back) | - | Padded | Hardened leather | Mail over padding | Coat of plates / brigandine | Plate |
-| skirt (Groin / pelvis) | - | Padded | - | Mail | Mail | Mail over padding |
-| pauldron (Shoulders) | - | Padded | Hardened leather | Mail over padding | Mail over padding | Plate |
-| arm (Upper arms, forearms) | - | Padded 1-7 | Hardened leather | Mail over padding | Mail over padding | Plate |
-| gauntlet (Hands) | - | - | - | Mail 1-7 | Coat of plates / brigandine | Plate |
-| leg (Thighs, knees) | - | Padded 1-4 | - | Mail 1-5 | Mail over padding | Plate |
-| greave (Lower legs) | - | - | Hardened leather | - | Plate 1-5 | Plate |
-| sabaton (Feet) | - | - | - | - | Mail | Plate |
-| shield (Visby tables) | Yes | Yes | Yes | Yes | Yes | No |
+| Slot (covers) | Rawhide shield, no armour (Plains warrior) | Gambeson and cap | Hardened leather | Mail hauberk and helm (c.1100-1300) | Coat of plates and mail (c.1350) | Men-at-arms' harness, mail and plate pieces (c.1415) | Full plate harness (c.1450) |
+|---|---|---|---|---|---|---|---|
+| helm (Skull) | - | Padded | Hardened leather | Plate | Plate | Plate | Plate |
+| visor (Face) | - | - | - | - | - | Plate | Plate |
+| gorget (Neck) | - | - | - | Mail | Mail | Mail over padding | Plate |
+| torso_upper (Chest, upper back) | - | Padded | Hardened leather | Mail over padding | Coat of plates / brigandine | Plate 1-5 / Mail over padding 6-0 | Plate |
+| torso_lower (Abdomen, lower back) | - | Padded | Hardened leather | Mail over padding | Coat of plates / brigandine | Plate 1-5 / Mail over padding 6-0 | Plate |
+| skirt (Groin / pelvis) | - | Padded | - | Mail | Mail | Mail over padding | Mail over padding |
+| pauldron (Shoulders) | - | Padded | Hardened leather | Mail over padding | Mail over padding | Plate 1-5 / Mail over padding 6-0 | Plate |
+| arm (Upper arms, forearms) | - | Padded 1-7 | Hardened leather | Mail over padding | Mail over padding | Plate 1-5 / Mail over padding 6-0 | Plate |
+| gauntlet (Hands) | - | - | - | Mail 1-7 | Coat of plates / brigandine | Coat of plates / brigandine | Plate |
+| leg (Thighs, knees) | - | Padded 1-4 | - | Mail 1-5 | Mail over padding | Plate 1-5 / Mail over padding 6-0 | Plate |
+| greave (Lower legs) | - | - | Hardened leather | - | Plate 1-5 | Plate 1-5 / Mail 6-0 | Plate |
+| sabaton (Feet) | - | - | - | - | Mail | Mail | Plate |
+| shield (Visby tables) | Yes | Yes | Yes | Yes | Yes | No | No |
 
 ### Armour Kits: Early modern (1600-1815)
 
@@ -9625,3 +9647,30 @@ Blood pool: 20 points.
 - Bind: Bandage / pressure: reduce bleed by 1 (min 0)
 - Tourniquet: Limb only: stops bleeding; limb lost if left on for hours
 - Cauterise: Stops bleeding; pain +1
+
+## Ask the dice
+
+A question with no rule to answer it: put it as yes or no, pick how likely a yes is, and roll d100. At or under is yes (10% of the chance or under, a critical: more than you asked for); over is no (96 or more, a fumble: worse than you feared).
+
+| How likely | Roll at or under |
+|---|---|
+| Almost certain | 90 |
+| Likely | 70 |
+| Even | 50 |
+| Unlikely | 30 |
+| Hardly possible | 10 |
+
+Within 5 of the number, either side, the answer comes with a complication: roll d10.
+
+| d10 | Complication |
+|---|---|
+| 1 | Someone saw: an enemy, a villager or a rival now knows where you are |
+| 2 | It costs time: half a day, or an exchange on the field |
+| 3 | It costs something: food, ammunition, a horse, a day's pay |
+| 4 | A man is hurt doing it: a fall, a kick, a cut (a light wound on the roller) |
+| 5 | Someone wants something in return |
+| 6 | The weather turns: roll the day's weather again, worse |
+| 7 | It splits the team: one man is somewhere else for a day |
+| 8 | An old trouble comes back: a debt, a grudge, a wound that opens |
+| 9 | A stranger joins you, not entirely welcome |
+| 10 | The enemy is nearer than you thought |

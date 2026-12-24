@@ -128,3 +128,45 @@ def day_text(r: dict) -> list[str]:
     if r["incident"] and not r["incident"].get("quiet"):
         bits.append(r["incident"]["text"].rstrip(".") + (f" ({r['incident_lost']} lost)" if r["incident_lost"] else ""))
     return bits
+
+
+STATES = ("out", "near", "in")
+
+
+def wars_of(d: Data, map_id: str | None) -> list:
+    """The service wars a map belongs to: each war (data/service) one of whose actions is fought on
+    it (`field`); two when both sides' wars are kept (Towton, Bull Run)."""
+    if not map_id:
+        return []
+    return [wid for wid, W in sorted((d.service or {}).items())
+            if any(a.get("field") == map_id for a in (W.get("actions") or {}).values())]
+
+
+def camp(d: Data, era: str, state: str, ftype: str, men: int, rng, wars=()) -> dict:
+    """One roll of the era's camp table for `state` (out, near or in contact), for a force of `men`
+    fit men of type `ftype`, in `wars` (the service wars it is in: none known, empty). The caller rolls `out` once a week and
+    `near` and `in` each day. Dice: the state's chance, then the row, then the men it costs.
+    -> {"row" (the row, or None), "lost", "fatigue"}"""
+    out = {"row": None, "lost": 0, "fatigue": 0}
+    T = ((d.events.get("eras") or {}).get(era) or {}).get("camp", {}).get(state)
+    if not T or rng() > T.get("chance", 0):
+        return out
+    roll = rng()
+    row = next(r for r in T["rows"] if roll <= r["to"])
+    fits = ((not row.get("types") or ftype in row["types"]) and men >= row.get("min_men", 0) and men <= row.get("max_men", 10 ** 9)
+            and (not row.get("wars") or any(w in row["wars"] for w in wars)))
+    if not fits:
+        return out
+    out["row"] = row
+    if row.get("lose"):
+        out["lost"] = min(max(0, men), _pick(row["lose"][0], row["lose"][1], rng))
+    out["fatigue"] = row.get("fatigue", 0)
+    return out
+
+
+def camp_text(r: dict) -> str | None:
+    """A camp roll in words for the force's log (None for nothing, or a quiet row)."""
+    row = r["row"]
+    if not row or row.get("quiet"):
+        return None
+    return row["text"].rstrip(".") + (f" ({r['lost']} lost)" if r["lost"] else "")

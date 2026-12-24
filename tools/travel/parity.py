@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT))
 
 from build import travel_bundle                              # noqa: E402  the bundle the travel page is built with
 from gravewounds import load                                 # noqa: E402
-from gravewounds import disease as dz, travel as tv, weather as wx   # noqa: E402
+from gravewounds import disease as dz, events as ev, travel as tv, weather as wx   # noqa: E402
 from gravewounds.combat import hex_distance                  # noqa: E402
 
 CACHE = Path(__file__).parent / ".cache"
@@ -218,6 +218,25 @@ def health_case(d, t):
                               dz.leech_bonus(d, leech)]}}
 
 
+def events_case(d, t):
+    """A night's events (events.day) and a camp roll (events.camp) for a random force, era and state."""
+    E = d.events
+    era = t.pick(sorted(E["eras"]))
+    ftype, men = t.pick(sorted(d.terrain["forces"])), t.int(0, 400)
+    act, conds = t.pick(list(ev.ACTIVITIES)), [c for c in sorted(E.get("conditions") or {}) if t.chance(0.3)]
+    horses = t.pick([None, t.int(0, 400)])
+    rng = Script(t)
+    day = ev.day(d, era, ftype, men, act, rng, horses, conds)
+    used_day = rng.used
+    camp_eras = sorted(e for e, x in E["eras"].items() if x.get("camp"))
+    cera = t.pick(camp_eras) if camp_eras and t.chance(0.8) else era
+    state, wars = t.pick(list(ev.STATES)), [w for w in sorted(d.service) if t.chance(0.3)]
+    camp = ev.camp(d, cera, state, ftype, men, rng, wars)
+    return {"kind": "events", "era": era, "ftype": ftype, "men": men, "act": act, "conds": conds, "horses": horses,
+            "cera": cera, "state": state, "wars": wars, "rolls": rng.rolls,
+            "out": {"day": day, "used_day": used_day, "camp": camp, "camp_text": ev.camp_text(camp), "used": rng.used}}
+
+
 FORD_KEYS: set = set()
 
 
@@ -233,6 +252,7 @@ def cases(d, n, seed):
         out.append(camp_case(d, t))
         out.append(fight_case(d, t))
         out.append(surprise_case(d, t))
+        out.append(events_case(d, t))
     for _ in range(n):
         out.append(health_case(d, t))
     return out

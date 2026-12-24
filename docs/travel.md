@@ -367,7 +367,7 @@ small or large forces, may cost men or a step of fatigue, and carries a hook. Th
 says what happened.
 
 A map's period gives the era (`periods`); a map force may name its own (`era: plains_nations`
-for the Lakota and Cheyenne at Fort Phil Kearny). **Events on the march** on the health panel
+for the Lakota and Cheyenne at Fort Phil Kearny). **Events on the march and in camp** on the health panel
 turns them off for a force; **Named men can be injured** gives its named characters the
 injury chance too (a case on their own track, as a wound in camp). Sickness is not rolled here:
 camp disease, scurvy and frostbite already are.
@@ -392,6 +392,38 @@ campaign (a single report). At its army's depot, **Refill at the depot** also ma
 force its army feeds up to one horse a man (`remount`, a design estimate: armies kept remount
 depots, but no source gives how fully a unit was made up); the log counts the remounts. Away
 from a depot remounts are the GM's: raise the count when it finds or buys horses.
+
+**Camp events by contact state.** Beside the incidents, each era may have three camp tables
+(`camp`, rules in `events.camp` and `evCamp`), one for each state of a force's contact with the
+enemy:
+
+| State | When the map suggests it | Rolled |
+|---|---|---|
+| **Out of contact** | anything else: quarters, garrison, rest | once a week (`camp.week`, 7 nights out of contact in a row) |
+| **Near contact** | an enemy force within its own day's march (its road speed × marching hours × `camp.near_days`) | each night |
+| **In contact** | **In the line**, or an enemy force within the outposts' reach (`terrain.sight.contact_km`) | each night |
+
+The **Contact** box on the health panel shows the map's suggestion (Auto) and lets the GM set the
+state by hand. **Events on the march and in camp** turns these off with the rest.
+
+Each table has a % chance and d100 rows, as the incidents have (`types`, `min_men`, `max_men`,
+`lose`, `fatigue`, `hook`). A row may also:
+- name the wars it fits (`wars`: the service wars in `data/service`; a map is in the war, or
+  both sides' wars, whose actions are fought on it);
+- give each named man with the force a stress event (`stress`) or days of rest (`rest`);
+- put the force's pay in arrears or pay it (`unpaid: true` or `false`);
+- leave it short of food (`hungry`).
+
+Out of contact is where most of a soldier's time went, and where role-play is: discipline,
+pay, drink, billets, local people, news. Near contact brings alarms, plunder and deserters; in
+contact the weather in the works, trading with the enemy's pickets and burial parties. The
+fighting itself is not on these tables: the season's losses, the small fights and the battles
+already roll it.
+
+So far only horse-and-musket has camp tables, from the Peninsula's memoirs and records (project
+docs "camp-events-research" and "camp-events-design"). The regimental court-martial row's weight
+rests on Zack White's count of Wellington's army's courts; every chance is otherwise a design
+estimate.
 
 The rates and their sources are in the project doc "travel-events-research"; each rate in the
 file has its source or `approx: true`. The best are Korea's injuries by kind of operation,
@@ -562,7 +594,7 @@ each day, and mud, snow and flooded fords change the going. See [weather.md](wea
     `data/maps/<id>.yaml` and rebuild to keep it.
   - **Undo all painting** goes back to the map as built.
 - **Health.** The selected force's camp hygiene, **Nurses keep clean**, **Fresh food
-  issued**, **Fed by its army**, **Events on the march**, **Withdrawing**, **Short of food**,
+  issued**, **Fed by its army**, **Events on the march and in camp**, **Contact**, **Withdrawing**, **Short of food**,
   **Pay in arrears**, **Hunt for the pot**, **Risk a flooded ford**, **March on by night**,
   **In the line** and **Named men can be injured**, with a note on its supplies, its sick,
   nursing, days without fresh food, its named men's keep and the week's chances.

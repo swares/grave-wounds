@@ -1905,6 +1905,75 @@ def _replacement_errors(d: Data, R: dict) -> list[str]:
     return errors
 
 
+CAMP_STATES = ("out", "near", "in")
+CAMP_KEYS = {"to", "text", "hook", "quiet", "types", "min_men", "max_men", "lose", "fatigue", "wars", "stress", "rest",
+             "unpaid", "hungry", "source", "approx"}
+
+
+def _camp_row_errors(at: str, r: dict, ftypes: set, wars: set, stress: set) -> list[str]:
+    """One camp row: known keys, force types, wars and stress event; lose as [low, high]; text unless quiet."""
+    errors, rat = [], f"{at} row {r.get('to')}"
+    unknown = set(r) - CAMP_KEYS
+    if unknown:
+        errors.append(f"{rat}: unknown keys {sorted(unknown)}")
+    if r.get("types") and not set(r["types"]) <= ftypes:
+        errors.append(f"{rat}: unknown types {r['types']}")
+    if r.get("wars") and not set(r["wars"]) <= wars:
+        errors.append(f"{rat}: unknown wars {r['wars']}")
+    if r.get("stress") and r["stress"] not in stress:
+        errors.append(f"{rat}: unknown stress event {r['stress']}")
+    lo = r.get("lose")
+    if lo is not None and not (isinstance(lo, list) and len(lo) == 2 and 0 <= lo[0] <= lo[1]):
+        errors.append(f"{rat}: lose must be [low, high]")
+    if not r.get("quiet") and not r.get("text"):
+        errors.append(f"{rat}: needs text")
+    return errors
+
+
+def _camp_table_errors(at: str, table: dict) -> list[str]:
+    """One state's camp table: a % chance with a source or approx, and rows rising to 100."""
+    errors = []
+    if not (isinstance(table.get("chance"), (int, float)) and 0 <= table["chance"] <= 100):
+        errors.append(f"{at}: chance must be a % 0-100")
+    if not table.get("approx") and not table.get("source"):
+        errors.append(f"{at}: needs a source, or approx: true")
+    tos = [r.get("to") for r in table.get("rows") or []]
+    if not tos or tos != sorted(tos) or tos[-1] != 100:
+        errors.append(f"{at}: rows must rise to 100")
+    return errors
+
+
+def _camp_errors(d: Data, events: dict, eras: dict, ftypes: set) -> list[str]:
+    """events.yaml camp: the states named, a week of days; each era's tables (_camp_table_errors)
+    and their rows (_camp_row_errors)."""
+    errors, where, cfg = [], "events: camp", events.get("camp")
+    if not cfg:
+        return errors
+    if sorted(cfg.get("states") or {}) != sorted(CAMP_STATES):
+        errors.append(f"{where}: states must be out, near and in")
+    week, near = cfg.get("week"), cfg.get("near_days")
+    if not (isinstance(week, int) and week > 0) or not (isinstance(near, (int, float)) and near > 0):
+        errors.append(f"{where}: week and near_days must be more than 0")
+    stress, wars = set((d.stress or {}).get("sources") or {}), set(d.service or {})
+    for e, x in eras.items():
+        errors += _camp_era_errors(f"{where}: {e}", x.get("camp") or {}, ftypes, wars, stress)
+    return errors
+
+
+def _camp_era_errors(where: str, camp: dict, ftypes: set, wars: set, stress: set) -> list[str]:
+    """One era's camp tables: known states, each table and its rows."""
+    errors = []
+    for st, table in camp.items():
+        at = f"{where} {st}"
+        if st not in CAMP_STATES:
+            errors.append(f"{at}: unknown state")
+            continue
+        errors += _camp_table_errors(at, table)
+        for r in table.get("rows") or []:
+            errors += _camp_row_errors(at, r, ftypes, wars, stress)
+    return errors
+
+
 def _events_errors(d: Data) -> list[str]:
     """data/events.yaml: periods name eras; each era's rates are chances (0-1) per man per day by
     activity, with a source or approx; its incident rows rise to 100, for known force types."""
@@ -1941,6 +2010,7 @@ def _events_errors(d: Data) -> list[str]:
             lo = r.get("lose")
             if lo is not None and not (isinstance(lo, list) and len(lo) == 2 and 0 <= lo[0] <= lo[1]):
                 errors.append(f"{where}: {e} incident {r.get('to')} lose must be [low, high]")
+    errors += _camp_errors(d, E, eras, ftypes)
     for c, x in (E.get("conditions") or {}).items():
         at = f"{where}: condition {c}"
         if c not in ("hungry", "unpaid", "sacking"):
