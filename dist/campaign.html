@@ -1991,6 +1991,11 @@ function MEND_WORD(r){                          // what a day's Mend kit came to
   if (r.fumble) return "ruins them";
   return r.success ? "mends them" : "cannot mend them yet";
 }
+function localsWhy(m){                           // ", +10 for the locals", or "" for none
+  if (!m) return "";
+  const sign = m > 0 ? "+" : "";
+  return `, ${sign}${m} for the locals`;
+}
 function namesList(xs){ return xs.length < 3 ? xs.join(" and ") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1] }
 function surpriseText(s){                        // the odds of surprise, and why, in words
   const name = { base: "base", camp: "camp", dark: "dark", fog: "fog", stealth: `${s.who.stealth}'s Stealth`, watch: `${s.who.watch}'s Watch` };
@@ -2562,11 +2567,6 @@ function makeTravelDay(DATA, RULES, env = {}){
   }
   const localsHere = f => { const p = localsPlace(f); return p ? standingAt(p, f.side) : evLocalsStart(DATA.events, S.mapId, f.side) };
   const localsMod = f => { const p = localsPlace(f); return p ? LOC().mods[standingAt(p, f.side)] || 0 : 0 };
-  function localsWhy(m){                         // ", +10 for the locals", or "" for none
-    if (!m) return "";
-    const sign = m > 0 ? "+" : "";
-    return `, ${sign}${m} for the locals`;
-  }
   function moveLocals(f, step){                  // a camp event moves the people's standing to f's side where it is
     const p = localsPlace(f);
     if (!p) return;
