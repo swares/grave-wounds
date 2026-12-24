@@ -258,15 +258,14 @@ def resolve(d: Data, opt: dict, skill: int | None, rng) -> dict:
     return out
 
 
-def season(d: Data, era: str, state: str, men: int, named: int, rng, wars=(), chooser: bool = False) -> list[dict]:
+def season(d: Data, era: str, state: str, men: int, named: int, rng, wars=()) -> list[dict]:
     """A season of service's camp events: camp.season.draws[state] rows of the era's `state` table
     (out, near or in contact), no chance rolled, for a team of `men` (the first `named` its named men)
     on foot among people at the default standing. A quiet row, or one that does not fit, gives
-    nothing. A row's court-martial tries one of the men (trial); a choice takes its default
-    (resolve, no one making its check), and a court-martial in what comes of it tries another man of
-    the company ("other") or the chooser (`chooser`: the team has one). Dice, draw by draw: the row
-    and the men it costs (camp); the trial's; the choice's, then its trials'.
-    -> [{"row", "lost", "trial" (or None), "choice" ({"id", "option", "resolved", "trials"}) or None}]"""
+    nothing. A row's court-martial tries one of the men (trial); a row's choice is named, for the
+    team builder to put to the team (resolve, when it is answered). Dice, draw by draw: the row and
+    the men it costs (camp), then the trial's.
+    -> [{"row", "lost", "trial" (or None), "choice" ({"id"}) or None}]"""
     n = ((d.events.get("camp") or {}).get("season") or {}).get("draws", {}).get(state, 0)
     out = []
     for _ in range(n):
@@ -274,24 +273,9 @@ def season(d: Data, era: str, state: str, men: int, named: int, rng, wars=(), ch
         row = r["row"]
         if not row or row.get("quiet"):
             continue
-        item = {"row": row, "lost": r["lost"], "trial": None, "choice": None}
-        if row.get("court_martial"):
-            item["trial"] = trial(d, era, men, named, rng)
-        if row.get("choice"):
-            item["choice"] = _season_choice(d, era, row["choice"], chooser, rng)
-        out.append(item)
+        out.append({"row": row, "lost": r["lost"], "trial": trial(d, era, men, named, rng) if row.get("court_martial") else None,
+                    "choice": {"id": row["choice"]} if row.get("choice") else None})
     return out
-
-
-def _season_choice(d: Data, era: str, cid: str, chooser: bool, rng) -> dict:
-    """A choice in a season at its default: resolved with no one making its check, then the trials
-    what came of it asks for (the chooser, if the team has one, or another man of the company)."""
-    C = d.events["eras"][era]["choices"][cid]
-    opt = next(o for o in C["options"] if o["id"] == C["default"])
-    res = resolve(d, opt, None, rng)
-    trials = [trial(d, era, 1, 1 if e["court_martial"] == "chooser" and chooser else 0, rng)
-              for e in res["effects"] if e.get("court_martial")]
-    return {"id": cid, "option": opt["id"], "resolved": res, "trials": trials}
 
 
 def halve(d: Data, trial: dict, rng) -> dict:

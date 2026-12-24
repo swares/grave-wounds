@@ -1036,12 +1036,20 @@ for each man whether he serves and where he stands, and the team's **posture** f
   of contact, 2 near and 2 in contact (ours). A quiet row, or one that does not fit the war or the
   people's default standing, gives nothing. Each row goes to the log and the journal, with its
   hook. Its stress event or rest goes to each man with the battalion. A court-martial tries one of
-  the team or its followers (a named man as often as his share): a named man flogged takes his back
-  onto his wound track into the next season, and he and the men watching take the flogging's
-  stress events. Men a row costs come off the followers, the last first. A choice falls to its
-  default at the season's end, with the team's man of best Command named as the chooser; the
-  choices themselves in the season panel are still to come. So far only the horse-and-musket
-  era has camp tables, so only the Peninsula draws them.
+  the team or its followers (a named man as often as his share). Men a row costs come off the
+  followers, the last first. So far only the horse-and-musket era has camp tables, so only the
+  Peninsula draws them.
+
+  **Choices in camp.** A row's choice, and the plea against a flogging, wait on the season panel
+  under *Choices in camp*, with a button for each option (as on the travel map; docs/travel.md,
+  *Choices*). The team's man of best Command answers. An option that costs more than his purse
+  holds is greyed out, with the reason. A check is his skill; Days come from or go to his purse;
+  rest and Strain are his. A court-martial in what comes of it tries him or another man of the
+  company, and that flogging is carried out at once. A flogging from a camp row waits on the plea:
+  pleaded and won, half the lashes. Then a named man's back goes onto his wound track into the next
+  season, and he and the men watching take the flogging's stress events. End of season, or serving
+  the next season, takes the default of any choice still open. The answers go to the season's log
+  and its journal.
 
   The Peninsula's eight, each from dated instances in the accounts (Cope's history of the Rifle
   Brigade, Kincaid, Costello, Rickard's historyofwar.org, Urban): a picket attacked at night (Barba

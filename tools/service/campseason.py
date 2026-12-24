@@ -4,9 +4,11 @@
 
 A company of the British in the Peninsula serves a season: each of its war's states draws from its
 contact state's camp table (winter quarters out of contact, a siege in contact), and the rows go to
-the season's log and journal. On scripted dice: a court-martial tries the team's first man and his
-flogging puts his back on his wound track; the pay-sergeant's choice takes its default (look away);
-quiet rows give nothing. A war whose era has no camp tables draws none. Needs Python's playwright with
+the season's log and journal. On scripted dice: a court-martial tries the team's first man, his
+flogging waits on the plea on the season panel, and pleaded and won his back goes on his wound track
+at half the lashes; the pay-sergeant waits on the panel, lending closed to a chooser without the
+money, and reported another man is tried; the picket's brandy left open takes its default at End of
+season; quiet rows give nothing. A war whose era has no camp tables draws none. Needs Python's playwright with
 Chromium and a built site. Exits non-zero on any failure.
 """
 import sys
@@ -53,28 +55,49 @@ def run(pw):
           f"a season in quarters: its camp events in the season's log and its journal ({journal[journal.find('In camp'):][:160]!r})")
 
     first = pg.evaluate("() => S.team.filter(c => svcServes(S.service, c))[0].name")
+    pg.evaluate("() => { S.svcChoices = [] }")
     pg.evaluate(SCRIPTED, [5, 1, 1, 1, 1, 1, 1, 1, 1, 100, 1, 100, 100])
     lines = pg.evaluate(CAMP, ["quarters", "peninsula"])
     text = " | ".join(lines)
-    check(f"{first}, tried for absence: flogged, 100 of 100 lashes" in text,
-          f"a court-martial tries the team's first man and he is flogged ({text[:200]!r})")
+    check(f"{first}, tried for absence: sentenced to 100 lashes." in text and "must choose: Plead for him with the colonel" in text,
+          f"a court-martial tries the team's first man; his flogging waits on the plea ({text[:240]!r})")
+    check(sum(1 for x in lines if x.startswith("In camp")) == 1, "the quiet rows give nothing")
+    pg.evaluate("() => render()")
+    panel = pg.inner_text("#service")
+    check("Choices in camp" in panel and "Plead for him" in panel and "Let it stand (default)" in panel,
+          "the plea waits on the season panel, a button an option")
+    pg.evaluate("() => { svcChooser(svcMenNow()).skills.persuade = 60 }")   # a man who can plead (the team is rolled at random)
+    pg.evaluate(SCRIPTED, [1, 1])
+    pg.click("button[data-svchoice='0'][data-opt='plead']")
+    log = pg.evaluate("() => S.svclog.join(' | ')")
+    check("plead for him (Persuade" in log and "The colonel remits half the lashes." in log and f"{first}, tried for absence: flogged, 50 of 100 lashes" in log,
+          f"pleaded and won: half the lashes ({log[-260:]!r})")
     case = pg.evaluate("() => (S.team.filter(c => svcServes(S.service, c))[0].svcHealth?.cases || []).find(x => x.flogged) || null")
     check(case is not None and case["step"] == pg.evaluate("() => TD.service.rules.disease.steps.indexOf('serious')"),
-          f"his back is on his wound track, serious at 100 lashes ({case})")
-    check(sum(1 for x in lines if x.startswith("In camp")) == 1, "the quiet rows give nothing")
+          f"then his back goes on his wound track, serious at 50 lashes ({case})")
+    check(pg.evaluate("() => S.service.journal.at(-1).lines.some(l => l.includes('remits half'))"), "the answer goes into the journal")
 
     pg.evaluate(SCRIPTED, [89, 100, 100])
     lines = pg.evaluate(CAMP, ["quarters", "peninsula"])
-    text = " | ".join(lines)
-    check("must choose: Lend him the money, report him, or look away?" in text and "falls to its default: look away" in text
-          and "He is gone by morning, and the pay with him." in text and "The pay is in arrears." in text,
-          f"the pay-sergeant's choice takes its default ({text[:300]!r})")
+    pg.evaluate("() => render()")
+    lend = pg.locator("button[data-svchoice='0'][data-opt='lend']")
+    check(any("must choose: Lend him the money, report him, or look away?" in x for x in lines) and lend.is_disabled()
+          and "it costs 620 Days" in (lend.get_attribute("title") or ""),
+          f"the pay-sergeant waits on the panel; lending is closed to a chooser without 620 Days ({lend.get_attribute('title')})")
+    pg.evaluate(SCRIPTED, [1, 1, 1, 1, 1, 1, 1, 1, 100, 1])
+    pg.click("button[data-svchoice='0'][data-opt='report']")
+    log = pg.evaluate("() => S.svclog.join(' | ')")
+    check(": report him. He is tried; the company knows who spoke." in log and "a man of the company, tried for absence: flogged, 100 of 100 lashes" in log,
+          f"reported: another man of the company tried and flogged at once ({log[-220:]!r})")
 
     pg.evaluate(SCRIPTED, [20, 100])
     lines = pg.evaluate(CAMP, ["siege", "peninsula"])
-    check(any(x.startswith("In camp, in contact: The enemy's picket will sell brandy") for x in lines)
-          and any("falls to its default: send them off" in x for x in lines),
-          f"at a siege, in contact: the picket's brandy, sent off by default ({lines[:3]})")
+    check(any(x.startswith("In camp, in contact: The enemy's picket will sell brandy") for x in lines) and pg.evaluate("() => S.svcChoices.length") == 1,
+          f"at a siege, in contact: the picket's brandy waits ({lines[:2]})")
+    pg.click("#btn-season")
+    done = pg.evaluate("() => [S.svcChoices.length, S.service.journal.at(-1).lines.join(' | ')]")
+    check(done[0] == 0 and ": send them off. You send them back across the stream." in done[1],
+          f"End of season takes the default of a choice left open ({done[1][-160:]!r})")
 
     other = pg.evaluate("""() => { const W = SVC.war('western_front'), s = W.seasons[0], lines = [];
       svcCamp(W, s, S.team.slice(0, 2), namedStore(), lines); return lines }""")
