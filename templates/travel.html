@@ -241,7 +241,7 @@ label.inline input[type=number]{width:5.5em;background:var(--bg);border:1px soli
         <div style="flex:1 1 140px;align-self:end"><label title="It will wade a flooded ford rather than wait (not with wagons or guns): every named man risks being swept off"><input type="checkbox" id="chk-riskford"> Risk a flooded ford</label></div>
         <div style="flex:1 1 140px;align-self:end"><label title="It marches on after the day's marching hours, up to 4 hours more by night: about 40% slower, the guide's Fieldcraft to keep the way, and more tiring"><input type="checkbox" id="chk-night"> March on by night</label></div>
         <div style="flex:1 1 140px;align-self:end"><label title="In contact with the enemy: holding a line, under fire, besieging or besieged. Each day its named men take a day's Strain; a day camped out of the line is rest"><input type="checkbox" id="chk-inline"> In the line</label></div>
-        <div style="flex:1 1 140px"><label for="sel-contact" title="Which camp events it rolls (with Events on the march): out of contact (quarters, rest) once a week; near contact (an enemy force within a day's march) or in contact (in the line, or the enemy at its outposts) each night. Auto follows the map">Contact</label><select id="sel-contact"></select></div>
+        <div style="flex:1 1 140px"><label for="sel-contact" title="Which camp events it rolls (with Events on the march): out of contact (quarters, rest) once a week; near contact (an enemy force within a day's march) or in contact (in the line, or the enemy at its outposts) each night. Auto follows the map">Contact</label><select id="sel-contact"></select><span class="muted" id="locals-note" style="display:block;font-size:12px"></span></div>
         <div style="flex:1 1 140px;align-self:end"><label title="Its named men (from the wound roller) take the era's chance of an injury each night too"><input type="checkbox" id="chk-named-acc"> Named men can be injured</label></div>
         <div style="flex:1 1 140px;align-self:end"><label title="Its army feeds and quarters its men. Untick for a team on its own, on leave or off base: its named men then pay their keep from their purses each day"><input type="checkbox" id="chk-fed"> Fed by its army</label></div>
       </div>
@@ -291,7 +291,7 @@ const WK = DATA.works, CAMP_HEX_M = DATA.battle_hex_m, CG = DATA.ground;
 /*__CAMP_JS__*/
 /* ---------- the travel map's day: templates/travelday.js (state, march, night, the clock) ---------- */
 /*__TRAVELDAY_JS__*/
-const { SIDE_NAMES, sidesAround, sideToward, cameFrom, nearWoods, campPerimeter, campHours, KEY, S, save, restore, baseMap, curMap, sameHex, forcesHere, newForce, selForce, sides, MONTHS, WEEKDAYS, win, hpdOf, hpdList, clock, dateText, wxState, dayWeather, regroundFrom, rerollDay, setDay, groundOf, knownGround, healthOf, fitOf, horsesOf, horsePct, speedOf, loadEraOf, loadOrder, forceBands, loadPct, loadOptions, marchedKm, loadTire, blisters, packsLost, groundText, wxLine, localTongues, speaksLocal, tongueNames, interpHere, forageTongue, foraged, USES, bestTalk, billetCheck, hostFeeds, huntNight, animalRow, wheelsToday, fodderNight, wayToday, amongNight, endDay, supOf, waterHere, supplyNight, depotHere, trainHere, refillForce, rationCost, buyRations, supplyHtml, BED_TERRAIN, fedByArmy, keepLedger, keepWants, keepMan, keepNight, keepText, forceEra, eventsOn, hungryNow, conditionsOf, eventsNight, contactSuggested, contactOf, contactName, campNight, courtMartial, namedAccidents, dzName, dzShort, tallyText, nightHardness, nightHard, healthNight, NAMED_KEY, readNamed, writeNamed, namedWith, hasWagons, riskGround, sweptOff, fordMan, fordAt, fordsCrossed, strainNight, hasCases, kitNight, mendDay, awayNight, xpNight, drillWeek, clothedCtx, namedNight, namedEnd, namedDay, namedWeek, ableNow, nursesNow, bestSkill, rollerFor, councilForces, councilView, councilRole, councilRollBy, councilStanding, councilHeld, namedLine, weekFactorsFor, healthWeekFor, fmtH, placeAt, where, refusal, leaderOf, columnOf, colType, colSpeed, colMen, colTools, colFit, colDiggers, colName, colRefusal, joinOptions, joinColumn, leaveColumn, replan, addWaypoint, noMarchText, NIGHT, nightHoursOf, dayEnd, isNight, nightWay, march, followLeader, CLOCK_STEP, CLOCK_LEAST, nextTick, atOrAfter, busy, waitUntil, clockNow, marching, pairKey, meetings, nightFalls, tickClock, marchAll, newMeetings, marchLogs, anyAtWork, passNight, clockStep, runClock, moveClock, setOrder, hexDist, campHere, campCost, makeCamp, campOption, campText, esc, byId, restColumn, marchStep, orderText, marchSummary, campStatus, planFor, fightOptions, nearFields, surpriseFor, rollSurprise, sendFightTo, sendField, battleTime, fieldSupplies, applyFieldResult, fightsOnOffer, sendFightFor, takeBattle, orderChoices, routeText, giveOrder, sightings, fortresses, siegeState, termsChance, summon, sortie, buryDead, deadNow, fireMine, countermine, stormWon, callOffSack, sacking, roll100, stanceOf, commanderFight } = makeTravelDay(DATA, RULES);
+const { SIDE_NAMES, sidesAround, sideToward, cameFrom, nearWoods, campPerimeter, campHours, KEY, S, save, restore, baseMap, curMap, sameHex, forcesHere, newForce, selForce, sides, MONTHS, WEEKDAYS, win, hpdOf, hpdList, clock, dateText, wxState, dayWeather, regroundFrom, rerollDay, setDay, groundOf, knownGround, healthOf, fitOf, horsesOf, horsePct, speedOf, loadEraOf, loadOrder, forceBands, loadPct, loadOptions, marchedKm, loadTire, blisters, packsLost, groundText, wxLine, localTongues, speaksLocal, tongueNames, interpHere, forageTongue, foraged, USES, bestTalk, billetCheck, hostFeeds, huntNight, animalRow, wheelsToday, fodderNight, wayToday, amongNight, endDay, supOf, waterHere, supplyNight, depotHere, trainHere, refillForce, rationCost, buyRations, supplyHtml, BED_TERRAIN, fedByArmy, keepLedger, keepWants, keepMan, keepNight, keepText, forceEra, eventsOn, hungryNow, conditionsOf, eventsNight, contactSuggested, contactOf, contactName, campNight, courtMartial, peopled, localsPlace, standingAt, localsHere, localsMod, moveLocals, namedAccidents, dzName, dzShort, tallyText, nightHardness, nightHard, healthNight, NAMED_KEY, readNamed, writeNamed, namedWith, hasWagons, riskGround, sweptOff, fordMan, fordAt, fordsCrossed, strainNight, hasCases, kitNight, mendDay, awayNight, xpNight, drillWeek, clothedCtx, namedNight, namedEnd, namedDay, namedWeek, ableNow, nursesNow, bestSkill, rollerFor, councilForces, councilView, councilRole, councilRollBy, councilStanding, councilHeld, namedLine, weekFactorsFor, healthWeekFor, fmtH, placeAt, where, refusal, leaderOf, columnOf, colType, colSpeed, colMen, colTools, colFit, colDiggers, colName, colRefusal, joinOptions, joinColumn, leaveColumn, replan, addWaypoint, noMarchText, NIGHT, nightHoursOf, dayEnd, isNight, nightWay, march, followLeader, CLOCK_STEP, CLOCK_LEAST, nextTick, atOrAfter, busy, waitUntil, clockNow, marching, pairKey, meetings, nightFalls, tickClock, marchAll, newMeetings, marchLogs, anyAtWork, passNight, clockStep, runClock, moveClock, setOrder, hexDist, campHere, campCost, makeCamp, campOption, campText, esc, byId, restColumn, marchStep, orderText, marchSummary, campStatus, planFor, fightOptions, nearFields, surpriseFor, rollSurprise, sendFightTo, sendField, battleTime, fieldSupplies, applyFieldResult, fightsOnOffer, sendFightFor, takeBattle, orderChoices, routeText, giveOrder, sightings, fortresses, siegeState, termsChance, summon, sortie, buryDead, deadNow, fireMine, countermine, stormWon, callOffSack, sacking, roll100, stanceOf, commanderFight } = makeTravelDay(DATA, RULES);
 /*__MAPZOOM_JS__*/
 /* ---------- drawing ---------- */
 const R = 12, W = Math.sqrt(3) * R;
@@ -419,8 +419,7 @@ function renderHealth(f){
   $("#chk-named-acc").checked = !!f.namedAccidents;
   $("#chk-hungry").checked = !!f.shortFood;
   $("#chk-inline").checked = !!f.inLine;
-  $("#sel-contact").innerHTML = [["", `Auto (now: ${contactName(contactSuggested(f)).toLowerCase()})`], ...["out", "near", "in"].map(k => [k, contactName(k)])]
-    .map(([v, t]) => `<option value="${v}" ${(f.contact || "") === v ? "selected" : ""}>${t}</option>`).join("");
+  renderContact(f);
   $("#chk-riskford").checked = !!f.riskFord;
   $("#chk-night").checked = !!leaderOf(f).nightMarch;
   $("#chk-hunt").checked = !!f.hunt;
@@ -708,6 +707,24 @@ function commanderFights(){                     // after a press: a commander at
   location.href = sendFightTo(p, cf.on);
   return true;
 }
+function renderContact(f){                     // the Contact box (Auto names the map's suggestion) and the people where f is
+  const opts = [["", `Auto (now: ${contactName(contactSuggested(f)).toLowerCase()})`], ...["out", "near", "in"].map(k => [k, contactName(k)])];
+  $("#sel-contact").innerHTML = opts.map(([v, t]) => `<option value="${v}" ${(f.contact || "") === v ? "selected" : ""}>${t}</option>`).join("");
+  const lp = localsPlace(f);
+  $("#locals-note").textContent = lp ? `The people of ${lp.name}: ${standingAt(lp, f.side)} toward ${f.side}` : "";
+}
+function hoverText(h){                         // "12,7 · Open ground (×1) · Albuera (its people: ...)"
+  const t = terrainAt(curMap(), h), p = placeAt(h);
+  const cost = t.cost === null ? " (impassable)" : " (×" + t.cost + ")";
+  const place = p ? " · " + p.name + peopleOf(p) : "";
+  return `${h[0] + 1},${h[1] + 1} · ${t.name}${cost}${place}`;
+}
+function peopleOf(p){                          // " (its people: good toward Allies, hostile toward France)" for a town or village
+  if (!DATA.events?.locals || !peopled(p)) return "";
+  const sides = [...new Set(forcesHere().map(f => f.side))];
+  const each = sides.map(sd => standingAt(p, sd) + " toward " + sd).join(", ");
+  return sides.length ? ` (its people: ${each})` : "";
+}
 function render(){
   renderMap(); renderSide(); renderWeather(); renderMovedBy();
   $("#msg").textContent = S.msg || "";
@@ -885,7 +902,7 @@ function init(){
   mapEl.addEventListener("pointerdown", e => { if (S.mode !== "paint") return; const h = hexFrom(e); if (!h) return; painting = true; e.preventDefault(); if (paintHex(h)) renderMap() });
   mapEl.addEventListener("pointermove", e => {
     const h = hexFrom(e);
-    if (h){ const t = terrainAt(curMap(), h), p = placeAt(h); $("#hover").textContent = `${h[0] + 1},${h[1] + 1} · ${t.name}${t.cost === null ? " (impassable)" : ` (×${t.cost})`}${p ? " · " + p.name : ""}` }
+    if (h) $("#hover").textContent = hoverText(h);
     if (!painting) return;
     const el = document.elementFromPoint(e.clientX, e.clientY), hh = el && el.closest && el.closest(".hx");
     if (hh && paintHex(hh.dataset.h.split(",").map(Number))) renderMap();

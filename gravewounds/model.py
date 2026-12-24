@@ -1907,12 +1907,17 @@ def _replacement_errors(d: Data, R: dict) -> list[str]:
 
 CAMP_STATES = ("out", "near", "in")
 CAMP_KEYS = {"to", "text", "hook", "quiet", "types", "min_men", "max_men", "lose", "fatigue", "wars", "stress", "rest",
-             "unpaid", "hungry", "court_martial", "source", "approx"}
+             "unpaid", "hungry", "court_martial", "locals", "if_locals", "source", "approx"}
 
 
-def _camp_row_errors(at: str, r: dict, ftypes: set, wars: set, stress: set) -> list[str]:
-    """One camp row: known keys, force types, wars and stress event; lose as [low, high]; text unless quiet."""
+def _camp_row_errors(at: str, r: dict, ftypes: set, wars: set, stress: set, steps: tuple = ()) -> list[str]:
+    """One camp row: known keys, force types, wars, stress event and standings; lose as [low, high];
+    locals a step of -1 or +1; text unless quiet."""
     errors, rat = [], f"{at} row {r.get('to')}"
+    if r.get("locals") not in (None, -1, 1):
+        errors.append(f"{rat}: locals must be -1 or 1")
+    if r.get("if_locals") and not set(r["if_locals"]) <= set(steps):
+        errors.append(f"{rat}: if_locals names unknown standings {r['if_locals']}")
     unknown = set(r) - CAMP_KEYS
     if unknown:
         errors.append(f"{rat}: unknown keys {sorted(unknown)}")
@@ -1955,8 +1960,10 @@ def _camp_errors(d: Data, events: dict, eras: dict, ftypes: set) -> list[str]:
     if not (isinstance(week, int) and week > 0) or not (isinstance(near, (int, float)) and near > 0):
         errors.append(f"{where}: week and near_days must be more than 0")
     stress, wars = set((d.stress or {}).get("sources") or {}), set(d.service or {})
+    steps = tuple((events.get("locals") or {}).get("steps") or ())
+    errors += _locals_errors(d, events.get("locals"))
     for e, x in eras.items():
-        errors += _camp_era_errors(f"{where}: {e}", x.get("camp") or {}, ftypes, wars, stress)
+        errors += _camp_era_errors(f"{where}: {e}", x.get("camp") or {}, ftypes, wars, stress, steps)
         errors += _court_martial_errors(f"events: {e} court_martial", x.get("court_martial"))
         errors += _tries_without_court(e, x)
     errors += _flogging_errors(d, events.get("flogging"), stress)
@@ -1967,6 +1974,34 @@ def _tries_without_court(e: str, x: dict) -> list[str]:
     """An era whose camp rows try a man needs its court_martial table."""
     tries = any(r.get("court_martial") for t in (x.get("camp") or {}).values() for r in t.get("rows") or [])
     return [f"events: {e}: a camp row tries a man, but the era has no court_martial"] if tries and not x.get("court_martial") else []
+
+
+def _locals_errors(d: Data, loc: dict | None) -> list[str]:
+    """events.yaml locals: steps; a start, the maps' figures and the mods all of them; a reach; known maps."""
+    if not loc:
+        return []
+    errors, where, steps = [], "events: locals", loc.get("steps") or []
+    if len(steps) < 2 or loc.get("start") not in steps:
+        errors.append(f"{where}: needs steps, and a start among them")
+    mods = loc.get("mods") or {}
+    if sorted(mods) != sorted(steps) or not all(isinstance(v, int) for v in mods.values()):
+        errors.append(f"{where}: mods must give each step a whole number")
+    if not (isinstance(loc.get("reach_km"), (int, float)) and loc["reach_km"] > 0):
+        errors.append(f"{where}: reach_km must be more than 0")
+    errors += _locals_maps_errors(d, where, loc.get("maps") or {}, steps)
+    if not loc.get("approx") and not loc.get("source"):
+        errors.append(f"{where}: needs a source, or approx: true")
+    return errors
+
+
+def _locals_maps_errors(d: Data, where: str, maps: dict, steps: list) -> list[str]:
+    """The maps' starting standings: known maps, known standings."""
+    errors = []
+    for mid, sides in maps.items():
+        if mid not in d.maps:
+            errors.append(f"{where}: unknown map {mid}")
+        errors += [f"{where}: {mid} {side} names unknown standing {v}" for side, v in sides.items() if v not in steps]
+    return errors
 
 
 def _court_martial_errors(where: str, cm: dict | None) -> list[str]:
@@ -2008,7 +2043,7 @@ def _flogging_errors(d: Data, fl: dict | None, stress: set) -> list[str]:
     return errors
 
 
-def _camp_era_errors(where: str, camp: dict, ftypes: set, wars: set, stress: set) -> list[str]:
+def _camp_era_errors(where: str, camp: dict, ftypes: set, wars: set, stress: set, steps: tuple = ()) -> list[str]:
     """One era's camp tables: known states, each table and its rows."""
     errors = []
     for st, table in camp.items():
@@ -2018,7 +2053,7 @@ def _camp_era_errors(where: str, camp: dict, ftypes: set, wars: set, stress: set
             continue
         errors += _camp_table_errors(at, table)
         for r in table.get("rows") or []:
-            errors += _camp_row_errors(at, r, ftypes, wars, stress)
+            errors += _camp_row_errors(at, r, ftypes, wars, stress, steps)
     return errors
 
 

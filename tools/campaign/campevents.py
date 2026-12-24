@@ -7,7 +7,9 @@ force's day's march near contact, within the outposts' reach or In the line in c
 Contact box overrides the map and its Auto option names the map's suggestion. Out of contact a
 camp event comes only once a week; near and in contact each night. Rows that name the Peninsula
 come up on its maps and never on another horse-and-musket map (Lundy's Lane). A court-martial on a
-force of named men tries one of them; flogged, his back goes on his wound track. Needs Python's
+force of named men tries one of them; flogged, his back goes on his wound track. The people of a
+village stand to each side (an Allied force among friends at Albuera), camp events move them, and
+rows that need a standing come only at it. Needs Python's
 playwright with Chromium and a built site. Exits non-zero on any failure.
 """
 import sys
@@ -89,6 +91,25 @@ with sync_playwright() as p:
     check(len(cm["backs"]) == len(flogged) > 0, f"each named man flogged has his back on the wound track ({len(cm['backs'])} backs, {len(flogged)} floggings)")
     check(any("lashes" in x for x in cm["own"]), "a flogged man's own log records it")
     check(any("confined" in x for x in tried), "some trials end without a flogging")
+    # The locals: an Allied force at a Peninsula village is among friends (+10 to billets and
+    # foraging); a camp event moves them; rows that need a standing come only at it.
+    loc = pg.evaluate("""() => { const f = forcesHere().find(x => x.side === 'Allies'); S.sel[S.mapId] = f.id;
+      const v = baseMap().places.find(p => p.kind === 'village'); f.pos = v.hex.slice(); f.log = []; f.events = true; f.contact = 'out';
+      const first = { place: localsPlace(f)?.name, standing: localsHere(f), mod: localsMod(f) };
+      moveLocals(f, -1); moveLocals(f, -1);
+      const after = { standing: localsHere(f), mod: localsMod(f), log: f.log.slice(), france: standingAt(v, 'France') };
+      const rows = DATA.events.eras.horse_musket.camp.out.rows, text = t => rows.find(r => r.text.startsWith(t)).text.replace(/[.]$/, '');
+      const seen = st => { f.log = []; for (let i = 0; i < 400; i++){ S.locals[S.mapId][v.name].Allies = st; f.campWeek = 6; campNight(f) } return f.log.join(' | ') };   // held at st each week
+      const hostile = seen('hostile'), good = seen('good');
+      return { v: v.name, first, after, hostileHasHosts: hostile.includes(text('Good hosts')), hostileHasBillet: hostile.includes(text('Trouble at a billet')),
+               goodHasHosts: good.includes(text('Good hosts')), goodHasBillet: good.includes(text('Trouble at a billet')) } }""")
+    check(loc["first"]["place"] == loc["v"] and loc["first"]["standing"] == "good" and loc["first"]["mod"] == 10,
+          f"an Allied force at {loc['v']} is among friends: good, +10 to billets and foraging ({loc['first']})")
+    check(loc["after"]["standing"] == "hostile" and loc["after"]["mod"] == -10 and any("are now hostile toward Allies" in x for x in loc["after"]["log"]),
+          f"two outrages turn the village hostile, -10, and the log says so ({loc['after']['standing']})")
+    check(loc["after"]["france"] == "hostile", "the French were hostile there from the start, and stay so")
+    check(not loc["hostileHasHosts"] and loc["hostileHasBillet"], "among hostile people: billet trouble, never good hosts")
+    check(loc["goodHasHosts"] and not loc["goodHasBillet"], f"among friends: good hosts, never billet trouble ({loc['goodHasHosts']}, {loc['goodHasBillet']})")
     pg.select_option("#sel-map", "lundys-lane-1814")
     pg.evaluate("() => { const f = forcesHere()[0]; S.sel[S.mapId] = f.id }")
     other = weeks(pg, 400, "out")

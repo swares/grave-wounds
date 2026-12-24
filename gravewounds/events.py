@@ -142,9 +142,10 @@ def wars_of(d: Data, map_id: str | None) -> list:
             if any(a.get("field") == map_id for a in (W.get("actions") or {}).values())]
 
 
-def camp(d: Data, era: str, state: str, ftype: str, men: int, rng, wars=()) -> dict:
+def camp(d: Data, era: str, state: str, ftype: str, men: int, rng, wars=(), standing: str | None = None) -> dict:
     """One roll of the era's camp table for `state` (out, near or in contact), for a force of `men`
-    fit men of type `ftype`, in `wars` (the service wars it is in: none known, empty). The caller rolls `out` once a week and
+    fit men of type `ftype`, in `wars` (the service wars it is in: none known, empty), among people of
+    `standing` (locals.steps; None: the default start). The caller rolls `out` once a week and
     `near` and `in` each day. Dice: the state's chance, then the row, then the men it costs.
     -> {"row" (the row, or None), "lost", "fatigue"}"""
     out = {"row": None, "lost": 0, "fatigue": 0}
@@ -154,7 +155,8 @@ def camp(d: Data, era: str, state: str, ftype: str, men: int, rng, wars=()) -> d
     roll = rng()
     row = next(r for r in T["rows"] if roll <= r["to"])
     fits = ((not row.get("types") or ftype in row["types"]) and men >= row.get("min_men", 0) and men <= row.get("max_men", 10 ** 9)
-            and (not row.get("wars") or any(w in row["wars"] for w in wars)))
+            and (not row.get("wars") or any(w in row["wars"] for w in wars))
+            and (not row.get("if_locals") or (standing or (d.events.get("locals") or {}).get("start")) in row["if_locals"]))
     if not fits:
         return out
     out["row"] = row
@@ -215,3 +217,15 @@ def trial_text(t: dict, who: str, era_cm: dict) -> str:
     if not t["flogged"]:
         return f"{who}, tried for {t['offence']}: {era_cm.get('otherwise', 'not flogged')}"
     return f"{who}, tried for {t['offence']}: flogged, {t['given']} of {t['sentenced']} lashes"
+
+
+def locals_start(d: Data, map_id: str | None, side: str) -> str:
+    """Where the people of a map's towns and villages start for a side: its figure, else the default."""
+    L = d.events.get("locals") or {}
+    return ((L.get("maps") or {}).get(map_id or "") or {}).get(side) or L.get("start", "uneasy")
+
+
+def locals_move(d: Data, standing: str, step: int) -> str:
+    """A standing moved `step` steps along locals.steps, held at the ends."""
+    S = d.events["locals"]["steps"]
+    return S[max(0, min(len(S) - 1, S.index(standing) + step))]

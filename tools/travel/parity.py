@@ -231,8 +231,13 @@ def events_case(d, t):
     camp_eras = sorted(e for e, x in E["eras"].items() if x.get("camp"))
     cera = t.pick(camp_eras) if camp_eras and t.chance(0.8) else era
     state, wars = t.pick(list(ev.STATES)), [w for w in sorted(d.service) if t.chance(0.3)]
-    camp = ev.camp(d, cera, state, ftype, men, rng, wars)
+    steps = (E.get("locals") or {}).get("steps") or []
+    standing = t.pick(steps + [None]) if steps else None
+    camp = ev.camp(d, cera, state, ftype, men, rng, wars, standing)
     used_camp = rng.used
+    mid, side = t.pick(sorted(d.maps)), t.pick(["Allies", "France", "York", "Union", "Nobody"])
+    start = ev.locals_start(d, mid, side)
+    moves = [ev.locals_move(d, start, k) for k in (-2, -1, 1, 2)] if steps else []
     cm_eras = sorted(e for e, x in E["eras"].items() if x.get("court_martial"))
     tera = t.pick(cm_eras) if cm_eras and t.chance(0.9) else era
     named = t.int(0, 8)
@@ -240,9 +245,9 @@ def events_case(d, t):
     cm = E["eras"][tera].get("court_martial") or {}
     text = ev.trial_text(tr, "Private Test", cm) if tr["offence"] else None
     return {"kind": "events", "era": era, "ftype": ftype, "men": men, "act": act, "conds": conds, "horses": horses,
-            "cera": cera, "state": state, "wars": wars, "tera": tera, "named": named, "rolls": rng.rolls,
+            "cera": cera, "state": state, "wars": wars, "standing": standing, "mid": mid, "side": side, "tera": tera, "named": named, "rolls": rng.rolls,
             "out": {"day": day, "used_day": used_day, "camp": camp, "camp_text": ev.camp_text(camp), "used_camp": used_camp,
-                    "trial": tr, "trial_text": text, "used": rng.used}}
+                    "trial": tr, "trial_text": text, "used": rng.used, "start": start, "moves": moves}}
 
 
 FORD_KEYS: set = set()

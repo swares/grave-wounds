@@ -413,7 +413,22 @@ Each table has a % chance and d100 rows, as the incidents have (`types`, `min_me
 - give each named man with the force a stress event (`stress`) or days of rest (`rest`);
 - put the force's pay in arrears or pay it (`unpaid: true` or `false`);
 - leave it short of food (`hungry`);
-- try a man of the force before a regimental court-martial (`court_martial`).
+- try a man of the force before a regimental court-martial (`court_martial`);
+- move the standing of the people where the force is (`locals`: -1 or +1), or come only at some
+  standings (`if_locals`).
+
+**The people** (`locals`). Each town, village and fortress town keeps a standing toward each side:
+**hostile**, **uneasy** or **good**. A force is among the people of the nearest one within
+`reach_km` (5 km). Each starts at its map's figure for the side (on the Peninsula's four maps
+the Allies good and the French hostile), else uneasy. It moves with camp events:
+- plunder, an outrage, hungry men in the turnips and bad coin each take it a step down;
+- a town sacked turns hostile to the side that sacked it.
+
+Some rows come only at some standings: good hosts only among friends; trouble at a billet, or a
+village found empty, only where they are uneasy or hostile. A standing adds to the force's
+Finding billets and Foraging rolls: +10 among friends, -10 among enemies (`mods`). The force
+panel names the people where the force is and their standing; hovering on a town gives its
+standing toward each side. All of it is a design estimate.
 
 **Courts-martial and flogging** (`events.trial` and `evTrial`; the era's `court_martial` and the
 top-level `flogging`). The accused is one of the force's fit men, so a named man is tried as often
