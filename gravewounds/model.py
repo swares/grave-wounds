@@ -1958,10 +1958,15 @@ def _camp_errors(d: Data, events: dict, eras: dict, ftypes: set) -> list[str]:
     for e, x in eras.items():
         errors += _camp_era_errors(f"{where}: {e}", x.get("camp") or {}, ftypes, wars, stress)
         errors += _court_martial_errors(f"events: {e} court_martial", x.get("court_martial"))
-        if any(r.get("court_martial") for t in (x.get("camp") or {}).values() for r in t.get("rows") or []) and not x.get("court_martial"):
-            errors.append(f"events: {e}: a camp row tries a man, but the era has no court_martial")
+        errors += _tries_without_court(e, x)
     errors += _flogging_errors(d, events.get("flogging"), stress)
     return errors
+
+
+def _tries_without_court(e: str, x: dict) -> list[str]:
+    """An era whose camp rows try a man needs its court_martial table."""
+    tries = any(r.get("court_martial") for t in (x.get("camp") or {}).values() for r in t.get("rows") or [])
+    return [f"events: {e}: a camp row tries a man, but the era has no court_martial"] if tries and not x.get("court_martial") else []
 
 
 def _court_martial_errors(where: str, cm: dict | None) -> list[str]:

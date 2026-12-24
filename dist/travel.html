@@ -2681,15 +2681,17 @@ function makeTravelDay(DATA, RULES, env = {}){
     }
     f.campWeek = 0;
     const r = evCamp(EV, era, state, f.type, fitOf(f).fit, roll100, DATA.map_wars?.[S.mapId] || []);
-    if (!r.row) return 0;
-    if (r.lost) f.men = Math.max(0, f.men - r.lost);
-    if (r.row.unpaid !== undefined) f.unpaid = !!r.row.unpaid;
-    if (r.row.hungry) f.shortFood = true;
-    const text = evCampText(r);
-    if (text) f.log.unshift(`${dateText(f.day, true)}: ${contactName(state).toLowerCase()}: ${text}.${r.row.hook ? " (" + r.row.hook + ")" : ""}`);
-    if ((r.row.stress || r.row.rest) && DATA.stress) campStress(f, r.row);
-    if (r.row.court_martial) courtMartial(f, era);
+    if (r.row) campEvent(f, r, state, era);
     return r.fatigue;
+  }
+  function campEvent(f, r, state, era){          // a camp event's effects on the force and its named men, and its log line
+    const row = r.row, text = evCampText(r), hook = row.hook ? " (" + row.hook + ")" : "";
+    if (r.lost) f.men = Math.max(0, f.men - r.lost);
+    if (row.unpaid !== undefined) f.unpaid = !!row.unpaid;
+    if (row.hungry) f.shortFood = true;
+    if (text) f.log.unshift(`${dateText(f.day, true)}: ${contactName(state).toLowerCase()}: ${text}.${hook}`);
+    if ((row.stress || row.rest) && DATA.stress) campStress(f, row);
+    if (row.court_martial) courtMartial(f, era);
   }
   function stressOn(f, n, kind, why){             // one named man takes a stress event; its results in the force's log
     const era = forceEra(f);
@@ -2710,14 +2712,20 @@ function makeTravelDay(DATA, RULES, env = {}){
     const all = readNamed(), named = namedWith(all, f).filter(([, n]) => ableNow(n));
     const t = evTrial(DATA.events, DZ, era, Math.max(fitOf(f).fit, named.length), named.length, roll100);
     if (!t.offence) return;
-    const man = t.who === null ? null : named[t.who][1], FL = DATA.events.flogging || {};
-    f.log.unshift(`${dateText(f.day, true)}: ${evTrialText(t, man ? man.name : "a man of the company", DATA.events.eras[era].court_martial)}.`);
-    if (man){
-      man.log = [`${dateText(f.day, true)}: ${evTrialText(t, man.name, DATA.events.eras[era].court_martial)}.`, ...(man.log || [])].slice(0, 20);
-      if (t.flogged){ man.health = man.health || newHealth(); man.health.cases.push(t.case) }
-    }
+    const man = t.who === null ? null : named[t.who][1], cm = DATA.events.eras[era].court_martial;
+    f.log.unshift(`${dateText(f.day, true)}: ${evTrialText(t, man ? man.name : "a man of the company", cm)}.`);
+    if (man) tried(man, t, cm, f);
     writeNamed(all);
-    if (!t.flogged || !DATA.stress) return;
+    if (t.flogged && DATA.stress) flogStress(f, named, man);
+  }
+  function tried(man, t, cm, f){                  // the accused named man: his own log, and his back on his wound track if flogged
+    man.log = [`${dateText(f.day, true)}: ${evTrialText(t, man.name, cm)}.`, ...(man.log || [])].slice(0, 20);
+    if (!t.flogged) return;
+    man.health = man.health || newHealth();
+    man.health.cases.push(t.case);
+  }
+  function flogStress(f, named, man){             // the flogged man takes the flogging's stress event, the named men watching theirs
+    const FL = DATA.events.flogging || {};
     for (const [, n] of named){
       const kind = n === man ? FL.stress : FL.watched;
       if (kind && n.pid) stressOn(f, n, kind, n === man ? "flogged" : "watched a man flogged");
