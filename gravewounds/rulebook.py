@@ -142,7 +142,7 @@ def _campaign_values(d: Data) -> dict:
     fig = I.get("figure", [50, 85])
     pounds = lambda f: f"£{round(f / 960):,}"
     AE, PR = (d.ageing or {}).get("enlist") or {}, (d.ranks or {}).get("presence") or {}
-    return {**_supply_values(d),
+    return {**_supply_values(d), **_camp_values(d),
             "en_under": AE.get("under_years", 3), "en_older": AE.get("older_from", 38), "en_over": AE.get("over_years", 6),
             "en_found": AE.get("found_out", 10), "en_wear": AE.get("older_wear", 2), "pres_rank": PR.get("per_rank", 2), "pres_cap": PR.get("cap", 6),
             "int_lo": fig[0], "int_hi": fig[1], "int_unrel": I.get("unreliable", 28), "int_err": I.get("error_from", 90),
@@ -151,6 +151,15 @@ def _campaign_values(d: Data) -> dict:
             "cap_keep": K.get("keep", 0.5), "cap_stealth": K.get("stealth", 50), "cap_crowded": K.get("crowded", 10), "cap_officer": K.get("officer_pay", 3),
             "buy_ensign": pounds(P["prices"].get("ensign", 432000)), "buy_captain": pounds(P["prices"].get("captain", 1728000)),
             "wt_off_road": round(W.get("off_road", 0.75) * 100), "wt_mud": round(W.get("mud", 0.5) * 100)}
+
+
+def _camp_values(d: Data) -> dict:
+    """Camp events' numbers the chapters quote (events.yaml camp, locals, flogging)."""
+    C, L = (d.events or {}).get("camp") or {}, (d.events or {}).get("locals") or {}
+    dr, mods = (C.get("season") or {}).get("draws") or {}, L.get("mods") or {}
+    return {"cv_week": C.get("week", 7), "cv_draw_out": dr.get("out", 3), "cv_draw_near": dr.get("near", 2), "cv_draw_in": dr.get("in", 2),
+            "cv_reach": f"{L.get('reach_km', 5) / 1.609:.0f} miles ({L.get('reach_km', 5):g} km)",
+            "cv_good": _sign(mods.get("good", 10)), "cv_hostile": _sign(mods.get("hostile", -10))}
 
 
 def _fight_values(d: Data) -> dict:
@@ -290,7 +299,8 @@ def _travel_values(d: Data) -> dict:
 ERA_TABLES = {"tongue_armies": "Each army's tongues", "courses": "Training courses", "patron_fate": "What becomes of a patron",
               "prisoners": "Prisoners: what captors did", "kit_life": "How long boots and clothing last",
               "supplies": "Rations and water carried", "women": "Women under arms", "money_days": "The Day in each army's coin",
-              "rank_pay": "Pay by rank", "prices": "Prices"}
+              "rank_pay": "Pay by rank", "prices": "Prices", "camp_events": "Camp events",
+              "courts_martial": "Courts-martial", "camp_choices": "Choices in camp"}
 
 
 def tables(d: Data, only: set | None = None) -> dict:
@@ -331,6 +341,8 @@ def tables(d: Data, only: set | None = None) -> dict:
         ["Wound fever is hard", f"−{d.disease['wounds']['fever']['virulence']}"]])
     out.update(team_tables(d, "medieval"))
     out.update(_field_tables(d), **_travel_tables(d), **LATER.tables(d, only))
+    if d.events.get("camp"):
+        out.update(_camp_tables(d, keep))
     if d.checks:
         out["difficulty"] = _md(["Difficulty", "Modifier", "When"], [[x["name"], _sign(x["mod"]) if x["mod"] else "±0", x.get("what", "")] for x in d.checks["difficulty"]])
     if d.ranks:
@@ -529,6 +541,122 @@ def _travel_tables(d: Data) -> dict:
             "camps": _md(["Camp", "What it is", "Needs", "Surprise", "Rest"], camps),
             "diseases": _md(["Disease", "Caught from", "Shows after", "Deaths per case (records)"], dis),
             "works": _md(["Work", "Cover", "Crossing", "Blocks close combat"], works), **_weather_tables(d), **_reliability_tables(d)}
+
+
+def _span(lo: int, to: int) -> str:
+    """'01-10', '11', on a d100."""
+    return f"{lo:02d}–{to:02d}" if to > lo else f"{to:02d}"
+
+
+def _camp_effects(d: Data, r: dict) -> str:
+    """A camp row's or a choice's effects in words, for the paper tables."""
+    SX = (d.stress or {}).get("sources") or {}
+    bits = []
+    if r.get("court_martial") is True:
+        bits.append("a court-martial")
+    elif r.get("court_martial"):
+        bits.append("the chooser is tried" if r["court_martial"] == "chooser" else "another man is tried")
+    if r.get("stress"):
+        bits.append(f"Strain: {SX.get(r['stress'], {}).get('name', r['stress']).lower()}")
+    if r.get("rest"):
+        bits.append("a day's rest" if r["rest"] == 1 else f"{r['rest']} days' rest")
+    if r.get("fatigue"):
+        bits.append("a step of fatigue")
+    if r.get("lose"):
+        bits.append(f"{r['lose'][0]}–{r['lose'][1]} men lost" if isinstance(r["lose"], list) else f"{r['lose']} man lost")
+    if "unpaid" in r:
+        bits.append("pay in arrears" if r["unpaid"] else "paid")
+    if r.get("hungry"):
+        bits.append("short of food")
+    if r.get("locals"):
+        bits.append(f"the people a step {'better' if r['locals'] > 0 else 'worse'}")
+    if r.get("money"):
+        bits.append(f"{abs(r['money'])} Days {'from' if r['money'] < 0 else 'back to'} his purse")
+    if r.get("halve"):
+        bits.append("half the lashes")
+    return "; ".join(bits)
+
+
+def _camp_when(d: Data, r: dict) -> str:
+    """When a camp row comes: its wars, its kind of force, its size, the people's standing."""
+    bits = []
+    if r.get("wars"):
+        bits.append(" or ".join(d.service[w]["name"].split(" (")[0] for w in r["wars"] if w in d.service) + " only")
+    if r.get("types"):
+        bits.append(" or ".join(r["types"]) + " forces only")
+    if r.get("min_men"):
+        bits.append(f"{r['min_men']} men or more")
+    if r.get("max_men"):
+        bits.append(f"{r['max_men']} men or fewer")
+    if r.get("if_locals"):
+        bits.append("among " + " or ".join(r["if_locals"]) + " people")
+    return "; ".join(bits)
+
+
+def _camp_state_table(d: Data, rows: list) -> str:
+    out, lo = [], 1
+    for r in rows:
+        text = r["text"] + (f" *{r['hook']}*" if r.get("hook") else "")
+        eff = "nothing" if r.get("quiet") else _camp_effects(d, r) + ("; a choice (below)" if r.get("choice") else "")
+        out.append([_span(lo, r["to"]), text, eff.strip("; ") or "a hook for the GM", _camp_when(d, r) or "—"])
+        lo = r["to"] + 1
+    return _md(["d100", "Event", "What it does", "Only"], out)
+
+
+def _choice_option(d: Data, o: dict, default: str) -> str:
+    """One option of a choice: its label, effects, check and rolls."""
+    bits = [_camp_effects(d, o)]
+    c = o.get("check")
+    if c:
+        bits.append(f"{c['skill'].capitalize()}, {c['diff']}: success {_camp_effects(d, c.get('success') or {}) or 'nothing'}")
+    for r in o.get("rolls") or []:
+        yes, no = _camp_effects(d, r.get("yes") or {}), _camp_effects(d, r.get("no") or {})
+        bits.append(f"{r['chance']}%: {yes or 'nothing'}" + (f", else {no}" if no else ""))
+    eff = "; ".join(b for b in bits if b)
+    return f"**{o['label']}**{' (default)' if o['id'] == default else ''}{': ' + eff if eff else ''}"
+
+
+def _camp_tables(d: Data, keep) -> dict:
+    """The camp events' paper tables: each era's three tables and its courts-martial and choices
+    (era tables, for the period books), and the flogging bands (the Rules')."""
+    E, out = d.events, {}
+    names = {e: d.teams[e]["name"] for e in d.teams}
+    st = E["camp"]["states"]
+    for e, x in E["eras"].items():
+        if not keep(e) or not x.get("camp"):
+            continue
+        parts = []
+        for k in ("out", "near", "in"):
+            T = x["camp"].get(k)
+            if T:
+                every = "once a week" if k == "out" else "each night"
+                parts.append(f"**{st[k]['name']}**: {T['chance']}% {every}, then d100:\n\n{_camp_state_table(d, T['rows'])}")
+        out[f"camp_events_{e}"] = "\n\n".join(parts)
+    cm = [[names.get(e, e), _span(lo, o["to"]), o["name"].capitalize(), f"{x['court_martial']['flogged']}%", f"{o['lashes'][0]}–{o['lashes'][1]}",
+           x["court_martial"].get("otherwise", "not flogged")]
+          for e, x in E["eras"].items() if keep(e) and x.get("court_martial")
+          for lo, o in zip([1] + [o["to"] + 1 for o in x["court_martial"]["offences"][:-1]], x["court_martial"]["offences"])]
+    out["courts_martial"] = _md(["Era", "d100", "Offence", "Flogged", "Lashes sentenced", "Otherwise"], cm)
+    ch = [[names.get(e, e), c.get("text") or _choice_row_text(x, cid), c["ask"], "<br>".join(_choice_option(d, o, c["default"]) for o in c["options"])]
+          for e, x in E["eras"].items() if keep(e) for cid, c in (x.get("choices") or {}).items()]
+    out["camp_choices"] = _md(["Era", "When", "The question", "Options"], ch)
+    FL = E.get("flogging")
+    if FL:
+        lo, rows = 1, []
+        for b in FL["bands"]:
+            rows.append([f"{lo}–{b['lashes']}", b["step"].capitalize(), b["inf"]])
+            lo = b["lashes"] + 1
+        out["flogging"] = _md(["Lashes given", "His back on the wound track", "Infection risk"], rows)
+    return out
+
+
+def _choice_row_text(x: dict, cid: str) -> str:
+    """The camp row that offers a choice."""
+    for T in (x.get("camp") or {}).values():
+        for r in T["rows"]:
+            if r.get("choice") == cid:
+                return r["text"]
+    return cid
 
 
 def _reliability_tables(d: Data) -> dict:

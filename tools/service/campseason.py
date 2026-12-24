@@ -99,6 +99,11 @@ def run(pw):
     check(done[0] == 0 and ": send them off. You send them back across the stream." in done[1],
           f"End of season takes the default of a choice left open ({done[1][-160:]!r})")
 
+    rolls = pg.evaluate("""() => { const o = TD.events.eras.horse_musket.choices.paysergeant.options.find(x => x.id === 'lend');
+      return [evResolve(o, null, () => 1).effects, evResolve(o, null, () => 100).effects] }""")
+    check(rolls[0][1].get("money") == 620 and rolls[0][2].get("court_martial") == "chooser" and rolls[1][1].get("text") == "He never pays it back.",
+          f"an option's rolls give their yes and no effects: repaid and found out on low rolls, never repaid on a high one ({rolls})")
+
     other = pg.evaluate("""() => { const W = SVC.war('western_front'), s = W.seasons[0], lines = [];
       svcCamp(W, s, S.team.slice(0, 2), namedStore(), lines); return lines }""")
     check(other == [], f"a war whose era has no camp tables draws none ({other})")

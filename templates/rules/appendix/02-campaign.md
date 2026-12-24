@@ -170,6 +170,64 @@ the horses its deserters ride off on, come off it, and under half a horse a man 
 foot pace. A wagon train short of teams slows to three quarters, and under half its teams to
 half. The GM adds remounts when the force finds them.
 
+## Camp events in full {#camp-full}
+
+For [Camp events](#events).
+
+**The state.** A force is **out of contact** unless an enemy force is within its own day's march
+(**near contact**: its road speed for a day's marching hours) or within its outposts' reach, or it
+is In the line (**in contact**). The GM may set it either way: a quiet sector, or a picket line in
+winter quarters. Out of contact, roll the era's chance once every {{cv_week}} days; near and in
+contact, each night. Under the chance, roll d100 on the state's table. A row may need a war, a kind
+of force, a size or a standing of the people (*Only*): if the force does not fit, nothing comes.
+
+**A season with the battalion** rolls no chance: it draws {{cv_draw_out}} rows of its table out of
+contact, {{cv_draw_near}} near contact and {{cv_draw_in}} in contact, each war's states having
+their own (quarters, a garrison or rest out of contact; campaign or the march near; a siege, the
+line or a battle in contact). A choice waits for the team's man of best Command until End of
+season, then takes its default.
+
+{{era:camp_events}}
+
+What a row does:
+- **Strain** goes to each named man with the force, and **rest** to each, as days out of the line.
+- A step of **fatigue** goes to the force.
+- **Men lost** come off the force's men (on the team builder, off the followers).
+- **Pay in arrears** makes the force desert faster until it is paid; **short of food**, faster still.
+- **The people a step worse** moves the standing of the town or village it is among.
+
+**Courts-martial.** Number the force's fit men and roll for the accused: a named man is tried as
+often as his share. Roll d100 for the offence and d100 against the
+era's chance of a flogging; flogged, the lashes sentenced fall between the offence's two figures,
+and d100 as a % of them is how many were given before the surgeon or the colonel stopped it
+(roughly half of all lashes sentenced in Wellington's army were never given).
+
+{{era:courts_martial}}
+
+A named man flogged has his back on his wound track, at the step the lashes given reach, with a
+day of wound fever as any wound. He takes the Strain of being wounded; each named man watching, a
+hard sight.
+
+{{table:flogging}}
+
+Before the sentence is carried out, the force's leader may **plead** for him (Persuade, hard):
+won, half the lashes are remitted.
+
+**The people.** Each town, village and fortress town stands **hostile**, **uneasy** or **good**
+toward each side, from its map's figure (on the Peninsula the Allies good, the French hostile),
+else uneasy. A force is among the people of the nearest one within {{cv_reach}}. Good people add
+{{cv_good}} to its Finding billets and Foraging there, hostile {{cv_hostile}}. Plunder, an outrage,
+hungry men in the turnips and bad coin each take the standing a step down; a town sacked turns
+hostile to the side that sacked it.
+
+**Choices in camp.** The force's leader answers (the council's leader, else its named man of best
+Command): an option that costs more than his purse holds is closed. An option's effects come first,
+then its check of his skill, then its rolls (d100 at or under the chance). A trial it calls for
+tries him or another man of the company, and is carried out at once. Unanswered by the next night,
+a choice takes its default, as does a force with no named man.
+
+{{era:camp_choices}}
+
 ## Boots and clothing in full {#kit-full}
 
 For [Boots and clothing](#kit).

@@ -444,7 +444,13 @@ The log says what was chosen, any roll, and what came of it.
 | The enemy's picket will sell brandy (Costello, Christmas 1813) | buy it (2 Days, a day's rest; the officer hears of it on 25%, a trial) / send them off |
 | A man of the force is sentenced to a flogging | plead for him (Persuade, hard: half the lashes) / let it stand |
 
-The chances are design estimates.
+The chances are design estimates. A roll's effects are under `"yes"` and `"no"`, quoted: YAML reads
+them bare as true and false, and the check refuses them (until this was caught, no roll's effects
+came through: the pay-sergeant never repaid and no trial followed a lend or the brandy).
+
+On paper: each era's camp tables, courts-martial and choices are in its period book (the Rules'
+era tables `camp_events`, `courts_martial`, `camp_choices`), and the flogging bands and how to roll
+it all in the Rules' *Camp events in full*.
 
 **The people** (`locals`). Each town, village and fortress town keeps a standing toward each side:
 **hostile**, **uneasy** or **good**. A force is among the people of the nearest one within
