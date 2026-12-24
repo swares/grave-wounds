@@ -31,10 +31,10 @@ weapon_mix:
   - {weapon: bow, pct: 5}
 
 states:
-  garrison: {name: "In garrison", care: shelter, marched: false, staying: true}
-  campaign: {name: "On campaign", care: field, marched: true, staying: false}
-  march:    {name: "On the march", care: field, marched: true, staying: false}
-  siege:    {name: "At a siege", care: field, marched: false, staying: true}
+  garrison: {name: "In garrison", contact: out, care: shelter, marched: false, staying: true}
+  campaign: {name: "On campaign", contact: near, care: field, marched: true, staying: false}
+  march:    {name: "On the march", contact: near, care: field, marched: true, staying: false}
+  siege:    {name: "At a siege", contact: in, care: field, marched: false, staying: true}
 
 positions:
   reserve: {name: "In the rearward", mult: 0.25}

@@ -259,8 +259,13 @@ def events_case(d, t):
     text = ev.trial_text(tr, "Private Test", cm) if tr["offence"] else None
     used_trial = rng.used
     opt, skill, res, halved = choice_case(d, t, tr, rng)
-    return {"kind": "events", "era": era, "ftype": ftype, "men": men, "act": act, "conds": conds, "horses": horses,
-            "opt": opt, "skill": skill, "res": res, "halved": halved, "used_all": rng.used,
+    used_all = rng.used
+    smen, snamed = t.int(0, 12), t.int(0, 6)
+    sera, chooser = t.pick(camp_eras) if camp_eras else era, t.chance(0.5)
+    season = ev.season(d, sera, state, smen, min(snamed, smen), rng, wars, chooser)
+    return {"kind": "events", "sera": sera, "smen": smen, "snamed": min(snamed, smen), "chooser": chooser, "season": season, "used_season": rng.used,
+            "used_all": used_all, "era": era, "ftype": ftype, "men": men, "act": act, "conds": conds, "horses": horses,
+            "opt": opt, "skill": skill, "res": res, "halved": halved,
             "cera": cera, "state": state, "wars": wars, "standing": standing, "mid": mid, "side": side, "tera": tera, "named": named, "rolls": rng.rolls,
             "out": {"day": day, "used_day": used_day, "camp": camp, "camp_text": ev.camp_text(camp), "used_camp": used_camp,
                     "trial": tr, "trial_text": text, "used": used_trial, "start": start, "moves": moves}}

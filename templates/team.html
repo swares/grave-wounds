@@ -1627,10 +1627,12 @@ function serveSeason(){
     }
     lines.push(`${c.name}: ${bits.length ? bits.join("; ") : "a quiet season"}.`);
   });
-  try{ localStorage.setItem(NAMED_STORE, JSON.stringify(named)) }catch(e){ /* storage off: the roller keeps his old record */ }
+  const alive = serving.filter(c => !c.svcDied && !c.svcTaken);
   for (const c of serving.filter(x => x.svcDied)){ const why = c.svcDied; delete c.svcDied; loseMember(S.team.indexOf(c), why) }
   for (const c of serving.filter(x => x.svcTaken)){ delete c.svcTaken; loseMember(S.team.indexOf(c), "taken prisoner") }   // to the Prisoners, his fate rolled there
   svcCrewSeason(W, s, r.men.slice(serving.length), lines);
+  svcCamp(W, s, alive, named, lines);   // after the season's own dice: its camp events
+  try{ localStorage.setItem(NAMED_STORE, JSON.stringify(named)) }catch(e){ /* storage off: the roller keeps his old record */ }
   if (hits.length) svcQueue(hits);
   S.svcSmall = r.small ? (r.fight || true) : false;
   lines.push(r.small ? `A small fight comes the team's way (rolled ${r.small_roll} against ${r.chance}).` : `No small fight (rolled ${r.small_roll} against ${r.chance}).`);
@@ -1641,6 +1643,78 @@ function serveSeason(){
   V.i += 1; V.at = {}; V.played = {}; V.unit = {}; V.share = {}; V.edge = {};
   S.msg = `${s.name} served. ${hits.length ? "Roll the hits on the roller, then" : "Now"} press End of season.`;
   render();
+}
+/* The season's camp events (events.js evSeason; data/events.yaml camp.season): a few rows of the
+   table for the war's state's contact (out, near or in). A row's stress or rest goes to each man
+   with the battalion; its court-martial tries one of the team or its followers, a named man flogged
+   taking his back onto his wound track; men it costs come off the followers; a choice takes its
+   default (the season panel's own choices to come: docs/backlog.md). */
+function svcCamp(W, s, men, named, lines){
+  const EV = TD.events, contact = W.states[s.state]?.contact;
+  if (!EV?.camp?.season || !contact || !EV.eras[W.era]?.camp) return;
+  const who = svcChooser(men);
+  const r = evSeason(EV, TD.service.rules.disease, W.era, contact, { men: men.length + S.crew.length, named: men.length, wars: [W.id], chooser: !!who }, svcD100);
+  const where = EV.camp.states[contact].name.toLowerCase();
+  for (const x of r){
+    const hook = x.row.hook ? ` (${x.row.hook})` : "";
+    lines.push(`In camp, ${where}: ${evCampText(x)}.${hook}`);
+    svcCampMen(W, men, x.row, lines);
+    if (x.lost) svcCampLost(x.lost, x.row, lines);
+    if (x.trial) svcTrial(W, x.trial, men, named, lines);
+    if (x.choice) svcCampChoice(W, x.choice, men, who, named, lines);
+  }
+}
+const svcChooser = men => men.toSorted((a, b) => skillOf(b, "command") - skillOf(a, "command"))[0] || null;   // who answers for the team: its man of best Command
+function svcCampMen(W, men, x, lines){             // an event's (or a choice's) rest and stress for each man with the battalion
+  for (const c of men){
+    if (x.rest) xpStressDo(c.pid, st => stRest(st, x.rest));
+    if (x.stress) svcStressed(W, c, x.stress, (x.text || "").replace(/\.$/, "").toLowerCase(), lines);
+  }
+}
+function svcStressed(W, c, kind, why, lines){       // one man takes a stress event; its checks in the log
+  for (const e of xpStress(c.pid, kind, c.stats.nerve, why).filter(x => !x.held)) lines.push(`${c.name}: ${stName(T.id, e.result)} (Nerve ${e.target}, rolled ${e.roll}).`);
+}
+function svcCampLost(n, row, lines){                // men an event costs: off the followers, the last first; any more are the company's
+  const gone = S.crew.slice(-n);
+  for (const f of gone) svcCrewLose(f, row.text.replace(/\.$/, "").toLowerCase());
+  if (gone.length) lines.push(`Lost from the followers: ${gone.map(f => f.name).join(", ")}.`);
+}
+function svcTrial(W, t, men, named, lines, accused = t.who === null ? null : men[t.who]){   // a court-martial: the log; a named man flogged takes his back onto his wound track, and the watchers their stress
+  if (!t.offence) return;
+  const cm = TD.events.eras[W.era].court_martial, FL = TD.events.flogging || {};
+  lines.push(evTrialText(t, accused ? accused.name : "a man of the company", cm) + ".");
+  if (!t.flogged) return;
+  if (accused){
+    accused.svcHealth = accused.svcHealth || { cases: [], immune: {}, had: {}, dead: 0 };
+    accused.svcHealth.cases.push(t.case);
+    const rec = namedOf(named, accused);
+    if (rec) rec.health = accused.svcHealth;
+  }
+  if (TD.stress) svcFlogStress(W, men, accused, FL, lines);
+}
+function svcFlogStress(W, men, accused, FL, lines){   // the flogged man takes the flogging's stress event, the men watching theirs
+  for (const c of men){
+    const kind = c === accused ? FL.stress : FL.watched;
+    if (kind) svcStressed(W, c, kind, c === accused ? "flogged" : "watched a man flogged", lines);
+  }
+}
+function svcCampChoice(W, ch, men, who, named, lines){   // a choice at its default: what came of it
+  const C = TD.events.eras[W.era].choices[ch.id], opt = C.options.find(o => o.id === ch.option);
+  lines.push(`${who ? who.name + " must choose" : "A choice"}: ${C.ask} At the season's end it falls to its default: ${opt.label.toLowerCase()}.`);
+  let k = 0;
+  for (const e of ch.resolved.effects){
+    svcCampEffect(W, e, men, lines);
+    if (!e.court_martial) continue;
+    const t = ch.trials[k];
+    k += 1;
+    svcTrial(W, t, men, named, lines, e.court_martial === "chooser" && t.who === 0 ? who : null);
+  }
+}
+function svcCampEffect(W, e, men, lines){           // what came of a choice, but its trial: the log, and its rest and stress
+  if (e.text) lines.push(e.text);
+  if (e.unpaid !== undefined) lines.push(e.unpaid ? "The pay is in arrears." : "The men are paid.");
+  if (e.lose) lines.push(`${e.lose} man of the company lost.`);
+  svcCampMen(W, men, e, lines);
 }
 /* Followers through a season (data/followers.yaml season_hit and draft_quality; the war's desertion
    and drafts): each is rolled as a named man is, a hit's severity rolled for his fate, then the

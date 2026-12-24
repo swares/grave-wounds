@@ -113,12 +113,18 @@ not this repository.
   as their only effects; courts-martial with flogging on the wound track (the trial and the
   flogging live with the camp events, not the hazards, since only a camp event rolls them); and
   the people of each town and village, good, uneasy or hostile toward each side; and the first
-  choices (the pay-sergeant's £31, the picket's brandy, a plea against a flogging). Patron standing
+  choices (the pay-sergeant's £31, the picket's brandy, a plea against a flogging); and the season
+  roll drawing camp events into the season's log and journal (3 rows out of contact, 2 near and in
+  contact, by each war state's `contact`). Patron standing
   is in the team builder's own state, out of the travel map's reach, so no choice moves it yet. Still
   to come, as decided with the user:
   - more choices: the starving woman's loaf, forcing a billet, the courting man (designed; not
     picked for the first set), joining the sack;
-  - the season roll drawing camp events into the journal;
+  - the season's choices in the season panel: for now a choice in a season falls to its default
+    (the next step);
+  - at season scale, a row's pay (`unpaid`), food (`hungry`) and fatigue are in the log only, the
+    people's standing is always the default (no towns in a season), and a follower flogged has no
+    back on his record: only named men's are tracked;
   - paper tables in the period book;
   - the other eras' tables (the Wars of the Roses, the Western Front, the Civil War, Italy);
   - a solo playtest of a winter in quarters.
