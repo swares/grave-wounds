@@ -1796,6 +1796,13 @@ function svcWeather(s){                               // the season's weather fo
   const own = Object.entries(s?.factors || {}).filter(([k, n]) => n > 0 && SVC_WEATHER.includes(k)).map(([k]) => k);
   return own.length ? own : (TD.events.camp?.season?.weather || {})[String(s?.id || "").split("-").pop()] || [];
 }
+function svcArrears(V, lines){                        // End of season: pay owed so many seasons (events camp.season.pay_after) comes up at last
+  const after = TD.events.camp?.season?.pay_after;
+  V.owed = V.unpaid ? (V.owed || 0) + 1 : 0;
+  if (!after || V.owed < after) return;
+  V.unpaid = false; V.owed = 0;
+  lines.push(`Pay comes up at last, ${after} seasons behind: the arrears are paid.`);
+}
 function svcLocalsDrift(V, lines){                    // End of season: the people come a step back toward the war's own start (a season's plunder sours them; time mends it)
   const W = SVC.war(V.war), start = W.locals || TD.events.locals?.start || "uneasy", steps = TD.events.locals?.steps || [];
   if (!V.locals || V.locals === start || !steps.length) return;
@@ -2221,6 +2228,7 @@ function endSeason(){
     const CO = V0 ? (V0.course ||= {}) : {};      // back from an officer's course: he was away the season just served
     for (const pid of Object.keys(CO)) if (--CO[pid] <= 0){ delete CO[pid]; const c = S.team.find(m => m.pid === pid); if (c) lines.push(`${c.name} is back from his officer's course and takes up his commission.`) }
     if (V0) svcLocalsDrift(V0, lines);
+    if (V0) svcArrears(V0, lines);
     if (V0) V0.detained = V0.detained || {};
     const DT = V0 ? V0.detained : {};             // back from detention
     for (const pid of Object.keys(DT)) if (--DT[pid] <= 0){ delete DT[pid]; const c = S.team.find(m => m.pid === pid); if (c) lines.push(`${c.name} is back from detention.`) }

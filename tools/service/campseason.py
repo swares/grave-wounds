@@ -53,6 +53,11 @@ def season_state(pg):
     check(rep["reps"] == 0 and rep["rows"] > 300, f"a season never draws the same row twice (redraws) ({rep})")
     roses = pg.evaluate("""() => { const t = []; for (let i = 0; i < 300; i++) for (const o of evSeason(TD.events, TD.service.rules.disease, 'medieval', 'out', { men: 20, named: 4, wars: ['roses_edward'], draws: 3 }, svcD100)) t.push(o.row.text); return t.filter(x => x.includes('bullette')).length }""")
     check(roses == 0, f"the king's bullette is Henry V's Normandy, never the Roses ({roses})")
+    summer = pg.evaluate("""() => { let n = 0; for (let i = 0; i < 300; i++) n += evSeason(TD.events, TD.service.rules.disease, 'wwii', 'in', { men: 10, named: 4, wars: ['italy_british'], draws: 2, weather: ['warm', 'hot'] }, svcD100).length; return n / 300 }""")
+    check(0.2 < summer < 0.3, f"a warm season in contact redraws the cold-weather rows: about the share of the table that fits ({summer:.2f} events a season of 2 draws)")
+    owed = pg.evaluate("""() => { const V = { unpaid: true }, l = []; svcArrears(V, l); const one = [V.unpaid, V.owed, l.length]; svcArrears(V, l); const two = [V.unpaid, V.owed, l.length];
+      V.unpaid = false; svcArrears(V, l); return { one, two, paid: [V.unpaid, V.owed, l.length], last: l.at(-1) } }""")
+    check(owed["one"] == [True, 1, 0] and owed["two"] == [False, 0, 1] and owed["paid"] == [False, 0, 1], f"pay owed at the end of two seasons comes up at last ({owed})")
     mend = pg.evaluate("""() => { const up = (war, st) => { const t = new Set(); for (let i = 0; i < 400; i++) for (const o of evSeason(TD.events, TD.service.rules.disease, 'medieval', st, { men: 20, named: 4, wars: [war], draws: 3, standing: 'hostile' }, svcD100)) if (o.row.locals > 0) t.add(o.row.text.split(':')[0]); return [...t].sort() };
       return { edOut: up('roses_edward', 'out'), edNear: up('roses_edward', 'near'), lanNear: up('roses_lancaster', 'near') } }""")
     check(mend["edOut"] == ["The sheriff's replevin comes"] and mend["edNear"] == ["The king's orders are cried"] and mend["lanNear"] == ["Letters from the queen"],

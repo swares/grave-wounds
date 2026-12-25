@@ -132,15 +132,19 @@ function evResolve(opt, skill, rng){
   return out;
 }
 /* A season of service's camp events (as gravewounds/events.py season): camp.season.draws[state] rows,
-   no chance rolled, a row it already has drawn again (camp.season.redraws); a row's court-martial tries one of the team; a row's choice is named, for the
+   no chance rolled, a row it already has or one that does not fit drawn again (camp.season.redraws); a row's court-martial tries one of the team; a row's choice is named, for the
    team builder to put to the team. */
+const EV_REDRAW_CAP = 20;                         // as events.py REDRAW_CAP
 function evSeason(EV, DZ, era, state, team, rng){   // team: {men, named (the first `named` of them named men), wars, unpaid (its pay in arrears), draws (a state's rotation: so many rows), standing (of the people: none, the default), weather (the season's factors)}
   const { men, named, wars = [] } = team, n = team.draws ?? EV.camp?.season?.draws?.[state] ?? 0, out = [];
   let unpaid = !!team.unpaid, standing = team.standing ?? null;
   const draw = () => evCamp(EV, era, state, "foot", men, rng, { wars, sure: true, unpaid, standing, weather: team.weather });
   for (let k = 0; k < n; k++){
-    let r = draw();
-    for (let i = 0; i < (EV.camp?.season?.redraws || 0) && r.row && !r.row.quiet && out.some(o => o.row === r.row); i++) r = draw();   // a row the season has: drawn again
+    let r = draw(), again = 0;
+    for (let tries = 1; tries < EV_REDRAW_CAP && (!r.row || (!r.row.quiet && again < (EV.camp?.season?.redraws || 0) && out.some(o => o.row === r.row))); tries++){   // one that does not fit: drawn again; a row the season has: up to redraws times
+      if (r.row) again++;
+      r = draw();
+    }
     const row = r.row;
     if (!row || row.quiet) continue;
     if ("unpaid" in row) unpaid = !!row.unpaid;
