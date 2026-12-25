@@ -17,6 +17,7 @@ from playwright.sync_api import sync_playwright
 from harness import check, failures, serve
 
 BASE, server = serve()
+SEL_MAP = "#sel-map"
 
 PENINSULA_ONLY = """() => DATA.events.eras.horse_musket.camp.out.rows.filter(r => (r.wars || []).includes('peninsula')).map(r => r.text.replace(/\\.$/, ''))"""
 
@@ -36,7 +37,7 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.on("dialog", lambda d: d.accept())
     pg.goto(BASE + "travel.html"); pg.evaluate("() => localStorage.clear()"); pg.reload()
-    pg.select_option("#sel-map", "albuera-1811")
+    pg.select_option(SEL_MAP, "albuera-1811")
     st = pg.evaluate("""() => { const fs = forcesHere().filter(f => Array.isArray(f.pos)), f = fs[0], e = fs.find(x => x.side !== f.side);
       const at = (pos) => { e.pos = pos; return contactSuggested(f) };
       const m = curMap(), far = [0, 0], here = f.pos.slice();
@@ -153,11 +154,11 @@ with sync_playwright() as p:
       for (let i = 0; i < 60; i++) courtMartial(f, 'horse_musket');
       const out = { open: !!f.choice, flogged: f.log.filter(x => x.includes('flogged,')).length }; delete S.cmd[S.mapId][f.side]; return out }""")
     check(not ai["open"] and ai["flogged"] > 0, f"a force the commander moves is never asked: sentences carried out ({ai['flogged']} floggings)")
-    pg.select_option("#sel-map", "lundys-lane-1814")
+    pg.select_option(SEL_MAP, "lundys-lane-1814")
     pg.evaluate("() => { const f = forcesHere()[0]; S.sel[S.mapId] = f.id }")
     other = weeks(pg, 400, "out")
     check(other and not any(t in x for t in pen for x in other), f"on another horse-and-musket map the Peninsula's rows never come ({len(other)} events)")
-    pg.select_option("#sel-map", "towton-1461")
+    pg.select_option(SEL_MAP, "towton-1461")
     pg.evaluate("() => { const f = forcesHere()[0]; S.sel[S.mapId] = f.id }")
     med = weeks(pg, 400, "out")
     tag = pg.evaluate("""() => { const rows = DATA.events.eras.medieval.camp.out.rows, t = w => rows.filter(r => (r.wars || []).some(x => x.startsWith(w))).map(r => r.text.replace(/[.]$/, ''));
