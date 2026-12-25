@@ -3686,6 +3686,7 @@ function makeTravelDay(DATA, RULES, env = {}){
     const done = forcesHere().filter(f => f.day === c.day && busy(f, c) && f.camp)
       .map(f => `${f.name} finished its ${WK.camps[f.camp.kind].name.toLowerCase()} at ${clock(f.used, f.day)} the evening before.`)
       .concat(siegeNight(c));
+    cmdEvening(c);
     for (const f of forcesHere()) if (f.day === c.day) endDay(f);
     const asked = forcesHere().filter(f => f.choice && f.choice.day === c.day).map(f => `${f.name} must choose: ${choiceDef(f.choice).ask}`);
     c.day += 1; c.used = 0;
@@ -3770,6 +3771,11 @@ function makeTravelDay(DATA, RULES, env = {}){
     marchLogs(c, moved);
     return events;
   }
+  function cmdEvening(c){                         // the day's marching done: each commanded column without a camp makes a watched one for the night, if it can finish it in the evening (a night in the open does not mend fatigue)
+    const fits = L => { const r = campCost(L, CMD.camp); return !r.error && L.used + r.hours <= hpdOf(L.day) + WK.evening_hours + 1e-9 };
+    const inReach = L => forcesHere().some(o => o.side !== L.side && Array.isArray(o.pos) && o.men > 0 && hexDistance(o.pos, L.pos) <= TER.fight_within);   // about to fight: a camp would make it the defender
+    for (const L of forcesHere().filter(f => f.day === c.day && stanceOf(f.side) && Array.isArray(f.pos) && f.men > 0 && leaderOf(f) === f)) if (!campHere(L) && fits(L) && !inReach(L)) cmdCamp(L);
+  }
   function moveClock(kind){                      // the commanders give their orders, the clock moves on, then what each side's forces now see of the enemy remembered
     const said = command();
     clockMove(kind);
@@ -3779,7 +3785,7 @@ function makeTravelDay(DATA, RULES, env = {}){
   // ----- the commander on the march: a side given to it ("attack" or "hold", S.cmd[map][side]) -----
   // Each press of the clock, before it moves, the commander orders each column of its side from what
   // its side has seen (S.seen, the fog of war), never from where the enemy really is. In order:
-  // 1) its rations gone: to its side's nearest depot; 2) exhausted or spent: a watched camp, and rest until morning (exhausted, two mornings running at most; spent, until it can march);
+  // 1) its rations gone: to its side's nearest depot; 2) exhausted or spent: a watched camp, and rest until morning (spent, until it can march; exhausted, two mornings running at most after that);
   // 3) beaten within units.yaml's beaten_days, or the enemy it sees near at least `outnumbered` times
   // its strength: fall back to its nearest depot or camp away from them; 4) attacking: on the nearest
   // enemy it has seen if it is the stronger, else to the map's nearest objective it has not yet reached
@@ -3836,8 +3842,9 @@ function makeTravelDay(DATA, RULES, env = {}){
   function cmdRest(L){                            // 2) exhausted or spent: a watched camp first (a night in the open does not mend it, weather.yaml fatigue night)
     const lv = WXD.fatigue.levels[L.fatigue || 0];
     if ((L.fatigue || 0) < 3) return null;
-    if (lv.march && (L.cmdRested || 0) >= CMD.rest_nights) return null;   // exhausted two mornings running: it goes on
-    L.cmdRested = (L.cmdRested || 0) + 1;
+    if (!lv.march) L.cmdRested = 0;               // spent: it must rest, and the count of exhausted mornings starts again
+    else if ((L.cmdRested || 0) >= CMD.rest_nights) return null;   // exhausted two mornings running: it goes on
+    else L.cmdRested = (L.cmdRested || 0) + 1;
     cmdHalt(L); cmdCamp(L); restColumn(L);
     const line = `The commander rests ${colName(L)} in camp: it is ${lv.name.toLowerCase()}.`;
     L.log.unshift(line);

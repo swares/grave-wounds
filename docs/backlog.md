@@ -132,9 +132,6 @@ not this repository.
     man not taken off the force nor his rank changed, a lead); Italy is in (no
     courts: no count of British courts in Italy was found), and a season holding the line on the
     Western Front or in Italy draws by turns (`rotation`), so their rest tables come up;
-  - the travel test of two attacking commanders on Agincourt meeting within 40 presses passes on
-    its seed (3) but fails on most others, on main as well: some runs leave both armies spent in
-    camp for weeks in November rain. A lead for the commander's resting, not for camp events;
   - the people near the front: after play test 18's fix (rows that bring them back up) a force
     near contact still rolls far more plunder than amends (about 25 rows in 100 down against 6
     up), so a village by a long-held front still drifts hostile, more slowly. Left so, as the

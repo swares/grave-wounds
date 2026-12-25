@@ -49,8 +49,8 @@ and how big it looked. It never knows where an enemy it has not seen is. For eac
 first of these that applies:
 
 1. **Its rations are gone:** it marches back to its side's nearest depot.
-2. **Exhausted or spent:** it makes a {{cmd_camp}} and rests until morning; exhausted, at most
-   {{cmd_rest}} mornings running, then it goes on; spent, until it can march.
+2. **Exhausted or spent:** it makes a {{cmd_camp}} and rests until morning; spent, until it can
+   march; exhausted, at most {{cmd_rest}} mornings running after that, then it goes on.
 3. **Beaten** and fallen back within {{cmd_beaten}} days, or **outnumbered**: what it sees within
    {{cmd_near}} hexes is {{cmd_out}} times its strength or more. It falls back to its nearest depot
    or camp away from them.
@@ -59,7 +59,9 @@ first of these that applies:
 5. **Holding:** it marches to its nearest objective, or stays where it is, and makes a
    {{cmd_camp}} there.
 
-Its baggage marches with its biggest column. When its columns come within reach of an enemy force
+At nightfall each of its columns without a camp makes a {{cmd_camp}} where it stands, if it can
+finish it in the evening and no enemy force is within reach of a fight: a night in the open does
+not mend fatigue. Its baggage marches with its biggest column. When its columns come within reach of an enemy force
 and are the stronger, an attacking commander sends the fight itself, as **Fights on offer** would:
 the page opens on it. A fight sent, by it or by you, is not sent again until its result is
 taken back into the travel map. Holding, or the weaker, it does not attack; a fight is still yours to set up
