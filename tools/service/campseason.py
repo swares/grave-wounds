@@ -149,6 +149,23 @@ def run(pw):
     check(rolls[0][1].get("money") == 620 and rolls[0][2].get("court_martial") == "chooser" and rolls[1][1].get("text") == "He never pays it back.",
           f"an option's rolls give their yes and no effects: repaid and found out on low rolls, never repaid on a high one ({rolls})")
 
+    sack = pg.evaluate("""() => { S.svcChoices = []; const W = SVC.war('peninsula'), men = svcMenNow(), lines = [];
+      const was = realDice.randint; realDice.randint = () => 100;   // the draws quiet, the provost's roll missed
+      svcCamp(W, W.seasons.find(x => x.id === '1812-spring'), men, namedStore(), lines);
+      const offered = (S.svcChoices || []).map(c => c.id);
+      const quiet = W.seasons.find(x => x.id === '1812-summer'); svcCamp(W, quiet, men, namedStore(), lines);
+      const after = (S.svcChoices || []).map(c => c.id), panel = svcChoicesHtml();
+      svcChoose(0, 'join'); realDice.randint = was;
+      return { offered, after, panel: panel.includes('the town is sacked'), log: S.svclog.slice(-2).join(' | ') } }""")
+    check(sack["offered"] == ["sack"] and sack["after"] == ["sack"] and sack["panel"]
+          and "join the sack" in sack["log"] and "twenty-six dollars" in sack["log"],
+          f"Badajoz's season puts the sack to the team, a season with no storm does not, and joined, his share ({sack})")
+    pg.evaluate("() => { S.svcChoices = [] }")
+    choices = pg.evaluate("""() => { const E = TD.events.eras.horse_musket, rowsWith = id => ['out', 'near', 'in'].some(k => E.camp[k].rows.some(r => r.choice === id));
+      return ['billet', 'courting', 'loaf'].map(id => [id, rowsWith(id), E.choices[id].default]) }""")
+    check(choices == [["billet", True, "find"], ["courting", True, "quiet"], ["loaf", True, "leave"]],
+          f"the billet, the courting man and the loaf come from their camp rows, each with its default ({choices})")
+
     other_eras(pg)
 
     it = pg.evaluate("""() => { const W = SVC.war('italy_british'), s = W.seasons.find(x => x.state === 'line'), all = [], kinds = { out: 0, near: 0, in: 0 };

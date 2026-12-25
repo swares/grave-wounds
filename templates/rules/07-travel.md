@@ -50,7 +50,9 @@ stand **good**, **uneasy** or **hostile** toward each side: plunder and outrages
 town sacked hates the side that sacked it. Their standing changes finding billets and foraging
 among them, and decides which camp events can come (good hosts only among friends). Some events
 are **choices** for the force's leader: lend the pay-sergeant the £31 he lost or report him, buy
-the enemy picket's brandy or send them off, plead with the colonel for a man to be flogged. An
+the enemy picket's brandy or send them off, plead with the colonel for a man to be flogged, force
+a billet, speak for a man who would desert for a woman, take a starving woman's loaf, join the
+sack of a stormed town. An
 option may need a check or carry a risk; left unanswered until the next night, a choice takes its
 default. A season with the battalion draws a few of the same events: {{cv_draw_out}} in
 quarters, {{cv_draw_near}} on campaign or the march, {{cv_draw_in}} at a siege. So far the

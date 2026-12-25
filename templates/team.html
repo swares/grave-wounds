@@ -1658,6 +1658,7 @@ function svcCamp(W, s, men, named, lines){
   if (!EV?.camp?.season || !contact || !EV.eras[W.era]?.camp) return;
   const rot = st.rotation ? ["out", "near", "in"].filter(c => st.rotation[c]).map(c => [c, st.rotation[c]]) : [[contact, undefined]];   // a line held by turns: some rows of each table
   for (const [c, n] of rot) svcCampDraws(W, c, n, men, named, lines);
+  if (s.sack && EV.eras[W.era].choices?.sack) svcOffer({ kind: "row", era: W.era, id: "sack", text: `${s.what.replace(/[.]$/, "")}: the town is sacked.` }, lines);   // a storm with a sack this season: join it?
 }
 function svcCampDraws(W, contact, n, men, named, lines){   // one table's draws (n, or its season count) and what they do
   const EV = TD.events, V = svcState();
@@ -1783,7 +1784,7 @@ function svcOptButton(k, o, def, why){              // an option's button: close
 function svcChooserEffects(e, who, lines){          // a choice's effects on its chooser: his purse, his rest and Strain
   if (e.money){
     const purses = readPurses(), p = purses[who.pid];
-    if (p){ p.ledger.push({ days: e.money, what: e.money < 0 ? "Lent or spent in camp" : "Paid back in camp" }); writePurses(purses) }
+    if (p){ p.ledger = p.ledger || []; p.ledger.push({ days: e.money, what: e.money < 0 ? "Lent or spent in camp" : "Got in camp: repaid, or loot" }); writePurses(purses) }
   }
   if (e.rest) xpStressDo(who.pid, st => stRest(st, e.rest));
   if (e.stress) svcStressed(who, e.stress, "a choice in camp", lines);

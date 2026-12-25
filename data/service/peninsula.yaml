@@ -35,7 +35,8 @@
 #            marsh or town, each with the weeks of the season it holds, spread through it: ours,
 #            tuned so a man's deaths from disease over the war come near the records' totals, with
 #            the worst seasons the accounts name worse), where and what (one line), actions (ids,
-#            below), sources.
+#            below), sources, sack (true: a town stormed and sacked this season, its choice put to
+#            the team: events.yaml choices.sack).
 # actions  - each named battle, siege or storm: name, date (the main day, YYYY-MM-DD), field (a
 #            modelled battlefield the GM can play instead), main (false: not the main army's: the
 #            GM ticks it if his battalion was there), share (% of those engaged killed and
@@ -334,9 +335,9 @@ seasons:
      what: "The second siege of Badajoz fails; fevers on the Guadiana.", sources: [*how]}
   - {id: 1811-autumn, name: "Autumn 1811", state: quarters, hygiene: good, factors: {}, actions: [],
      what: "Blockading Ciudad Rodrigo from the frontier; El Bodón (25 September).", sources: [*how]}
-  - {id: 1811-winter, name: "Winter 1811-12", state: siege, hygiene: fair, factors: {cold_wet: 2}, actions: [ciudad_rodrigo],
+  - {id: 1811-winter, name: "Winter 1811-12", state: siege, hygiene: fair, factors: {cold_wet: 2}, actions: [ciudad_rodrigo], sack: true,
      what: "The siege of Ciudad Rodrigo in the frost, and its storm (19 January).", sources: [*how]}
-  - {id: 1812-spring, name: "Spring 1812", state: siege, hygiene: fair, factors: {cold_wet: 1}, actions: [badajoz],
+  - {id: 1812-spring, name: "Spring 1812", state: siege, hygiene: fair, factors: {cold_wet: 1}, actions: [badajoz], sack: true,
      what: "The third siege of Badajoz in the rain, and its storm (6-7 April).", sources: [*how]}
   - {id: 1812-summer, name: "Summer 1812", state: campaign, hygiene: fair, factors: {hot: 1}, actions: [salamanca],
      what: "Salamanca; into Madrid in August.", sources: [*how]}

@@ -459,6 +459,25 @@ check("sieges: a storm won takes the place; refused terms after the breach, the 
   for (let n = 0; n < DATA.terrain.siege.sack_days; n++){ const c = D.clockNow(); D.siegeNight(c); c.day += 1 }
   assert.ok(!D.sacking(s1), `over after ${DATA.terrain.siege.sack_days} days`);
 });
+check("sieges: a sack puts its choice to a storming force with named men, and joined, his share goes to his purse", () => {
+  const { D } = fresh(17);
+  D.S.mapId = "badajoz-1812";
+  const pl = D.fortresses()[0], F = pl.fortress, fs = D.forcesHere();
+  const siege = fs.filter(f => f.side !== F.side && D.siegeState(pl).by.includes(f.name));
+  store.setItem("gravewounds-named", JSON.stringify({ s1: { name: "Sergeant Sack", map: D.S.mapId, force: siege[0].id, pid: "ps1", skills: { command: 50 }, log: [] } }));
+  store.setItem("gravewounds-purses", JSON.stringify({ ps1: { name: "Sergeant Sack", coins: { d: 12 } } }));
+  D.S.sieges[D.S.mapId] = { [pl.name]: { days: F.breach_days, terms: "refused after the breach" } };
+  D.save();
+  D.stormWon(pl.name);
+  D.restore();
+  const f = D.forcesHere().find(x => x.id === siege[0].id);
+  assert.equal(f.choice?.id, "sack", "the storming force with a named man must choose");
+  assert.ok(siege.slice(1).every(x => !D.forcesHere().find(y => y.id === x.id).choice), "forces with no named man are not asked");
+  D.answerChoice(f, "join");
+  const led = JSON.parse(store.getItem("gravewounds-purses")).ps1.ledger || [];
+  assert.equal(led.at(-1)?.days, 117, "twenty-six dollars, about 117 Days, to his purse");
+  assert.match(f.log.slice(0, 3).join(" | "), /join the sack/i);
+});
 check("sieges: no sack where the era forbids it, nor when the GM spares the place", () => {
   const { D } = fresh(16);
   D.S.mapId = "badajoz-1812";

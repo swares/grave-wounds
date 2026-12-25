@@ -280,9 +280,9 @@ eras:
           - {to: 40, text: "Theatricals in a borrowed chapel; the bishop curses the players from the altar.", rest: 1, wars: [peninsula], source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. XII and Larpent, January 1813: the Light Division's theatre at Galegos"}}
           - {to: 43, text: "Coursing hares on the plains, or a day with the headquarters' foxhounds.", rest: 1, wars: [peninsula], source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. XII; Larpent: the hounds 'have only killed one fox this year'"}}
           - {to: 48, text: "A dance with the village: fiddles, wine and the local girls.", rest: 1, hook: "Someone in the team is taken with someone.", if_locals: [good, uneasy], source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. VIII and X: evening dances with the villagers"}}
-          - {to: 53, text: "Trouble at a billet: the householder will not have soldiers, and finds reasons.", hook: "Force the billet, or find another? The street is watching.", if_locals: [uneasy, hostile], source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. IX: a feigned fever at Elvas, March 1812"}}
+          - {to: 53, text: "Trouble at a billet: the householder will not have soldiers, and finds reasons.", choice: billet, if_locals: [uneasy, hostile], source: {url: "https://gutenberg.org/cache/epub/28981/pg28981-images.html", note: "Kincaid ch. IX: a feigned fever at Elvas, March 1812"}}
           - {to: 58, text: "Good hosts: the family takes the men in almost as their own.", rest: 1, if_locals: [good], source: {url: "https://gutenberg.org/cache/epub/70866/pg70866-images.html", note: "Donaldson ch. III: Robleda, September 1811"}}
-          - {to: 61, text: "One of the men is courting a local woman, and talks of staying behind.", hook: "Desertion for love was not rare: who knows, and who will tell?", if_locals: [good, uneasy], source: {url: "https://gutenberg.org/cache/epub/56211/pg56211-images.html", note: "Harris ch. VII (Lisbon 1808, an offer refused); Larpent, early 1813: a man 'deserted for love to the Spaniards'"}}
+          - {to: 61, text: "One of the men is courting a local woman, and talks of staying behind.", choice: courting, if_locals: [good, uneasy], source: {url: "https://gutenberg.org/cache/epub/56211/pg56211-images.html", note: "Harris ch. VII (Lisbon 1808, an offer refused); Larpent, early 1813: a man 'deserted for love to the Spaniards'"}}
           - {to: 64, text: "A Methodist meeting in a wine-press, a hundred men and more.", rest: 1, source: {url: "https://gutenberg.org/cache/epub/56318/pg56318-images.html", note: "Oman ch. XX: three meetings in the 1st Division"}}
           - {to: 69, text: "A draft comes up from the depot: fewer than were sent, and some have sold their blankets.", hook: "29 of 41 arrived; 14 of 20 had sold their blankets. Who takes the new men in hand?", source: {url: "https://gutenberg.org/cache/epub/56318/pg56318-images.html", note: "Oman ch. XIV"}}
           - {to: 73, text: "Sickness runs through the quarters: men go to the rear by the score.", hook: "Treat the week's hygiene as poor on the camp disease roll.", source: {url: "https://gutenberg.org/cache/epub/70866/pg70866-images.html", note: "Donaldson: 80-90 men of the 94th to the rear sick at Robleda, 1811"}}
@@ -314,6 +314,7 @@ eras:
           - {to: 90, text: "A rumour runs down the column of the enemy's numbers.", hook: "Ninety thousand, with nine thousand horse, they say.", source: {url: "https://gutenberg.org/cache/epub/75413/pg75413-images.html", note: "Larpent, November 1812"}}
           - {to: 93, text: "A plunderer is hanged at the village gate; the column marches past him.", stress: hard_sight, locals: 1, if_locals: [hostile, uneasy], hook: "The village watches from its doors.", source: {url: "https://gutenberg.org/cache/epub/56318/pg56318-images.html", note: "Oman ch. XIV: about 40 men hanged in Wellington's army, plunderers among them; the people's goodwill coming back for it is ours"}}
           - {to: 96, text: "The commissary pays dollars down for the village's bread.", locals: 1, if_locals: [hostile, uneasy], source: {url: "https://gutenberg.org/cache/epub/56318/pg56318-images.html", note: "Oman ch. XIX: with dollars 'the peasants were generally ready to sell'. The chance is ours"}}
+          - {to: 99, text: "A starving old woman sits by her door with a loaf; the men have had nothing for two days.", choice: loaf, source: {url: "https://gutenberg.org/cache/epub/50181/pg50181-images.html", note: "Costello ch. X: he and Wilkie took a loaf from a starving old woman at Mello, 1811"}}
           - {to: 100, text: "Nothing but the road and the rumours.", quiet: true}
       in:
         chance: 12
@@ -375,6 +376,69 @@ eras:
           - id: refuse
             label: "Send them off"
             text: "You send them back across the stream."
+      # Kincaid ch. IX-X: the feigned fever at Elvas, the friar thrown out of his bed at Castello Branco.
+      billet:
+        ask: "Force the billet, or find another?"
+        default: find
+        options:
+          - id: force
+            label: "Force the billet"
+            rest: 1
+            locals: -1
+            text: "You take the room; the daughter's fever is gone by morning, and the street remembers."
+          - id: find
+            label: "Find another"
+            text: "You find a barn at the end of the village."
+      # Harris ch. VII (Lisbon 1808: the shoemaker's offer, refused); Larpent, early 1813: a man
+      # "deserted for love to the Spaniards". The odds are ours.
+      courting:
+        ask: "Speak for him to the colonel, say nothing, or report him?"
+        default: quiet
+        options:
+          - id: speak
+            label: "Speak for him"
+            text: "You ask the colonel to let him marry her."
+            check: {skill: persuade, diff: hard, success: {text: "Leave is given: she follows the drum."}, failure: {lose: 1, text: "Leave is refused, and he is gone in the night, with her."}}
+          - id: quiet
+            label: "Say nothing"
+            rolls:
+              - {chance: 50, "yes": {lose: 1, text: "He is gone in the night, with her."}, "no": {text: "The fancy passes, or the regiment marches first."}}
+          - id: report
+            label: "Report him"
+            court_martial: other
+            text: "He is watched and tried; the company knows who spoke."
+      # Costello ch. X, Mello 1811.
+      loaf:
+        ask: "Take her loaf, or leave it?"
+        default: leave
+        options:
+          - id: take
+            label: "Take the loaf"
+            locals: -1
+            stress: hard_sight
+            text: "You take it. Costello did, and did not forget her face."
+          - id: leave
+            label: "Leave it"
+            hungry: true
+            text: "You leave it, and go on hungry."
+      # Costello ch. XV, Badajoz 1812: "about twenty-six dollars for my own share". A dollar at about
+      # 4s 6d makes it about 117 Days (shillings); the provost's 10% is ours. Offered after a storm
+      # with a sack: the travel map's stormWon, and a season whose `sack` is set (data/service).
+      sack:
+        when: "A town stormed and sacked"
+        ask: "Join the sack, or keep out of it?"
+        default: hold
+        options:
+          - id: join
+            label: "Join the sack"
+            money: 117
+            stress: hard_sight
+            text: "Your share is about twenty-six dollars, and what you saw in the houses."
+            rolls:
+              - {chance: 10, "yes": {court_martial: chooser, text: "The provost's men take you with your loot."}}
+          - id: hold
+            label: "Keep out of it"
+            text: "You keep your men out of the town until it is called off; not all of them stay."
     # A regimental court-martial (the camp row with court_martial): the accused is one of the force's fit
     # men, a named man as often as they are among them. Offence on d100, then flogged or not, then
     # the lashes (`flogging`, above).

@@ -748,7 +748,7 @@ function makeTravelDay(DATA, RULES, env = {}){
   function chooserEffects(f, e, n){                // a choice's effects on its chooser: his purse, his rest and Strain
     if (e.money){
       const purses = readPurses(), p = purses[n.pid];
-      if (p){ p.ledger.push({ days: e.money, what: e.money < 0 ? "Lent or spent in camp" : "Paid back in camp" }); writePurses(purses) }
+      if (p){ p.ledger = p.ledger || []; p.ledger.push({ days: e.money, what: e.money < 0 ? "Lent or spent in camp" : "Got in camp: repaid, or loot" }); writePurses(purses) }
     }
     if (!DATA.stress) return;
     if (e.rest) xpStressDo(n.pid, st => stRest(st, e.rest));
@@ -1437,12 +1437,18 @@ function makeTravelDay(DATA, RULES, env = {}){
       if (LOC() && peopled(pl)) setStanding(pl, s.held, LOC().steps[0]);   // a sacked town hates its sackers
       for (const f of by) setOrder(leaderOf(f), "halt");
       line += ` It is sacked: for ${TER.siege?.sack_days ?? 3} days ${namesList(by.map(f => f.name))} do not march, and more of them desert and straggle. Their named men may roll the sack's loot in the roller ("A town stormed: the sack"); after it is called off, plunder is the provost's.`;
+      for (const f of by) offerSack(f, pl);
     }
     else if (wants) line += " The custom of this war forbids a sack: plunder now is the provost's.";
     for (const f of by) f.log.unshift(`${when}: ${line}`);
     S.msg = line;
     save();
     return line;
+  }
+  function offerSack(f, pl){                       // the sack's choice for a storming force's named men: join it or keep out (events.yaml choices.sack)
+    const era = forceEra(f);
+    if (!DATA.events?.eras?.[era]?.choices?.sack || f.choice || !answered(f)) return;   // a force with no named man to choose: nothing to offer
+    offerChoice(f, { kind: "row", era, id: "sack", text: `${pl.name} is sacked.` });
   }
   function callOffSack(name){                     // the GM calls the sack off (or it ends) -> what came of it
     restore();
