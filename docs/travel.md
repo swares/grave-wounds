@@ -513,7 +513,9 @@ months' detention 24%, Field Punishment No. 1 22% (Strain), a fine 12%, six mont
 reduced 10%, Field Punishment No. 2 8%. A punishment's `away` is detention: on the travel map a
 named man is off his force, unable, for 91 days a season of it (`detained` on his record); in a
 season of service he serves none of the next `away` seasons. `reduce` drops him a rank in the
-team builder; on the travel map it is words only (the named record carries no rank).
+team builder; on the travel map it is kept on his named record (`reduce`, a count) and the team
+builder, where his rank is kept, lowers him that many rungs when it next opens or comes back into
+focus, logging it in the season's log and journal.
 
 Out of contact is where most of a soldier's time went, and where role-play is: discipline,
 pay, drink, billets, local people, news. Near contact brings alarms, plunder and deserters; in

@@ -671,6 +671,10 @@ function makeTravelDay(DATA, RULES, env = {}){
       man.detained = f.day + 91 * t.punishment.away;
       f.log.unshift(`${dateText(f.day, true)}: ${man.name} goes to detention until ${dateText(man.detained)}.`);
     }
+    if (t.punishment?.reduce){                     // reduced: his rank is kept in the team builder, which lowers it a rung when it next opens
+      man.reduce = (man.reduce || 0) + 1;
+      f.log.unshift(`${dateText(f.day, true)}: ${man.name} is reduced a rank (the team builder lowers it).`);
+    }
     if (!t.flogged) return;
     man.health = man.health || newHealth();
     man.health.cases.push(t.case);

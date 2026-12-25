@@ -44,8 +44,10 @@ brandy, a burial party). Some events give the named men Strain or a day's rest, 
 arrears or leave the force short of food; the rest end in a hook for the GM.
 
 A court-martial tries one of the force's men, picked at random, so a named man is tried as often
-as his share of the force. Most trials end in a flogging, and a flogged man's back goes on his
-wound track: 175 lashes keep him unfit for a week or two. The people of each town and village
+as his share of the force. In the Peninsula most trials end in a flogging, and a flogged man's back
+goes on his wound track: 175 lashes keep him unfit for a week or two. Where the army no longer
+flogged (the Civil War, the Western Front) the court gives a camp punishment, detention or a
+reduction instead. The people of each town and village
 stand **good**, **uneasy** or **hostile** toward each side: plunder and outrages turn them, and a
 town sacked hates the side that sacked it. Their standing changes finding billets and foraging
 among them, and decides which camp events can come (good hosts only among friends). Some events
@@ -55,12 +57,12 @@ a billet, speak for a man who would desert for a woman, take a starving woman's 
 sack of a stormed town. An
 option may need a check or carry a risk; left unanswered until the next night, a choice takes its
 default. A season with the battalion draws a few of the same events: {{cv_draw_out}} in
-quarters, {{cv_draw_near}} on campaign or the march, {{cv_draw_in}} at a siege. So far the
-horse-and-musket era has camp tables, drawn from the Peninsula, the medieval, drawn from Henry
-V's Normandy and the Pastons' England, the Civil War, where a court gives a camp punishment
-(bucked and gagged, the ball and chain) instead of a flogging, the Western Front, whose courts
-give detention, fines or Field Punishment No. 1, and Italy. The tables and how to roll them
-on paper are in [Camp events in full](#camp-full).
+quarters, {{cv_draw_near}} on campaign or the march, {{cv_draw_in}} at a siege, and one of each
+for a line held by turns; it keeps the team's pay, the people's standing and its hunger from
+season to season. Camp tables cover every war with seasons of service: the Peninsula, Henry V's
+Normandy and the Pastons' England, both armies of the Civil War, the Western Front and Italy;
+the other periods have none yet. The tables and how to roll them on paper are in [Camp events in
+full](#camp-full).
 
 ## Loads {#loads}
 

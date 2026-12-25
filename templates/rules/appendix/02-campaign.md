@@ -198,7 +198,8 @@ What a row does:
 - **Strain** goes to each named man with the force, and **rest** to each, as days out of the line.
 - A step of **fatigue** goes to the force.
 - **Men lost** come off the force's men (on the team builder, off the followers).
-- **Pay in arrears** makes the force desert faster until it is paid; **short of food**, faster still.
+- **Pay in arrears** makes the force desert faster until it is paid; **short of food**, faster still,
+  for two days.
   Pay that comes up at last comes only while the pay is in arrears, and the paymaster coming up
   empty only while the men are paid.
 - **The people a step worse** moves the standing of the town or village it is among.
@@ -240,7 +241,9 @@ front of the people, each bring a hostile or uneasy place a step back up.
 Command): an option that costs more than his purse holds is closed. An option's effects come first,
 then its check of his skill, then its rolls (d100 at or under the chance). A trial it calls for
 tries him or another man of the company, and is carried out at once. Unanswered by the next night,
-a choice takes its default, as does a force with no named man.
+a choice takes its default, as does a force with no named man. The sack is put to each storming
+force with a named man when a storm ends in a sack, and to the team in a season of a storm and
+sack (the Peninsula's winter of Ciudad Rodrigo and spring of Badajoz).
 
 {{era:camp_choices}}
 
