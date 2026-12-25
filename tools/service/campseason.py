@@ -52,6 +52,14 @@ def season_state(pg):
       return { lines, out, tag, was, now, left: V.detained[c.pid] } }""")
     check(sent["out"] and sent["tag"] and sent["left"] == 2 and sent["now"] == sent["was"] - 1 and any("detention" in x for x in sent["lines"]),
           f"detention keeps him out of the next season, shown on the panel, and reduction drops him a rank ({sent})")
+    red = pg.evaluate("""() => { const c = S.team[1] || S.team[0], lad = rkLadder(); c.rank = lad[Math.min(2, lad.length - 1)].id; const was = rkIndex(c.rank);
+      const all = namedStore(); let n = namedOf(all, c);
+      if (!n){ all['t-' + c.pid] = { name: c.name, pid: c.pid }; n = all['t-' + c.pid] }
+      n.reduce = 1; localStorage.setItem(NAMED_STORE, JSON.stringify(all));
+      const did = pullReductions(), again = pullReductions();
+      return { did, again, was, now: rkIndex(c.rank), left: namedOf(namedStore(), c)?.reduce ?? null, msg: S.msg } }""")
+    check(red["did"] and not red["again"] and red["now"] == red["was"] - 1 and red["left"] is None and "court on the travel map" in red["msg"],
+          f"a reduction from the travel map lowers his rank here, once ({red})")
     pg.click("#btn-season")
     back = pg.evaluate("() => { const c = svcMenNow()[0] || S.team[0]; return [S.service.detained[S.team[0].pid] || 0, svcServes(S.service, S.team[0])] }")
     check(back == [1, False], f"after this End of season he is still away for the next ({back})")

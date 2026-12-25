@@ -129,8 +129,8 @@ not this repository.
     no count of punishments under the ordinances survives in what was read); the Civil War is in
     (courts with camp punishments, no wound; the offence shares and punishment odds ours); the Western
     Front is in (its courts with the war's own shares; detention keeps a named man out of seasons, or
-    off his force on the travel map; reduction drops his rank in the team builder, but on the travel
-    map it is words only, as the named record carries no rank); Italy is in (no
+    off his force on the travel map; reduction drops his rank in the team builder, and from the travel
+    map through his named record, the next time the team builder opens); Italy is in (no
     courts: no count of British courts in Italy was found), and a season holding the line on the
     Western Front or in Italy draws by turns (`rotation`), so their rest tables come up;
   - the people near the front: after play test 18's fix (rows that bring them back up) a force

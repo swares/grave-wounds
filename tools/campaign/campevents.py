@@ -181,8 +181,11 @@ with sync_playwright() as p:
       localStorage.setItem(NAMED_KEY, JSON.stringify(all));
       for (let i = 0; i < 60; i++) courtMartial(f, 'wwi');
       const now = readNamed(), held = Object.values(now).filter(n => n.detained > clockNow().day);
-      return { held: held.length, able: held.map(n => ableNow(n)), log: f.log.filter(x => x.includes('goes to detention')).slice(0, 1) } }""")
+      return { held: held.length, able: held.map(n => ableNow(n)), log: f.log.filter(x => x.includes('goes to detention')).slice(0, 1),
+               ...(() => { f.log = []; for (let i = 0; i < 80; i++){ courtMartial(f, 'wwi'); const a = readNamed(); for (const n of Object.values(a)) delete n.detained; writeNamed(a) }   // the detained back each time, so all three stay to be tried
+                 return { reduced: Object.values(readNamed()).reduce((a, n) => a + (n.reduce || 0), 0), rlog: f.log.filter(x => x.includes('is reduced a rank')).length } })() } }""")
     check(det["held"] > 0 and not any(det["able"]) and det["log"], f"on the Western Front, detention takes a named man off his force, unable until it ends ({det})")
+    check(det["reduced"] > 0 and det["reduced"] == det["rlog"], f"and a reduction is kept on his record for the team builder ({det['reduced']} in the records, {det['rlog']} in the log)")
     check(not errors, f"no page errors {errors[:3]}")
     br.close()
 server.shutdown()

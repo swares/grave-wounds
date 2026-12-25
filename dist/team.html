@@ -2938,6 +2938,25 @@ function fbFates(x){                                // [follower, fate] pairs fr
   }
   return out;
 }
+function pullReductions(){                          // -> true if a named man came back reduced: a court on the travel map (his record's `reduce`), down so many rungs here, where his rank is kept
+  let all = {};
+  try { all = JSON.parse(localStorage.getItem(NAMED_STORE) || "{}") || {} } catch { return false }
+  const said = [];
+  for (const c of S.team){
+    const n = namedOf(all, c);
+    if (!n?.reduce) continue;
+    const was = rkLadder().length ? rkIndex(c.rank) : -1, to = Math.max(0, was - n.reduce);
+    delete n.reduce;
+    if (was > to){ setRank(c, rkLadder()[to].id); said.push(`${c.name} is reduced to ${rkName(c.rank).toLowerCase()} by a court on the travel map.`) }
+  }
+  if (!said.length) return false;
+  try { localStorage.setItem(NAMED_STORE, JSON.stringify(all)) } catch { /* storage off: he stays reduced here, and the record says so again next time */ }
+  S.msg = said.join(" ");
+  S.svclog = [...(S.svclog || []), ...said];
+  svcJournal(said);
+  save();
+  return true;
+}
 function pullFollowersBack(){                       // -> true if followers came off
   let all = [];
   try { all = JSON.parse(localStorage.getItem(FOLLOWERS_BACK) || "[]") || []; localStorage.removeItem(FOLLOWERS_BACK) } catch { return false }
@@ -5192,15 +5211,16 @@ function init(){
   crewIds();
   pullPurses();
   pullFollowersBack();
-  window.addEventListener("focus", () => {          // both pulled, either may change
-    const purses = pullPurses(), followers = pullFollowersBack();
-    if (purses || followers) render();
+  pullReductions();
+  window.addEventListener("focus", () => {          // all pulled, any may change
+    const purses = pullPurses(), followers = pullFollowersBack(), reduced = pullReductions();
+    if (purses || followers || reduced) render();
   });
   window.addEventListener("storage", e => {
     let now = null;
     try { now = localStorage.getItem(KEY) } catch { return }
     if (now !== SAVED_AS) return location.reload();   // the whole game changed under it (a campaign switched, a save loaded): start from that, never save the old team over it
-    if ((e.key === PURSES_KEY && pullPurses()) || e.key === XP_KEY || (e.key === FOLLOWERS_BACK && pullFollowersBack())) render();
+    if ((e.key === PURSES_KEY && pullPurses()) || e.key === XP_KEY || (e.key === FOLLOWERS_BACK && pullFollowersBack()) || (e.key === NAMED_STORE && pullReductions())) render();
   });
   fill();
   $("#sel-era").onchange = e => { setEra(e.target.value); S.era = T.id; startEra(); fill(); render() };
