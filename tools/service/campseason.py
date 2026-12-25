@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "campaign"))
 from harness import check, main, serve   # noqa: E402
 
 BASE, server = serve()
+CLEAR_CHOICES = "() => { S.svcChoices = [] }"
 SEEDED = """seed => { let s = Math.max(1, seed % 2147483647);
   realDice.randint = (a, b) => { s = s * 16807 % 2147483647; return a + s % (b - a + 1) } }"""
 SCRIPTED = """rolls => { const q = rolls.slice(); realDice.randint = () => (q.length ? q.shift() : 50) }"""
@@ -38,7 +39,7 @@ def other_eras(pg):
                roOwn: tagged('roses').some(t => ro.includes(t)), roHenry: tagged('henry_v').some(t => ro.includes(t)), sample: hv.slice(0, 120) } }""")
     check(med["hvOwn"] and not med["hvRoses"] and med["roOwn"] and not med["roHenry"],
           f"medieval seasons draw their own war's rows: Normandy's in Henry V's garrisons, the Pastons' England in the Roses ({med})")
-    pg.evaluate("() => { S.svcChoices = [] }")
+    pg.evaluate(CLEAR_CHOICES)
     acw = pg.evaluate("""() => { const rows = TD.events.eras.civil_war.camp.out.rows, tagged = w => rows.filter(r => (r.wars || []).includes(w)).map(r => r.text.replace(/[.]$/, ''));
       const seen = wid => { const W = SVC.war(wid), s = W.seasons.find(x => W.states[x.state].contact === 'out'), all = [];
         for (let i = 0; i < 150; i++){ const lines = []; svcCamp(W, s, S.team.slice(0, 2), namedStore(), lines); all.push(...lines) } return all.join(' | ') };
@@ -89,7 +90,7 @@ def run(pw):
           f"a season in quarters: its camp events in the season's log and its journal ({journal[journal.find('In camp'):][:160]!r})")
 
     first = pg.evaluate("() => S.team.filter(c => svcServes(S.service, c))[0].name")
-    pg.evaluate("() => { S.svcChoices = [] }")
+    pg.evaluate(CLEAR_CHOICES)
     pg.evaluate(SCRIPTED, [5, 1, 1, 1, 1, 1, 1, 1, 1, 100, 1, 100, 100])
     lines = pg.evaluate(CAMP, ["quarters", "peninsula"])
     text = " | ".join(lines)
@@ -160,7 +161,7 @@ def run(pw):
     check(sack["offered"] == ["sack"] and sack["after"] == ["sack"] and sack["panel"]
           and "join the sack" in sack["log"] and "twenty-six dollars" in sack["log"],
           f"Badajoz's season puts the sack to the team, a season with no storm does not, and joined, his share ({sack})")
-    pg.evaluate("() => { S.svcChoices = [] }")
+    pg.evaluate(CLEAR_CHOICES)
     choices = pg.evaluate("""() => { const E = TD.events.eras.horse_musket, rowsWith = id => ['out', 'near', 'in'].some(k => E.camp[k].rows.some(r => r.choice === id));
       return ['billet', 'courting', 'loaf'].map(id => [id, rowsWith(id), E.choices[id].default]) }""")
     check(choices == [["billet", True, "find"], ["courting", True, "quiet"], ["loaf", True, "leave"]],
