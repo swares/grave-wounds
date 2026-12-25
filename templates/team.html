@@ -1698,7 +1698,10 @@ function svcTrial(era, t, men, lines, opts){
 }
 function svcFlog(era, t, accused, men, lines, named = null){   // the sentence carried out: a named man's back onto his wound track, the watchers' stress
   lines.push(evTrialText(t, accused ? accused.name : "a man of the company", TD.events.eras[era].court_martial) + ".");
-  if (!t.flogged){ if (accused && t.punishment?.stress && TD.stress) svcStressed(accused, t.punishment.stress, "punished", lines); return }
+  if (!t.flogged){
+    if (accused && t.punishment?.stress && TD.stress) svcStressed(accused, t.punishment.stress, "punished", lines);   // an era without flogging: his punishment's Strain
+    return;
+  }
   if (accused){
     const store = named || namedStore();
     accused.svcHealth = accused.svcHealth || { cases: [], immune: {}, had: {}, dead: 0 };
