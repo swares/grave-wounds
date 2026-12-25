@@ -10,7 +10,7 @@ step and fever day as each injury is found), then horses; then the incident chan
 the men it costs."""
 from __future__ import annotations
 
-from .model import Data
+from .model import WEATHER, Data
 
 ACTIVITIES = ("camp", "march", "withdraw")
 KINDS = ("desert", "straggle", "injury", "horses")
@@ -73,9 +73,11 @@ def horse_march_pct(d: Data, ftype: str, men: int, horses: int | None) -> int:
     return pct
 
 
+
 def day(d: Data, era: str, ftype: str, men: int, act: str, rng, horses: int | None = None, conditions=()) -> dict:
     """One night's events for a force of `men` fit men of type `ftype`, after a day of `act`,
-    with `horses` horses (None: one a man still with it) and the GM's `conditions`.
+    with `horses` horses (None: one a man still with it) and the GM's `conditions` (with the weather
+    factors that hold: an incident with `if_weather` comes only when one of them is named).
     -> {"desert", "straggle", "injury" (count), "cases" (their wound-track cases), "horses",
         "incident" (the row, or None), "incident_lost", "fatigue"}"""
     E = d.events["eras"][era]
@@ -109,7 +111,7 @@ def day(d: Data, era: str, ftype: str, men: int, act: str, rng, horses: int | No
         roll = rng()
         row = next(r for r in E["incidents"] if roll <= r["to"])
         fits = (not row.get("types") or ftype in row["types"]) and men >= row.get("min_men", 0) and men <= row.get("max_men", 10 ** 9)
-        if fits:
+        if fits and (not row.get("if_weather") or set(row["if_weather"]) & set(conditions)):
             out["incident"] = row
             if row.get("lose"):
                 out["incident_lost"] = min(max(0, left), _pick(row["lose"][0], row["lose"][1], rng))

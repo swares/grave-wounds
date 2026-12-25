@@ -1791,7 +1791,11 @@ function svcSentence(c, p, lines){                   // a punishment without a f
   const k = p.reduce && rkLadder().length ? rkIndex(c.rank) : -1;
   if (k > 0){ setRank(c, rkLadder()[k - 1].id); lines.push(`${c.name} is reduced to ${rkName(c.rank).toLowerCase()}.`) }
 }
-const svcWeather = s => Object.entries(s?.factors || {}).filter(([, n]) => n > 0).map(([k]) => k);   // the season's weather for its camp events: the factors it has at all (cold_wet, warm, hot)
+const SVC_WEATHER = ["cold_wet", "warm", "hot"];
+function svcWeather(s){                               // the season's weather for its camp events: its weather factors, else its time of year's (events camp.season.weather)
+  const own = Object.entries(s?.factors || {}).filter(([k, n]) => n > 0 && SVC_WEATHER.includes(k)).map(([k]) => k);
+  return own.length ? own : (TD.events.camp?.season?.weather || {})[String(s?.id || "").split("-").pop()] || [];
+}
 function svcLocalsDrift(V, lines){                    // End of season: the people come a step back toward the war's own start (a season's plunder sours them; time mends it)
   const W = SVC.war(V.war), start = W.locals || TD.events.locals?.start || "uneasy", steps = TD.events.locals?.steps || [];
   if (!V.locals || V.locals === start || !steps.length) return;

@@ -362,8 +362,10 @@ force did that day: **camp** (it did not march), **march**, or **withdraw** (the
 night, every fit man rolls each chance in turn (one in a million); deserters and stragglers come
 off its men, the injured go on its wound track (at Mending, or Serious one time in seven, with
 a wound-fever day like any wound), and lost horses come off its horses. Then the era's **incident**
-chance (5-8% a day): a d100 row of its table, which may apply only to some force types or to
-small or large forces, may cost men or a step of fatigue, and carries a hook. The force's log
+chance (5-8% a day): a d100 row of its table, which may apply only to some force types, to
+small or large forces, or in some weather (`if_weather`, from the past week's: a blizzard, Korea's
+frostbite and icy roads only in the cold and wet, Vietnam's heat and paddies only in the warm or
+hot), may cost men or a step of fatigue, and carries a hook. The force's log
 says what happened.
 
 A map's period gives the era (`periods`); a map force may name its own (`era: plains_nations`
@@ -425,8 +427,10 @@ Each table has a % chance and d100 rows, as the incidents have (`types`, `min_me
   is paid (`if_unpaid: false`: the paymaster empty);
 - come only in some weather (`if_weather`: cold_wet, warm or hot, the disease track's factors from
   the past week's weather; a season's own `factors`): trench foot, frozen works, a freezing night,
-  the snowball battle, Italy's flooded slit trenches and mud only in the cold and wet; the summer
-  flux only in the warm (play test 19: trench foot came in the summers of 1916 and 1918).
+  the snowball battle, Italy's flooded slit trenches and mud, rain on the lines (medieval) only in
+  the cold and wet; the summer flux only in the warm (play test 19: trench foot came in the
+  summers of 1916 and 1918). A season whose factors name no weather takes its time of year's
+  (`camp.season.weather`, ours: summer warm, autumn and winter cold and wet, spring neither).
 
 **Choices** (the era's `choices`, a row's `choice`, and `flogging.plea`; `events.resolve` and
 `evResolve`). Some events ask the force's **chooser** to decide: the council's leader, else its
@@ -477,7 +481,10 @@ the Allies good and the French hostile), else uneasy. It moves with camp events:
 - the commissary paying ready money, and a plunderer flogged or hanged in front of the people,
   each take a hostile or uneasy place a step up (play test 18: without them every village near
   the front turned hostile to its own army within weeks, and none ever came back);
-- a town sacked turns hostile to the side that sacked it.
+- a town sacked turns hostile to the side that sacked it;
+- time: a place left alone comes a step back toward its start for each `mend_days` (28) since its
+  standing last moved, so a village plundered in the autumn is uneasy again by midwinter and
+  friendly by spring, unless it is plundered again (play test 19's lead; ours).
 
 Some rows come only at some standings: good hosts only among friends; trouble at a billet, or a
 village found empty, only where they are uneasy or hostile. A standing adds to the force's
