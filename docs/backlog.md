@@ -122,12 +122,21 @@ not this repository.
   to come, as decided with the user:
   - more choices: the starving woman's loaf, forcing a billet, the courting man (designed; not
     picked for the first set), joining the sack;
-  - at season scale, a row's pay (`unpaid`), food (`hungry`) and fatigue are in the log only, the
+  - at season scale, a row's food (`hungry`) and fatigue are in the log only (its pay is kept), the
     people's standing is always the default (no towns in a season), a follower flogged has no
     back on his record (only named men's are tracked), and the man of best Command always answers
     (the travel map's council leader has no season counterpart);
   - the other eras' tables (the Wars of the Roses, the Western Front, the Civil War, Italy);
-  - a solo playtest of a winter in quarters.
+  - the people near the front: after play test 18's fix (rows that bring them back up) a force
+    near contact still rolls far more plunder than amends (about 25 rows in 100 down against 6
+    up), so a village by a long-held front still drifts hostile, more slowly. Left so, as the
+    sources describe the front's villages stripped; a lead if play shows it too harsh.
+
+  Play test 18 (project doc "solo-playtest-18", a winter in quarters) found and fixed: the travel
+  map's named men carried only five skills (no Persuade for billets and pleas, no Craft for
+  mending); the plea was made by the chooser, so a man could plead for himself and most pleas
+  rolled near 0 (now the best Persuade, never the accused); pay came up "at last" when it was
+  never late (now `if_unpaid`, and the season keeps the team's pay); the people never got better.
 
   Until then most rows end in a hook for the GM.
 

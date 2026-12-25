@@ -1656,11 +1656,12 @@ function serveSeason(){
 function svcCamp(W, s, men, named, lines){
   const EV = TD.events, contact = W.states[s.state]?.contact;
   if (!EV?.camp?.season || !contact || !EV.eras[W.era]?.camp) return;
-  const r = evSeason(EV, TD.service.rules.disease, W.era, contact, { men: men.length + S.crew.length, named: men.length, wars: [W.id] }, svcD100);
+  const V = svcState(), r = evSeason(EV, TD.service.rules.disease, W.era, contact, { men: men.length + S.crew.length, named: men.length, wars: [W.id], unpaid: !!V.unpaid }, svcD100);
   const where = EV.camp.states[contact].name.toLowerCase();
   for (const x of r){
     const hook = x.row.hook ? ` (${x.row.hook})` : "";
     lines.push(`In camp, ${where}: ${evCampText(x)}.${hook}`);
+    if ("unpaid" in x.row) V.unpaid = !!x.row.unpaid;   // the team's pay in arrears, or paid, into the next draws and seasons
     svcCampMen(men, x.row, lines);
     if (x.lost) svcCampLost(x.lost, x.row, lines);
     if (x.trial) svcTrial(W.era, x.trial, men, lines, { accused: x.trial.who === null ? null : men[x.trial.who], plea: true, named });
@@ -1742,6 +1743,7 @@ function svcChoicesHtml(){                           // the choices waiting on t
   };
   return `<h4>Choices in camp</h4><p class="muted note">${who ? esc(who.name) + ", the team's man of best Command, answers." : "No one to answer: each takes its default."} End of season takes the default of any left open.</p><ul class="xp">${L.map(one).join("")}</ul>`;
 }
+const svcPleader = (men, ch) => men.filter(c => c.pid !== ch.accused).toSorted((a, b) => skillOf(b, "persuade") - skillOf(a, "persuade"))[0] || null;   // who pleads for a flogged man: the team's best Persuade, never the accused
 const svcAccusedName = ch => S.team.find(c => c.pid === ch.accused)?.name || "a man of the company";
 function svcAnswer(k, id){                          // a choice answered (or its default): -> the log lines
   const ch = (S.svcChoices || [])[k];
@@ -1749,17 +1751,22 @@ function svcAnswer(k, id){                          // a choice answered (or its
   const def = svcChoiceDef(ch), men = svcMenNow(), who = svcChooser(men), dflt = def.options.find(o => o.id === def.default);
   const pick = def.options.find(o => o.id === id), opt = pick && !svcOptWhy(pick, who) ? pick : dflt;
   S.svcChoices.splice(k, 1);
-  const r = evResolve(opt, opt.check && who ? skillOf(who, opt.check.skill) : null, svcD100), said = [], lines = [];
+  const maker = ch.kind === "plea" ? svcPleader(men, ch) : who;
+  const r = evResolve(opt, opt.check && maker ? skillOf(maker, opt.check.skill) : null, svcD100), said = [], lines = [];
   let trial = ch.trial;
   for (const e of r.effects){
     if (e.text) said.push(e.text);
     svcChoiceEffect(ch, e, who, men, lines);
     if (e.halve && trial) trial = evHalve(TD.events, TD.service.rules.disease, trial, svcD100);
   }
-  const chk = r.check ? ` (${opt.check.skill[0].toUpperCase() + opt.check.skill.slice(1)} ${r.check.target}, rolled ${r.check.roll})` : "";
-  lines.unshift(`${who ? who.name : "The team"}: ${opt.label.toLowerCase()}${chk}. ${said.join(" ")}`.trim());
+  lines.unshift(`${who ? who.name : "The team"}: ${opt.label.toLowerCase()}${svcCheckText(opt, r, maker, who)}. ${said.join(" ")}`.trim());
   if (ch.kind === "plea") svcFlog(ch.era, trial, S.team.find(c => c.pid === ch.accused) || null, men, lines);
   return lines;
+}
+function svcCheckText(opt, r, maker, who){          // "; X speaks for him (Persuade 33, rolled 32)": who made an option's check, and how
+  if (!r.check) return "";
+  const sk = opt.check.skill, speaks = maker && maker !== who ? `; ${maker.name} speaks for him` : "";
+  return `${speaks} (${sk[0].toUpperCase() + sk.slice(1)} ${r.check.target}, rolled ${r.check.roll})`;
 }
 function svcOptButton(k, o, def, why){              // an option's button: closed, with why, if he cannot pay
   const shut = why ? ` disabled title="${esc(why)}"` : "", mark = o.id === def.default ? " (default)" : "";
@@ -1774,7 +1781,7 @@ function svcChooserEffects(e, who, lines){          // a choice's effects on its
   if (e.stress) svcStressed(who, e.stress, "a choice in camp", lines);
 }
 function svcChoiceEffect(ch, e, who, men, lines){   // one set of a choice's effects: the company's in the log, the chooser's, a trial
-  if (e.unpaid !== undefined) lines.push(e.unpaid ? "The pay is in arrears." : "The men are paid.");
+  if (e.unpaid !== undefined){ lines.push(e.unpaid ? "The pay is in arrears." : "The men are paid."); const V = svcState(); if (V) V.unpaid = !!e.unpaid }
   if (e.lose) lines.push(`${e.lose} man of the company lost.`);
   if (who) svcChooserEffects(e, who, lines);
   if (!e.court_martial) return;
@@ -2531,7 +2538,7 @@ function rollerSheet(c){                          // what the roller keeps of a 
   return { career: careerOf(c).name, terms: c.terms, age: c.age, leader: !!c.leader, stats: c.stats, defence: c.defence, attack_by: attackBy,
     skill_by: T.weapon_skill, defence_by: defBy, era: T.id, rank: c.rank || null, sex: c.sex || "m", load_extra: Math.round(extraKg(c) * 10) / 10, carry: carryOf(c), animals: animalsOf(c), swim: c.swim || "basic",   // which skill each weapon and his defence use: a hit or a parry ticks it
     trained: T.skills.filter(s => (c.gains[s.id] || 0) > 0).map(s => [s.name, c.skills[s.id]]), origin: c.origin, old: c.old,
-    skills: c.skills, pid: c.pid, native: c.native || null, tongues: c.tongues || null };   // every skill, trained or not: the roller and travel map use Leechcraft, Fieldcraft, Watch and Stealth
+    skills: c.skills, pid: c.pid, native: c.native || null, tongues: c.tongues || null };   // every skill, trained or not: the roller reads Leechcraft, Fieldcraft, Watch and Stealth, and the travel map every skill a check names
 }
 /* The quick start (the start page's Play in 15 minutes): the Rules' own retinue, made with the running
    example's seeded dice (gravewounds/rulebook.py example: medieval, England, a lord's retinue, dice 3),

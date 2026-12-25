@@ -43,6 +43,9 @@ with sync_playwright() as p:
     sel.select_option("towton-1461:7")
     with_force = pg.evaluate("() => Object.values(JSON.parse(localStorage.getItem('gravewounds-named'))).filter(n => n.map === 'towton-1461' && n.force === 7).length")
     check(with_force == named, f"all {named} named men go with the retinue at once")
+    keys = pg.evaluate("() => Object.values(JSON.parse(localStorage.getItem('gravewounds-named'))).filter(n => n.force === 7).map(n => Object.keys(n.skills || {}))")
+    check(keys and all({"persuade", "craft", "command", "leechcraft"} <= set(k) for k in keys),
+          f"each named man takes every skill to the travel map, Persuade and Craft too ({sorted(keys[0]) if keys else None})")
     sides = pg.evaluate("() => [...new Set(S.chars.filter(c => c.team).map(c => c.side))]")
     check(sides == ["York"], f"the team takes its force's side ({sides})")
 

@@ -600,7 +600,7 @@ function skillOf(c, id){
   const t = (h.trained || []).find(([n]) => n === SKILL_NAMES[id]);
   return t ? t[1] : 0;
 }
-const namedSkills = c => Object.fromEntries(Object.keys(SKILL_NAMES).map(k => [k, skillOf(c, k)]));   // for the travel map
+const namedSkills = c => (c?.sheet?.skills ? { ...c.sheet.skills } : Object.fromEntries(Object.keys(SKILL_NAMES).map(k => [k, skillOf(c, k)])));   // for the travel map: every skill on his sheet (Persuade for billets and pleas, Craft for mending), else the five the roller reads
 // His old wounds from his sheet and his scars, for scurvy to reopen: [{key, loc}] (key "sheet:i" or "scar:i")
 const oldWounds = c => [...((c.sheet && c.sheet.old) || []).map((w, i) => ({ key: "sheet:" + i, loc: w.loc })), ...(c.scars || []).map((w, i) => ({ key: "scar:" + i, loc: w.loc }))];
 // The old wounds scurvy has reopened, as they stand on the wound track: [{loc, step}]

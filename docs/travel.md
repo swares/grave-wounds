@@ -418,14 +418,17 @@ Each table has a % chance and d100 rows, as the incidents have (`types`, `min_me
 - leave it short of food (`hungry`);
 - try a man of the force before a regimental court-martial (`court_martial`);
 - move the standing of the people where the force is (`locals`: -1 or +1), or come only at some
-  standings (`if_locals`).
+  standings (`if_locals`);
+- come only while the force's pay is in arrears (`if_unpaid: true`: pay at last) or only while it
+  is paid (`if_unpaid: false`: the paymaster empty).
 
 **Choices** (the era's `choices`, a row's `choice`, and `flogging.plea`; `events.resolve` and
 `evResolve`). Some events ask the force's **chooser** to decide: the council's leader, else its
 named man of best Command. The force panel shows the question with a button for each option; an
 option that costs more than the chooser's purse holds is greyed out, with the reason. The clock
 stops on a new choice. A choice still open at the next night takes its **default**, and so does a
-force with no named man, or one the enemy commander moves.
+force with no named man, or one the enemy commander moves. A plea's Persuade is made by the named man of best Persuade with the
+force, never the accused; the log says who spoke for him.
 
 Each option has its own effects, then:
 - a **check** of the chooser's skill, with effects for success and failure;
@@ -457,6 +460,9 @@ it all in the Rules' *Camp events in full*.
 `reach_km` (5 km). Each starts at its map's figure for the side (on the Peninsula's four maps
 the Allies good and the French hostile), else uneasy. It moves with camp events:
 - plunder, an outrage, hungry men in the turnips and bad coin each take it a step down;
+- the commissary paying ready money, and a plunderer flogged or hanged in front of the people,
+  each take a hostile or uneasy place a step up (play test 18: without them every village near
+  the front turned hostile to its own army within weeks, and none ever came back);
 - a town sacked turns hostile to the side that sacked it.
 
 Some rows come only at some standings: good hosts only among friends; trouble at a billet, or a

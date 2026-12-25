@@ -1045,8 +1045,10 @@ for each man whether he serves and where he stands, and the team's **posture** f
   *Choices*). The team's man of best Command answers. An option that costs more than his purse
   holds is greyed out, with the reason. A check is his skill; Days come from or go to his purse;
   rest and Strain are his. A court-martial in what comes of it tries him or another man of the
-  company, and that flogging is carried out at once. A flogging from a camp row waits on the plea:
-  pleaded and won, half the lashes. Then a named man's back goes onto his wound track into the next
+  company, and that flogging is carried out at once. A flogging from a camp row waits on the plea,
+  spoken by the team's best Persuade, never the accused: won, half the lashes. The team's pay in
+  arrears is kept from season to season, so pay comes up at last only after the paymaster came up
+  empty. Then a named man's back goes onto his wound track into the next
   season, and he and the men watching take the flogging's stress events. End of season, or serving
   the next season, takes the default of any choice still open. The answers go to the season's log
   and its journal.

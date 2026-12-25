@@ -139,10 +139,16 @@ with sync_playwright() as p:
     plea = pg.evaluate("""() => { const f = selForce(); f.choice = null; f.log = [];
       let tries = 0; while (!f.choice && tries++ < 200){ courtMartial(f, 'horse_musket'); for (const n of Object.values(readNamed())) n.health = newHealth() }
       const offered = f.choice?.kind, sentenced = f.choice?.trial.sentenced, given = f.choice?.trial.given;
+      const all = readNamed(), acc = f.choice?.accused;   // talkers: the accused best of all, then c2; the plea is never his own
+      for (const [uid, n] of Object.entries(all)) n.skills = { ...(n.skills || {}), persuade: uid === acc ? 99 : uid === (acc === 'c2' ? 'c1' : 'c2') ? 80 : 5 };
+      localStorage.setItem(NAMED_KEY, JSON.stringify(all));
+      const talker = all[acc === 'c2' ? 'c1' : 'c2'].name;
       answerChoice(f, 'plead');
-      return { offered, sentenced, given, log: f.log.slice(0, 3) } }""")
+      return { offered, sentenced, given, talker, accused: acc ? all[acc].name : null, log: f.log.slice(0, 3) } }""")
     check(plea["offered"] == "plea", f"a flogging sentence offers the plea ({plea['offered']})")
     check(any("plead for him" in x and "Persuade" in x for x in plea["log"]) and any("lashes" in x for x in plea["log"]), f"the plea is rolled, then the flogging carried out: {plea['log'][:2]}")
+    check(any(f"{plea['talker']} speaks for him (Persuade 60" in x for x in plea["log"]) or (plea["accused"] is None and any("Persuade 60" in x for x in plea["log"])),
+          f"the best talker with the force pleads, never the accused ({plea['accused']}): {plea['log'][:1]}")
     ai = pg.evaluate("""() => { const f = selForce(); f.choice = null; f.log = []; (S.cmd[S.mapId] ||= {})[f.side] = 'hold';
       for (let i = 0; i < 60; i++) courtMartial(f, 'horse_musket');
       const out = { open: !!f.choice, flogged: f.log.filter(x => x.includes('flogged,')).length }; delete S.cmd[S.mapId][f.side]; return out }""")

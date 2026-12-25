@@ -582,7 +582,7 @@ function makeTravelDay(DATA, RULES, env = {}){
       if (f.campWeek < (CAMP().week ?? 7)) return 0;
     }
     f.campWeek = 0;
-    const r = evCamp(EV, era, state, f.type, fitOf(f).fit, roll100, { wars: DATA.map_wars?.[S.mapId] || [], standing: localsHere(f) });
+    const r = evCamp(EV, era, state, f.type, fitOf(f).fit, roll100, { wars: DATA.map_wars?.[S.mapId] || [], standing: localsHere(f), unpaid: !!f.unpaid });
     if (r.row) campEvent(f, r, state, era);
     return r.fatigue;
   }
@@ -684,6 +684,10 @@ function makeTravelDay(DATA, RULES, env = {}){
     const named = namedWith(all, f).filter(([, n]) => ableNow(n)), lead = f.council?.roles?.leader;
     return named.find(([uid]) => uid === lead) || named.toSorted((a, b) => (b[1].skills?.command || 0) - (a[1].skills?.command || 0))[0] || null;
   }
+  function pleaderOf(f, ch){                       // [uid, man] who pleads for a flogged man: the named man of best Persuade with the force, never the accused
+    const named = namedWith(readNamed(), f).filter(([uid, n]) => ableNow(n) && uid !== ch.accused);
+    return named.toSorted((a, b) => (b[1].skills?.persuade || 0) - (a[1].skills?.persuade || 0))[0] || null;
+  }
   const choiceDef = ch => (ch.kind === "plea" ? DATA.events.flogging.plea : DATA.events.eras[ch.era].choices[ch.id]);
   const answered = f => !stanceOf(f.side) && !!chooserOf(f);
   function offerChoice(f, ch){
@@ -715,14 +719,15 @@ function makeTravelDay(DATA, RULES, env = {}){
     if (!ch) return [];
     const opt = pickOption(f, ch, id);
     delete f.choice;
-    const who = chooserOf(f), r = evResolve(opt, skillFor(opt, who), roll100), said = [];
+    const who = chooserOf(f), maker = ch.kind === "plea" ? pleaderOf(f, ch) : who, r = evResolve(opt, skillFor(opt, maker), roll100), said = [];
     let trial = ch.trial;
     for (const e of r.effects){
       if (e.text) said.push(e.text);
       applyChoice(f, e, who, ch);
       if (e.halve && trial) trial = evHalve(DATA.events, DZ, trial, roll100);
     }
-    f.log.unshift(`${dateText(f.day, true)}: ${who ? who[1].name : f.name}: ${opt.label.toLowerCase()}${checkText(opt, r)}. ${said.join(" ")}`.trim());
+    const speaks = opt.check && maker && maker !== who ? `; ${maker[1].name} speaks for him` : "";
+    f.log.unshift(`${dateText(f.day, true)}: ${who ? who[1].name : f.name}: ${opt.label.toLowerCase()}${speaks}${checkText(opt, r)}. ${said.join(" ")}`.trim());
     if (ch.kind === "plea") flogNow(f, ch.era, trial, ch.accused);
     return said;
   }
