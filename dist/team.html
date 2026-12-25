@@ -3790,6 +3790,7 @@ function svcState(){                                // S.service for the team's 
   return V;
 }
 const svcPostures = () => (TD.service.posture || {}).postures || {};
+const SVC_COURSE_TAG = ' <span class="tag" title="Away on his officer\'s course: he serves no part of this season">At an officer cadet battalion</span>';
 const SVC_DETAINED_TAG = ' <span class="tag" title="In detention by a court\'s sentence: he serves no part of this season">In detention</span>';
 const svcServes = (V, c) => V.with[c.pid] !== false && !(V.course || {})[c.pid] && !(V.detained || {})[c.pid];   // with the battalion this season: ticked, not away on an officer's course (data/ranks.yaml course), nor in detention
 const svcPostureId = V => (V.posture && svcPostures()[V.posture] ? V.posture : (TD.service.posture || {}).default || "duty");
@@ -3981,7 +3982,7 @@ function renderService(){
   const W = SVC.war(V.war), s = W.seasons[V.i];
   if (!s){ box.innerHTML = svcOverHtml(W); return }
   const st = W.states[s.state], fx = Object.entries(s.factors || {}).map(([k, n]) => `${k.replace("_", " ")} ${n} week${n > 1 ? "s" : ""}`).join(", ");
-  const men = S.team.map((c, k) => `<li><label><input type="checkbox" data-svwith="${k}" ${V.with[c.pid] !== false ? "checked" : ""}${(V.course || {})[c.pid] || (V.detained || {})[c.pid] ? " disabled" : ""}> ${esc(c.name)}</label>${svcStillHtml(c)}${(V.course || {})[c.pid] ? ` <span class="tag" title="Away on his officer's course: he serves no part of this season">At an officer cadet battalion</span>` : ""}${(V.detained || {})[c.pid] ? SVC_DETAINED_TAG : ""}
+  const men = S.team.map((c, k) => `<li><label><input type="checkbox" data-svwith="${k}" ${V.with[c.pid] !== false ? "checked" : ""}${(V.course || {})[c.pid] || (V.detained || {})[c.pid] ? " disabled" : ""}> ${esc(c.name)}</label>${svcStillHtml(c)}${(V.course || {})[c.pid] ? SVC_COURSE_TAG : ""}${(V.detained || {})[c.pid] ? SVC_DETAINED_TAG : ""}
       <select data-svpos="${k}" style="width:auto" aria-label="${esc(c.name)}: where he stands">${Object.entries(W.positions).map(([id, p]) => `<option value="${id}" ${(V.pos[c.pid] || "line") === id ? "selected" : ""}>${esc(p.name)}${p.mult !== 1 ? ` (×${p.mult})` : ""}</option>`).join("")}</select></li>`).join("");
   const acts = s.actions.length ? `<ul class="xp">${s.actions.map(a => svcActionHtml(W, V, a)).join("")}</ul>` : `<p class="muted">No named action this season.</p>`;
   const log = (S.svclog || []).map(l => `<li>${esc(l)}</li>`).join("");
