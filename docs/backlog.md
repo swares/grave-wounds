@@ -154,6 +154,14 @@ not this repository.
   rolled near 0 (now the best Persuade, never the accused); pay came up "at last" when it was
   never late (now `if_unpaid`, and the season keeps the team's pay); the people never got better.
 
+  Play test 21 (project doc "solo-playtest-21", the Peninsula and Italy, 112 seasons) found and
+  fixed: Italy's seasons nearly empty (3-5 camp lines in 8 seasons: a row that does not fit a
+  season is now drawn again, 5-11 lines); the Peninsula's pay in arrears for four years (now paid
+  at the end of `camp.season.pay_after` seasons owed). Left: the WWII in-contact table is 59% quiet
+  with one row for a warm season (hard tack), so Italy's summer battles stay thin; a lead for
+  summer rows (dust drawing shellfire, flies, heat). The Peninsula's people in France, 1813-14,
+  start from the war's "good".
+
   Play test 20 (project doc "solo-playtest-20", the Roses and Henry V, 192 seasons) found and
   fixed: Henry V's Normandy rows in the Roses (the king's bullette, its bailiff, the 1415 wine, the
   ordinances cried through the host: now `wars: [henry_v]`; the prisoner shares stay for both);

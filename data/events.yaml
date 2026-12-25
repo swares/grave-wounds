@@ -102,7 +102,8 @@ camp:
   season:
     draws: {out: 3, near: 2, in: 2}
     weather: {spring: [], summer: [warm], autumn: [cold_wet], winter: [cold_wet]}
-    redraws: 3    # a row the season already has is drawn again, up to so many times (play test 20: repeats read as a slip)
+    redraws: 3    # a row the season already has, or one that does not fit it (its war, weather, pay or people), is drawn again, up to so many times (play tests 20, 21)
+    pay_after: 2  # pay owed at the end of so many seasons comes up at last (play test 21: the Peninsula's arrears ran 3-6 months, up to a year by 1813; camp-events-research)
   hungry_days: 2     # a row's `hungry`: the force goes short for so many days, then is fed as before (ours)
 
 # locals    - how the people of each town and village stand to each side: `steps` from worst to best.

@@ -186,8 +186,9 @@ winter cold and wet, spring neither): if the force does not fit, nothing comes.
 **A season with the battalion** rolls no chance: it draws {{cv_draw_out}} rows of its table out of
 contact, {{cv_draw_near}} near contact and {{cv_draw_in}} in contact, each war's states having
 their own (quarters, a garrison or rest out of contact; campaign or the march near; a siege, the
-line or a battle in contact). A row the season already has is drawn again, so its log does not
-repeat itself. A season keeps the team's pay, the people's standing (from the
+line or a battle in contact). A row the season already has, or one that does not fit it (its war, its weather), is drawn
+again, so its log does not repeat itself or come up empty for want of a fitting row. A season
+keeps the team's pay (pay owed at the end of {{cv_pay_after}} seasons comes up at last), the people's standing (from the
 war's own, coming a step back toward it at each End of season), and hunger: each row short of food makes two days of the next season's desertion
 for the followers that of a starving camp. A line held by turns draws from each table: a season holding the
 line on the Western Front or in Italy draws one row in contact, one near and one out, as its
