@@ -1678,12 +1678,12 @@ function svcCamp(W, s, men, named, lines){
   const EV = TD.events, st = W.states[s.state], contact = st?.contact;
   if (!EV?.camp?.season || !contact || !EV.eras[W.era]?.camp) return;
   const rot = st.rotation ? ["out", "near", "in"].filter(c => st.rotation[c]).map(c => [c, st.rotation[c]]) : [[contact, undefined]];   // a line held by turns: some rows of each table
-  for (const [c, n] of rot) svcCampDraws(W, c, n, men, named, lines);
+  for (const [c, n] of rot) svcCampDraws(W, c, n, men, named, lines, s);
   if (s.sack && EV.eras[W.era].choices?.sack) svcOffer({ kind: "row", era: W.era, id: "sack", text: `${s.what.replace(/[.]$/, "")}: the town is sacked.` }, lines);   // a storm with a sack this season: join it?
 }
-function svcCampDraws(W, contact, n, men, named, lines){   // one table's draws (n, or its season count) and what they do
+function svcCampDraws(W, contact, n, men, named, lines, s){   // one table's draws (n, or its season count) and what they do
   const EV = TD.events, V = svcState();
-  const r = evSeason(EV, TD.service.rules.disease, W.era, contact, { men: men.length + S.crew.length, named: men.length, wars: [W.id], unpaid: !!V.unpaid, draws: n, standing: svcLocals(W) }, svcD100);
+  const r = evSeason(EV, TD.service.rules.disease, W.era, contact, { men: men.length + S.crew.length, named: men.length, wars: [W.id], unpaid: !!V.unpaid, draws: n, standing: svcLocals(W), weather: svcWeather(s) }, svcD100);
   const where = EV.camp.states[contact].name.toLowerCase();
   for (const x of r){
     const hook = x.row.hook ? ` (${x.row.hook})` : "";
@@ -1790,6 +1790,14 @@ function svcSentence(c, p, lines){                   // a punishment without a f
   }
   const k = p.reduce && rkLadder().length ? rkIndex(c.rank) : -1;
   if (k > 0){ setRank(c, rkLadder()[k - 1].id); lines.push(`${c.name} is reduced to ${rkName(c.rank).toLowerCase()}.`) }
+}
+const svcWeather = s => Object.entries(s?.factors || {}).filter(([, n]) => n > 0).map(([k]) => k);   // the season's weather for its camp events: the factors it has at all (cold_wet, warm, hot)
+function svcLocalsDrift(V, lines){                    // End of season: the people come a step back toward the war's own start (a season's plunder sours them; time mends it)
+  const W = SVC.war(V.war), start = W.locals || TD.events.locals?.start || "uneasy", steps = TD.events.locals?.steps || [];
+  if (!V.locals || V.locals === start || !steps.length) return;
+  const was = V.locals;
+  V.locals = evLocalsMove(TD.events, was, Math.sign(steps.indexOf(start) - steps.indexOf(was)));
+  lines.push(`The people come round a step toward the team: ${V.locals} now (they were ${was}).`);
 }
 function svcLocals(W){                                // the people's standing toward the team in this war (V.locals), from the war's own start
   const V = svcState();
@@ -2208,6 +2216,7 @@ function endSeason(){
     }
     const CO = V0 ? (V0.course ||= {}) : {};      // back from an officer's course: he was away the season just served
     for (const pid of Object.keys(CO)) if (--CO[pid] <= 0){ delete CO[pid]; const c = S.team.find(m => m.pid === pid); if (c) lines.push(`${c.name} is back from his officer's course and takes up his commission.`) }
+    if (V0) svcLocalsDrift(V0, lines);
     if (V0) V0.detained = V0.detained || {};
     const DT = V0 ? V0.detained : {};             // back from detention
     for (const pid of Object.keys(DT)) if (--DT[pid] <= 0){ delete DT[pid]; const c = S.team.find(m => m.pid === pid); if (c) lines.push(`${c.name} is back from detention.`) }

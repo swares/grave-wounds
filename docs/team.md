@@ -1048,8 +1048,11 @@ for each man whether he serves and where he stands, and the team's **posture** f
 
   **What a season keeps.** The team's pay in arrears; the people's standing toward it, from the
   war's own `locals` (ours: the Peninsula good, the Union in Virginia hostile, Lee's men good, the
-  Western Front good, Normandy, the Roses and Italy uneasy), moved by the rows and choices and
-  deciding which rows can come; hunger, so many days of next season at the travel map's hungry
+  Western Front good, Normandy, the Roses and Italy uneasy), moved by the rows and choices,
+  deciding which rows can come, and coming a step back toward the war's start at each End of
+  season (play test 19: Lee's own Virginians had turned hostile within a few seasons of foraging);
+  the season's weather (its `factors`) for rows that need it (`if_weather`: trench foot only in a
+  cold, wet season); hunger, so many days of next season at the travel map's hungry
   desertion rate for the followers (a starving camp's 15 times, events.yaml conditions); a
   follower's flogged back on his own record; detention (out of the next seasons, "In detention" on
   the panel, back at the End of season it runs out) and reduction (down a rank on the ladder).

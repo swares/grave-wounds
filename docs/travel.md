@@ -422,7 +422,11 @@ Each table has a % chance and d100 rows, as the incidents have (`types`, `min_me
 - move the standing of the people where the force is (`locals`: -1 or +1), or come only at some
   standings (`if_locals`);
 - come only while the force's pay is in arrears (`if_unpaid: true`: pay at last) or only while it
-  is paid (`if_unpaid: false`: the paymaster empty).
+  is paid (`if_unpaid: false`: the paymaster empty);
+- come only in some weather (`if_weather`: cold_wet, warm or hot, the disease track's factors from
+  the past week's weather; a season's own `factors`): trench foot, frozen works, a freezing night,
+  the snowball battle, Italy's flooded slit trenches and mud only in the cold and wet; the summer
+  flux only in the warm (play test 19: trench foot came in the summers of 1916 and 1918).
 
 **Choices** (the era's `choices`, a row's `choice`, and `flogging.plea`; `events.resolve` and
 `evResolve`). Some events ask the force's **chooser** to decide: the council's leader, else its
