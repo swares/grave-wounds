@@ -1907,7 +1907,7 @@ def _replacement_errors(d: Data, R: dict) -> list[str]:
 
 CAMP_STATES = ("out", "near", "in")
 CAMP_KEYS = {"to", "text", "hook", "quiet", "types", "min_men", "max_men", "lose", "fatigue", "wars", "stress", "rest",
-             "unpaid", "hungry", "court_martial", "locals", "if_locals", "choice", "source", "approx"}
+             "unpaid", "if_unpaid", "hungry", "court_martial", "locals", "if_locals", "choice", "source", "approx"}
 
 
 def _camp_row_errors(at: str, r: dict, ftypes: set, wars: set, stress: set, steps: tuple = ()) -> list[str]:
@@ -1921,6 +1921,7 @@ def _camp_row_errors(at: str, r: dict, ftypes: set, wars: set, stress: set, step
     unknown = set(r) - CAMP_KEYS
     if unknown:
         errors.append(f"{rat}: unknown keys {sorted(unknown)}")
+    errors += [f"{rat}: {k} must be true or false" for k in ("unpaid", "if_unpaid") if k in r and not isinstance(r[k], bool)]
     if r.get("types") and not set(r["types"]) <= ftypes:
         errors.append(f"{rat}: unknown types {r['types']}")
     if r.get("wars") and not set(r["wars"]) <= wars:

@@ -246,7 +246,8 @@ def events_case(d, t):
     state, wars = t.pick(list(ev.STATES)), [w for w in sorted(d.service) if t.chance(0.3)]
     steps = (E.get("locals") or {}).get("steps") or []
     standing = t.pick(steps + [None]) if steps else None
-    camp = ev.camp(d, cera, state, ftype, men, rng, wars, standing)
+    unpaid = t.pick([None, False, True])
+    camp = ev.camp(d, cera, state, ftype, men, rng, wars, standing, unpaid=unpaid)
     used_camp = rng.used
     mid, side = t.pick(sorted(d.maps)), t.pick(["Allies", "France", "York", "Union", "Nobody"])
     start = ev.locals_start(d, mid, side)
@@ -262,8 +263,9 @@ def events_case(d, t):
     used_all = rng.used
     smen, snamed = t.int(0, 12), t.int(0, 6)
     sera = t.pick(camp_eras) if camp_eras else era
-    season = ev.season(d, sera, state, smen, min(snamed, smen), rng, wars)
-    return {"kind": "events", "sera": sera, "smen": smen, "snamed": min(snamed, smen), "season": season, "used_season": rng.used,
+    sunpaid = t.chance(0.5)
+    season = ev.season(d, sera, state, smen, min(snamed, smen), rng, wars, sunpaid)
+    return {"kind": "events", "unpaid": unpaid, "sunpaid": sunpaid, "sera": sera, "smen": smen, "snamed": min(snamed, smen), "season": season, "used_season": rng.used,
             "used_all": used_all, "era": era, "ftype": ftype, "men": men, "act": act, "conds": conds, "horses": horses,
             "opt": opt, "skill": skill, "res": res, "halved": halved,
             "cera": cera, "state": state, "wars": wars, "standing": standing, "mid": mid, "side": side, "tera": tera, "named": named, "rolls": rng.rolls,

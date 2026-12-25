@@ -120,7 +120,7 @@ function events(c){                                 // a night's events and a ca
   const rng = scripted(c.rolls), o = c.out;
   same(EVJS.evDay(DATA.events, DATA.disease, c.era, c.ftype, c.men, c.act, rng, orNone(c.horses), c.conds), o.day, "night's events");
   same(rng.used(), o.used_day, "dice used by the night");
-  const r = EVJS.evCamp(DATA.events, c.cera, c.state, c.ftype, c.men, rng, { wars: c.wars, standing: c.standing });
+  const r = EVJS.evCamp(DATA.events, c.cera, c.state, c.ftype, c.men, rng, { wars: c.wars, standing: c.standing, unpaid: c.unpaid });
   same(r, o.camp, "camp roll"); same(EVJS.evCampText(r), o.camp_text, "camp text"); same(rng.used(), o.used_camp, "dice used by the camp roll");
   const t = EVJS.evTrial(DATA.events, DATA.disease, c.tera, c.men, c.named, rng), cm = DATA.events.eras[c.tera].court_martial || {};
   same(t, o.trial, "trial"); same(t.offence ? EVJS.evTrialText(t, "Private Test", cm) : null, o.trial_text, "trial text");
@@ -128,7 +128,7 @@ function events(c){                                 // a night's events and a ca
   if (c.opt) same(EVJS.evResolve(c.opt, c.skill, rng), c.res, "a choice's option");
   if (c.halved) same(EVJS.evHalve(DATA.events, DATA.disease, t, rng), c.halved, "a plea won");
   same(rng.used(), c.used_all, "dice used by the choices");
-  same(EVJS.evSeason(DATA.events, DATA.disease, c.sera, c.state, { men: c.smen, named: c.snamed, wars: c.wars }, rng), c.season, "a season's camp events");
+  same(EVJS.evSeason(DATA.events, DATA.disease, c.sera, c.state, { men: c.smen, named: c.snamed, wars: c.wars, unpaid: c.sunpaid }, rng), c.season, "a season's camp events");
   same(rng.used(), c.used_season, "dice used by the season");
   const start = EVJS.evLocalsStart(DATA.events, c.mid, c.side);
   same(start, o.start, "the locals' start");

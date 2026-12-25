@@ -66,11 +66,13 @@ def run(pw):
     panel = pg.inner_text("#service")
     check("Choices in camp" in panel and "Plead for him" in panel and "Let it stand (default)" in panel,
           "the plea waits on the season panel, a button an option")
-    pg.evaluate("() => { svcChooser(svcMenNow()).skills.persuade = 60 }")   # a man who can plead (the team is rolled at random)
+    talker = pg.evaluate("""() => { const men = svcMenNow(); men[0].skills.persuade = 95;   // the accused, the best talker of all: he may not plead for himself
+      const c = men.find((m, k) => k > 0); c.skills.persuade = 70; for (const m of men) if (m !== men[0] && m !== c) m.skills.persuade = 10; return c.name }""")
     pg.evaluate(SCRIPTED, [1, 1])
     pg.click("button[data-svchoice='0'][data-opt='plead']")
     log = pg.evaluate("() => S.svclog.join(' | ')")
-    check("plead for him (Persuade" in log and "The colonel remits half the lashes." in log and f"{first}, tried for absence: flogged, 50 of 100 lashes" in log,
+    check(f"plead for him; {talker} speaks for him (Persuade 50," in log, f"the best talker but the accused speaks for him, at Persuade 70 less 20 ({log[-200:]!r})")
+    check("plead for him" in log and "The colonel remits half the lashes." in log and f"{first}, tried for absence: flogged, 50 of 100 lashes" in log,
           f"pleaded and won: half the lashes ({log[-260:]!r})")
     case = pg.evaluate("() => (S.team.filter(c => svcServes(S.service, c))[0].svcHealth?.cases || []).find(x => x.flogged) || null")
     check(case is not None and case["step"] == pg.evaluate("() => TD.service.rules.disease.steps.indexOf('serious')"),
@@ -98,6 +100,15 @@ def run(pw):
     done = pg.evaluate("() => [S.svcChoices.length, S.service.journal.at(-1).lines.join(' | ')]")
     check(done[0] == 0 and ": send them off. You send them back across the stream." in done[1],
           f"End of season takes the default of a choice left open ({done[1][-160:]!r})")
+
+    pay = pg.evaluate("""() => { const W = SVC.war('peninsula'), s = W.seasons.find(x => x.state === 'quarters'), men = svcMenNow(), got = {};
+      for (const owed of [false, true]){ S.service.unpaid = owed; const lines = [];
+        const was = realDice.randint; realDice.randint = (() => { const q = [22, 100, 100]; return () => (q.length ? q.shift() : 50) })();
+        svcCamp(W, s, men, namedStore(), lines); realDice.randint = was; got[owed] = [lines.join(' | '), S.service.unpaid] }
+      return got }""")
+    check("Pay comes up at last" not in pay["false"][0] and pay["false"][1] is False,
+          f"pay does not come up 'at last' to men who were paid ({pay['false'][0][:80]!r})")
+    check("Pay comes up at last" in pay["true"][0] and pay["true"][1] is False, f"owed, it comes, and they are paid ({pay['true'][0][:80]!r})")
 
     rolls = pg.evaluate("""() => { const o = TD.events.eras.horse_musket.choices.paysergeant.options.find(x => x.id === 'lend');
       return [evResolve(o, null, () => 1).effects, evResolve(o, null, () => 100).effects] }""")

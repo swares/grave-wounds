@@ -194,6 +194,8 @@ What a row does:
 - A step of **fatigue** goes to the force.
 - **Men lost** come off the force's men (on the team builder, off the followers).
 - **Pay in arrears** makes the force desert faster until it is paid; **short of food**, faster still.
+  Pay that comes up at last comes only while the pay is in arrears, and the paymaster coming up
+  empty only while the men are paid.
 - **The people a step worse** moves the standing of the town or village it is among.
 
 **Courts-martial.** Number the force's fit men and roll for the accused: a named man is tried as
@@ -210,15 +212,17 @@ hard sight.
 
 {{table:flogging}}
 
-Before the sentence is carried out, the force's leader may **plead** for him (Persuade, hard):
-won, half the lashes are remitted.
+Before the sentence is carried out, the force's leader may have someone **plead** for him: the
+named man of best Persuade with the force, never the accused himself (Persuade, hard). Won, half
+the lashes are remitted.
 
 **The people.** Each town, village and fortress town stands **hostile**, **uneasy** or **good**
 toward each side, from its map's figure (on the Peninsula the Allies good, the French hostile),
 else uneasy. A force is among the people of the nearest one within {{cv_reach}}. Good people add
 {{cv_good}} to its Finding billets and Foraging there, hostile {{cv_hostile}}. Plunder, an outrage,
 hungry men in the turnips and bad coin each take the standing a step down; a town sacked turns
-hostile to the side that sacked it.
+hostile to the side that sacked it. The commissary paying ready money, and a plunderer punished in
+front of the people, each bring a hostile or uneasy place a step back up.
 
 **Choices in camp.** The force's leader answers (the council's leader, else its named man of best
 Command): an option that costs more than his purse holds is closed. An option's effects come first,

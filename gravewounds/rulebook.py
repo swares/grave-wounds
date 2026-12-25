@@ -579,19 +579,16 @@ def _camp_effects(d: Data, r: dict) -> str:
 
 
 def _camp_when(d: Data, r: dict) -> str:
-    """When a camp row comes: its wars, its kind of force, its size, the people's standing."""
-    bits = []
-    if r.get("wars"):
-        bits.append(" or ".join(d.service[w]["name"].split(" (")[0] for w in r["wars"] if w in d.service) + " only")
-    if r.get("types"):
-        bits.append(" or ".join(r["types"]) + " forces only")
-    if r.get("min_men"):
-        bits.append(f"{r['min_men']} men or more")
-    if r.get("max_men"):
-        bits.append(f"{r['max_men']} men or fewer")
-    if r.get("if_locals"):
-        bits.append("among " + " or ".join(r["if_locals"]) + " people")
-    return "; ".join(bits)
+    """When a camp row comes: its wars, its kind of force, its size, the people's standing, its pay."""
+    wars = " or ".join(d.service[w]["name"].split(" (")[0] for w in r.get("wars") or [] if w in d.service)
+    paid = {True: "while the pay is in arrears", False: "while the men are paid"}
+    bits = [wars + " only" if r.get("wars") else "",
+            " or ".join(r.get("types") or []) + " forces only" if r.get("types") else "",
+            f"{r['min_men']} men or more" if r.get("min_men") else "",
+            f"{r['max_men']} men or fewer" if r.get("max_men") else "",
+            "among " + " or ".join(r["if_locals"]) + " people" if r.get("if_locals") else "",
+            paid.get(r.get("if_unpaid"), "")]
+    return "; ".join(b for b in bits if b)
 
 
 def _camp_state_table(d: Data, rows: list) -> str:
