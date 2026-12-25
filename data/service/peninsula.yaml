@@ -51,6 +51,7 @@
 id: peninsula
 name: "The Peninsular War (1808-1814)"
 era: horse_musket
+locals: good   # the people's standing toward the team at the war's start, for its camp events (events.yaml locals): in Portugal and Spain the British were allies, and their paying for what they took was known. Ours
 regions: [british_pen]
 table: peninsular-1808-14-officers
 season_days: 91

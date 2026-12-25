@@ -510,8 +510,10 @@ the rest 10%: the order from the records, the shares ours. No plea is offered wi
 The Western Front's are the war's own shares of convictions and sentences (the Long, Long Trail):
 absence 30%, drunkenness 15%, desertion 14%, insubordination 11%, loss of property 11%; three
 months' detention 24%, Field Punishment No. 1 22% (Strain), a fine 12%, six months' detention 10%,
-reduced 10%, Field Punishment No. 2 8%. Detention and reduction are words in the log only: the
-man is not taken off the force, nor his rank changed.
+reduced 10%, Field Punishment No. 2 8%. A punishment's `away` is detention: on the travel map a
+named man is off his force, unable, for 91 days a season of it (`detained` on his record); in a
+season of service he serves none of the next `away` seasons. `reduce` drops him a rank in the
+team builder; on the travel map it is words only (the named record carries no rank).
 
 Out of contact is where most of a soldier's time went, and where role-play is: discipline,
 pay, drink, billets, local people, news. Near contact brings alarms, plunder and deserters; in

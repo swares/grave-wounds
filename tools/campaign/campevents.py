@@ -175,6 +175,14 @@ with sync_playwright() as p:
     check(len(acw["log"]) == 40 and not any("flogged" in x or "lashes" in x for x in acw["log"]) and not acw["open"],
           f"a Civil War court never flogs and asks for no plea: {acw['log'][:1]}")
     check(acw["punished"] > 0, f"its harsher punishments give the man the Strain of being punished ({acw['punished']} times in 40 trials)")
+    pg.select_option(SEL_MAP, "mons-1914")
+    det = pg.evaluate("""() => { const f = forcesHere().find(x => x.side === forcesHere()[0].side); S.sel[S.mapId] = f.id; f.men = 3; f.log = []; f.choice = null;
+      const all = {}; for (const k of [1, 2, 3]) all['w' + k] = { name: 'Private W' + k, map: S.mapId, force: f.id, pid: 'pw' + k, skills: { command: 10 * k } };
+      localStorage.setItem(NAMED_KEY, JSON.stringify(all));
+      for (let i = 0; i < 60; i++) courtMartial(f, 'wwi');
+      const now = readNamed(), held = Object.values(now).filter(n => n.detained > clockNow().day);
+      return { held: held.length, able: held.map(n => ableNow(n)), log: f.log.filter(x => x.includes('goes to detention')).slice(0, 1) } }""")
+    check(det["held"] > 0 and not any(det["able"]) and det["log"], f"on the Western Front, detention takes a named man off his force, unable until it ends ({det})")
     check(not errors, f"no page errors {errors[:3]}")
     br.close()
 server.shutdown()

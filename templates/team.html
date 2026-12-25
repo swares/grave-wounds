@@ -1272,7 +1272,7 @@ function svcState(){                                // S.service for the team's 
   return V;
 }
 const svcPostures = () => (TD.service.posture || {}).postures || {};
-const svcServes = (V, c) => V.with[c.pid] !== false && !(V.course || {})[c.pid];   // with the battalion this season: ticked, and not away on an officer's course (data/ranks.yaml course)
+const svcServes = (V, c) => V.with[c.pid] !== false && !(V.course || {})[c.pid] && !(V.detained || {})[c.pid];   // with the battalion this season: ticked, not away on an officer's course (data/ranks.yaml course), nor in detention
 const svcPostureId = V => (V.posture && svcPostures()[V.posture] ? V.posture : (TD.service.posture || {}).default || "duty");
 function svcJournal(lines, fresh = null){             // the journal (V.journal): a new season's entry (fresh: {sid, name, posture}), or more lines for the last
   const V = svcState(); if (!V) return;
@@ -1462,7 +1462,7 @@ function renderService(){
   const W = SVC.war(V.war), s = W.seasons[V.i];
   if (!s){ box.innerHTML = svcOverHtml(W); return }
   const st = W.states[s.state], fx = Object.entries(s.factors || {}).map(([k, n]) => `${k.replace("_", " ")} ${n} week${n > 1 ? "s" : ""}`).join(", ");
-  const men = S.team.map((c, k) => `<li><label><input type="checkbox" data-svwith="${k}" ${V.with[c.pid] !== false ? "checked" : ""}${(V.course || {})[c.pid] ? " disabled" : ""}> ${esc(c.name)}</label>${svcStillHtml(c)}${(V.course || {})[c.pid] ? ` <span class="tag" title="Away on his officer's course: he serves no part of this season">At an officer cadet battalion</span>` : ""}
+  const men = S.team.map((c, k) => `<li><label><input type="checkbox" data-svwith="${k}" ${V.with[c.pid] !== false ? "checked" : ""}${(V.course || {})[c.pid] || (V.detained || {})[c.pid] ? " disabled" : ""}> ${esc(c.name)}</label>${svcStillHtml(c)}${(V.course || {})[c.pid] ? ` <span class="tag" title="Away on his officer's course: he serves no part of this season">At an officer cadet battalion</span>` : ""}${(V.detained || {})[c.pid] ? ` <span class="tag" title="In detention by a court's sentence: he serves no part of this season">In detention</span>` : ""}
       <select data-svpos="${k}" style="width:auto" aria-label="${esc(c.name)}: where he stands">${Object.entries(W.positions).map(([id, p]) => `<option value="${id}" ${(V.pos[c.pid] || "line") === id ? "selected" : ""}>${esc(p.name)}${p.mult !== 1 ? ` (×${p.mult})` : ""}</option>`).join("")}</select></li>`).join("");
   const acts = s.actions.length ? `<ul class="xp">${s.actions.map(a => svcActionHtml(W, V, a)).join("")}</ul>` : `<p class="muted">No named action this season.</p>`;
   const log = (S.svclog || []).map(l => `<li>${esc(l)}</li>`).join("");
@@ -1662,15 +1662,16 @@ function svcCamp(W, s, men, named, lines){
 }
 function svcCampDraws(W, contact, n, men, named, lines){   // one table's draws (n, or its season count) and what they do
   const EV = TD.events, V = svcState();
-  const r = evSeason(EV, TD.service.rules.disease, W.era, contact, { men: men.length + S.crew.length, named: men.length, wars: [W.id], unpaid: !!V.unpaid, draws: n }, svcD100);
+  const r = evSeason(EV, TD.service.rules.disease, W.era, contact, { men: men.length + S.crew.length, named: men.length, wars: [W.id], unpaid: !!V.unpaid, draws: n, standing: svcLocals(W) }, svcD100);
   const where = EV.camp.states[contact].name.toLowerCase();
   for (const x of r){
     const hook = x.row.hook ? ` (${x.row.hook})` : "";
     lines.push(`In camp, ${where}: ${evCampText(x)}.${hook}`);
     if ("unpaid" in x.row) V.unpaid = !!x.row.unpaid;   // the team's pay in arrears, or paid, into the next draws and seasons
+    svcSeasonState(W, x.row, lines);
     svcCampMen(men, x.row, lines);
     if (x.lost) svcCampLost(x.lost, x.row, lines);
-    if (x.trial) svcTrial(W.era, x.trial, men, lines, { accused: x.trial.who === null ? null : men[x.trial.who], plea: true, named });
+    if (x.trial) svcTrial(W.era, x.trial, men, lines, { accused: x.trial.who === null ? null : men[x.trial.who], follower: svcFollowerTried(x.trial, men), plea: true, named });
     if (x.choice) svcOffer({ kind: "row", era: W.era, id: x.choice.id, text: x.row.text }, lines);
   }
 }
@@ -1695,19 +1696,21 @@ function svcCampLost(n, row, lines){                // men an event costs: off t
    plea (offer it), named (the shared store being written, during the season's roll)}. */
 function svcTrial(era, t, men, lines, opts){
   if (!t.offence) return;
-  const who = opts.accused ? opts.accused.name : "a man of the company";
+  const who = opts.accused?.name || opts.follower?.name || "a man of the company";
   if (t.flogged && opts.plea && TD.events.flogging?.plea){
     lines.push(`${who}, tried for ${t.offence}: sentenced to ${t.sentenced} lashes.`);
-    return svcOffer({ kind: "plea", era, trial: t, accused: opts.accused?.pid ?? null }, lines);
+    return svcOffer({ kind: "plea", era, trial: t, accused: opts.accused?.pid ?? null, follower: opts.follower?.name ?? null }, lines);
   }
-  svcFlog(era, t, opts.accused, men, lines, opts.named);
+  svcFlog(era, t, opts.accused, men, lines, opts.named, opts.follower);
 }
-function svcFlog(era, t, accused, men, lines, named = null){   // the sentence carried out: a named man's back onto his wound track, the watchers' stress
-  lines.push(evTrialText(t, accused ? accused.name : "a man of the company", TD.events.eras[era].court_martial) + ".");
+const svcFollowerTried = (t, men) => (t.who === null && t.k !== null && t.k !== undefined && t.k >= men.length ? S.crew[t.k - men.length] || null : null);   // a court's accused past the named men: one of the followers
+function svcFlog(era, t, accused, men, lines, named = null, follower = null){   // the sentence carried out: a named man's back onto his wound track (a follower's onto his), the watchers' stress
+  lines.push(evTrialText(t, accused?.name || follower?.name || "a man of the company", TD.events.eras[era].court_martial) + ".");
   if (!t.flogged){
-    if (accused && t.punishment?.stress && TD.stress) svcStressed(accused, t.punishment.stress, "punished", lines);   // an era without flogging: his punishment's Strain
+    if (accused) svcSentence(accused, t.punishment, lines);   // an era without flogging: his punishment's Strain, detention or reduction
     return;
   }
+  if (follower){ follower.svcHealth = follower.svcHealth || { cases: [], immune: {}, had: {}, dead: 0 }; follower.svcHealth.cases.push(t.case) }
   if (accused){
     const store = named || namedStore();
     accused.svcHealth = accused.svcHealth || { cases: [], immune: {}, had: {}, dead: 0 };
@@ -1753,7 +1756,32 @@ function svcChoicesHtml(){                           // the choices waiting on t
   return `<h4>Choices in camp</h4><p class="muted note">${who ? esc(who.name) + ", the team's man of best Command, answers." : "No one to answer: each takes its default."} End of season takes the default of any left open.</p><ul class="xp">${L.map(one).join("")}</ul>`;
 }
 const svcPleader = (men, ch) => men.filter(c => c.pid !== ch.accused).toSorted((a, b) => skillOf(b, "persuade") - skillOf(a, "persuade"))[0] || null;   // who pleads for a flogged man: the team's best Persuade, never the accused
-const svcAccusedName = ch => S.team.find(c => c.pid === ch.accused)?.name || "a man of the company";
+const svcAccusedName = ch => S.team.find(c => c.pid === ch.accused)?.name || ch.follower || "a man of the company";
+function svcSentence(c, p, lines){                   // a punishment without a flogging on a named man: its Strain; detention, out of the next seasons; reduced a rank
+  if (!p) return;
+  if (p.stress && TD.stress) svcStressed(c, p.stress, "punished", lines);
+  const V = svcState();
+  if (p.away && V){
+    (V.detained ||= {})[c.pid] = p.away + 1;   // counted down at each End of season, this one included
+    lines.push(`${c.name} goes to detention: out of the next ${p.away === 1 ? "season" : p.away + " seasons"}.`);
+  }
+  const k = p.reduce && rkLadder().length ? rkIndex(c.rank) : -1;
+  if (k > 0){ setRank(c, rkLadder()[k - 1].id); lines.push(`${c.name} is reduced to ${rkName(c.rank).toLowerCase()}.`) }
+}
+function svcLocals(W){                                // the people's standing toward the team in this war (V.locals), from the war's own start
+  const V = svcState();
+  return V?.locals || W.locals || TD.events.locals?.start || "uneasy";
+}
+function svcSeasonState(W, x, lines){                 // an event's (or a choice's) people and hunger, kept from season to season
+  const V = svcState();
+  if (!V) return;
+  if (x.locals){
+    const was = svcLocals(W);
+    V.locals = evLocalsMove(TD.events, was, x.locals);
+    if (V.locals !== was) lines.push(`The people are ${V.locals} now (they were ${was}).`);
+  }
+  if (x.hungry){ V.hungry = Math.min(91, (V.hungry || 0) + (TD.events.camp?.hungry_days ?? 2)); lines.push(`Short of food: the followers will desert the faster next season.`) }
+}
 function svcAnswer(k, id){                          // a choice answered (or its default): -> the log lines
   const ch = (S.svcChoices || [])[k];
   if (!ch) return [];
@@ -1769,7 +1797,7 @@ function svcAnswer(k, id){                          // a choice answered (or its
     if (e.halve && trial) trial = evHalve(TD.events, TD.service.rules.disease, trial, svcD100);
   }
   lines.unshift(`${who ? who.name : "The team"}: ${opt.label.toLowerCase()}${svcCheckText(opt, r, maker, who)}. ${said.join(" ")}`.trim());
-  if (ch.kind === "plea") svcFlog(ch.era, trial, S.team.find(c => c.pid === ch.accused) || null, men, lines);
+  if (ch.kind === "plea") svcFlog(ch.era, trial, S.team.find(c => c.pid === ch.accused) || null, men, lines, null, ch.follower ? S.crew.find(f => f.name === ch.follower) || null : null);
   return lines;
 }
 function svcCheckText(opt, r, maker, who){          // "; X speaks for him (Persuade 33, rolled 32)": who made an option's check, and how
@@ -1792,6 +1820,7 @@ function svcChooserEffects(e, who, lines){          // a choice's effects on its
 function svcChoiceEffect(ch, e, who, men, lines){   // one set of a choice's effects: the company's in the log, the chooser's, a trial
   if (e.unpaid !== undefined){ lines.push(e.unpaid ? "The pay is in arrears." : "The men are paid."); const V = svcState(); if (V) V.unpaid = !!e.unpaid }
   if (e.lose) lines.push(`${e.lose} man of the company lost.`);
+  svcSeasonState(SVC.war(svcState().war), e, lines);
   if (who) svcChooserEffects(e, who, lines);
   if (!e.court_martial) return;
   const t = evTrial(TD.events, TD.service.rules.disease, ch.era, 1, e.court_martial === "chooser" && who ? 1 : 0, svcD100);
@@ -1858,9 +1887,17 @@ function svcCrewFate(W, m, f, pct){                 // [text or null, why gone o
 function svcKeepHealth(H){                          // a case still running, or what he is immune to: carried on
   return H && (H.cases.length || Object.keys(H.immune).length || Object.keys(H.had).length) ? H : null;
 }
+function svcHungryPct(pct, days){                     // a season's desertion % with `days` of it at the hungry rate (events.yaml conditions.hungry: the daily chance times its desert)
+  if (!days || !pct) return pct;
+  const D = 91, r = 1 - Math.pow(1 - pct / 100, 1 / D), m = TD.events.conditions?.hungry?.desert ?? 1;
+  const kept = Math.pow(1 - r, D - days) * Math.pow(1 - Math.min(1, m * r), days);
+  return Math.round((1 - kept) * 1000) / 10;
+}
 function svcCrewSeason(W, s, res, lines){           // the followers' season: the log line, the lost off, the drafts
-  if (!S.crew.length && !(S.flost || []).length) return;
-  const V = svcState(), pct = V.desert === "" || V.desert == null ? SVC.desertPct(W, s.id) : +V.desert, was = S.crew.length, bits = [], lost = [];
+  if (!S.crew.length && !(S.flost || []).length){ delete svcState().hungry; return }   // no followers to go hungry: last season's hunger spent
+  const V = svcState(), base = V.desert === "" || V.desert == null ? SVC.desertPct(W, s.id) : +V.desert, was = S.crew.length, bits = [], lost = [];
+  const hungry = V.hungry || 0, pct = svcHungryPct(base, hungry);
+  delete V.hungry;                                   // last season's hunger spent on this season's desertion
   let sick = 0;
   S.crew.forEach((f, k) => {
     const m = res[k];
@@ -1873,7 +1910,8 @@ function svcCrewSeason(W, s, res, lines){           // the followers' season: th
   for (const [f, why] of lost) svcCrewLose(f, why);
   if (was){
     const ill = sick ? `; ${sick} sick for a time` : "";
-    lines.push(`The followers (${was}, desertion ${pct}%): ${bits.length ? bits.join("; ") : "a quiet season"}${ill}. ${S.crew.length} remain.`);
+    const short = hungry ? `, ${hungry} days short of food` : "";
+    lines.push(`The followers (${was}, desertion ${pct}%${short}): ${bits.length ? bits.join("; ") : "a quiet season"}${ill}. ${S.crew.length} remain.`);
   }
   svcDrafts(W, s, lines);
 }
@@ -2147,6 +2185,8 @@ function endSeason(){
     }
     const CO = V0 ? (V0.course ||= {}) : {};      // back from an officer's course: he was away the season just served
     for (const pid of Object.keys(CO)) if (--CO[pid] <= 0){ delete CO[pid]; const c = S.team.find(m => m.pid === pid); if (c) lines.push(`${c.name} is back from his officer's course and takes up his commission.`) }
+    const DT = V0 ? (V0.detained ||= {}) : {};    // back from detention
+    for (const pid of Object.keys(DT)) if (--DT[pid] <= 0){ delete DT[pid]; const c = S.team.find(m => m.pid === pid); if (c) lines.push(`${c.name} is back from detention.`) }
     const promised = svcPromised(VC, lines);      // an edge's promised promotion, before the battalion's vacancies
     const rolls = rkPromote(S.team, VC, realDice, c => (c.fortuneUse || {}).promotion && fortuneSpendIn(all, c.pid, "a Command roll for promotion again"));
     const gone = Object.keys(opened).filter(rid => (VC[rid] || 0) > 0);

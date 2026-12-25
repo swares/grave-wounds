@@ -2106,6 +2106,8 @@ def _court_martial_errors(where: str, cm: dict | None) -> list[str]:
     pun = cm.get("punishments") or []
     if pun and ([p.get("to") for p in pun] != sorted(p.get("to") for p in pun) or pun[-1].get("to") != 100 or any(not p.get("text") for p in pun)):
         errors.append(f"{where}: punishments must each have text and rise to 100")
+    errors += [f"{where}: punishment '{p.get('text')}': away must be a whole number of seasons, 1 or more, and reduce true"
+               for p in pun if ("away" in p and not (isinstance(p["away"], int) and p["away"] >= 1)) or ("reduce" in p and p["reduce"] is not True)]
     if not (isinstance(cm.get("flogged"), (int, float)) and 0 <= cm["flogged"] <= 100):
         errors.append(f"{where}: flogged must be a % 0-100")
     if not cm.get("approx") and not cm.get("source"):
@@ -2385,6 +2387,8 @@ def _service_errors(d: Data, W: dict) -> list[str]:
             errors.append(f"{where}: kit_swap {a} -> {b}: unknown kit")
     regions = {r["id"] for r in T["regions"]}
     errors += [f"{where}: unknown region {r}" for r in W.get("regions", []) if r not in regions]
+    if "locals" in W and W["locals"] not in ((d.events or {}).get("locals") or {}).get("steps", []):
+        errors.append(f"{where}: locals must be one of events.yaml locals.steps")
     t = d.tables.get(W.get("table"))
     own = W.get("weapon_mix") or []
     if not t or not any(m.get("weapon") for m in own or t.get("weapon_mix") or []):

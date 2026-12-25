@@ -667,6 +667,10 @@ function makeTravelDay(DATA, RULES, env = {}){
   }
   function tried(man, t, cm, f){                  // the accused named man: his own log, and his back on his wound track if flogged
     man.log = [`${dateText(f.day, true)}: ${evTrialText(t, man.name, cm)}.`, ...(man.log || [])].slice(0, 20);
+    if (t.punishment?.away){                       // detention: off his force, unable, for so many times 91 days
+      man.detained = f.day + 91 * t.punishment.away;
+      f.log.unshift(`${dateText(f.day, true)}: ${man.name} goes to detention until ${dateText(man.detained)}.`);
+    }
     if (!t.flogged) return;
     man.health = man.health || newHealth();
     man.health.cases.push(t.case);
@@ -989,7 +993,7 @@ function makeTravelDay(DATA, RULES, env = {}){
     return w.events.map(x => said[x.kind](x));
   }
   // A named man nurses the force's sick if the GM set him to and he is not too sick himself.
-  const ableNow = n => !n.dead && !(n.pid && xpAwayDays(n.pid) > 0) && !(n.health?.cases || []).some(c => c.inc === 0 && c.step >= dzStep(DZ.unfit_from));   // not away for treatment of Strain
+  const ableNow = n => !n.dead && !(n.pid && xpAwayDays(n.pid) > 0) && !((n.detained ?? -1) > (S.mapId ? clockNow().day : -1)) && !(n.health?.cases || []).some(c => c.inc === 0 && c.step >= dzStep(DZ.unfit_from));   // not away for treatment of Strain, nor in detention
   const nursesNow = n => !!n.nurse && ableNow(n);
   // The best of a skill (from the roller's sheets) among the named men with these forces who are well enough: [value, name]
   function bestSkill(forces, skill, all = readNamed()){

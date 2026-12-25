@@ -16,6 +16,7 @@
 id: roses_edward
 name: "The Wars of the Roses, with Edward of March (1459-1471)"
 era: medieval
+locals: uneasy   # the people's standing toward the team at the war's start, for its camp events (events.yaml locals): their own country, robbed as the hosts went through. Ours
 regions: [england]
 table: towton-1461-all-hits
 season_days: 91

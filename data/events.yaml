@@ -659,7 +659,9 @@ eras:
           - {to: 58, text: "A sentry is found asleep at his post.", hook: "Two men were shot for it in the whole war.", source: {url: "https://www.longlongtrail.co.uk/soldiers/a-soldiers-life-1914-1918/military-crimes-1914-1918-british-army/", note: "the Long, Long Trail"}}
           - {to: 100, text: "Stand-to, sentry-go and waiting.", quiet: true}
     # A court-martial (camp row court_martial): no flogging (abolished in 1881); the punishment the
-    # court gives instead, its Strain for Field Punishment No. 1. Offences and punishments are the
+    # court gives instead, its Strain for Field Punishment No. 1. `away`: detention keeps a named man
+    # out of so many seasons (a season about three months), on the travel map off his force for so
+    # many times 91 days; `reduce`: reduced a rank (the team builder's ladder). Offences and punishments are the
     # war's shares of convictions and sentences.
     court_martial:
       source: {url: "https://www.longlongtrail.co.uk/soldiers/a-soldiers-life-1914-1918/military-crimes-1914-1918-british-army/", note: "the Long, Long Trail: convictions by offence and the main punishments, apparently from Statistics of the Military Effort (1922); 'another punishment' takes the rest, and 11% of trials ended in acquittal, left out here"}
@@ -672,11 +674,11 @@ eras:
         - {to: 100, name: "another offence"}
       flogged: 0
       punishments:
-        - {to: 24, text: "three months' detention"}
+        - {to: 24, text: "three months' detention", away: 1}
         - {to: 46, text: "Field Punishment No. 1, tied to a wheel two hours a day", stress: punished}
         - {to: 58, text: "a fine"}
-        - {to: 68, text: "six months' detention"}
-        - {to: 78, text: "reduced in rank"}
+        - {to: 68, text: "six months' detention", away: 2}
+        - {to: 78, text: "reduced in rank", reduce: true}
         - {to: 86, text: "Field Punishment No. 2, in irons but not tied up"}
         - {to: 100, text: "another punishment: stoppages, confined to camp"}
       otherwise: "acquitted"
