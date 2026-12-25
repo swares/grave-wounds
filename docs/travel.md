@@ -428,7 +428,7 @@ Each table has a % chance and d100 rows, as the incidents have (`types`, `min_me
 - come only in some weather (`if_weather`: cold_wet, warm or hot, the disease track's factors from
   the past week's weather; a season's own `factors`): trench foot, frozen works, a freezing night,
   the snowball battle, Italy's flooded slit trenches and mud, rain on the lines (medieval) only in
-  the cold and wet; the summer flux only in the warm (play test 19: trench foot came in the
+  the cold and wet; the summer flux, and Italy's dust, flies and heat in the line, only in the warm (play test 19: trench foot came in the
   summers of 1916 and 1918). A season whose factors name no weather takes its time of year's
   (`camp.season.weather`, ours: summer warm, autumn and winter cold and wet, spring neither).
 

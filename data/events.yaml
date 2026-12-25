@@ -769,6 +769,9 @@ eras:
           - {to: 27, text: "Cold food, soaked by the rain on the way up the mountain.", if_weather: [cold_wet], wars: [italy_british], source: {url: "https://tracesofwar.com/thewarillustrated/171/i-was-there-men-mules-and-mud-i-saw-on-monte-camino.asp", note: "Monte Camino"}}
           - {to: 34, text: "Shivering in the foxholes, the bridges behind washed out.", if_weather: [cold_wet], fatigue: 1, wars: [italy_british], source: {url: "https://lrb.co.uk/the-paper/v46/n03/malcolm-gaskill/strike-at-the-knee", note: "LRB on the Eighth Army, autumn 1943"}}
           - {to: 41, text: "Mud on the path three to fifteen inches deep.", if_weather: [cold_wet], fatigue: 1, source: {url: "https://tracesofwar.com/thewarillustrated/171/i-was-there-men-mules-and-mud-i-saw-on-monte-camino.asp", note: "Monte Camino"}}
+          - {to: 48, text: "Dust, flies and heat in the slit trench all day; nothing moves till dark.", if_weather: [warm, hot], fatigue: 1, wars: [italy_british], source: {url: "https://www.fadedpage.com/books/20171115/html.php", note: "Pyle, Brave Men (1944), Sicily: the infantryman 'lived in a constant haze of dust, pestered by flies and heat'"}}
+          - {to: 55, text: "Choking dust off the road up coats men, rifles and food.", if_weather: [warm, hot], wars: [italy_british], hook: "Every truck's cloud shows the German observers where the road runs.", source: {url: "https://ww2online.org/image/jeep-creates-dust-cloud-italy-1944-0", note: "Official caption, Fifth Army front, 1 Aug 1944: a jeep 'churning up waves of choking dust'; the observers are ours"}}
+          - {to: 62, text: "A great yellow dust cloud over the valley: no one can see how the attack goes.", if_weather: [warm, hot], wars: [italy_british], source: {url: "https://paperspast.natlib.govt.nz/newspapers/EP19440518.2.46.1", note: "Evening Post, 18 May 1944, the Liri valley"}}
           - {to: 100, text: "Watching the next ridge.", quiet: true}
   korea:
     rates:
