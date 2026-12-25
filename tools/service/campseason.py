@@ -48,6 +48,11 @@ def season_state(pg):
         for (let i = 0; i < 300; i++){ const l = []; svcCampDraws(W, 'in', 2, men, namedStore(), l, s); n += l.filter(x => x.includes('trench foot in the section')).length } return n };
       return { summer: count('1916-summer'), winter: count('1916-winter'), sf: W.seasons.find(x => x.id === '1916-summer').factors, wf: W.seasons.find(x => x.id === '1916-winter').factors } }""")
     check(wx["summer"] == 0 and wx["winter"] > 0, f"trench foot comes in a cold, wet season, never in summer ({wx})")
+    rep = pg.evaluate("""() => { let reps = 0, rows = 0; for (let i = 0; i < 300; i++){ const o = evSeason(TD.events, TD.service.rules.disease, 'medieval', 'out', { men: 20, named: 4, wars: ['roses_edward'], draws: 6 }, svcD100);
+        rows += o.length; reps += o.length - new Set(o.map(x => x.row)).size } return { reps, rows } }""")
+    check(rep["reps"] == 0 and rep["rows"] > 300, f"a season never draws the same row twice (redraws) ({rep})")
+    roses = pg.evaluate("""() => { const t = []; for (let i = 0; i < 300; i++) for (const o of evSeason(TD.events, TD.service.rules.disease, 'medieval', 'out', { men: 20, named: 4, wars: ['roses_edward'], draws: 3 }, svcD100)) t.push(o.row.text); return t.filter(x => x.includes('bullette')).length }""")
+    check(roses == 0, f"the king's bullette is Henry V's Normandy, never the Roses ({roses})")
     sw = pg.evaluate("""() => [svcWeather({ id: '1916-spring', factors: { filth: 1 } }), svcWeather({ id: '1862-autumn', factors: {} }),
       svcWeather({ id: '1416-summer' }), svcWeather({ id: '1943-autumn', factors: { warm: 1, cold_wet: 1, marsh: 2 } })]""")
     check(sw == [[], ["cold_wet"], ["warm"], ["warm", "cold_wet"]], f"a season naming no weather takes its time of year's: spring neither, autumn cold and wet, summer warm; its own when named ({sw})")
@@ -134,7 +139,7 @@ def run(pw):
 
     q = pg.evaluate("() => SVC.war('peninsula').seasons.findIndex(s => s.state === 'quarters')")
     pg.select_option("#sv-season", str(q))
-    pg.evaluate(SEEDED, 5)
+    pg.evaluate(SEEDED, 6)
     pg.click("#btn-serve")
     log = pg.inner_text("#service")
     journal = pg.evaluate("() => S.service.journal.at(-1).lines.join(' | ')")
