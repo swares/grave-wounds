@@ -513,9 +513,10 @@ already roll it.
 
 So far horse-and-musket has camp tables from the Peninsula's memoirs and records, the medieval
 era from Henry V's Normandy and the Pastons' England, the Civil War from Billings, the
-Rappahannock letters and Freeman, its rows tagged by army, and the Western Front from the Long,
+Rappahannock letters and Freeman, its rows tagged by army, the Western Front from the Long,
 Long Trail, the IWM and the WFA (the British army's own rows tagged by war, the trench rows
-fitting the era's other fronts too) (project docs "camp-events-research"
+fitting the era's other fronts too), and Italy 1943-45 from Outterside's Puglia, the London Irish
+and Monte Camino (no courts: no count was found) (project docs "camp-events-research"
 and "camp-events-design"). The regimental court-martial row's weight
 rests on Zack White's count of Wellington's army's courts; every chance is otherwise a design
 estimate.

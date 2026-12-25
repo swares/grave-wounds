@@ -132,8 +132,8 @@ function evResolve(opt, skill, rng){
 /* A season of service's camp events (as gravewounds/events.py season): camp.season.draws[state] rows,
    no chance rolled; a row's court-martial tries one of the team; a row's choice is named, for the
    team builder to put to the team. */
-function evSeason(EV, DZ, era, state, team, rng){   // team: {men, named (the first `named` of them named men), wars, unpaid (its pay in arrears)}
-  const { men, named, wars = [] } = team, n = EV.camp?.season?.draws?.[state] || 0, out = [];
+function evSeason(EV, DZ, era, state, team, rng){   // team: {men, named (the first `named` of them named men), wars, unpaid (its pay in arrears), draws (a state's rotation: so many rows)}
+  const { men, named, wars = [] } = team, n = team.draws ?? EV.camp?.season?.draws?.[state] ?? 0, out = [];
   let unpaid = !!team.unpaid;
   for (let k = 0; k < n; k++){
     const r = evCamp(EV, era, state, "foot", men, rng, { wars, sure: true, unpaid }), row = r.row;

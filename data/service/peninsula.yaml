@@ -10,7 +10,9 @@
 #            disease track's), marched (he marches: worse recovery), staying (the battalion stays in
 #            one place: the disease track's "staying" factor, and "crowded" with poor hygiene); and
 #            contact (out, near or in: the camp events table its season draws from, events.yaml
-#            camp.season; ours).
+#            camp.season; ours); optional rotation ({in, near, out}: how many rows of each table a
+#            season draws instead, for a line held by turns: the Western Front's ~47% of days in
+#            the front line, the rest in support and at rest, Operation War Diary).
 # positions - where his company stands in an unplayed action: the army's share lost times `mult`
 #            (ours), at most `cap` %. Calibrated on Albuera: the Anglo-Portuguese lost about 22%,
 #            the 1/57th, in the thick of it, 66% (three times).

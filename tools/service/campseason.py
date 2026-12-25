@@ -48,7 +48,7 @@ def other_eras(pg):
                punished: /tried for [^|]*: (bucked and gagged|marched through camp|tied up|knapsack drill|hard labour|a month's pay|the Black List|the guardhouse)/.test(u + c), flogged: /flogged/.test(u + c) } }""")
     check(acw["uOwn"] and not acw["uOther"] and acw["cOwn"] and not acw["cOther"], f"each Civil War army draws its own rows: the sutler for the Union, the barefoot winter for Lee's ({acw})")
     check(acw["punished"] and not acw["flogged"], "its courts give a camp punishment, never a flogging")
-    wf = pg.evaluate("""() => { const W = SVC.war('western_front'), s = W.seasons.find(x => W.states[x.state].contact === 'out'), all = [];
+    wf = pg.evaluate("""() => { const W = SVC.war('western_front'), s = W.seasons.find(x => x.state === 'trenches'), all = [];
       for (let i = 0; i < 200; i++){ const lines = []; svcCamp(W, s, S.team.slice(0, 2), namedStore(), lines); all.push(...lines) }
       const txt = all.join(' | ');
       return { own: /estaminet|concert party|crown-and-anchor|Blighty/.test(txt), court: /tried for [^|]*: (three months|Field Punishment|a fine|six months|reduced in rank|another punishment)/.test(txt), flogged: /flogged/.test(txt) } }""")
@@ -151,7 +151,13 @@ def run(pw):
 
     other_eras(pg)
 
-    other = pg.evaluate("""() => { const W = SVC.war('italy_british'), s = W.seasons[0], lines = [];
+    it = pg.evaluate("""() => { const W = SVC.war('italy_british'), s = W.seasons.find(x => x.state === 'line'), all = [], kinds = { out: 0, near: 0, in: 0 };
+      for (let i = 0; i < 150; i++){ const lines = []; svcCamp(W, s, S.team.slice(0, 2), namedStore(), lines); all.push(...lines) }
+      for (const l of all) for (const [k, w] of [['out', 'out of contact'], ['near', 'near contact'], ['in', 'in contact']]) if (l.startsWith('In camp, ' + w + ':')) kinds[k] += 1;
+      const txt = all.join(' | '); return { kinds, own: /ENSA|black market|airgraph|D-Day Dodgers/.test(txt), court: /tried for/.test(txt) } }""")
+    check(it["own"] and not it["court"] and all(v > 40 for v in it["kinds"].values()),
+          f"a season holding the line in Italy draws by turns, in the line, behind it and at rest (Bari, the black market), with no courts ({it})")
+    other = pg.evaluate("""() => { const W = { ...SVC.war('italy_british'), era: 'korea' }, s = W.seasons[0], lines = [];   // an era with no camp tables
       svcCamp(W, s, S.team.slice(0, 2), namedStore(), lines); return lines }""")
     check(other == [], f"a war whose era has no camp tables draws none ({other})")
     check(not errors, f"no page errors ({errors[:2]})")
