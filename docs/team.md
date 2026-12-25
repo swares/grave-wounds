@@ -1052,7 +1052,8 @@ for each man whether he serves and where he stands, and the team's **posture** f
   deciding which rows can come, and coming a step back toward the war's start at each End of
   season (play test 19: Lee's own Virginians had turned hostile within a few seasons of foraging);
   the season's weather (its `factors`) for rows that need it (`if_weather`: trench foot only in a
-  cold, wet season; a season whose factors name none takes its time of year's, `camp.season.weather`:
+  cold, wet season; a row the season already has is drawn again, up to `camp.season.redraws`
+  times (play test 20); a season whose factors name none takes its time of year's, `camp.season.weather`:
   summer warm, autumn and winter cold and wet, spring neither); hunger, so many days of next season at the travel map's hungry
   desertion rate for the followers (a starving camp's 15 times, events.yaml conditions); a
   follower's flogged back on his own record; detention (out of the next seasons, "In detention" on
