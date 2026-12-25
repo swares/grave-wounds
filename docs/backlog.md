@@ -127,8 +127,9 @@ not this repository.
     back on his record (only named men's are tracked), and the man of best Command always answers
     (the travel map's council leader has no season counterpart);
   - the other eras' tables: the medieval is in (Henry V's war and the Roses, no courts-martial:
-    no count of punishments under the ordinances survives in what was read); still to come, one PR
-    each, the Civil War, the Western Front (both with trials, no wound) and Italy;
+    no count of punishments under the ordinances survives in what was read); the Civil War is in
+    (courts with camp punishments, no wound; the offence shares and punishment odds ours); still to
+    come, one PR each, the Western Front (trials, no wound) and Italy;
   - the travel test of two attacking commanders on Agincourt meeting within 40 presses passes on
     its seed (3) but fails on most others, on main as well: some runs leave both armies spent in
     camp for weeks in November rain. A lead for the commander's resting, not for camp events;

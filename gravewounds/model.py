@@ -1988,6 +1988,8 @@ def _era_court_and_choices(d: Data, e: str, x: dict, stress: set) -> list[str]:
     """An era's court_martial and choices, and the camp rows that name them."""
     errors = _court_martial_errors(f"events: {e} court_martial", x.get("court_martial"))
     errors += _tries_without_court(e, x)
+    errors += [f"events: {e} court_martial: punishment '{p.get('text')}' names unknown stress event {p['stress']}"
+               for p in (x.get("court_martial") or {}).get("punishments") or [] if p.get("stress") and p["stress"] not in stress]
     errors += _choices_errors(d, f"events: {e} choices", x.get("choices") or {}, stress)
     named = {r.get("choice") for t in (x.get("camp") or {}).values() for r in t.get("rows") or [] if r.get("choice")}
     errors += [f"events: {e}: a camp row names unknown choice {c}" for c in sorted(named - set(x.get("choices") or {}))]
@@ -2090,17 +2092,20 @@ def _choices_errors(d: Data, where: str, choices: dict, stress: set) -> list[str
 
 
 def _court_martial_errors(where: str, cm: dict | None) -> list[str]:
-    """An era's court_martial: offences rising to 100 with lashes [low, high], a % flogged, a source or approx."""
+    """An era's court_martial: offences rising to 100 with lashes [low, high] where it flogs, a % flogged,
+    punishments (if any) rising to 100 with text, a source or approx."""
     if not cm:
         return []
     errors, offs = [], cm.get("offences") or []
     tos = [o.get("to") for o in offs]
     if not tos or tos != sorted(tos) or tos[-1] != 100 or any(not o.get("name") for o in offs):
         errors.append(f"{where}: offences must be named and rise to 100")
-    for o in offs:
-        lo = o.get("lashes")
-        if not (isinstance(lo, list) and len(lo) == 2 and 1 <= lo[0] <= lo[1]):
-            errors.append(f"{where}: {o.get('name')} lashes must be [low, high], at least 1")
+    flogs = (cm.get("flogged") or 0) > 0
+    errors += [f"{where}: {o.get('name')} lashes must be [low, high], at least 1" for o in offs
+               if flogs and not (isinstance(o.get("lashes"), list) and len(o["lashes"]) == 2 and 1 <= o["lashes"][0] <= o["lashes"][1])]
+    pun = cm.get("punishments") or []
+    if pun and ([p.get("to") for p in pun] != sorted(p.get("to") for p in pun) or pun[-1].get("to") != 100 or any(not p.get("text") for p in pun)):
+        errors.append(f"{where}: punishments must each have text and rise to 100")
     if not (isinstance(cm.get("flogged"), (int, float)) and 0 <= cm["flogged"] <= 100):
         errors.append(f"{where}: flogged must be a % 0-100")
     if not cm.get("approx") and not cm.get("source"):

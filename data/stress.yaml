@@ -36,6 +36,7 @@ sources:                      # Strain a man takes
   no_sleep: {strain: 1, name: "Two days without sleep, cold and wet"}
   captivity: {strain: 1, name: "A season in captivity"}
   captivity_harsh: {strain: 2, name: "A season in a harsh camp"}
+  punished: {strain: 1, name: "Punished before his comrades (bucked and gagged, tied to a wheel)", approx: true}   # a camp court's punishment without a wound (events.yaml court_martial punishments): ours
 
 # Modifiers to a combat day's Strain (`combat`: the sources they touch), from the research's
 # accrual rules (project doc "stress-research"): a trusted leader present, strong cohesion (raised

@@ -3045,6 +3045,11 @@
    "captivity_harsh": {
     "strain": 2,
     "name": "A season in a harsh camp"
+   },
+   "punished": {
+    "strain": 1,
+    "name": "Punished before his comrades (bucked and gagged, tied to a wheel)",
+    "approx": true
    }
   },
   "combat": [
