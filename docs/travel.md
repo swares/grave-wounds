@@ -499,6 +499,11 @@ the camps' own: bucked and gagged, the barrel shirt, tied up by the thumbs, knap
 bricks, the ball and chain (Strain); pay stopped, the Black List, the guardhouse (none). Its
 offences are absence or desertion 35%, drunken and disorderly 25%, disobedience 20%, theft 10%,
 the rest 10%: the order from the records, the shares ours. No plea is offered without a flogging.
+The Western Front's are the war's own shares of convictions and sentences (the Long, Long Trail):
+absence 30%, drunkenness 15%, desertion 14%, insubordination 11%, loss of property 11%; three
+months' detention 24%, Field Punishment No. 1 22% (Strain), a fine 12%, six months' detention 10%,
+reduced 10%, Field Punishment No. 2 8%. Detention and reduction are words in the log only: the
+man is not taken off the force, nor his rank changed.
 
 Out of contact is where most of a soldier's time went, and where role-play is: discipline,
 pay, drink, billets, local people, news. Near contact brings alarms, plunder and deserters; in
@@ -507,8 +512,10 @@ fighting itself is not on these tables: the season's losses, the small fights an
 already roll it.
 
 So far horse-and-musket has camp tables from the Peninsula's memoirs and records, the medieval
-era from Henry V's Normandy and the Pastons' England, and the Civil War from Billings, the
-Rappahannock letters and Freeman, its rows tagged by army (project docs "camp-events-research"
+era from Henry V's Normandy and the Pastons' England, the Civil War from Billings, the
+Rappahannock letters and Freeman, its rows tagged by army, and the Western Front from the Long,
+Long Trail, the IWM and the WFA (the British army's own rows tagged by war, the trench rows
+fitting the era's other fronts too) (project docs "camp-events-research"
 and "camp-events-design"). The regimental court-martial row's weight
 rests on Zack White's count of Wellington's army's courts; every chance is otherwise a design
 estimate.
