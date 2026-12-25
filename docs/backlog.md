@@ -157,9 +157,10 @@ not this repository.
   Play test 21 (project doc "solo-playtest-21", the Peninsula and Italy, 112 seasons) found and
   fixed: Italy's seasons nearly empty (3-5 camp lines in 8 seasons: a row that does not fit a
   season is now drawn again, 5-11 lines); the Peninsula's pay in arrears for four years (now paid
-  at the end of `camp.season.pay_after` seasons owed). Left: the WWII in-contact table is 59% quiet
-  with one row for a warm season (hard tack), so Italy's summer battles stay thin; a lead for
-  summer rows (dust drawing shellfire, flies, heat). The Peninsula's people in France, 1813-14,
+  at the end of `camp.season.pay_after` seasons owed). The WWII in-contact table was 59% quiet with
+  one row for a warm season (hard tack): it now has Italy's summer in the line (dust, flies and
+  heat; choking dust off the road; the Liri's dust cloud), 38% quiet. Left: May's Liri battle is a
+  spring season, which names no weather, so its own dust row does not come in it. The Peninsula's people in France, 1813-14,
   start from the war's "good".
 
   Play test 20 (project doc "solo-playtest-20", the Roses and Henry V, 192 seasons) found and

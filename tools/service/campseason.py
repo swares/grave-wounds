@@ -54,7 +54,7 @@ def season_state(pg):
     roses = pg.evaluate("""() => { const t = []; for (let i = 0; i < 300; i++) for (const o of evSeason(TD.events, TD.service.rules.disease, 'medieval', 'out', { men: 20, named: 4, wars: ['roses_edward'], draws: 3 }, svcD100)) t.push(o.row.text); return t.filter(x => x.includes('bullette')).length }""")
     check(roses == 0, f"the king's bullette is Henry V's Normandy, never the Roses ({roses})")
     summer = pg.evaluate("""() => { let n = 0; for (let i = 0; i < 300; i++) n += evSeason(TD.events, TD.service.rules.disease, 'wwii', 'in', { men: 10, named: 4, wars: ['italy_british'], draws: 2, weather: ['warm', 'hot'] }, svcD100).length; return n / 300 }""")
-    check(0.2 < summer < 0.3, f"a warm season in contact redraws the cold-weather rows: about the share of the table that fits ({summer:.2f} events a season of 2 draws)")
+    check(0.6 < summer < 0.9, f"a warm season in contact in Italy: its summer rows and hard tack, redrawing the cold-weather rows ({summer:.2f} events a season of 2 draws)")
     owed = pg.evaluate("""() => { const V = { unpaid: true }, l = []; svcArrears(V, l); const one = [V.unpaid, V.owed, l.length]; svcArrears(V, l); const two = [V.unpaid, V.owed, l.length];
       V.unpaid = false; svcArrears(V, l); return { one, two, paid: [V.unpaid, V.owed, l.length], last: l.at(-1) } }""")
     check(owed["one"] == [True, 1, 0] and owed["two"] == [False, 0, 1] and owed["paid"] == [False, 0, 1], f"pay owed at the end of two seasons comes up at last ({owed})")
