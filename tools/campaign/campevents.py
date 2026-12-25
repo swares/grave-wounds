@@ -157,6 +157,13 @@ with sync_playwright() as p:
     pg.evaluate("() => { const f = forcesHere()[0]; S.sel[S.mapId] = f.id }")
     other = weeks(pg, 400, "out")
     check(other and not any(t in x for t in pen for x in other), f"on another horse-and-musket map the Peninsula's rows never come ({len(other)} events)")
+    pg.select_option("#sel-map", "towton-1461")
+    pg.evaluate("() => { const f = forcesHere()[0]; S.sel[S.mapId] = f.id }")
+    med = weeks(pg, 400, "out")
+    tag = pg.evaluate("""() => { const rows = DATA.events.eras.medieval.camp.out.rows, t = w => rows.filter(r => (r.wars || []).some(x => x.startsWith(w))).map(r => r.text.replace(/[.]$/, ''));
+      return { roses: t('roses'), henry: t('henry_v'), wars: DATA.map_wars['towton-1461'] } }""")
+    check(any(t in x for t in tag["roses"] for x in med) and not any(t in x for t in tag["henry"] for x in med),
+          f"on Towton ({tag['wars']}) the medieval camp table brings the Roses' rows, never Normandy's ({len(med)} events)")
     check(not errors, f"no page errors {errors[:3]}")
     br.close()
 server.shutdown()
