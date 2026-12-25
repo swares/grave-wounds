@@ -16,6 +16,11 @@ era: wwii
 locals: uneasy   # the people's standing toward the team at the war's start, for its camp events (events.yaml locals): a beaten country turned co-belligerent, hungry and wary. Ours
 regions: [commonwealth]
 table: owens-wwii
+# season_weather: the weather of a season that names none, for its camp events' if_weather (over
+# events.yaml camp.season.weather). Italy's spring battles were fought in May (the Liri, 1944; the
+# Po, April 1945) in warm, dry weather: "a great yellow dust-cloud blanketed the valley" (Evening
+# Post, 18 May 1944, https://paperspast.natlib.govt.nz/newspapers/EP19440518.2.46.1). Ours.
+season_weather: {spring: [warm]}
 season_days: 91
 
 # The era's medicine (ours): added to every recovery check on the disease track, as a skilled leech's

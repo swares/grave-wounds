@@ -2410,6 +2410,12 @@ def _service_errors(d: Data, W: dict) -> list[str]:
     errors += [f"{where}: unknown region {r}" for r in W.get("regions", []) if r not in regions]
     if "locals" in W and W["locals"] not in ((d.events or {}).get("locals") or {}).get("steps", []):
         errors.append(f"{where}: locals must be one of events.yaml locals.steps")
+    steps = ((d.events or {}).get("locals") or {}).get("steps", [])
+    errors += [f"{where}: season {s.get('id')}: locals must be one of events.yaml locals.steps"
+               for s in W.get("seasons", []) if "locals" in s and s["locals"] not in steps]
+    for when, ws in (W.get("season_weather") or {}).items():
+        if when not in ("spring", "summer", "autumn", "winter") or not isinstance(ws, list) or not set(ws) <= set(WEATHER):
+            errors.append(f"{where}: season_weather {when} must be a time of year listing cold_wet, warm or hot")
     t = d.tables.get(W.get("table"))
     own = W.get("weapon_mix") or []
     if not t or not any(m.get("weapon") for m in own or t.get("weapon_mix") or []):

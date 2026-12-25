@@ -52,6 +52,10 @@ id: peninsula
 name: "The Peninsular War (1808-1814)"
 era: horse_musket
 locals: good   # the people's standing toward the team at the war's start, for its camp events (events.yaml locals): in Portugal and Spain the British were allies, and their paying for what they took was known. Ours
+# A season's own `locals`: the people of another country, who start afresh there. In France from
+# October 1813 they start uneasy, not hostile: Wellington "strictly forbade" pillage and sent home
+# Spanish troops who would retaliate on the French (Maguire, The British Army under Wellington
+# 1813-1814, 1907, "Wellington's Popularity in France": https://archive.org/download/britisharmyunder00magu/britisharmyunder00magu.pdf). Uneasy is ours.
 regions: [british_pen]
 table: peninsular-1808-14-officers
 season_days: 91
@@ -350,11 +354,11 @@ seasons:
      what: "Quarters until May, then the advance across northern Spain.", sources: [*how]}
   - {id: 1813-summer, name: "Summer 1813", state: campaign, hygiene: fair, factors: {hot: 1}, actions: [vitoria, pyrenees, san_sebastian],
      what: "Vitoria; the battles of the Pyrenees; the sieges of San Sebastián and Pamplona.", sources: [*how]}
-  - {id: 1813-autumn, name: "Autumn 1813", state: campaign, hygiene: good, factors: {cold_wet: 1}, actions: [nivelle],
+  - {id: 1813-autumn, locals: uneasy, name: "Autumn 1813", state: campaign, hygiene: good, factors: {cold_wet: 1}, actions: [nivelle],
      what: "Across the Bidassoa (7 October) into France; the Nivelle.", sources: [*how]}
-  - {id: 1813-winter, name: "Winter 1813-14", state: campaign, hygiene: good, factors: {cold_wet: 1}, actions: [nive, orthez],
+  - {id: 1813-winter, locals: uneasy, name: "Winter 1813-14", state: campaign, hygiene: good, factors: {cold_wet: 1}, actions: [nive, orthez],
      what: "The Nive before Bayonne; Orthez (27 February).", sources: [*how]}
-  - {id: 1814-spring, name: "Spring 1814", state: campaign, hygiene: good, factors: {}, actions: [toulouse],
+  - {id: 1814-spring, locals: uneasy, name: "Spring 1814", state: campaign, hygiene: good, factors: {}, actions: [toulouse],
      what: "Toulouse (10 April); the war ends with Napoleon's abdication.", sources: [*how]}
 
 actions:

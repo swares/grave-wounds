@@ -58,6 +58,17 @@ def season_state(pg):
     owed = pg.evaluate("""() => { const V = { unpaid: true }, l = []; svcArrears(V, l); const one = [V.unpaid, V.owed, l.length]; svcArrears(V, l); const two = [V.unpaid, V.owed, l.length];
       V.unpaid = false; svcArrears(V, l); return { one, two, paid: [V.unpaid, V.owed, l.length], last: l.at(-1) } }""")
     check(owed["one"] == [True, 1, 0] and owed["two"] == [False, 0, 1] and owed["paid"] == [False, 0, 1], f"pay owed at the end of two seasons comes up at last ({owed})")
+    sp = pg.evaluate("""() => { const W = SVC.war('italy_british'), P = SVC.war('peninsula'); return [svcWeather(W.seasons.find(x => x.id === '1944-spring'), W), svcWeather(P.seasons.find(x => x.id === '1814-spring'), P)] }""")
+    check(sp == [["warm"], []], f"a war may name its own spring weather: Italy's May battles warm; the Peninsula's spring still neither ({sp})")
+    fr = pg.evaluate("""() => { const V = S.service, keep = { war: V.war, locals: V.locals, start: V.localsStart }, P = SVC.war('peninsula'), l = [];
+      V.war = 'peninsula'; V.locals = 'good'; delete V.localsStart;
+      svcLocalsHere(P, P.seasons.find(x => x.id === '1813-summer'), l); const spain = [V.locals, l.length];
+      svcLocalsHere(P, P.seasons.find(x => x.id === '1813-autumn'), l); const france = [V.locals, l.length, svcLocals(P)];
+      V.locals = 'hostile'; svcLocalsDrift(V, l); const drift = V.locals;
+      svcLocalsHere(P, P.seasons.find(x => x.id === '1813-winter'), l); const still = [V.locals, l.length];
+      Object.assign(V, { war: keep.war, locals: keep.locals, localsStart: keep.start }); return { spain, france, drift, still } }""")
+    check(fr == {"spain": ["good", 0], "france": ["uneasy", 1, "uneasy"], "drift": "uneasy", "still": ["uneasy", 2]},
+          f"across the Bidassoa the people start afresh, uneasy, and time brings them back to that, not to Spain's good ({fr})")
     mend = pg.evaluate("""() => { const up = (war, st) => { const t = new Set(); for (let i = 0; i < 400; i++) for (const o of evSeason(TD.events, TD.service.rules.disease, 'medieval', st, { men: 20, named: 4, wars: [war], draws: 3, standing: 'hostile' }, svcD100)) if (o.row.locals > 0) t.add(o.row.text.split(':')[0]); return [...t].sort() };
       return { edOut: up('roses_edward', 'out'), edNear: up('roses_edward', 'near'), lanNear: up('roses_lancaster', 'near') } }""")
     check(mend["edOut"] == ["The sheriff's replevin comes"] and mend["edNear"] == ["The king's orders are cried"] and mend["lanNear"] == ["Letters from the queen"],

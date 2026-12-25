@@ -159,9 +159,10 @@ not this repository.
   season is now drawn again, 5-11 lines); the Peninsula's pay in arrears for four years (now paid
   at the end of `camp.season.pay_after` seasons owed). The WWII in-contact table was 59% quiet with
   one row for a warm season (hard tack): it now has Italy's summer in the line (dust, flies and
-  heat; choking dust off the road; the Liri's dust cloud), 38% quiet. Left: May's Liri battle is a
-  spring season, which names no weather, so its own dust row does not come in it. The Peninsula's people in France, 1813-14,
-  start from the war's "good".
+  heat; choking dust off the road; the Liri's dust cloud), 38% quiet. A war may now name its own spring
+  weather (`season_weather`: Italy's spring is warm, so the Liri's dust row comes in it). The Peninsula's people in France, 1813-14,
+  now start afresh at uneasy (a season's own `locals`: Wellington forbade pillage and sent the
+  Spanish troops home; Maguire 1907).
 
   Play test 20 (project doc "solo-playtest-20", the Roses and Henry V, 192 seasons) found and
   fixed: Henry V's Normandy rows in the Roses (the king's bullette, its bailiff, the 1415 wine, the
