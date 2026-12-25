@@ -12,6 +12,7 @@
 id: acw_union_east
 name: "The Civil War in the East: a Union regiment (1861-1865)"
 era: civil_war
+locals: hostile   # the people's standing toward the team at the war's start, for its camp events (events.yaml locals): Virginia, the enemy's own country. Ours
 regions: [union]
 table: acw-1861-all-hits
 season_days: 91

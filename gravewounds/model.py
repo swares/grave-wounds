@@ -2091,6 +2091,16 @@ def _choices_errors(d: Data, where: str, choices: dict, stress: set) -> list[str
     return errors
 
 
+def _punishment_errors(where: str, pun: list) -> list[str]:
+    """An era's punishments without flogging: rising to 100, each with text; detention (`away`) a whole
+    number of seasons, reduction (`reduce`) true."""
+    errors = []
+    if pun and ([p.get("to") for p in pun] != sorted(p.get("to") for p in pun) or pun[-1].get("to") != 100 or any(not p.get("text") for p in pun)):
+        errors.append(f"{where}: punishments must each have text and rise to 100")
+    return errors + [f"{where}: punishment '{p.get('text')}': away must be a whole number of seasons, 1 or more, and reduce true"
+                     for p in pun if ("away" in p and not (isinstance(p["away"], int) and p["away"] >= 1)) or ("reduce" in p and p["reduce"] is not True)]
+
+
 def _court_martial_errors(where: str, cm: dict | None) -> list[str]:
     """An era's court_martial: offences rising to 100 with lashes [low, high] where it flogs, a % flogged,
     punishments (if any) rising to 100 with text, a source or approx."""
@@ -2103,9 +2113,7 @@ def _court_martial_errors(where: str, cm: dict | None) -> list[str]:
     flogs = (cm.get("flogged") or 0) > 0
     errors += [f"{where}: {o.get('name')} lashes must be [low, high], at least 1" for o in offs
                if flogs and not (isinstance(o.get("lashes"), list) and len(o["lashes"]) == 2 and 1 <= o["lashes"][0] <= o["lashes"][1])]
-    pun = cm.get("punishments") or []
-    if pun and ([p.get("to") for p in pun] != sorted(p.get("to") for p in pun) or pun[-1].get("to") != 100 or any(not p.get("text") for p in pun)):
-        errors.append(f"{where}: punishments must each have text and rise to 100")
+    errors += _punishment_errors(where, cm.get("punishments") or [])
     if not (isinstance(cm.get("flogged"), (int, float)) and 0 <= cm["flogged"] <= 100):
         errors.append(f"{where}: flogged must be a % 0-100")
     if not cm.get("approx") and not cm.get("source"):
@@ -2385,6 +2393,8 @@ def _service_errors(d: Data, W: dict) -> list[str]:
             errors.append(f"{where}: kit_swap {a} -> {b}: unknown kit")
     regions = {r["id"] for r in T["regions"]}
     errors += [f"{where}: unknown region {r}" for r in W.get("regions", []) if r not in regions]
+    if "locals" in W and W["locals"] not in ((d.events or {}).get("locals") or {}).get("steps", []):
+        errors.append(f"{where}: locals must be one of events.yaml locals.steps")
     t = d.tables.get(W.get("table"))
     own = W.get("weapon_mix") or []
     if not t or not any(m.get("weapon") for m in own or t.get("weapon_mix") or []):

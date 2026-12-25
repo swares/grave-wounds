@@ -28,6 +28,40 @@ CAMP = """([state, wid]) => { const W = SVC.war(wid), s = W.seasons.find(x => x.
   svcCamp(W, s, men, named, lines); return lines }"""
 
 
+def season_state(pg):
+    """What a season keeps: the people's standing, hunger for next season's desertion, detention and
+    reduction, a follower's flogged back."""
+    pg.evaluate(SEEDED, 11)
+    loc = pg.evaluate("""() => { const W = SVC.war('peninsula'), V = S.service, s = W.seasons.find(x => x.state === 'quarters'), men = svcMenNow();
+      const hosts = () => { let n = 0; for (let i = 0; i < 200; i++){ const l = []; svcCampDraws(W, 'out', 3, men, namedStore(), l); n += l.filter(x => /almost considered as members of the family|as members of the family/i.test(x) || /Good hosts|good hosts/.test(x)).length; V.locals = V._pin } return n };
+      delete V.locals; const start = svcLocals(W); const lines = []; svcSeasonState(W, { locals: -1 }, lines);
+      const moved = [start, V.locals, lines[0] || ''];
+      V._pin = 'hostile'; V.locals = 'hostile'; const hostile = hosts(); V._pin = 'good'; V.locals = 'good'; const good = hosts(); delete V._pin; delete V.locals;
+      return { moved, hostile, good, war: W.locals } }""")
+    check(loc["moved"][0] == "good" and loc["moved"][1] == "uneasy" and "uneasy now" in loc["moved"][2],
+          f"a season starts from the war's own standing (the Peninsula's good) and an outrage moves it ({loc['moved']})")
+    check(loc["hostile"] == 0 and loc["good"] > 0, f"and good hosts come only among good people ({loc['hostile']} hostile, {loc['good']} good)")
+    hun = pg.evaluate("""() => { const W = SVC.war('peninsula'), V = S.service, l = []; delete V.hungry; svcSeasonState(W, { hungry: true }, l);
+      return { days: V.hungry, line: l[0], pct5: svcHungryPct(5, 2), pct5none: svcHungryPct(5, 0) } }""")
+    check(hun["days"] == 2 and hun["pct5none"] == 5 and 5.5 < hun["pct5"] < 7.5, f"two days short of food raise next season's 5% desertion a little ({hun})")
+    sent = pg.evaluate("""() => { const V = S.service, men = svcMenNow(), c = men[0], lines = [];
+      const lad = rkLadder(); c.rank = lad[Math.min(2, lad.length - 1)].id; const was = rkIndex(c.rank);
+      svcSentence(c, { text: "three months' detention", away: 1 }, lines);
+      svcSentence(c, { text: "reduced in rank", reduce: true }, lines);
+      const out = !svcServes(V, c), tag = (renderService(), document.querySelector('#service').innerHTML.includes('In detention')), now = rkIndex(c.rank);
+      return { lines, out, tag, was, now, left: V.detained[c.pid] } }""")
+    check(sent["out"] and sent["tag"] and sent["left"] == 2 and sent["now"] == sent["was"] - 1 and any("detention" in x for x in sent["lines"]),
+          f"detention keeps him out of the next season, shown on the panel, and reduction drops him a rank ({sent})")
+    pg.click("#btn-season")
+    back = pg.evaluate("() => { const c = svcMenNow()[0] || S.team[0]; return [S.service.detained[S.team[0].pid] || 0, svcServes(S.service, S.team[0])] }")
+    check(back == [1, False], f"after this End of season he is still away for the next ({back})")
+    fol = pg.evaluate("""() => { if (!S.crew.length) S.crew.push({ name: 'Follower Test', svcHealth: null }); const men = svcMenNow(), f = S.crew[0], lines = [];
+      const had = (f.svcHealth?.cases || []).filter(c => c.flogged).length;
+      svcTrial('horse_musket', { who: null, k: men.length, offence: 'theft', flogged: true, sentenced: 100, given: 60, case: { d: 'wound', step: 2, flogged: true } }, men, lines, { accused: null, follower: svcFollowerTried({ who: null, k: men.length }, men), plea: false });
+      return { lines, cases: (f.svcHealth?.cases || []).filter(c => c.flogged).length - had, name: f.name } }""")
+    check(fol["cases"] == 1 and any(fol["name"] in x for x in fol["lines"]), f"a follower flogged carries his back on his own record, by name ({fol})")
+
+
 def other_eras(pg):
     """The medieval and Civil War seasons: each war its own rows; the Civil War's courts punish, never flog."""
     pg.evaluate(SEEDED, 7)   # dice again, after the scripted ones
@@ -168,6 +202,7 @@ def run(pw):
           f"the billet, the courting man and the loaf come from their camp rows, each with its default ({choices})")
 
     other_eras(pg)
+    season_state(pg)
 
     it = pg.evaluate("""() => { const W = SVC.war('italy_british'), s = W.seasons.find(x => x.state === 'line'), all = [], kinds = { out: 0, near: 0, in: 0 };
       for (let i = 0; i < 150; i++){ const lines = []; svcCamp(W, s, S.team.slice(0, 2), namedStore(), lines); all.push(...lines) }

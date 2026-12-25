@@ -12,6 +12,7 @@
 id: henry_v
 name: "Henry V's war in France (1415-1422)"
 era: medieval
+locals: uneasy   # the people's standing toward the team at the war's start, for its camp events (events.yaml locals): conquered Normandy under the bullette. Ours
 regions: [england]
 table: towton-1461-all-hits
 season_days: 91

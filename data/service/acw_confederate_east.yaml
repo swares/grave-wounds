@@ -19,6 +19,7 @@
 id: acw_confederate_east
 name: "The Civil War in the East: a Confederate regiment (1861-1865)"
 era: civil_war
+locals: good   # the people's standing toward the team at the war's start, for its camp events (events.yaml locals): their own Virginia. Ours
 regions: [confederacy]
 table: acw-1861-all-hits
 season_days: 91

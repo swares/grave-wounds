@@ -88,10 +88,11 @@ function evFlogCase(EV, DZ, given, rng){
   return { d: "wound", inc: 0, step: DZ.steps.indexOf(band.step), peak: 0, shown: 0, chronic: false, inf: band.inf, fever: evPick(lo, hi, rng), flogged: true };
 }
 function evTrial(EV, DZ, era, men, named, rng){
-  const out = { who: null, offence: null, flogged: false, sentenced: 0, given: 0, case: null, punishment: null }, C = EV.eras[era]?.court_martial;
+  const out = { who: null, k: null, offence: null, flogged: false, sentenced: 0, given: 0, case: null, punishment: null }, C = EV.eras[era]?.court_martial;
   if (!C || men <= 0) return out;
   const k = evPickWide(1, men, rng);
   out.who = k <= named ? k - 1 : null;
+  out.k = k - 1;   // his place among all the men: past the named men, a follower or another man
   const roll = rng(), off = C.offences.find(o => roll <= o.to);
   out.offence = off.name;
   if (rng() > C.flogged){
@@ -132,13 +133,14 @@ function evResolve(opt, skill, rng){
 /* A season of service's camp events (as gravewounds/events.py season): camp.season.draws[state] rows,
    no chance rolled; a row's court-martial tries one of the team; a row's choice is named, for the
    team builder to put to the team. */
-function evSeason(EV, DZ, era, state, team, rng){   // team: {men, named (the first `named` of them named men), wars, unpaid (its pay in arrears), draws (a state's rotation: so many rows)}
+function evSeason(EV, DZ, era, state, team, rng){   // team: {men, named (the first `named` of them named men), wars, unpaid (its pay in arrears), draws (a state's rotation: so many rows), standing (of the people: none, the default)}
   const { men, named, wars = [] } = team, n = team.draws ?? EV.camp?.season?.draws?.[state] ?? 0, out = [];
-  let unpaid = !!team.unpaid;
+  let unpaid = !!team.unpaid, standing = team.standing ?? null;
   for (let k = 0; k < n; k++){
-    const r = evCamp(EV, era, state, "foot", men, rng, { wars, sure: true, unpaid }), row = r.row;
+    const r = evCamp(EV, era, state, "foot", men, rng, { wars, sure: true, unpaid, standing }), row = r.row;
     if (!row || row.quiet) continue;
     if ("unpaid" in row) unpaid = !!row.unpaid;
+    if (row.locals) standing = evLocalsMove(EV, standing || EV.locals?.start || "uneasy", row.locals);
     out.push({ row, lost: r.lost, trial: row.court_martial ? evTrial(EV, DZ, era, men, named, rng) : null, choice: row.choice ? { id: row.choice } : null });
   }
   return out;

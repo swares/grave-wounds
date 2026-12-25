@@ -121,15 +121,16 @@ not this repository.
   Rules' *Camp events in full*). Patron standing
   is in the team builder's own state, out of the travel map's reach, so no choice moves it yet. Still
   to come, as decided with the user:
-  - at season scale, a row's food (`hungry`) and fatigue are in the log only (its pay is kept), the
-    people's standing is always the default (no towns in a season), a follower flogged has no
-    back on his record (only named men's are tracked), and the man of best Command always answers
-    (the travel map's council leader has no season counterpart);
+  - at season scale, fatigue is in the log only (a march-day effect), and the man of best Command
+    always answers (the travel map's council leader has no season counterpart). The rest is kept:
+    pay, the people's standing per war (`locals` on each war file, ours), hunger (next season's
+    follower desertion), a follower's flogged back, and detention and reduction;
   - the other eras' tables: the medieval is in (Henry V's war and the Roses, no courts-martial:
     no count of punishments under the ordinances survives in what was read); the Civil War is in
     (courts with camp punishments, no wound; the offence shares and punishment odds ours); the Western
-    Front is in (its courts with the war's own shares; detention and reduction are words only, the
-    man not taken off the force nor his rank changed, a lead); Italy is in (no
+    Front is in (its courts with the war's own shares; detention keeps a named man out of seasons, or
+    off his force on the travel map; reduction drops his rank in the team builder, but on the travel
+    map it is words only, as the named record carries no rank); Italy is in (no
     courts: no count of British courts in Italy was found), and a season holding the line on the
     Western Front or in Italy draws by turns (`rotation`), so their rest tables come up;
   - the people near the front: after play test 18's fix (rows that bring them back up) a force

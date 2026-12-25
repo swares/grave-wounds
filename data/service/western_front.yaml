@@ -20,6 +20,7 @@
 id: western_front
 name: "The Western Front: a Regular battalion (1914-1918)"
 era: wwi
+locals: good   # the people's standing toward the team at the war's start, for its camp events (events.yaml locals): France and Belgium, allies, billeting by the mayor's order. Ours
 regions: [british]
 table: wwi-1914-18-wounds
 season_days: 91

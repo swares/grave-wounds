@@ -13,6 +13,7 @@
 id: italy_british
 name: "Sicily and Italy: a British battalion (1943-1945)"
 era: wwii
+locals: uneasy   # the people's standing toward the team at the war's start, for its camp events (events.yaml locals): a beaten country turned co-belligerent, hungry and wary. Ours
 regions: [commonwealth]
 table: owens-wwii
 season_days: 91

@@ -200,12 +200,13 @@ def trial(d: Data, era: str, men: int, named: int, rng) -> dict:
     -> {"who" (the accused's index among the named men, or None for another man), "offence",
         "flogged", "sentenced", "given", "case" (his back on the wound track, or None),
         "punishment" (the punishments row, or None)}"""
-    out = {"who": None, "offence": None, "flogged": False, "sentenced": 0, "given": 0, "case": None, "punishment": None}
+    out = {"who": None, "k": None, "offence": None, "flogged": False, "sentenced": 0, "given": 0, "case": None, "punishment": None}
     C = ((d.events.get("eras") or {}).get(era) or {}).get("court_martial")
     if not C or men <= 0:
         return out
     k = _pick_wide(1, men, rng)
     out["who"] = k - 1 if k <= named else None
+    out["k"] = k - 1   # his place among all the men: past the named men, a follower or another man
     roll = rng()
     off = next(o for o in C["offences"] if roll <= o["to"])
     out["offence"] = off["name"]
@@ -266,11 +267,13 @@ def resolve(d: Data, opt: dict, skill: int | None, rng) -> dict:
     return out
 
 
-def season(d: Data, era: str, state: str, men: int, named: int, rng, wars=(), unpaid: bool = False, draws: int | None = None) -> list[dict]:
+def season(d: Data, era: str, state: str, men: int, named: int, rng, wars=(), unpaid: bool = False, draws: int | None = None,
+           standing: str | None = None) -> list[dict]:
     """A season of service's camp events: camp.season.draws[state] rows of the era's `state` table
     (out, near or in contact), no chance rolled, for a team of `men` (the first `named` its named men)
     on foot among people at the default standing, its pay in arrears or not (`unpaid`, carried through
-    the draws as their rows pay it or leave it owed), `draws` rows if given (a state's rotation). A quiet row, or one that does not fit, gives
+    the draws as their rows pay it or leave it owed), `draws` rows if given (a state's rotation),
+    among people of `standing` (None: the default start), moved by the rows as they come. A quiet row, or one that does not fit, gives
     nothing. A row's court-martial tries one of the men (trial); a row's choice is named, for the
     team builder to put to the team (resolve, when it is answered). Dice, draw by draw: the row and
     the men it costs (camp), then the trial's.
@@ -278,11 +281,13 @@ def season(d: Data, era: str, state: str, men: int, named: int, rng, wars=(), un
     n = ((d.events.get("camp") or {}).get("season") or {}).get("draws", {}).get(state, 0) if draws is None else draws
     out = []
     for _ in range(n):
-        r = camp(d, era, state, "foot", men, rng, wars, None, sure=True, unpaid=unpaid)
+        r = camp(d, era, state, "foot", men, rng, wars, standing, sure=True, unpaid=unpaid)
         row = r["row"]
         if not row or row.get("quiet"):
             continue
         unpaid = row.get("unpaid", unpaid)
+        if row.get("locals"):
+            standing = locals_move(d, standing or (d.events.get("locals") or {}).get("start", "uneasy"), row["locals"])
         out.append({"row": row, "lost": r["lost"], "trial": trial(d, era, men, named, rng) if row.get("court_martial") else None,
                     "choice": {"id": row["choice"]} if row.get("choice") else None})
     return out

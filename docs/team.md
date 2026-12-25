@@ -1046,6 +1046,14 @@ for each man whether he serves and where he stands, and the team's **posture** f
   Western Front's trenches and Italy's line draw one row in contact, one near and one out a
   season, for a line held by turns (about 47% of days in the front line, Operation War Diary).
 
+  **What a season keeps.** The team's pay in arrears; the people's standing toward it, from the
+  war's own `locals` (ours: the Peninsula good, the Union in Virginia hostile, Lee's men good, the
+  Western Front good, Normandy, the Roses and Italy uneasy), moved by the rows and choices and
+  deciding which rows can come; hunger, so many days of next season at the travel map's hungry
+  desertion rate for the followers (a starving camp's 15 times, events.yaml conditions); a
+  follower's flogged back on his own record; detention (out of the next seasons, "In detention" on
+  the panel, back at the End of season it runs out) and reduction (down a rank on the ladder).
+
   **Choices in camp.** A row's choice, the plea against a flogging, and the sack in a season of a
   storm and sack (the Peninsula's winter of Ciudad Rodrigo and spring of Badajoz), wait on the season panel
   under *Choices in camp*, with a button for each option (as on the travel map; docs/travel.md,
