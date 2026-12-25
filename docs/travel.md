@@ -480,7 +480,10 @@ the Allies good and the French hostile), else uneasy. It moves with camp events:
 - plunder, an outrage, hungry men in the turnips and bad coin each take it a step down;
 - the commissary paying ready money, and a plunderer flogged or hanged in front of the people,
   each take a hostile or uneasy place a step up (play test 18: without them every village near
-  the front turned hostile to its own army within weeks, and none ever came back);
+  the front turned hostile to its own army within weeks, and none ever came back); in the Roses,
+  the sheriff's replevin giving back the tenants' beasts (the Paston letters, 1465), Edward's orders
+  of March 1461 against robbery and sacrilege, and the queen's letters promising the towns they
+  will not be robbed (play test 20: Henry V's bailiff had been the Roses' only one);
 - a town sacked turns hostile to the side that sacked it;
 - time: a place left alone comes a step back toward its start for each `mend_days` (28) since its
   standing last moved, so a village plundered in the autumn is uneasy again by midwinter and

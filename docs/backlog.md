@@ -157,9 +157,10 @@ not this repository.
   Play test 20 (project doc "solo-playtest-20", the Roses and Henry V, 192 seasons) found and
   fixed: Henry V's Normandy rows in the Roses (the king's bullette, its bailiff, the 1415 wine, the
   ordinances cried through the host: now `wars: [henry_v]`; the prisoner shares stay for both);
-  the same row twice in a season (now drawn again, `camp.season.redraws`). Left: the Roses' camp
-  tables now have no row that brings the people up (the bailiff was Henry V's); only time and the
-  End of season do. A lead for Roses rows from the Paston letters.
+  the same row twice in a season (now drawn again, `camp.season.redraws`). The Roses then had no
+  camp row that brought the people up (the bailiff was Henry V's): now the sheriff's replevin (out
+  of contact, both sides; Paston no. 583), Edward's orders of March 1461 (near, York) and the
+  queen's letters to the towns (near, Lancaster). Their effect on the people is ours.
 
   Play test 19 (project doc "solo-playtest-19", the Western Front and Virginia, 98 seasons) found
   and fixed: trench foot and freezing nights in summer seasons and summer flux in spring (now
