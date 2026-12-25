@@ -15,7 +15,8 @@
 #               source {url, note}, or approx: true with the reasoning in note.
 #   incident  - % chance each day that something happens to the force; then d100 on `incidents`
 #               (to: the top of each row's range). A row may apply only to some force types
-#               (`types`), or to small or large forces (`max_men`, `min_men`); otherwise nothing
+#               (`types`), to small or large forces (`max_men`, `min_men`), or in some weather
+#               (`if_weather`: cold_wet, warm or hot, from the past week's weather); otherwise nothing
 #               happens. `lose: [low, high]` men lost, `fatigue: n` steps more tired. `hook` is for
 #               the GM. Incidents are described in the sources but rarely counted: their chances
 #               and rows are design estimates.
@@ -86,7 +87,11 @@ horses_march:
 #             `season`: a season of service (data/service) draws `draws` rows of its state's table
 #             (the war's state's `contact`), no chance rolled; a quiet row gives nothing. A choice
 #             takes its default there. The counts are ours: about the rows a week's or a day's
-#             chance gives, cut down to the few a season's journal can hold.
+#             chance gives, cut down to the few a season's journal can hold. Its `weather`: a
+#             season whose factors name no weather (cold_wet, warm, hot) takes its time of year's
+#             here for `if_weather` rows (ours: a summer warm, an autumn or winter cold and wet,
+#             a spring neither, as play test 19 found trench foot and the summer flux out of place
+#             in spring).
 camp:
   week: 7
   near_days: 1
@@ -94,7 +99,9 @@ camp:
     out:  {name: "Out of contact", note: "quarters, garrison, rest: rolled once a week"}
     near: {name: "Near contact", note: "an enemy force within a day's march: rolled each day"}
     in:   {name: "In contact", note: "in the line, the outposts or the siege works: rolled each day"}
-  season: {draws: {out: 3, near: 2, in: 2}}
+  season:
+    draws: {out: 3, near: 2, in: 2}
+    weather: {spring: [], summer: [warm], autumn: [cold_wet], winter: [cold_wet]}
   hungry_days: 2     # a row's `hungry`: the force goes short for so many days, then is fed as before (ours)
 
 # locals    - how the people of each town and village stand to each side: `steps` from worst to best.
@@ -102,11 +109,14 @@ camp:
 #             place starts at its map's figure for the side (`maps`), else `start`; camp rows move it
 #             (`locals`: -1 or +1) or come only at some standings (`if_locals`), and a town sacked
 #             turns hostile to the side that sacked it. A standing adds `mods` to the force's
-#             Finding billets and Foraging rolls. Design estimates throughout.
+#             Finding billets and Foraging rolls. A place left alone comes a step back toward its
+#             start for each `mend_days` since its standing last moved (on the travel map; a season
+#             of service mends a step at its end). Design estimates throughout.
 locals:
   steps: [hostile, uneasy, good]
   start: uneasy
   reach_km: 5
+  mend_days: 28
   mods: {hostile: -10, uneasy: 0, good: 10}
   maps:
     albuera-1811: {Allies: good, France: hostile}
@@ -217,7 +227,7 @@ eras:
         note: "a day in the siege lines: an estimate"
         rows:
           - {to: 12, text: "Working parties on the siege ditch, its stakes and turnpikes.", fatigue: 1, source: {url: "https://prod.british-history.ac.uk/node/38162", note: "John Page, The Siege of Rouen: 'a dyche of grete coste'"}}
-          - {to: 22, text: "Rain on the lines, day after day.", fatigue: 1, source: {url: "https://prod.british-history.ac.uk/node/38162", note: "Page: 'The wedyr was unto them a payne'"}}
+          - {to: 22, text: "Rain on the lines, day after day.", if_weather: [cold_wet], fatigue: 1, source: {url: "https://prod.british-history.ac.uk/node/38162", note: "Page: 'The wedyr was unto them a payne'"}}
           - {to: 29, text: "The town has put out its poor: they lie starving in the ditch between the lines.", stress: hard_sight, wars: [henry_v], hook: "At Rouen 'oure men gaffe them of oure brede'.", source: {url: "https://prod.british-history.ac.uk/node/38162", note: "Page, Rouen 1418-19"}}
           - {to: 31, text: "Christmas Day: heralds under safe conduct, and food carried to the poor in the ditch.", rest: 1, wars: [henry_v], source: {url: "https://prod.british-history.ac.uk/node/38162", note: "Page, Rouen, Christmas 1418"}}
           - {to: 37, text: "Heralds pass between the lines: 'solas to sene'.", source: {url: "https://prod.british-history.ac.uk/node/38162", note: "Page, Rouen"}}
@@ -583,7 +593,7 @@ eras:
       - {to: 20, text: "An enemy party (Crow, Shoshone, Pawnee) finds the trail.", lose: [0, 2], hook: "In John No Ears' count a killing marks most years."}
       - {to: 35, text: "Horses are run off in the night.", types: [mounted], hook: "300 Crow horses taken in 1863-64, and eight men lost when the Crows gave chase."}
       - {to: 45, text: "A soldiers' column is seen.", hook: "Its scouts are Crows who know this country."}
-      - {to: 55, text: "Deep snow or a blizzard: the horses cannot graze.", fatigue: 1}
+      - {to: 55, text: "Deep snow or a blizzard: the horses cannot graze.", if_weather: [cold_wet], fatigue: 1}
       - {to: 65, text: "A trader with guns, cloth and whiskey.", hook: "His whiskey is watered, his powder damp."}
       - {to: 75, text: "Buffalo are near: the akicita hold the hunters back.", hook: "A young man means to charge the herd early."}
       - {to: 100, text: "Nothing out of the ordinary.", quiet: true}
@@ -765,8 +775,8 @@ eras:
       - {to: 12, text: "Guerrillas or infiltrators fire on the column from the hills.", lose: [0, 3]}
       - {to: 22, text: "A mine in the road.", lose: [0, 2], types: [mounted, wagons]}
       - {to: 32, text: "Refugees crowd the road, and infiltrators may be among them.", fatigue: 1, hook: "White clothes, and a rifle under a bundle."}
-      - {to: 42, text: "Bitter cold: frostbite and frozen weapons.", fatigue: 1, hook: "Chosin, 1950: more than 8,000 frostbite cases."}
-      - {to: 52, text: "A vehicle slides off an icy mountain road.", types: [mounted, wagons], lose: [0, 2]}
+      - {to: 42, text: "Bitter cold: frostbite and frozen weapons.", if_weather: [cold_wet], fatigue: 1, hook: "Chosin, 1950: more than 8,000 frostbite cases."}
+      - {to: 52, text: "A vehicle slides off an icy mountain road.", if_weather: [cold_wet], types: [mounted, wagons], lose: [0, 2]}
       - {to: 62, text: "Korean porters or a KSC train join with supplies.", hook: "One of them is a northern agent."}
       - {to: 100, text: "Nothing worse than cold, dust and rumours.", quiet: true}
   vietnam:
@@ -779,7 +789,7 @@ eras:
       - {to: 20, text: "A booby trap or a mine on the trail.", lose: [0, 2], hook: "Mines and booby traps caused most Marine casualties in 1965."}
       - {to: 30, text: "Contact: a sniper or a brief ambush.", lose: [0, 2], hook: "About 3% of patrols made contact, mostly when the enemy chose."}
       - {to: 40, text: "The road has been mined in the night.", types: [mounted, wagons], lose: [0, 2]}
-      - {to: 50, text: "Heat and the paddies: men go down with heat and immersion foot.", fatigue: 1}
+      - {to: 50, text: "Heat and the paddies: men go down with heat and immersion foot.", if_weather: [warm, hot], fatigue: 1}
       - {to: 60, text: "Villagers in the way; a child sells Coke, a farmer will not talk.", hook: "The farmer's son is with the VC."}
       - {to: 70, text: "A helicopter or air strike on the wrong grid.", lose: [0, 3]}
       - {to: 100, text: "Nothing worse than heat, leeches and rumours.", quiet: true}

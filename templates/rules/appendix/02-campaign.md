@@ -158,8 +158,8 @@ they are small (Valley Forge lost 3 men in 10,000 a day to desertion); on the ma
 **withdrawing** far larger (the retreat to Corunna lost 1 in 100 a day, the British retreat from
 Mons nearly 2). A big force simply loses more men. Then there is a chance of an **incident**: a
 d100 on the era's table (foragers set on by peasants, a bridge down, a convoy ambushed, a mine
-in the road, a checkpoint), some for small parties or wagons only, some costing men or a step
-of fatigue, each with a hook for the GM. The rates come from the records where they exist and
+in the road, a checkpoint), some for small parties or wagons only, some only in cold and wet
+weather or in the heat (a blizzard, frostbite, the paddies), some costing men or a step of fatigue, each with a hook for the GM. The rates come from the records where they exist and
 are estimates where they do not; the incidents are estimates. At the GM's choice, named
 characters take the injury chance too.
 
@@ -180,7 +180,8 @@ is In the line (**in contact**). The GM may set it either way: a quiet sector, o
 winter quarters. Out of contact, roll the era's chance once every {{cv_week}} days; near and in
 contact, each night. Under the chance, roll d100 on the state's table. A row may need a war, a kind
 of force, a size, a standing of the people or the weather (*Only*: cold and wet, or warm, from
-the past week's weather, or a season's own): if the force does not fit, nothing comes.
+the past week's weather, or a season's own, else its time of year's: summer warm, autumn and
+winter cold and wet, spring neither): if the force does not fit, nothing comes.
 
 **A season with the battalion** rolls no chance: it draws {{cv_draw_out}} rows of its table out of
 contact, {{cv_draw_near}} near contact and {{cv_draw_in}} in contact, each war's states having
@@ -236,7 +237,8 @@ else uneasy. A force is among the people of the nearest one within {{cv_reach}}.
 {{cv_good}} to its Finding billets and Foraging there, hostile {{cv_hostile}}. Plunder, an outrage,
 hungry men in the turnips and bad coin each take the standing a step down; a town sacked turns
 hostile to the side that sacked it. The commissary paying ready money, and a plunderer punished in
-front of the people, each bring a hostile or uneasy place a step back up.
+front of the people, each bring a hostile or uneasy place a step back up, and so does time: a
+place left alone comes a step back toward where it started every {{cv_mend}} days.
 
 **Choices in camp.** The force's leader answers (the council's leader, else its named man of best
 Command): an option that costs more than his purse holds is closed. An option's effects come first,

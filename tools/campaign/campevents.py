@@ -101,6 +101,10 @@ with sync_playwright() as p:
       const first = { place: localsPlace(f)?.name, standing: localsHere(f), mod: localsMod(f) };
       moveLocals(f, -1); moveLocals(f, -1);
       const after = { standing: localsHere(f), mod: localsMod(f), log: f.log.slice(), france: standingAt(v, 'France') };
+      const c = clockNow(), day0 = c.day, mend = DATA.events.locals.mend_days, mended = [];
+      for (const k of [mend - 1, mend, 2 * mend, 5 * mend]){ c.day = day0 + k; mended.push(standingAt(v, 'Allies')) }
+      moveLocals(f, -1); const again = [localsHere(f)]; c.day += mend; again.push(localsHere(f)); c.day = day0;
+      after.mended = mended; after.again = again; after.franceLater = standingAt(v, 'France');
       const rows = DATA.events.eras.horse_musket.camp.out.rows, text = t => rows.find(r => r.text.startsWith(t)).text.replace(/[.]$/, '');
       const seen = st => { f.log = []; for (let i = 0; i < 400; i++){ S.locals[S.mapId][v.name].Allies = st; f.campWeek = 6; campNight(f) } return f.log.join(' | ') };   // held at st each week
       const hostile = seen('hostile'), good = seen('good');
@@ -111,6 +115,8 @@ with sync_playwright() as p:
     check(loc["after"]["standing"] == "hostile" and loc["after"]["mod"] == -10 and any("are now hostile toward Allies" in x for x in loc["after"]["log"]),
           f"two outrages turn the village hostile, -10, and the log says so ({loc['after']['standing']})")
     check(loc["after"]["france"] == "hostile", "the French were hostile there from the start, and stay so")
+    check(loc["after"]["mended"] == ["hostile", "uneasy", "good", "good"], f"left alone, the village comes a step back toward good each 28 days (mend_days), and stops there ({loc['after']['mended']})")
+    check(loc["after"]["again"] == ["uneasy", "good"], f"a new outrage moves it from where time left it, and time mends that too ({loc['after']['again']})")
     check(not loc["hostileHasHosts"] and loc["hostileHasBillet"], "among hostile people: billet trouble, never good hosts")
     check(loc["goodHasHosts"] and not loc["goodHasBillet"], f"among friends: good hosts, never billet trouble ({loc['goodHasHosts']}, {loc['goodHasBillet']})")
     # Choices: the pay-sergeant's £31 on a force of three named men, its chooser the man of best
@@ -188,6 +194,9 @@ with sync_playwright() as p:
     pg.evaluate("() => { const a = {}; localStorage.setItem(NAMED_KEY, JSON.stringify(a)); const f = forcesHere()[0]; S.sel[S.mapId] = f.id; f.men = 400 }")
     mons = weeks(pg, 600, "in")
     wx = pg.evaluate("() => weekFactorsFor(selForce(), null, 'fair')")
+    inc = pg.evaluate("""() => { const n = c => { let k = 0; for (let i = 0; i < 3000; i++){ const r = evDay(DATA.events, DATA.disease, 'korea', 'foot', 10, 'march', roll100, null, c); if (r.incident?.text.startsWith('Bitter cold')) k++ } return k };
+      return { mild: n(['hungry']), cold: n(['cold_wet']) } }""")
+    check(inc["mild"] == 0 and inc["cold"] > 0, f"a march incident with if_weather comes only in its weather: Korea's frostbite ({inc})")
     check(mons and not any("trench foot" in x or "freezing night" in x for x in mons), f"Mons in August ({wx}): no trench foot or freezing nights in {len(mons)} events")
     check(det["reduced"] > 0 and 0 < det["rlog"] <= det["reduced"], f"and a reduction is kept on his record for the team builder ({det['reduced']} in the records, {det['rlog']} still in the force's log, which keeps only its latest lines)")
     check(not errors, f"no page errors {errors[:3]}")

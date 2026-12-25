@@ -237,6 +237,7 @@ def events_case(d, t):
     era = t.pick(sorted(E["eras"]))
     ftype, men = t.pick(sorted(d.terrain["forces"])), t.int(0, 400)
     act, conds = t.pick(list(ev.ACTIVITIES)), [c for c in sorted(E.get("conditions") or {}) if t.chance(0.3)]
+    conds += [w for w in ev.WEATHER if t.chance(0.4)]
     horses = t.pick([None, t.int(0, 400)])
     rng = Script(t)
     day = ev.day(d, era, ftype, men, act, rng, horses, conds)

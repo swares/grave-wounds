@@ -8,6 +8,8 @@ from pathlib import Path
 
 import yaml
 
+WEATHER = ("cold_wet", "warm", "hot")   # the disease track's weather factors: a camp row's or incident's if_weather; a night's conditions may name them
+
 MECHANISMS = ("cut", "pierce", "crush", "ballistic")
 THREATS = ("fragment", "pistol", "rifle", "rifle_ap")
 # Names the combatant figures can draw (templates/figure.js); build.py checks they exist there.
@@ -1915,7 +1917,7 @@ def _camp_row_flag_errors(rat: str, r: dict, steps: tuple) -> list[str]:
     errors = [] if r.get("locals") in (None, -1, 1) else [f"{rat}: locals must be -1 or 1"]
     if r.get("if_locals") and not set(r["if_locals"]) <= set(steps):
         errors.append(f"{rat}: if_locals names unknown standings {r['if_locals']}")
-    errors += [f"{rat}: if_weather names {w}: cold_wet, warm or hot" for w in r.get("if_weather") or [] if w not in ("cold_wet", "warm", "hot")]
+    errors += [f"{rat}: if_weather names {w}: cold_wet, warm or hot" for w in r.get("if_weather") or [] if w not in WEATHER]
     return errors + [f"{rat}: {k} must be true or false" for k in ("unpaid", "if_unpaid") if k in r and not isinstance(r[k], bool)]
 
 
@@ -1982,6 +1984,9 @@ def _camp_cfg_errors(where: str, cfg: dict) -> list[str]:
     draws = (cfg.get("season") or {}).get("draws") or {}
     if sorted(draws) != sorted(CAMP_STATES) or not all(isinstance(v, int) and v >= 0 for v in draws.values()):
         errors.append(f"{where}: season draws must give out, near and in a whole number of 0 or more")
+    for when, ws in ((cfg.get("season") or {}).get("weather") or {}).items():
+        if not isinstance(ws, list) or not set(ws) <= set(WEATHER):
+            errors.append(f"{where}: season weather for {when} must list cold_wet, warm or hot")
     return errors
 
 
@@ -2015,6 +2020,8 @@ def _locals_errors(d: Data, loc: dict | None) -> list[str]:
         errors.append(f"{where}: mods must give each step a whole number")
     if not (isinstance(loc.get("reach_km"), (int, float)) and loc["reach_km"] > 0):
         errors.append(f"{where}: reach_km must be more than 0")
+    if "mend_days" in loc and not (isinstance(loc["mend_days"], int) and loc["mend_days"] > 0):
+        errors.append(f"{where}: mend_days must be a whole number of days, more than 0")
     errors += _locals_maps_errors(d, where, loc.get("maps") or {}, steps)
     if not loc.get("approx") and not loc.get("source"):
         errors.append(f"{where}: needs a source, or approx: true")
@@ -2194,6 +2201,7 @@ def _events_errors(d: Data) -> list[str]:
             lo = r.get("lose")
             if lo is not None and not (isinstance(lo, list) and len(lo) == 2 and 0 <= lo[0] <= lo[1]):
                 errors.append(f"{where}: {e} incident {r.get('to')} lose must be [low, high]")
+            errors += [f"{where}: {e} incident {r.get('to')} if_weather names {w}: cold_wet, warm or hot" for w in r.get("if_weather") or [] if w not in WEATHER]
     errors += _camp_errors(d, E, eras, ftypes)
     for c, x in (E.get("conditions") or {}).items():
         at = f"{where}: condition {c}"

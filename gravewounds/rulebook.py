@@ -159,7 +159,7 @@ def _camp_values(d: Data) -> dict:
     dr, mods = (C.get("season") or {}).get("draws") or {}, L.get("mods") or {}
     return {"cv_week": C.get("week", 7), "cv_draw_out": dr.get("out", 3), "cv_draw_near": dr.get("near", 2), "cv_draw_in": dr.get("in", 2),
             "cv_reach": f"{L.get('reach_km', 5) / 1.609:.0f} miles ({L.get('reach_km', 5):g} km)",
-            "cv_good": _sign(mods.get("good", 10)), "cv_hostile": _sign(mods.get("hostile", -10))}
+            "cv_good": _sign(mods.get("good", 10)), "cv_hostile": _sign(mods.get("hostile", -10)), "cv_mend": L.get("mend_days", 28)}
 
 
 def _fight_values(d: Data) -> dict:

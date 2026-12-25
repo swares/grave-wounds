@@ -138,13 +138,15 @@ not this repository.
     up), so a village by a long-held front still drifts hostile, more slowly. Left so, as the
     sources describe the front's villages stripped; a lead if play shows it too harsh. Play test 19
     showed it in seasons too (Lee's own Virginians hostile within a few seasons), so a season's
-    standing now comes a step back toward the war's start at each End of season. Left: on the
-    travel map the standing per hex does not mend with time;
+    standing now comes a step back toward the war's start at each End of season, and on the
+    travel map a place left alone comes a step back each 28 days (`mend_days`, ours);
   - weather: a row's `if_weather` asks for cold and wet, warm or hot (the disease track's factors).
     Tagged: trench foot, frozen works, the freezing night, the snowball battle, flooded trenches,
-    Italy's rain and mud (cold_wet), the summer flux (warm, hot). A season with no factor named
-    (some Peninsula and Normandy seasons) takes neither kind; the Korea and medieval rows are not
-    tagged yet (Chosin's cold is its own season's row);
+    Italy's rain and mud, the medieval rain on the lines (cold_wet), the summer flux (warm, hot);
+    march incidents too: the blizzard, Korea's frostbite and icy roads (cold_wet), Vietnam's heat
+    and paddies (warm, hot). Storms are left untagged (the July 1812 storm killed horses with
+    cold). A season that names no weather takes its time of year's (`camp.season.weather`, ours:
+    spring neither, summer warm, autumn and winter cold and wet);
 
   Play test 18 (project doc "solo-playtest-18", a winter in quarters) found and fixed: the travel
   map's named men carried only five skills (no Persuade for billets and pleas, no Craft for

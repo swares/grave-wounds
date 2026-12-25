@@ -48,6 +48,9 @@ def season_state(pg):
         for (let i = 0; i < 300; i++){ const l = []; svcCampDraws(W, 'in', 2, men, namedStore(), l, s); n += l.filter(x => x.includes('trench foot in the section')).length } return n };
       return { summer: count('1916-summer'), winter: count('1916-winter'), sf: W.seasons.find(x => x.id === '1916-summer').factors, wf: W.seasons.find(x => x.id === '1916-winter').factors } }""")
     check(wx["summer"] == 0 and wx["winter"] > 0, f"trench foot comes in a cold, wet season, never in summer ({wx})")
+    sw = pg.evaluate("""() => [svcWeather({ id: '1916-spring', factors: { filth: 1 } }), svcWeather({ id: '1862-autumn', factors: {} }),
+      svcWeather({ id: '1416-summer' }), svcWeather({ id: '1943-autumn', factors: { warm: 1, cold_wet: 1, marsh: 2 } })]""")
+    check(sw == [[], ["cold_wet"], ["warm"], ["warm", "cold_wet"]], f"a season naming no weather takes its time of year's: spring neither, autumn cold and wet, summer warm; its own when named ({sw})")
     hun = pg.evaluate("""() => { const W = SVC.war('peninsula'), V = S.service, l = []; delete V.hungry; svcSeasonState(W, { hungry: true }, l);
       return { days: V.hungry, line: l[0], pct5: svcHungryPct(5, 2), pct5none: svcHungryPct(5, 0) } }""")
     check(hun["days"] == 2 and hun["pct5none"] == 5 and 5.5 < hun["pct5"] < 7.5, f"two days short of food raise next season's 5% desertion a little ({hun})")

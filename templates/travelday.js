@@ -536,7 +536,7 @@ function makeTravelDay(DATA, RULES, env = {}){
     if (!era || !EV.eras[era]) return 0;
     const act = evActivity(f.marched || 0, !!f.withdrawing), fit = fitOf(f).fit;
     const horsed = EV_HORSE_TYPES.includes(f.type), before = horsed ? horsePct(f) : 100;
-    const r = evDay(EV, DZ, era, f.type, fit, act, roll100, horsed ? horsesOf(f) : null, conditionsOf(f));
+    const r = evDay(EV, DZ, era, f.type, fit, act, roll100, horsed ? horsesOf(f) : null, [...conditionsOf(f), ...weekFactorsFor(f, null, "fair")]);
     const lost = r.desert + r.straggle + r.incident_lost;
     if (horsed){                                 // lost horses come off its count; a mounted deserter rides off on his
       const took = f.type === "mounted" ? r.desert : 0;
@@ -609,12 +609,20 @@ function makeTravelDay(DATA, RULES, env = {}){
     const near = (baseMap().places || []).filter(p => peopled(p) && km(p.hex) <= LOC().reach_km + 1e-9);
     return near.sort((a, b) => km(a.hex) - km(b.hex))[0] || null;
   }
-  const standingAt = (place, side) => S.locals[S.mapId]?.[place.name]?.[side] || evLocalsStart(DATA.events, S.mapId, side);
+  const todayOf = () => S.clock[S.mapId]?.day ?? Math.max(1, ...forcesHere().map(f => f.day || 1));
+  function standingAt(place, side){              // as last moved, then a step back toward the map's start for each mend_days since (time mends it)
+    const here = S.locals[S.mapId]?.[place.name], start = evLocalsStart(DATA.events, S.mapId, side), st = here?.[side];
+    if (!st) return start;
+    const steps = Math.floor((todayOf() - (here.moved?.[side] ?? todayOf())) / (LOC().mend_days || Infinity));
+    const toward = Math.sign(LOC().steps.indexOf(start) - LOC().steps.indexOf(st));
+    return steps > 0 && toward ? evLocalsMove(DATA.events, st, toward * Math.min(steps, Math.abs(LOC().steps.indexOf(start) - LOC().steps.indexOf(st)))) : st;
+  }
   function setStanding(place, side, st){
     S.locals[S.mapId] = S.locals[S.mapId] || {};
     const here = S.locals[S.mapId];
     here[place.name] = here[place.name] || {};
     here[place.name][side] = st;
+    here[place.name].moved = { ...here[place.name].moved, [side]: todayOf() };
   }
   const localsHere = f => { const p = localsPlace(f); return p ? standingAt(p, f.side) : evLocalsStart(DATA.events, S.mapId, f.side) };
   const localsMod = f => { const p = localsPlace(f); return p ? LOC().mods[standingAt(p, f.side)] || 0 : 0 };

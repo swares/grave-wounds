@@ -43,7 +43,7 @@ function evDay(EV, DZ, era, ftype, men, act, rng, horses = null, conditions = []
   if (E.incident && rng() <= E.incident){
     const roll = rng(), row = E.incidents.find(r => roll <= r.to);
     const fits = (!row.types || !row.types.length || row.types.includes(ftype)) && men >= (row.min_men ?? 0) && men <= (row.max_men ?? 1e9);
-    if (fits){
+    if (fits && (!row.if_weather?.length || row.if_weather.some(w => conditions.includes(w)))){
       out.incident = row;
       if (row.lose) out.incident_lost = Math.min(Math.max(0, left), evPick(row.lose[0], row.lose[1], rng));
       out.fatigue = row.fatigue || 0;
