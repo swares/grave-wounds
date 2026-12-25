@@ -448,6 +448,14 @@ The log says what was chosen, any roll, and what came of it.
 | The pay-sergeant has lost the men's £31 and means to desert (Costello, 1813) | lend it (620 Days; he repays on 60%; it comes out on 20%, and the chooser is tried) / report him (he is tried) / look away (he deserts, the pay is lost) |
 | The enemy's picket will sell brandy (Costello, Christmas 1813) | buy it (2 Days, a day's rest; the officer hears of it on 25%, a trial) / send them off |
 | A man of the force is sentenced to a flogging | plead for him (Persuade, hard: half the lashes) / let it stand |
+| Trouble at a billet: the householder pleads her daughter's fever (Kincaid, Elvas 1812) | force it (a day's rest, the people a step worse) / find another |
+| A man courts a local woman and talks of staying behind (Harris, Larpent) | speak for him to the colonel (Persuade, hard: failed, he goes) / report him (he is tried) / say nothing (50% he goes) |
+| A starving old woman with a loaf, the men two days without food (Costello, Mello 1811) | take it (the people a step worse, a hard sight for the chooser) / leave it (short of food) |
+| A town stormed and sacked (Costello, Badajoz 1812) | join it (about 26 dollars, 117 Days, to his purse; a hard sight; the provost takes him on 10%, a trial) / keep out of it |
+
+The sack is put to a storming force with a named man when the travel map's storm ends in a sack
+(`stormWon`), and to the team in a season whose `sack` is set (data/service: the Peninsula's winter
+of Ciudad Rodrigo and spring of Badajoz).
 
 The chances are design estimates. A roll's effects are under `"yes"` and `"no"`, quoted: YAML reads
 them bare as true and false, and the check refuses them (until this was caught, no roll's effects

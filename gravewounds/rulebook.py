@@ -564,7 +564,7 @@ def _lose_text(v) -> str:
 
 
 def _money_text(v: int) -> str:
-    return f"{abs(v)} Days {'from' if v < 0 else 'back to'} his purse"
+    return f"{abs(v)} Days {'from' if v < 0 else 'to'} his purse"
 
 
 def _camp_effects(d: Data, r: dict) -> str:
@@ -607,7 +607,8 @@ def _choice_option(d: Data, o: dict, default: str) -> str:
     bits = [_camp_effects(d, o)]
     c = o.get("check")
     if c:
-        bits.append(f"{c['skill'].capitalize()}, {c['diff']}: success {_camp_effects(d, c.get('success') or {}) or 'nothing'}")
+        fail = _camp_effects(d, c.get("failure") or {})
+        bits.append(f"{c['skill'].capitalize()}, {c['diff']}: success {_camp_effects(d, c.get('success') or {}) or 'nothing'}" + (f", failure {fail}" if fail else ""))
     for r in o.get("rolls") or []:
         yes, no = _camp_effects(d, r.get("yes") or {}), _camp_effects(d, r.get("no") or {})
         bits.append(f"{r['chance']}%: {yes or 'nothing'}" + (f", else {no}" if no else ""))
@@ -626,7 +627,7 @@ def _camp_tables(d: Data, keep) -> dict:
     out["punishments"] = _md(["Era", "d100", "Punishment", "Strain"],
                              [[names.get(e, e), *row] for e, x in eras.items() for row in _punish_rows(d, (x.get("court_martial") or {}).get("punishments") or [])])
     out["camp_choices"] = _md(["Era", "When", "The question", "Options"],
-                              [[names.get(e, e), _choice_row_text(x, cid), c["ask"], "<br>".join(_choice_option(d, o, c["default"]) for o in c["options"])]
+                              [[names.get(e, e), c.get("when") or _choice_row_text(x, cid), c["ask"], "<br>".join(_choice_option(d, o, c["default"]) for o in c["options"])]
                                for e, x in eras.items() for cid, c in (x.get("choices") or {}).items()])
     if E.get("flogging"):
         out["flogging"] = _flogging_table(E["flogging"])

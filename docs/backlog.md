@@ -115,13 +115,12 @@ not this repository.
   the people of each town and village, good, uneasy or hostile toward each side; and the first
   choices (the pay-sergeant's £31, the picket's brandy, a plea against a flogging); and the season
   roll drawing camp events into the season's log and journal (3 rows out of contact, 2 near and in
-  contact, by each war state's `contact`), its choices and pleas on the season panel; and the paper tables (each era's camp tables,
+  contact, by each war state's `contact`), its choices and pleas on the season panel (the pay-sergeant, the picket's brandy, the billet,
+  the courting man, the loaf, the sack, the plea); and the paper tables (each era's camp tables,
   courts-martial and choices in its period book, the flogging bands and how to roll it all in the
   Rules' *Camp events in full*). Patron standing
   is in the team builder's own state, out of the travel map's reach, so no choice moves it yet. Still
   to come, as decided with the user:
-  - more choices: the starving woman's loaf, forcing a billet, the courting man (designed; not
-    picked for the first set), joining the sack;
   - at season scale, a row's food (`hungry`) and fatigue are in the log only (its pay is kept), the
     people's standing is always the default (no towns in a season), a follower flogged has no
     back on his record (only named men's are tracked), and the man of best Command always answers

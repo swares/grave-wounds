@@ -1046,7 +1046,8 @@ for each man whether he serves and where he stands, and the team's **posture** f
   Western Front's trenches and Italy's line draw one row in contact, one near and one out a
   season, for a line held by turns (about 47% of days in the front line, Operation War Diary).
 
-  **Choices in camp.** A row's choice, and the plea against a flogging, wait on the season panel
+  **Choices in camp.** A row's choice, the plea against a flogging, and the sack in a season of a
+  storm and sack (the Peninsula's winter of Ciudad Rodrigo and spring of Badajoz), wait on the season panel
   under *Choices in camp*, with a button for each option (as on the travel map; docs/travel.md,
   *Choices*). The team's man of best Command answers. An option that costs more than his purse
   holds is greyed out, with the reason. A check is his skill; Days come from or go to his purse;
