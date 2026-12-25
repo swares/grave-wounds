@@ -278,16 +278,19 @@ def season(d: Data, era: str, state: str, men: int, named: int, rng, wars=(), un
     on foot among people at the default standing, its pay in arrears or not (`unpaid`, carried through
     the draws as their rows pay it or leave it owed), `draws` rows if given (a state's rotation),
     among people of `standing` (None: the default start), moved by the rows as they come, in the
-    season's `weather` (its factors). A quiet row, or one that does not fit, gives
-    nothing. A row's court-martial tries one of the men (trial); a row's choice is named, for the
+    season's `weather` (its factors). A row the season already has is drawn again, up to
+    camp.season.redraws times. A quiet row, or one that does not fit, gives nothing. A row's court-martial tries one of the men (trial); a row's choice is named, for the
     team builder to put to the team (resolve, when it is answered). Dice, draw by draw: the row and
     the men it costs (camp), then the trial's.
     -> [{"row", "lost", "trial" (or None), "choice" ({"id"}) or None}]"""
     n = ((d.events.get("camp") or {}).get("season") or {}).get("draws", {}).get(state, 0) if draws is None else draws
-    out = []
+    out, redraws = [], ((d.events.get("camp") or {}).get("season") or {}).get("redraws", 0)
     for _ in range(n):
-        r = camp(d, era, state, "foot", men, rng, wars, standing, sure=True, unpaid=unpaid, weather=weather)
-        row = r["row"]
+        for _ in range(redraws + 1):
+            r = camp(d, era, state, "foot", men, rng, wars, standing, sure=True, unpaid=unpaid, weather=weather)
+            row = r["row"]
+            if not row or row.get("quiet") or all(o["row"] is not row for o in out):
+                break
         if not row or row.get("quiet"):
             continue
         unpaid = row.get("unpaid", unpaid)

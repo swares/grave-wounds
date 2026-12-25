@@ -1987,6 +1987,9 @@ def _camp_cfg_errors(where: str, cfg: dict) -> list[str]:
     for when, ws in ((cfg.get("season") or {}).get("weather") or {}).items():
         if not isinstance(ws, list) or not set(ws) <= set(WEATHER):
             errors.append(f"{where}: season weather for {when} must list cold_wet, warm or hot")
+    redraws = (cfg.get("season") or {}).get("redraws", 0)
+    if not (isinstance(redraws, int) and redraws >= 0):
+        errors.append(f"{where}: season redraws must be a whole number of 0 or more")
     return errors
 
 
