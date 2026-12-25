@@ -537,6 +537,85 @@ eras:
       - {to: 65, text: "The guide loses the way in the dark.", fatigue: 1, hook: "They come out in front of the wrong trench."}
       - {to: 75, text: "Refugees and carts block the road.", fatigue: 1}
       - {to: 100, text: "Nothing worse than mud and fatigues.", quiet: true}
+    # Camp events by contact state (events.yaml `camp`): from the research for the British on the
+    # Western Front (project doc camp-events-research, part 2: the Long, Long Trail, the IWM, the
+    # WFA, Harrison on VD, Spartacus's collected memoirs). Every chance is a design estimate. Rows
+    # about the British army's own life (its courts, its rest towns, its leave) name the war; the
+    # trench rows with no war fit this era's other fronts too (Mons, the Serbian maps).
+    camp:
+      out:
+        chance: 50
+        approx: true
+        note: "a week out at rest: an estimate"
+        rows:
+          - {to: 5, text: "A man of the company is tried by court-martial.", court_martial: true, wars: [western_front], source: {url: "https://www.longlongtrail.co.uk/soldiers/a-soldiers-life-1914-1918/military-crimes-1914-1918-british-army/", note: "the Long, Long Trail: 298,310 other ranks court-martialled, just over 3% of all who served; a CO's summary punishments far more, uncounted. The row's weight is ours"}}
+          - {to: 12, text: "A night in the estaminet ends in drunkenness.", wars: [western_front], hook: "Graves's servant got 28 days' Field Punishment No. 1 for 'drunkenness in the field'.", source: {url: "https://spartacus-educational.com/FWWfield.htm", note: "Spartacus: Pte Frank Fahy; drunkenness 15% of convictions (the Long, Long Trail)"}}
+          - {to: 15, text: "A man of the battalion is tied to a wagon wheel for two hours: Field Punishment No. 1.", wars: [western_front], hook: "For an accidental discharge on parade.", source: {url: "https://spartacus-educational.com/FWWfield.htm", note: "Spartacus: Pte Frank Bastable; 60,210 such sentences in the war (Holmes, Tommy)"}}
+          - {to: 18, text: "Gas helmets lost on the march: the men are tied to the wheels for an hour.", wars: [western_front], source: {url: "https://spartacus-educational.com/FWWfield.htm", note: "Blatchford, Illustrated Sunday Herald, 29 October 1916"}}
+          - {to: 23, text: "A crown-and-anchor school behind the billets, until the redcaps raid it.", wars: [western_front], hook: "Someone in the team wins, or owes.", source: {url: "https://www.westernfrontassociation.com/world-war-i-articles/away-from-the-front-line-poperinge-la-poupee-and-talbot-house/", note: "WFA, Poperinge: gambling banned and raided"}}
+          - {to: 26, text: "A red lamp in the town: some of the men go.", wars: [western_front], hook: "VD costs 50-60 days in hospital and a year's pay and leave.", source: {url: "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E8308772CA1D9F363104E3E9FA110755/S0025727300059810a.pdf/british_army_and_the_problem_of_venereal_disease_in_france_and_egypt_during_the_first_world_war.pdf", note: "Harrison 1995: 137 licensed houses in 35 towns by about 1917"}}
+          - {to: 28, text: "A dangle parade: the medical officer inspects for VD.", wars: [western_front], source: {url: "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E8308772CA1D9F363104E3E9FA110755/S0025727300059810a.pdf/british_army_and_the_problem_of_venereal_disease_in_france_and_egypt_during_the_first_world_war.pdf", note: "Harrison 1995, p. 139"}}
+          - {to: 32, text: "A leave allotment comes up: ten days in Blighty for one man.", wars: [western_front], hook: "Whose name is drawn? About once in ten to fifteen months for a private.", source: {url: "https://encyclopedia.1914-1918-online.net/article/soldiers-on-leave/?format=pdf", note: "Cronier: other ranks about every 15 months; under ten by 1918 (Hansard, 4 March 1918)"}}
+          - {to: 37, text: "The divisional concert party plays in a barn.", rest: 1, wars: [western_front], source: {url: "https://www.iwm.org.uk/history/first-world-war/west-end-or-western-front", note: "IWM: the Balmorals at Chelers, 7 May 1917"}}
+          - {to: 40, text: "Talbot House, or the chaplain's service in a barn.", rest: 1, wars: [western_front], hook: "'All rank abandon, ye who enter here.'", source: {url: "https://www.westernfrontassociation.com/world-war-i-articles/away-from-the-front-line-poperinge-la-poupee-and-talbot-house/", note: "WFA: opened December 1915, about 10,000 communions"}}
+          - {to: 47, text: "Mail and parcels come up; letters home go to the officers to censor.", wars: [western_front], hook: "A green envelope, for what a man would not have his own officers read.", source: {url: "https://itv.com/news/2018-11-05/the-letters-of-world-war-one-how-two-billion-treasured-messages-reveal-the-hopes-and-fears-from-the-frontline", note: "about 2 billion letters and 114 million parcels in the war"}}
+          - {to: 53, text: "Baths in a brewery vat, delousing and clean shirts.", rest: 1, source: {url: "https://www.iwm.org.uk/history/first-world-war/western-front/life-in-the-trenches", note: "IWM, 'Life in the trenches'"}}
+          - {to: 56, text: "The rest town is shelled.", stress: near_miss, wars: [western_front], hook: "Poperinge was shelled about once a week; the Hotel Cyrille was hit in March 1918.", source: {url: "https://www.westernfrontassociation.com/world-war-i-articles/away-from-the-front-line-poperinge-la-poupee-and-talbot-house/", note: "WFA, Poperinge"}}
+          - {to: 59, text: "A man overstays in the town and comes back a day late.", wars: [western_front], hook: "Absence was 30% of all convictions.", source: {url: "https://www.longlongtrail.co.uk/soldiers/a-soldiers-life-1914-1918/military-crimes-1914-1918-british-army/", note: "the Long, Long Trail"}}
+          - {to: 61, text: "A rifle goes off by accident in the billets.", hook: "Whose was it, and was it loaded on purpose?", source: {url: "https://spartacus-educational.com/FWWfield.htm", note: "Spartacus: Bastable"}}
+          - {to: 100, text: "Drill, fatigues and kit inspections.", quiet: true}
+      near:
+        chance: 10
+        approx: true
+        note: "a day in support or reserve: an estimate"
+        rows:
+          - {to: 14, text: "A night working party: wiring, digging, carrying up.", fatigue: 1, source: {url: "https://www.iwm.org.uk/history/first-world-war/western-front/life-in-the-trenches", note: "IWM"}}
+          - {to: 22, text: "Cold tinned food, and tea that tastes of petrol.", source: {url: "https://www.iwm.org.uk/history/first-world-war/western-front/life-in-the-trenches", note: "IWM: Harold Mayall, DLI; hot food not regular until late 1915"}}
+          - {to: 28, text: "Foot inspection, and whale oil rubbed in against trench foot.", source: {url: "https://www.iwm.org.uk/history/first-world-war/western-front/life-in-the-trenches", note: "IWM: the 10th Brigade at Dragon Farm"}}
+          - {to: 36, text: "The rum comes round at stand-to: a quarter gill a man.", source: {url: "https://www.westernfrontassociation.com/world-war-i-articles/alcohol-in-the-trenches-the-rum-ration/", note: "WFA: one jar served 64 men"}}
+          - {to: 41, text: "Rats and flies, and the flux in the summer heat.", hook: "Treat the week's hygiene as poor on the camp disease roll.", source: {url: "https://www.iwm.org.uk/history/first-world-war/western-front/life-in-the-trenches", note: "IWM"}}
+          - {to: 44, text: "A comrade's revolver goes off: a man is shot in the foot, and marked down as a suspected self-inflicted wound.", hook: "Will he name the man who did it?", source: {url: "https://spartacus-educational.com/FWWblighty.htm", note: "George Coppard and 'Snowy', 17 October 1916"}}
+          - {to: 48, text: "The reserve billets are shelled in the night.", stress: near_miss, source: {url: "https://www.westernfrontassociation.com/world-war-i-articles/away-from-the-front-line-poperinge-la-poupee-and-talbot-house/", note: "WFA"}}
+          - {to: 50, text: "A detonator thrown in a brazier goes off.", hook: "The sergeant-major was court-martialled and reduced, then made acting sergeant-major again.", source: {url: "https://spartacus-educational.com/FWWblighty.htm", note: "Crozier, 1930"}}
+          - {to: 100, text: "Carrying parties and waiting.", quiet: true}
+      in:
+        chance: 15
+        approx: true
+        note: "a day in the front line: an estimate; the line was quiet more days than not (under fire about one day in five, Operation War Diary)"
+        rows:
+          - {to: 12, text: "The trench floods: pumping all night, and boots wet through.", fatigue: 1, source: {url: "https://www.nationalarchives.gov.uk/education/resources/medicine-on-the-western-front-part-one/frostbite-cases/", note: "TNA: Pte Frank Kirkshaw, 3rd Royal Fusiliers, Ypres, March 1915"}}
+          - {to: 19, text: "Feet swell and go numb: trench foot in the section.", hook: "Isaiah Sisson went in on 27 November 1914 and lost his leg.", source: {url: "https://www.nationalarchives.gov.uk/education/resources/medicine-on-the-western-front-part-one/frostbite-cases/", note: "TNA; about 75,000 British trench-foot cases in the war (Atenstaedt)"}}
+          - {to: 23, text: "A truce to bring in and bury the dead between the lines.", stress: hard_sight, source: {url: "https://www.longlongtrail.co.uk/battles/battles-of-the-western-front-in-france-and-flanders/winter-operations-1914-15-western-front/legends-myths-and-realities-the-christmas-truce-1914", note: "the 1st Somerset LI and the 1st Royal Warwicks, December 1914"}}
+          - {to: 31, text: "A quiet sector: live and let live, no sniping at meal times.", hook: "Until a raid is ordered to break it.", source: {url: "https://www.wikiwand.com/en/articles/Live_and_let_live_(World_War_I)", note: "Ashworth, Trench Warfare 1914-1918"}}
+          - {to: 34, text: "Both sides repair their flooded trenches in daylight, and no one fires.", source: {url: "https://www.iwm.org.uk/history/first-world-war/western-front/the-unofficial-rules-of-trench-warfare", note: "IWM, 'The unofficial rules of trench warfare'"}}
+          - {to: 36, text: "A man shoots himself through a bully-beef tin.", stress: hard_sight, hook: "Did anyone see? 3,894 were convicted.", source: {url: "https://spartacus-educational.com/FWWblighty.htm", note: "Charles Young (1984 interview); 3,894 convicted (Wikipedia, self-inflicted wounds)"}}
+          - {to: 44, text: "Rum before dawn after a freezing night.", source: {url: "https://www.westernfrontassociation.com/world-war-i-articles/alcohol-in-the-trenches-the-rum-ration/", note: "WFA"}}
+          - {to: 51, text: "The hot food does not come up: cold rations again.", source: {url: "https://www.iwm.org.uk/history/first-world-war/western-front/life-in-the-trenches", note: "IWM"}}
+          - {to: 56, text: "A rat runs across a sleeping man's face.", source: {url: "https://www.iwm.org.uk/history/first-world-war/western-front/life-in-the-trenches", note: "IWM"}}
+          - {to: 58, text: "A sentry is found asleep at his post.", hook: "Two men were shot for it in the whole war.", source: {url: "https://www.longlongtrail.co.uk/soldiers/a-soldiers-life-1914-1918/military-crimes-1914-1918-british-army/", note: "the Long, Long Trail"}}
+          - {to: 100, text: "Stand-to, sentry-go and waiting.", quiet: true}
+    # A court-martial (camp row court_martial): no flogging (abolished in 1881); the punishment the
+    # court gives instead, its Strain for Field Punishment No. 1. Offences and punishments are the
+    # war's shares of convictions and sentences.
+    court_martial:
+      source: {url: "https://www.longlongtrail.co.uk/soldiers/a-soldiers-life-1914-1918/military-crimes-1914-1918-british-army/", note: "the Long, Long Trail: convictions by offence and the main punishments, apparently from Statistics of the Military Effort (1922); 'another punishment' takes the rest, and 11% of trials ended in acquittal, left out here"}
+      offences:
+        - {to: 30, name: "absence without leave"}
+        - {to: 45, name: "drunkenness"}
+        - {to: 59, name: "desertion"}
+        - {to: 70, name: "insubordination"}
+        - {to: 81, name: "loss of army property"}
+        - {to: 100, name: "another offence"}
+      flogged: 0
+      punishments:
+        - {to: 24, text: "three months' detention"}
+        - {to: 46, text: "Field Punishment No. 1, tied to a wheel two hours a day", stress: punished}
+        - {to: 58, text: "a fine"}
+        - {to: 68, text: "six months' detention"}
+        - {to: 78, text: "reduced in rank"}
+        - {to: 86, text: "Field Punishment No. 2, in irons but not tied up"}
+        - {to: 100, text: "another punishment: stoppages, confined to camp"}
+      otherwise: "acquitted"
   wwii:
     rates:
       desert:   {camp: 0.00015, march: 0.00015, withdraw: 0.0005, source: {url: "https://apps.dtic.mil/sti/pdfs/ADA076712.pdf", note: "US Army desertion 63 per 1,000 a year in 1944, 1.7e-4 a man a day"}}

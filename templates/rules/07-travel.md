@@ -55,8 +55,9 @@ option may need a check or carry a risk; left unanswered until the next night, a
 default. A season with the battalion draws a few of the same events: {{cv_draw_out}} in
 quarters, {{cv_draw_near}} on campaign or the march, {{cv_draw_in}} at a siege. So far the
 horse-and-musket era has camp tables, drawn from the Peninsula, the medieval, drawn from Henry
-V's Normandy and the Pastons' England, and the Civil War, where a court gives a camp punishment
-(bucked and gagged, the ball and chain) instead of a flogging. The tables and how to roll them
+V's Normandy and the Pastons' England, the Civil War, where a court gives a camp punishment
+(bucked and gagged, the ball and chain) instead of a flogging, and the Western Front, whose courts
+give detention, fines or Field Punishment No. 1. The tables and how to roll them
 on paper are in [Camp events in full](#camp-full).
 
 ## Loads {#loads}

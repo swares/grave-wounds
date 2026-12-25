@@ -206,7 +206,7 @@ and d100 as a % of them is how many were given before the surgeon or the colonel
 
 {{era:courts_martial}}
 
-Where an era did not flog (so far, the Civil War), a man found guilty draws his
+Where an era did not flog (the Civil War, the Western Front), a man found guilty draws his
 punishment on its table instead; some give him the Strain of being punished before his comrades.
 
 {{era:punishments}}
