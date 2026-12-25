@@ -1677,13 +1677,14 @@ function serveSeason(){
 function svcCamp(W, s, men, named, lines){
   const EV = TD.events, st = W.states[s.state], contact = st?.contact;
   if (!EV?.camp?.season || !contact || !EV.eras[W.era]?.camp) return;
+  svcLocalsHere(W, s, lines);
   const rot = st.rotation ? ["out", "near", "in"].filter(c => st.rotation[c]).map(c => [c, st.rotation[c]]) : [[contact, undefined]];   // a line held by turns: some rows of each table
   for (const [c, n] of rot) svcCampDraws(W, c, n, men, named, lines, s);
   if (s.sack && EV.eras[W.era].choices?.sack) svcOffer({ kind: "row", era: W.era, id: "sack", text: `${s.what.replace(/[.]$/, "")}: the town is sacked.` }, lines);   // a storm with a sack this season: join it?
 }
 function svcCampDraws(W, contact, n, men, named, lines, s){   // one table's draws (n, or its season count) and what they do
   const EV = TD.events, V = svcState();
-  const r = evSeason(EV, TD.service.rules.disease, W.era, contact, { men: men.length + S.crew.length, named: men.length, wars: [W.id], unpaid: !!V.unpaid, draws: n, standing: svcLocals(W), weather: svcWeather(s) }, svcD100);
+  const r = evSeason(EV, TD.service.rules.disease, W.era, contact, { men: men.length + S.crew.length, named: men.length, wars: [W.id], unpaid: !!V.unpaid, draws: n, standing: svcLocals(W), weather: svcWeather(s, W) }, svcD100);
   const where = EV.camp.states[contact].name.toLowerCase();
   for (const x of r){
     const hook = x.row.hook ? ` (${x.row.hook})` : "";
@@ -1792,9 +1793,10 @@ function svcSentence(c, p, lines){                   // a punishment without a f
   if (k > 0){ setRank(c, rkLadder()[k - 1].id); lines.push(`${c.name} is reduced to ${rkName(c.rank).toLowerCase()}.`) }
 }
 const SVC_WEATHER = ["cold_wet", "warm", "hot"];
-function svcWeather(s){                               // the season's weather for its camp events: its weather factors, else its time of year's (events camp.season.weather)
+function svcWeather(s, W){                            // the season's weather for its camp events: its weather factors, else its time of year's (the war's season_weather, else events camp.season.weather)
   const own = Object.entries(s?.factors || {}).filter(([k, n]) => n > 0 && SVC_WEATHER.includes(k)).map(([k]) => k);
-  return own.length ? own : (TD.events.camp?.season?.weather || {})[String(s?.id || "").split("-").pop()] || [];
+  const when = String(s?.id || "").split("-").pop();
+  return own.length ? own : W?.season_weather?.[when] || (TD.events.camp?.season?.weather || {})[when] || [];
 }
 function svcArrears(V, lines){                        // End of season: pay owed so many seasons (events camp.season.pay_after) comes up at last
   const after = TD.events.camp?.season?.pay_after;
@@ -1803,8 +1805,15 @@ function svcArrears(V, lines){                        // End of season: pay owed
   V.unpaid = false; V.owed = 0;
   lines.push(`Pay comes up at last, ${after} seasons behind: the arrears are paid.`);
 }
-function svcLocalsDrift(V, lines){                    // End of season: the people come a step back toward the war's own start (a season's plunder sours them; time mends it)
-  const W = SVC.war(V.war), start = W.locals || TD.events.locals?.start || "uneasy", steps = TD.events.locals?.steps || [];
+const svcLocalsStart = (W, s) => s?.locals || W.locals || TD.events.locals?.start || "uneasy";   // where the people start: the season's own country (its locals), else the war's
+function svcLocalsHere(W, s, lines){                  // a season in another country (its own locals): the people there start afresh
+  const V = svcState(), start = svcLocalsStart(W, s);
+  if (!V || (V.localsStart || svcLocalsStart(W)) === start) return;
+  V.localsStart = start; V.locals = start;
+  lines.push(`Among new people: they stand ${start} toward the team.`);
+}
+function svcLocalsDrift(V, lines){                    // End of season: the people come a step back toward their start (a season's plunder sours them; time mends it)
+  const W = SVC.war(V.war), start = V.localsStart || svcLocalsStart(W), steps = TD.events.locals?.steps || [];
   if (!V.locals || V.locals === start || !steps.length) return;
   const was = V.locals;
   V.locals = evLocalsMove(TD.events, was, Math.sign(steps.indexOf(start) - steps.indexOf(was)));
@@ -1812,7 +1821,7 @@ function svcLocalsDrift(V, lines){                    // End of season: the peop
 }
 function svcLocals(W){                                // the people's standing toward the team in this war (V.locals), from the war's own start
   const V = svcState();
-  return V?.locals || W.locals || TD.events.locals?.start || "uneasy";
+  return V?.locals || V?.localsStart || svcLocalsStart(W);
 }
 function svcSeasonState(W, x, lines){                 // an event's (or a choice's) people and hunger, kept from season to season
   const V = svcState();

@@ -181,7 +181,7 @@ winter quarters. Out of contact, roll the era's chance once every {{cv_week}} da
 contact, each night. Under the chance, roll d100 on the state's table. A row may need a war, a kind
 of force, a size, a standing of the people or the weather (*Only*: cold and wet, or warm, from
 the past week's weather, or a season's own, else its time of year's: summer warm, autumn and
-winter cold and wet, spring neither): if the force does not fit, nothing comes.
+winter cold and wet, spring neither, unless the war says otherwise, as Italy's warm May does): if the force does not fit, nothing comes.
 
 **A season with the battalion** rolls no chance: it draws {{cv_draw_out}} rows of its table out of
 contact, {{cv_draw_near}} near contact and {{cv_draw_in}} in contact, each war's states having
@@ -189,7 +189,8 @@ their own (quarters, a garrison or rest out of contact; campaign or the march ne
 line or a battle in contact). A row the season already has, or one that does not fit it (its war, its weather), is drawn
 again, so its log does not repeat itself or come up empty for want of a fitting row. A season
 keeps the team's pay (pay owed at the end of {{cv_pay_after}} seasons comes up at last), the people's standing (from the
-war's own, coming a step back toward it at each End of season), and hunger: each row short of food makes two days of the next season's desertion
+war's own, or a season's in another country, such as France from October 1813, coming a step
+back toward it at each End of season), and hunger: each row short of food makes two days of the next season's desertion
 for the followers that of a starving camp. A line held by turns draws from each table: a season holding the
 line on the Western Front or in Italy draws one row in contact, one near and one out, as its
 battalions spent about half their days in the front line and the rest in support and at rest. A

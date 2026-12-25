@@ -1051,12 +1051,16 @@ for each man whether he serves and where he stands, and the team's **posture** f
   Western Front good, Normandy, the Roses and Italy uneasy), moved by the rows and choices,
   deciding which rows can come, and coming a step back toward the war's start at each End of
   season (play test 19: Lee's own Virginians had turned hostile within a few seasons of foraging);
+  a season in another country names its own `locals`, and the people there start afresh and come
+  back toward that (the Peninsula in France from October 1813: uneasy, Wellington having forbidden
+  pillage and sent the Spanish troops home; play test 21);
   the season's weather (its `factors`) for rows that need it (`if_weather`: trench foot only in a
   cold, wet season; a row the season already has is drawn again, up to `camp.season.redraws`
   times (play test 20), and one that does not fit the season (its war, weather, pay or people) is
   drawn again (play test 21: Italy's summer battles drew almost nothing); pay owed at the end of
   `camp.season.pay_after` (2) seasons comes up at last (play test 21: the Peninsula's arrears ran
-  four years where the sources give 3-6 months); a season whose factors name none takes its time of year's, `camp.season.weather`:
+  four years where the sources give 3-6 months); a season whose factors name none takes its time of year's, the war's own `season_weather` (Italy:
+  spring warm, its May battles) else `camp.season.weather`:
   summer warm, autumn and winter cold and wet, spring neither); hunger, so many days of next season at the travel map's hungry
   desertion rate for the followers (a starving camp's 15 times, events.yaml conditions); a
   follower's flogged back on his own record; detention (out of the next seasons, "In detention" on
