@@ -184,7 +184,10 @@ of force, a size or a standing of the people (*Only*): if the force does not fit
 **A season with the battalion** rolls no chance: it draws {{cv_draw_out}} rows of its table out of
 contact, {{cv_draw_near}} near contact and {{cv_draw_in}} in contact, each war's states having
 their own (quarters, a garrison or rest out of contact; campaign or the march near; a siege, the
-line or a battle in contact). A choice waits for the team's man of best Command until End of
+line or a battle in contact). A line held by turns draws from each table: a season holding the
+line on the Western Front or in Italy draws one row in contact, one near and one out, as its
+battalions spent about half their days in the front line and the rest in support and at rest. A
+choice waits for the team's man of best Command until End of
 season, then takes its default.
 
 {{era:camp_events}}

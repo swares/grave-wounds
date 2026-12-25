@@ -37,7 +37,7 @@ weapon_mix:
   - {weapon: bayonet, pct: 0.24}
 
 states:
-  trenches: {name: "Holding the line", contact: in, care: field, marched: false, staying: true}
+  trenches: {name: "Holding the line", contact: in, rotation: {in: 1, near: 1, out: 1}, care: field, marched: false, staying: true}
   battle:   {name: "In a battle", contact: in, care: field, marched: false, staying: false}
   march:    {name: "On the march", contact: near, care: field, marched: true, staying: false}
   rest:     {name: "At rest and training", contact: out, care: shelter, marched: false, staying: true}

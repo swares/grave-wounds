@@ -631,6 +631,62 @@ eras:
       - {to: 62, text: "Black-market traders want fuel, cigarettes or rations.", hook: "A jerrycan sells for a hundred dollars in Paris."}
       - {to: 72, text: "A wrong turning: the column is lost.", fatigue: 1}
       - {to: 100, text: "Nothing worse than dust, mud and rumours.", quiet: true}
+    # Camp events by contact state (events.yaml `camp`): from the research for the British in Italy,
+    # 1943-45 (project doc camp-events-research, part 2: Outterside's Occupying Puglia, the London
+    # Irish Rifles' records, the War Illustrated on Monte Camino, Hansard). Every chance is a design
+    # estimate. Italy's own life (Bari and the leave towns, the mules, the reinforcement camps)
+    # names the war; the slit trench, the hard tack, the mud and the night bombing fit the era's
+    # other fronts too. No courts-martial: no count of British courts in Italy was found.
+    camp:
+      out:
+        chance: 50
+        approx: true
+        note: "a week out of the line: an estimate"
+        rows:
+          - {to: 6, text: "Leave in town: ENSA opera, four film shows a day, the service clubs, and the 9:30 curfew.", rest: 1, wars: [italy_british], source: {url: "https://dynamic-rsnz.natlib.govt.nz/newspapers/MT19440321.2.39.3", note: "Manawatu Times, 21 March 1944: Bari's opera house seating over 3,000"}}
+          - {to: 10, text: "A brothel, or a girl in the street, for some of the men.", wars: [italy_british], hook: "38% of the prostitutes picked up in Puglia in June 1944 were infected.", source: {url: "https://theses.ncl.ac.uk/jspui/bitstream/10443/2968/1/Outterside%2C%20A.%202015.pdf", note: "Outterside, Occupying Puglia, pp. 184, 202: nearly 4,000 VD admissions in December 1943"}}
+          - {to: 13, text: "Men caught in a café that is out of bounds.", wars: [italy_british], source: {url: "https://theses.ncl.ac.uk/jspui/bitstream/10443/2968/1/Outterside%2C%20A.%202015.pdf", note: "Outterside p. 173"}}
+          - {to: 18, text: "Cigarettes, blankets and petrol go to the black market.", wars: [italy_british], hook: "Who in the team is selling, and to whom?", source: {url: "https://theses.ncl.ac.uk/jspui/bitstream/10443/2968/1/Outterside%2C%20A.%202015.pdf", note: "Outterside pp. 211-212: 143 cases of illegal possession of Allied goods in Bari province, January 1945"}}
+          - {to: 21, text: "Drunken soldiers rob an Italian of his lire at gunpoint.", locals: -1, wars: [italy_british], source: {url: "https://theses.ncl.ac.uk/jspui/bitstream/10443/2968/1/Outterside%2C%20A.%202015.pdf", note: "Outterside pp. 222-228: Bari and Molfetta, November 1943"}}
+          - {to: 25, text: "A brawl with civilians after the bars close.", locals: -1, wars: [italy_british], source: {url: "https://theses.ncl.ac.uk/jspui/bitstream/10443/2968/1/Outterside%2C%20A.%202015.pdf", note: "Outterside p. 218: drink the main cause of Allied-Italian incidents"}}
+          - {to: 30, text: "Malaria comes back on a man, mepacrine or no.", wars: [italy_british], hook: "Norman Lewis had three bouts in a year.", source: {url: "https://theses.ncl.ac.uk/jspui/bitstream/10443/2968/1/Outterside%2C%20A.%202015.pdf", note: "Outterside pp. 163, 169: 8,153 primary cases in the Eighth Army in 1944"}}
+          - {to: 32, text: "Smallpox at the general hospital: the leave town is put out of bounds.", wars: [italy_british], source: {url: "https://theses.ncl.ac.uk/jspui/bitstream/10443/2968/1/Outterside%2C%20A.%202015.pdf", note: "Outterside p. 175: Taranto, March-April 1944"}}
+          - {to: 37, text: "Starving children wait by the cookhouse for the scraps.", stress: hard_sight, wars: [italy_british], hook: "A baby like 'a piece of skin and bone'.", source: {url: "https://lrb.co.uk/the-paper/v46/n03/malcolm-gaskill/strike-at-the-knee", note: "LRB: Sgt-Maj. Jack Ward"}}
+          - {to: 44, text: "Mail: an airgraph in a week, a parcel by sea in a month.", wars: [italy_british], source: {url: "https://api.parliament.uk/historic-hansard/lords/1944/jan/18/mails-to-forces-in-italy", note: "Hansard (Lords), 18 January 1944"}}
+          - {to: 46, text: "Men from the reinforcement camp are posted to a strange battalion, and some refuse.", wars: [italy_british], hook: "At Salerno 192 refused and were charged with mutiny.", source: {url: "https://en.wikipedia.org/wiki/Salerno_mutiny", note: "Salerno, 16-20 September 1943"}}
+          - {to: 50, text: "A draft of reinforcements comes up, soft from weeks in the camps.", wars: [italy_british], hook: "By February 1944 about 80% of the London Irish had changed since January.", source: {url: "https://www.londonirishrifles.com/?p=727", note: "the London Irish Rifles at Anzio"}}
+          - {to: 53, text: "Word from home: Italy is a sideshow, and the men are D-Day Dodgers.", wars: [italy_british], source: {url: "https://en.wikipedia.org/wiki/D-Day_Dodgers", note: "L/Sgt Harry Pynn's song, 78th Division, November 1944"}}
+          - {to: 55, text: "A name is drawn for home leave, or the rumour goes round that it will be.", wars: [italy_british], source: {url: "https://api.parliament.uk/historic-hansard/commons/1944/dec/12/overseas-service-home-posting", note: "Hansard, 12 December 1944: the scheme announced 17 November 1944"}}
+          - {to: 57, text: "A deserter living in the town, met in a bar.", wars: [italy_british], hook: "Buy him a drink, or turn him in?", source: {url: "https://angelexhaust.blogspot.com/2024/10/war-weary.html", note: "Hastings's estimate of about 30,000 at large in 1944-45 (doubtful against the official 0.1%)"}}
+          - {to: 59, text: "A watch and some crockery go missing from a house the men were in.", locals: -1, wars: [italy_british], source: {url: "https://theses.ncl.ac.uk/jspui/bitstream/10443/2968/1/Outterside%2C%20A.%202015.pdf", note: "Outterside pp. 222-223"}}
+          - {to: 100, text: "Training, kit and boredom.", quiet: true}
+      near:
+        chance: 10
+        approx: true
+        note: "a night behind the line: an estimate"
+        rows:
+          - {to: 14, text: "The mule train goes up the mountain in the dark.", fatigue: 1, wars: [italy_british], hook: "'Hired as soldiers, not muleteers.'", source: {url: "https://tracesofwar.com/thewarillustrated/171/i-was-there-men-mules-and-mud-i-saw-on-monte-camino.asp", note: "Alexander Clifford, Monte Camino, 4 December 1943"}}
+          - {to: 17, text: "Another unit steals four of the battalion's mules.", wars: [italy_british], source: {url: "https://tracesofwar.com/thewarillustrated/171/i-was-there-men-mules-and-mud-i-saw-on-monte-camino.asp", note: "Monte Camino"}}
+          - {to: 28, text: "A carrying party: forty-pound ration boxes up a goat path, four men to a stretcher coming down.", fatigue: 1, wars: [italy_british], source: {url: "https://tracesofwar.com/thewarillustrated/171/i-was-there-men-mules-and-mud-i-saw-on-monte-camino.asp", note: "Monte Camino"}}
+          - {to: 32, text: "The Italian muleteers kneel to pray when the shells come.", wars: [italy_british], source: {url: "https://www.londonirishrifles.com/?p=17547", note: "CQMS Edmund O'Sullivan, 2nd London Irish, winter 1944-45"}}
+          - {to: 40, text: "Supplies come up only by night; a truck bogs down or goes over the edge.", source: {url: "https://www.londonirishrifles.com/?p=727", note: "the London Irish at Anzio, February 1944"}}
+          - {to: 43, text: "The cook makes an oven from a water tub and barters for yeast: fresh bread.", source: {url: "https://www.londonirishrifles.com/?p=727", note: "Cpl W. J. Harris, London Irish cook, Anzio"}}
+          - {to: 46, text: "The CO is ordered to rest after days without sleep.", source: {url: "https://www.londonirishrifles.com/?p=727", note: "Lt-Col Good, 18 February 1944"}}
+          - {to: 48, text: "An officer goes down sick and is sent back.", source: {url: "https://www.londonirishrifles.com/?p=727", note: "Maj. Viscount Stopford"}}
+          - {to: 53, text: "Night bombers over the rest area: butterfly bombs.", stress: near_miss, source: {url: "https://www.londonirishrifles.com/?p=727", note: "the London Irish, 11-17 February 1944"}}
+          - {to: 57, text: "The guns are cut to twenty rounds a day: the infantry feel it.", wars: [italy_british], hook: "Five rounds a day by January 1945.", source: {url: "https://mediterraneanwar.blogspot.com/2008/05/morale-in-italy.html", note: "the 78th Division's artillery, November 1944"}}
+          - {to: 100, text: "Waiting for dark and the next move.", quiet: true}
+      in:
+        chance: 12
+        approx: true
+        note: "a day in the line: an estimate"
+        rows:
+          - {to: 12, text: "The slit trenches flood: no moving by day.", fatigue: 1, source: {url: "https://www.londonirishrifles.com/?p=727", note: "the London Irish at Anzio, 4-5 February 1944"}}
+          - {to: 20, text: "Hard tack for days: the rations do not come up.", hungry: true, source: {url: "https://www.londonirishrifles.com/?p=727", note: "the London Irish at Anzio"}}
+          - {to: 27, text: "Cold food, soaked by the rain on the way up the mountain.", wars: [italy_british], source: {url: "https://tracesofwar.com/thewarillustrated/171/i-was-there-men-mules-and-mud-i-saw-on-monte-camino.asp", note: "Monte Camino"}}
+          - {to: 34, text: "Shivering in the foxholes, the bridges behind washed out.", fatigue: 1, wars: [italy_british], source: {url: "https://lrb.co.uk/the-paper/v46/n03/malcolm-gaskill/strike-at-the-knee", note: "LRB on the Eighth Army, autumn 1943"}}
+          - {to: 41, text: "Mud on the path three to fifteen inches deep.", fatigue: 1, source: {url: "https://tracesofwar.com/thewarillustrated/171/i-was-there-men-mules-and-mud-i-saw-on-monte-camino.asp", note: "Monte Camino"}}
+          - {to: 100, text: "Watching the next ridge.", quiet: true}
   korea:
     rates:
       desert:   {camp: 0.00006, march: 0.00006, withdraw: 0.0002, source: {url: "https://apps.dtic.mil/sti/pdfs/ADA076712.pdf", note: "US Army desertion 22 per 1,000 a year in 1952-53, 6e-5 a man a day (AWOL 5e-4)"}}

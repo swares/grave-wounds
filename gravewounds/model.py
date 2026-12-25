@@ -2399,6 +2399,9 @@ def _service_errors(d: Data, W: dict) -> list[str]:
         errors += [f"{where}: state {k}: {f} must be true or false" for f in ("marched", "staying") if not isinstance(st.get(f), bool)]
         if st.get("contact") not in CAMP_STATES:
             errors.append(f"{where}: state {k}: contact must be one of {list(CAMP_STATES)}")
+        rot = st.get("rotation") or {}
+        errors += [f"{where}: state {k}: rotation must give out, near or in a whole number of 0 or more"
+                   for c, n in rot.items() if c not in CAMP_STATES or not isinstance(n, int) or n < 0]
     errors += [f"{where}: position {k}: mult must be a number" for k, p in pos.items() if not isinstance(p.get("mult"), (int, float))]
     if "line" not in pos:
         errors.append(f"{where}: positions need a line")

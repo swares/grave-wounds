@@ -1654,9 +1654,14 @@ function serveSeason(){
    (S.svcChoices) for the team's man of best Command; End of season takes the default of any still
    open, as the travel map's next night does. */
 function svcCamp(W, s, men, named, lines){
-  const EV = TD.events, contact = W.states[s.state]?.contact;
+  const EV = TD.events, st = W.states[s.state], contact = st?.contact;
   if (!EV?.camp?.season || !contact || !EV.eras[W.era]?.camp) return;
-  const V = svcState(), r = evSeason(EV, TD.service.rules.disease, W.era, contact, { men: men.length + S.crew.length, named: men.length, wars: [W.id], unpaid: !!V.unpaid }, svcD100);
+  const rot = st.rotation ? ["out", "near", "in"].filter(c => st.rotation[c]).map(c => [c, st.rotation[c]]) : [[contact, undefined]];   // a line held by turns: some rows of each table
+  for (const [c, n] of rot) svcCampDraws(W, c, n, men, named, lines);
+}
+function svcCampDraws(W, contact, n, men, named, lines){   // one table's draws (n, or its season count) and what they do
+  const EV = TD.events, V = svcState();
+  const r = evSeason(EV, TD.service.rules.disease, W.era, contact, { men: men.length + S.crew.length, named: men.length, wars: [W.id], unpaid: !!V.unpaid, draws: n }, svcD100);
   const where = EV.camp.states[contact].name.toLowerCase();
   for (const x of r){
     const hook = x.row.hook ? ` (${x.row.hook})` : "";
