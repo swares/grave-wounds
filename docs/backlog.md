@@ -154,6 +154,13 @@ not this repository.
   rolled near 0 (now the best Persuade, never the accused); pay came up "at last" when it was
   never late (now `if_unpaid`, and the season keeps the team's pay); the people never got better.
 
+  Play test 20 (project doc "solo-playtest-20", the Roses and Henry V, 192 seasons) found and
+  fixed: Henry V's Normandy rows in the Roses (the king's bullette, its bailiff, the 1415 wine, the
+  ordinances cried through the host: now `wars: [henry_v]`; the prisoner shares stay for both);
+  the same row twice in a season (now drawn again, `camp.season.redraws`). Left: the Roses' camp
+  tables now have no row that brings the people up (the bailiff was Henry V's); only time and the
+  End of season do. A lead for Roses rows from the Paston letters.
+
   Play test 19 (project doc "solo-playtest-19", the Western Front and Virginia, 98 seasons) found
   and fixed: trench foot and freezing nights in summer seasons and summer flux in spring (now
   `if_weather`); the Confederates' own people hostile from foraging rows with no way back between
