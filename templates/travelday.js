@@ -993,7 +993,7 @@ function makeTravelDay(DATA, RULES, env = {}){
     return w.events.map(x => said[x.kind](x));
   }
   // A named man nurses the force's sick if the GM set him to and he is not too sick himself.
-  const ableNow = n => !n.dead && !(n.pid && xpAwayDays(n.pid) > 0) && !((n.detained ?? -1) > (S.mapId ? clockNow().day : -1)) && !(n.health?.cases || []).some(c => c.inc === 0 && c.step >= dzStep(DZ.unfit_from));   // not away for treatment of Strain, nor in detention
+  const ableNow = n => !n.dead && !(n.pid && xpAwayDays(n.pid) > 0) && ((n.detained ?? -1) <= (S.mapId ? clockNow().day : -1)) && !(n.health?.cases || []).some(c => c.inc === 0 && c.step >= dzStep(DZ.unfit_from));   // not away for treatment of Strain, nor in detention
   const nursesNow = n => !!n.nurse && ableNow(n);
   // The best of a skill (from the roller's sheets) among the named men with these forces who are well enough: [value, name]
   function bestSkill(forces, skill, all = readNamed()){

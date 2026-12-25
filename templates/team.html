@@ -1272,6 +1272,7 @@ function svcState(){                                // S.service for the team's 
   return V;
 }
 const svcPostures = () => (TD.service.posture || {}).postures || {};
+const SVC_DETAINED_TAG = ' <span class="tag" title="In detention by a court\'s sentence: he serves no part of this season">In detention</span>';
 const svcServes = (V, c) => V.with[c.pid] !== false && !(V.course || {})[c.pid] && !(V.detained || {})[c.pid];   // with the battalion this season: ticked, not away on an officer's course (data/ranks.yaml course), nor in detention
 const svcPostureId = V => (V.posture && svcPostures()[V.posture] ? V.posture : (TD.service.posture || {}).default || "duty");
 function svcJournal(lines, fresh = null){             // the journal (V.journal): a new season's entry (fresh: {sid, name, posture}), or more lines for the last
@@ -1462,7 +1463,7 @@ function renderService(){
   const W = SVC.war(V.war), s = W.seasons[V.i];
   if (!s){ box.innerHTML = svcOverHtml(W); return }
   const st = W.states[s.state], fx = Object.entries(s.factors || {}).map(([k, n]) => `${k.replace("_", " ")} ${n} week${n > 1 ? "s" : ""}`).join(", ");
-  const men = S.team.map((c, k) => `<li><label><input type="checkbox" data-svwith="${k}" ${V.with[c.pid] !== false ? "checked" : ""}${(V.course || {})[c.pid] || (V.detained || {})[c.pid] ? " disabled" : ""}> ${esc(c.name)}</label>${svcStillHtml(c)}${(V.course || {})[c.pid] ? ` <span class="tag" title="Away on his officer's course: he serves no part of this season">At an officer cadet battalion</span>` : ""}${(V.detained || {})[c.pid] ? ` <span class="tag" title="In detention by a court's sentence: he serves no part of this season">In detention</span>` : ""}
+  const men = S.team.map((c, k) => `<li><label><input type="checkbox" data-svwith="${k}" ${V.with[c.pid] !== false ? "checked" : ""}${(V.course || {})[c.pid] || (V.detained || {})[c.pid] ? " disabled" : ""}> ${esc(c.name)}</label>${svcStillHtml(c)}${(V.course || {})[c.pid] ? ` <span class="tag" title="Away on his officer's course: he serves no part of this season">At an officer cadet battalion</span>` : ""}${(V.detained || {})[c.pid] ? SVC_DETAINED_TAG : ""}
       <select data-svpos="${k}" style="width:auto" aria-label="${esc(c.name)}: where he stands">${Object.entries(W.positions).map(([id, p]) => `<option value="${id}" ${(V.pos[c.pid] || "line") === id ? "selected" : ""}>${esc(p.name)}${p.mult !== 1 ? ` (×${p.mult})` : ""}</option>`).join("")}</select></li>`).join("");
   const acts = s.actions.length ? `<ul class="xp">${s.actions.map(a => svcActionHtml(W, V, a)).join("")}</ul>` : `<p class="muted">No named action this season.</p>`;
   const log = (S.svclog || []).map(l => `<li>${esc(l)}</li>`).join("");
@@ -1756,13 +1757,15 @@ function svcChoicesHtml(){                           // the choices waiting on t
   return `<h4>Choices in camp</h4><p class="muted note">${who ? esc(who.name) + ", the team's man of best Command, answers." : "No one to answer: each takes its default."} End of season takes the default of any left open.</p><ul class="xp">${L.map(one).join("")}</ul>`;
 }
 const svcPleader = (men, ch) => men.filter(c => c.pid !== ch.accused).toSorted((a, b) => skillOf(b, "persuade") - skillOf(a, "persuade"))[0] || null;   // who pleads for a flogged man: the team's best Persuade, never the accused
+const svcPleaFollower = ch => (ch.follower ? S.crew.find(f => f.name === ch.follower) || null : null);   // the follower a plea was for, if one
 const svcAccusedName = ch => S.team.find(c => c.pid === ch.accused)?.name || ch.follower || "a man of the company";
 function svcSentence(c, p, lines){                   // a punishment without a flogging on a named man: its Strain; detention, out of the next seasons; reduced a rank
   if (!p) return;
   if (p.stress && TD.stress) svcStressed(c, p.stress, "punished", lines);
   const V = svcState();
   if (p.away && V){
-    (V.detained ||= {})[c.pid] = p.away + 1;   // counted down at each End of season, this one included
+    V.detained = V.detained || {};
+    V.detained[c.pid] = p.away + 1;               // counted down at each End of season, this one included
     lines.push(`${c.name} goes to detention: out of the next ${p.away === 1 ? "season" : p.away + " seasons"}.`);
   }
   const k = p.reduce && rkLadder().length ? rkIndex(c.rank) : -1;
@@ -1797,7 +1800,7 @@ function svcAnswer(k, id){                          // a choice answered (or its
     if (e.halve && trial) trial = evHalve(TD.events, TD.service.rules.disease, trial, svcD100);
   }
   lines.unshift(`${who ? who.name : "The team"}: ${opt.label.toLowerCase()}${svcCheckText(opt, r, maker, who)}. ${said.join(" ")}`.trim());
-  if (ch.kind === "plea") svcFlog(ch.era, trial, S.team.find(c => c.pid === ch.accused) || null, men, lines, null, ch.follower ? S.crew.find(f => f.name === ch.follower) || null : null);
+  if (ch.kind === "plea") svcFlog(ch.era, trial, S.team.find(c => c.pid === ch.accused) || null, men, lines, null, svcPleaFollower(ch));
   return lines;
 }
 function svcCheckText(opt, r, maker, who){          // "; X speaks for him (Persuade 33, rolled 32)": who made an option's check, and how
@@ -2185,7 +2188,8 @@ function endSeason(){
     }
     const CO = V0 ? (V0.course ||= {}) : {};      // back from an officer's course: he was away the season just served
     for (const pid of Object.keys(CO)) if (--CO[pid] <= 0){ delete CO[pid]; const c = S.team.find(m => m.pid === pid); if (c) lines.push(`${c.name} is back from his officer's course and takes up his commission.`) }
-    const DT = V0 ? (V0.detained ||= {}) : {};    // back from detention
+    if (V0) V0.detained = V0.detained || {};
+    const DT = V0 ? V0.detained : {};             // back from detention
     for (const pid of Object.keys(DT)) if (--DT[pid] <= 0){ delete DT[pid]; const c = S.team.find(m => m.pid === pid); if (c) lines.push(`${c.name} is back from detention.`) }
     const promised = svcPromised(VC, lines);      // an edge's promised promotion, before the battalion's vacancies
     const rolls = rkPromote(S.team, VC, realDice, c => (c.fortuneUse || {}).promotion && fortuneSpendIn(all, c.pid, "a Command roll for promotion again"));
