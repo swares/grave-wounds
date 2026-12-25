@@ -587,7 +587,8 @@ def _camp_when(d: Data, r: dict) -> str:
             f"{r['min_men']} men or more" if r.get("min_men") else "",
             f"{r['max_men']} men or fewer" if r.get("max_men") else "",
             "among " + " or ".join(r["if_locals"]) + " people" if r.get("if_locals") else "",
-            paid.get(r.get("if_unpaid"), "")]
+            paid.get(r.get("if_unpaid"), ""),
+            " or ".join({"cold_wet": "cold and wet", "warm": "warm", "hot": "hot"}[w] for w in r.get("if_weather") or []) + " weather" if r.get("if_weather") else ""]
     return "; ".join(b for b in bits if b)
 
 

@@ -60,7 +60,7 @@ function evDayText(r){                            // the night's events in words
 }
 /* Camp events by contact state (as gravewounds/events.py camp): `out` rolled once a week, `near`
    and `in` each day. Dice: the state's chance, then the row, then the men it costs. */
-function evCamp(EV, era, state, ftype, men, rng, where = {}){   // where: {wars (the service wars it is in), standing (of the people there), sure (a season's draw: no chance rolled), unpaid (its pay in arrears; undefined: not known)}
+function evCamp(EV, era, state, ftype, men, rng, where = {}){   // where: {wars (the service wars it is in), standing (of the people there), sure (a season's draw: no chance rolled), unpaid (its pay in arrears; undefined: not known), weather (the factors that hold: cold_wet, warm, hot; undefined: not known)}
   const wars = where.wars || [], standing = where.standing ?? null;
   const out = { row: null, lost: 0, fatigue: 0 }, T = EV.eras[era]?.camp?.[state];
   if (!T || (!where.sure && rng() > (T.chance || 0))) return out;
@@ -68,7 +68,8 @@ function evCamp(EV, era, state, ftype, men, rng, where = {}){   // where: {wars 
   const fits = (!row.types?.length || row.types.includes(ftype)) && men >= (row.min_men ?? 0) && men <= (row.max_men ?? 1e9)
     && (!row.wars?.length || wars.some(w => row.wars.includes(w)))
     && (!row.if_locals?.length || row.if_locals.includes(standing || EV.locals?.start))
-    && (!("if_unpaid" in row) || where.unpaid === undefined || where.unpaid === null || !!where.unpaid === row.if_unpaid);
+    && (!("if_unpaid" in row) || where.unpaid === undefined || where.unpaid === null || !!where.unpaid === row.if_unpaid)
+    && (!row.if_weather?.length || !where.weather || row.if_weather.some(w => where.weather.includes(w)));
   if (!fits) return out;
   out.row = row;
   if (row.lose) out.lost = Math.min(Math.max(0, men), evPick(row.lose[0], row.lose[1], rng));
@@ -133,11 +134,11 @@ function evResolve(opt, skill, rng){
 /* A season of service's camp events (as gravewounds/events.py season): camp.season.draws[state] rows,
    no chance rolled; a row's court-martial tries one of the team; a row's choice is named, for the
    team builder to put to the team. */
-function evSeason(EV, DZ, era, state, team, rng){   // team: {men, named (the first `named` of them named men), wars, unpaid (its pay in arrears), draws (a state's rotation: so many rows), standing (of the people: none, the default)}
+function evSeason(EV, DZ, era, state, team, rng){   // team: {men, named (the first `named` of them named men), wars, unpaid (its pay in arrears), draws (a state's rotation: so many rows), standing (of the people: none, the default), weather (the season's factors)}
   const { men, named, wars = [] } = team, n = team.draws ?? EV.camp?.season?.draws?.[state] ?? 0, out = [];
   let unpaid = !!team.unpaid, standing = team.standing ?? null;
   for (let k = 0; k < n; k++){
-    const r = evCamp(EV, era, state, "foot", men, rng, { wars, sure: true, unpaid, standing }), row = r.row;
+    const r = evCamp(EV, era, state, "foot", men, rng, { wars, sure: true, unpaid, standing, weather: team.weather }), row = r.row;
     if (!row || row.quiet) continue;
     if ("unpaid" in row) unpaid = !!row.unpaid;
     if (row.locals) standing = evLocalsMove(EV, standing || EV.locals?.start || "uneasy", row.locals);

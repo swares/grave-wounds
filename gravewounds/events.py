@@ -143,11 +143,12 @@ def wars_of(d: Data, map_id: str | None) -> list:
 
 
 def camp(d: Data, era: str, state: str, ftype: str, men: int, rng, wars=(), standing: str | None = None, sure: bool = False,
-         unpaid: bool | None = None) -> dict:
+         unpaid: bool | None = None, weather=None) -> dict:
     """One roll of the era's camp table for `state` (out, near or in contact), for a force of `men`
     fit men of type `ftype`, in `wars` (the service wars it is in: none known, empty), among people of
     `standing` (locals.steps; None: the default start), its pay in arrears or not (`unpaid`; None: not
-    known, and a row's `if_unpaid` fits either way). The caller rolls `out` once a week and
+    known, and a row's `if_unpaid` fits either way), its weather (`weather`: the disease track's factors
+    that hold, cold_wet, warm, hot; None: not known, and a row's `if_weather` fits either way). The caller rolls `out` once a week and
     `near` and `in` each day. Dice: the state's chance (none if `sure`: a season's draw), then the
     row, then the men it costs.
     -> {"row" (the row, or None), "lost", "fatigue"}"""
@@ -160,7 +161,8 @@ def camp(d: Data, era: str, state: str, ftype: str, men: int, rng, wars=(), stan
     fits = ((not row.get("types") or ftype in row["types"]) and men >= row.get("min_men", 0) and men <= row.get("max_men", 10 ** 9)
             and (not row.get("wars") or any(w in row["wars"] for w in wars))
             and (not row.get("if_locals") or (standing or (d.events.get("locals") or {}).get("start")) in row["if_locals"])
-            and ("if_unpaid" not in row or unpaid is None or bool(unpaid) == row["if_unpaid"]))
+            and ("if_unpaid" not in row or unpaid is None or bool(unpaid) == row["if_unpaid"])
+            and (not row.get("if_weather") or weather is None or bool(set(row["if_weather"]) & set(weather))))
     if not fits:
         return out
     out["row"] = row
@@ -268,12 +270,13 @@ def resolve(d: Data, opt: dict, skill: int | None, rng) -> dict:
 
 
 def season(d: Data, era: str, state: str, men: int, named: int, rng, wars=(), unpaid: bool = False, draws: int | None = None,
-           standing: str | None = None) -> list[dict]:
+           standing: str | None = None, weather=None) -> list[dict]:
     """A season of service's camp events: camp.season.draws[state] rows of the era's `state` table
     (out, near or in contact), no chance rolled, for a team of `men` (the first `named` its named men)
     on foot among people at the default standing, its pay in arrears or not (`unpaid`, carried through
     the draws as their rows pay it or leave it owed), `draws` rows if given (a state's rotation),
-    among people of `standing` (None: the default start), moved by the rows as they come. A quiet row, or one that does not fit, gives
+    among people of `standing` (None: the default start), moved by the rows as they come, in the
+    season's `weather` (its factors). A quiet row, or one that does not fit, gives
     nothing. A row's court-martial tries one of the men (trial); a row's choice is named, for the
     team builder to put to the team (resolve, when it is answered). Dice, draw by draw: the row and
     the men it costs (camp), then the trial's.
@@ -281,7 +284,7 @@ def season(d: Data, era: str, state: str, men: int, named: int, rng, wars=(), un
     n = ((d.events.get("camp") or {}).get("season") or {}).get("draws", {}).get(state, 0) if draws is None else draws
     out = []
     for _ in range(n):
-        r = camp(d, era, state, "foot", men, rng, wars, standing, sure=True, unpaid=unpaid)
+        r = camp(d, era, state, "foot", men, rng, wars, standing, sure=True, unpaid=unpaid, weather=weather)
         row = r["row"]
         if not row or row.get("quiet"):
             continue

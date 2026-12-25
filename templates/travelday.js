@@ -583,7 +583,7 @@ function makeTravelDay(DATA, RULES, env = {}){
       if (f.campWeek < (CAMP().week ?? 7)) return 0;
     }
     f.campWeek = 0;
-    const r = evCamp(EV, era, state, f.type, fitOf(f).fit, roll100, { wars: DATA.map_wars?.[S.mapId] || [], standing: localsHere(f), unpaid: !!f.unpaid });
+    const r = evCamp(EV, era, state, f.type, fitOf(f).fit, roll100, { wars: DATA.map_wars?.[S.mapId] || [], standing: localsHere(f), unpaid: !!f.unpaid, weather: weekFactorsFor(f, null, "fair") });
     if (r.row) campEvent(f, r, state, era);
     return r.fatigue;
   }

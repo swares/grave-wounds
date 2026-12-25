@@ -41,6 +41,13 @@ def season_state(pg):
     check(loc["moved"][0] == "good" and loc["moved"][1] == "uneasy" and "uneasy now" in loc["moved"][2],
           f"a season starts from the war's own standing (the Peninsula's good) and an outrage moves it ({loc['moved']})")
     check(loc["hostile"] == 0 and loc["good"] > 0, f"and good hosts come only among good people ({loc['hostile']} hostile, {loc['good']} good)")
+    drift = pg.evaluate("""() => { const V = S.service, out = []; V.locals = 'hostile';
+      for (let i = 0; i < 3; i++){ const l = []; svcLocalsDrift(V, l); out.push([V.locals, l.length]) } delete V.locals; return out }""")
+    check(drift == [["uneasy", 1], ["good", 1], ["good", 0]], f"at each End of season the people come a step back toward the war's start, and stop there ({drift})")
+    wx = pg.evaluate("""() => { const W = SVC.war('western_front'), men = svcMenNow(), count = sid => { const s = W.seasons.find(x => x.id === sid); let n = 0;
+        for (let i = 0; i < 300; i++){ const l = []; svcCampDraws(W, 'in', 2, men, namedStore(), l, s); n += l.filter(x => x.includes('trench foot in the section')).length } return n };
+      return { summer: count('1916-summer'), winter: count('1916-winter'), sf: W.seasons.find(x => x.id === '1916-summer').factors, wf: W.seasons.find(x => x.id === '1916-winter').factors } }""")
+    check(wx["summer"] == 0 and wx["winter"] > 0, f"trench foot comes in a cold, wet season, never in summer ({wx})")
     hun = pg.evaluate("""() => { const W = SVC.war('peninsula'), V = S.service, l = []; delete V.hungry; svcSeasonState(W, { hungry: true }, l);
       return { days: V.hungry, line: l[0], pct5: svcHungryPct(5, 2), pct5none: svcHungryPct(5, 0) } }""")
     check(hun["days"] == 2 and hun["pct5none"] == 5 and 5.5 < hun["pct5"] < 7.5, f"two days short of food raise next season's 5% desertion a little ({hun})")

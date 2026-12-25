@@ -136,13 +136,27 @@ not this repository.
   - the people near the front: after play test 18's fix (rows that bring them back up) a force
     near contact still rolls far more plunder than amends (about 25 rows in 100 down against 6
     up), so a village by a long-held front still drifts hostile, more slowly. Left so, as the
-    sources describe the front's villages stripped; a lead if play shows it too harsh.
+    sources describe the front's villages stripped; a lead if play shows it too harsh. Play test 19
+    showed it in seasons too (Lee's own Virginians hostile within a few seasons), so a season's
+    standing now comes a step back toward the war's start at each End of season. Left: on the
+    travel map the standing per hex does not mend with time;
+  - weather: a row's `if_weather` asks for cold and wet, warm or hot (the disease track's factors).
+    Tagged: trench foot, frozen works, the freezing night, the snowball battle, flooded trenches,
+    Italy's rain and mud (cold_wet), the summer flux (warm, hot). A season with no factor named
+    (some Peninsula and Normandy seasons) takes neither kind; the Korea and medieval rows are not
+    tagged yet (Chosin's cold is its own season's row);
 
   Play test 18 (project doc "solo-playtest-18", a winter in quarters) found and fixed: the travel
   map's named men carried only five skills (no Persuade for billets and pleas, no Craft for
   mending); the plea was made by the chooser, so a man could plead for himself and most pleas
   rolled near 0 (now the best Persuade, never the accused); pay came up "at last" when it was
   never late (now `if_unpaid`, and the season keeps the team's pay); the people never got better.
+
+  Play test 19 (project doc "solo-playtest-19", the Western Front and Virginia, 98 seasons) found
+  and fixed: trench foot and freezing nights in summer seasons and summer flux in spring (now
+  `if_weather`); the Confederates' own people hostile from foraging rows with no way back between
+  seasons (now a step back at each End of season). Courts and punishments played as meant: field
+  punishment, detention (a man away three months and back), barrel shirt, bucked and gagged.
 
   Until then most rows end in a hook for the GM.
 
