@@ -42,15 +42,37 @@ for (const mapId of ["towton-1461", "agincourt-1415", "bull-run-1861", "generic-
     }
     assert.ok(said.some(l => l.startsWith("The commander sends")), said.slice(0, 3).join(" | "));
   });
-  check(`${mapId}: two commanders, both attacking, seek each other out: the forces meet within 40 presses`, () => {
-    const E = start(3, mapId, A, "attack");
-    E.setCommander(sidesOf(E).find(s => s !== A), "attack"); E.restore();
-    let hit = false, lines = [];
-    for (let i = 0; i < 40 && !hit; i++){ E.moveClock("event"); lines.push(E.S.msg); hit = Object.values(E.meetings()).length > 0 }
-    assert.ok(hit, lines.slice(-3).join(" | "));
+  check(`${mapId}: two commanders, both attacking, seek each other out: the forces meet within 40 presses, on five seeds`, () => {
+    for (const seed of [3, 4, 5, 6, 7]){   // one seed passed before while most others sat spent in camp for weeks (both fixed: the count of exhausted mornings, and a camp each nightfall)
+      const E = start(seed, mapId, A, "attack");
+      E.setCommander(sidesOf(E).find(s => s !== A), "attack"); E.restore();
+      let hit = false, lines = [];
+      for (let i = 0; i < 40 && !hit; i++){ E.moveClock("event"); lines.push(E.S.msg); hit = Object.values(E.meetings()).length > 0 }
+      assert.ok(hit, `seed ${seed}: ${lines.slice(-3).join(" | ")}`);
+    }
   });
 }
 
+check("spent, it rests until it can march, then up to two exhausted mornings more, counted afresh", () => {
+  const D = start(4, "agincourt-1415", "England", "attack"), L = () => D.forcesHere().find(o => o.side === "England" && o.type !== "wagons");
+  const morning = lv => {                          // the next morning, at fatigue lv: what the commander says
+    const day = D.clockNow().day;
+    for (let i = 0; i < 6 && D.clockNow().day === day; i++) D.moveClock("nightfall");
+    L().fatigue = lv;
+    return D.command().join(" ");
+  };
+  L().cmdRested = 9;
+  assert.match(morning(4), /rests .* spent/, "spent: rests");
+  assert.match(morning(3), /rests .* exhausted/, "exhausted, the morning after being spent: rests again (it went on at once before)");
+  assert.match(morning(3), /rests .* exhausted/, "a second exhausted morning");
+  assert.doesNotMatch(morning(3), /rests .* in camp/, "a third: it goes on");
+});
+check("at nightfall a commanded column without a camp makes one", () => {
+  const D = start(5, "agincourt-1415", "England", "attack"), L = D.forcesHere().find(o => o.side === "England" && o.type !== "wagons");
+  delete L.camp;
+  D.moveClock("nightfall"); D.moveClock("nightfall");
+  assert.ok(L.camp || D.forcesHere().find(o => o.id === L.id).camp || /camp/.test(L.log.join(" ")), `a camp for the night: ${L.log.slice(0, 2).join(" | ")}`);
+});
 check("rations gone: to its side's nearest depot", () => {
   const D = start(4, "agincourt-1415", "England", "attack"), f = D.forcesHere().find(o => o.side === "England" && o.type !== "wagons");
   f.supHungry = true;
