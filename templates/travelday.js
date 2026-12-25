@@ -528,7 +528,8 @@ function makeTravelDay(DATA, RULES, env = {}){
     return evEraOf(DATA.events || {}, curMap().period || baseMap().period, { era: f.era || base?.era || null });
   }
   const eventsOn = f => f.events !== false;
-  const hungryNow = f => (f.shortFood || f.supHungry) && !f.huntFed;   // the GM's word, or its rations run out
+  const hungryNow = f => (f.shortFood || f.supHungry || (f.hungryUntil ?? -1) >= f.day) && !f.huntFed;   // the GM's word, its rations run out, or a camp event's short days
+  const hungerFor = f => { f.hungryUntil = Math.max(f.hungryUntil ?? -1, f.day + (DATA.events?.camp?.hungry_days ?? 2) - 1) };   // a camp event's hunger: a few days short, then fed as before (not the GM's own Short of food)
   const conditionsOf = f => [(hungryNow(f) || f.packsNight) && "hungry", f.unpaid && "unpaid", sacking(f) && "sacking"].filter(Boolean);
   function eventsNight(f){                      // the night's desertion, straggling, injuries, horses and incident -> fatigue steps added
     const EV = DATA.events, era = EV && eventsOn(f) ? forceEra(f) : null;
@@ -590,7 +591,7 @@ function makeTravelDay(DATA, RULES, env = {}){
     const row = r.row, text = evCampText(r), hook = row.hook ? " (" + row.hook + ")" : "";
     if (r.lost) f.men = Math.max(0, f.men - r.lost);
     if (row.unpaid !== undefined) f.unpaid = !!row.unpaid;
-    if (row.hungry) f.shortFood = true;
+    if (row.hungry) hungerFor(f);
     if (text) f.log.unshift(`${dateText(f.day, true)}: ${contactName(state).toLowerCase()}: ${text}.${hook}`);
     if ((row.stress || row.rest) && DATA.stress) campStress(f, row);
     if (row.court_martial) courtMartial(f, era);
@@ -739,7 +740,7 @@ function makeTravelDay(DATA, RULES, env = {}){
   function forceEffects(f, e){                     // a choice's effects on the force and the people where it is
     if (e.lose) f.men = Math.max(0, f.men - e.lose);
     if (e.unpaid !== undefined) f.unpaid = !!e.unpaid;
-    if (e.hungry) f.shortFood = true;
+    if (e.hungry) hungerFor(f);
     if (e.fatigue) f.fatigue = Math.min(WXD.fatigue.levels.length - 1, (f.fatigue || 0) + e.fatigue);
     if (e.locals) moveLocals(f, e.locals);
   }

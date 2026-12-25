@@ -8,7 +8,8 @@ the season's log and journal. On scripted dice: a court-martial tries the team's
 flogging waits on the plea on the season panel, and pleaded and won his back goes on his wound track
 at half the lashes; the pay-sergeant waits on the panel, lending closed to a chooser without the
 money, and reported another man is tried; the picket's brandy left open takes its default at End of
-season; quiet rows give nothing. A war whose era has no camp tables draws none. Needs Python's playwright with
+season; quiet rows give nothing. A medieval war draws its own war's rows. A war whose era has no camp
+tables draws none. Needs Python's playwright with
 Chromium and a built site. Exits non-zero on any failure.
 """
 import sys
@@ -114,6 +115,17 @@ def run(pw):
       return [evResolve(o, null, () => 1).effects, evResolve(o, null, () => 100).effects] }""")
     check(rolls[0][1].get("money") == 620 and rolls[0][2].get("court_martial") == "chooser" and rolls[1][1].get("text") == "He never pays it back.",
           f"an option's rolls give their yes and no effects: repaid and found out on low rolls, never repaid on a high one ({rolls})")
+
+    pg.evaluate(SEEDED, 7)   # dice again, after the scripted ones
+    med = pg.evaluate("""() => { const tagged = w => TD.events.eras.medieval.camp.out.rows.filter(r => (r.wars || []).some(x => x.startsWith(w))).map(r => r.text.replace(/[.]$/, ''));
+      const seen = wid => { const W = SVC.war(wid), s = W.seasons.find(x => W.states[x.state].contact === 'out'), all = [];
+        for (let i = 0; i < 150; i++){ const lines = []; svcCamp(W, s, S.team.slice(0, 2), namedStore(), lines); all.push(...lines) } return all.join(' | ') };
+      const hv = seen('henry_v'), ro = seen('roses_edward');
+      return { hvOwn: tagged('henry_v').some(t => hv.includes(t)), hvRoses: tagged('roses').some(t => hv.includes(t)),
+               roOwn: tagged('roses').some(t => ro.includes(t)), roHenry: tagged('henry_v').some(t => ro.includes(t)), sample: hv.slice(0, 120) } }""")
+    check(med["hvOwn"] and not med["hvRoses"] and med["roOwn"] and not med["roHenry"],
+          f"medieval seasons draw their own war's rows: Normandy's in Henry V's garrisons, the Pastons' England in the Roses ({med})")
+    pg.evaluate("() => { S.svcChoices = [] }")
 
     other = pg.evaluate("""() => { const W = SVC.war('western_front'), s = W.seasons[0], lines = [];
       svcCamp(W, s, S.team.slice(0, 2), namedStore(), lines); return lines }""")

@@ -17,6 +17,7 @@ from playwright.sync_api import sync_playwright
 from harness import check, failures, serve
 
 BASE, server = serve()
+SEL_MAP = "#sel-map"
 
 PENINSULA_ONLY = """() => DATA.events.eras.horse_musket.camp.out.rows.filter(r => (r.wars || []).includes('peninsula')).map(r => r.text.replace(/\\.$/, ''))"""
 
@@ -36,7 +37,7 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.on("dialog", lambda d: d.accept())
     pg.goto(BASE + "travel.html"); pg.evaluate("() => localStorage.clear()"); pg.reload()
-    pg.select_option("#sel-map", "albuera-1811")
+    pg.select_option(SEL_MAP, "albuera-1811")
     st = pg.evaluate("""() => { const fs = forcesHere().filter(f => Array.isArray(f.pos)), f = fs[0], e = fs.find(x => x.side !== f.side);
       const at = (pos) => { e.pos = pos; return contactSuggested(f) };
       const m = curMap(), far = [0, 0], here = f.pos.slice();
@@ -70,8 +71,8 @@ with sync_playwright() as p:
     seen = [t for t in pen if any(t in x for x in lines)]
     check(seen, f"on a Peninsula map its own rows come up ({len(seen)} of {len(pen)} seen)")
     for state in ("near", "in"):
-        ls = weeks(pg, 200, state)
-        check(10 < len(ls) < 80, f"{state} contact, a chance each night: {len(ls)} events in 200 nights")
+        ls = weeks(pg, 400, state)   # about 30 expected near (10% a night, less the rows that need other people), 40 in
+        check(12 < len(ls) < 160, f"{state} contact, a chance each night: {len(ls)} events in 400 nights")
 
     # A court-martial on a force of three named men: the accused is always one of them; flogged, his
     # back goes on his wound track and the log says so.
@@ -153,10 +154,17 @@ with sync_playwright() as p:
       for (let i = 0; i < 60; i++) courtMartial(f, 'horse_musket');
       const out = { open: !!f.choice, flogged: f.log.filter(x => x.includes('flogged,')).length }; delete S.cmd[S.mapId][f.side]; return out }""")
     check(not ai["open"] and ai["flogged"] > 0, f"a force the commander moves is never asked: sentences carried out ({ai['flogged']} floggings)")
-    pg.select_option("#sel-map", "lundys-lane-1814")
+    pg.select_option(SEL_MAP, "lundys-lane-1814")
     pg.evaluate("() => { const f = forcesHere()[0]; S.sel[S.mapId] = f.id }")
     other = weeks(pg, 400, "out")
     check(other and not any(t in x for t in pen for x in other), f"on another horse-and-musket map the Peninsula's rows never come ({len(other)} events)")
+    pg.select_option(SEL_MAP, "towton-1461")
+    pg.evaluate("() => { const f = forcesHere()[0]; S.sel[S.mapId] = f.id }")
+    med = weeks(pg, 400, "out")
+    tag = pg.evaluate("""() => { const rows = DATA.events.eras.medieval.camp.out.rows, t = w => rows.filter(r => (r.wars || []).some(x => x.startsWith(w))).map(r => r.text.replace(/[.]$/, ''));
+      return { roses: t('roses'), henry: t('henry_v'), wars: DATA.map_wars['towton-1461'] } }""")
+    check(any(t in x for t in tag["roses"] for x in med) and not any(t in x for t in tag["henry"] for x in med),
+          f"on Towton ({tag['wars']}) the medieval camp table brings the Roses' rows, never Normandy's ({len(med)} events)")
     check(not errors, f"no page errors {errors[:3]}")
     br.close()
 server.shutdown()

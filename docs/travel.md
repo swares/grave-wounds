@@ -415,7 +415,9 @@ Each table has a % chance and d100 rows, as the incidents have (`types`, `min_me
   both sides' wars, whose actions are fought on it);
 - give each named man with the force a stress event (`stress`) or days of rest (`rest`);
 - put the force's pay in arrears or pay it (`unpaid: true` or `false`);
-- leave it short of food (`hungry`);
+- leave it short of food (`hungry`): for `camp.hungry_days` (2) days, then it is fed as before. It
+  does not tick the GM's own *Short of food*, which until play test 18's follow-up it did, for
+  good: a whole army could be starved by one row, and a commander sent it home for rations;
 - try a man of the force before a regimental court-martial (`court_martial`);
 - move the standing of the people where the force is (`locals`: -1 or +1), or come only at some
   standings (`if_locals`);

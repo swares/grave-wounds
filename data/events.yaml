@@ -76,7 +76,7 @@ horses_march:
 #             service wars it fits: a map's war is the war whose actions are fought on it), `stress`
 #             (a stress.yaml event for each named man with the force), `rest` (days of rest for
 #             them), `unpaid` (true or false: the force's pay in arrears or paid) and `hungry` (the
-#             force short of food), `if_unpaid` (true: it comes only while the force's pay is in
+#             force short of food for `hungry_days`), `if_unpaid` (true: it comes only while the force's pay is in
 #             arrears; false: only while it is paid) and `court_martial` (a man of the force tried: the era's
 #             `court_martial` and `flogging`, below); `locals` (-1 or +1: the standing of the people
 #             where it is) and `if_locals` (the standings it comes at). The GM can set a force's
@@ -93,6 +93,7 @@ camp:
     near: {name: "Near contact", note: "an enemy force within a day's march: rolled each day"}
     in:   {name: "In contact", note: "in the line, the outposts or the siege works: rolled each day"}
   season: {draws: {out: 3, near: 2, in: 2}}
+  hungry_days: 2     # a row's `hungry`: the force goes short for so many days, then is fed as before (ours)
 
 # locals    - how the people of each town and village stand to each side: `steps` from worst to best.
 #             A force is among the people of the nearest town or village within `reach_km`. Each
@@ -159,6 +160,74 @@ eras:
       - {to: 75, text: "A merchant or sutler joins the march with wine and bread, at a price.", hook: "He knows the roads, and someone else's business."}
       - {to: 85, text: "Pilgrims, beggars or refugees on the road beg for protection.", hook: "Among them is a man who is not what he says."}
       - {to: 100, text: "Nothing worse than mud and grumbling.", quiet: true}
+    # Camp events by contact state (events.yaml `camp`): from the research for Henry V's war and the
+    # Wars of the Roses (project doc camp-events-research, part 1): the ordinances, Curry's Normandy
+    # cases, the Pastons, Gregory's chronicle and Page's Siege of Rouen. No row rests on a count:
+    # every chance is a design estimate. Rows name a war (`wars`) where they fit only that war: the
+    # Normandy garrisons for Henry V's, the Pastons' England for the Roses. No courts-martial: no
+    # count of punishments under the ordinances survives in what was read, only single cases.
+    camp:
+      out:
+        chance: 50
+        approx: true
+        note: "garrison and household weeks: an estimate; Normandy garrisons mustered quarterly (medievalsoldier.org)"
+        rows:
+          - {to: 10, text: "Muster day: the captain's clerk counts men, harness and bows.", hook: "A man shown with borrowed harness, or not at all, loses his wages.", source: {url: "https://eprints.soton.ac.uk/63717/1/63717CURRY30.pdf", note: "Curry, 'The military ordinances of Henry V', clauses bb and zz (false musters); Normandy garrisons mustered four times a year (medievalsoldier.org research guide)"}}
+          - {to: 17, text: "The wages are late again: men borrow, sell kit, or squeeze the country.", unpaid: true, if_unpaid: false, source: {url: "https://cris.winchester.ac.uk/ws/portalfiles/portal/3894768/Thomas_Drewitt_Wex_Thesis_Electronic_Copy.pdf", note: "Drewitt-Wex p. 46: Calais 1404-07, the 'poure soudiours' petition over arrears of about £30,000"}}
+          - {to: 24, text: "The wages come in at last, a quarter's worth.", unpaid: false, if_unpaid: true, hook: "Tailboys' captured money was 'a very holsum salfe' for Montagu's unpaid men.", source: {url: "https://prod.british-history.ac.uk/node/38172", note: "Gregory's Chronicle, 1464; the first quarter's wages paid at Southampton, 1415 (National Archives blog)"}}
+          - {to: 28, text: "One of the men takes up with a Norman woman, and talks of marrying her.", wars: [henry_v], hook: "The king's ban of 1417, the church court and the captain all have a view.", source: {url: "https://reading-clone.eprints-hosting.org/85212/1/RMS-1988-02_A._Curry%2C_Sex_and_the_Soldier_in_Lancastrian_Normandy%2C_1415-1450.pdf", note: "Curry, 'Sex and the Soldier in Lancastrian Normandy' (1988), pp. 25, 36-37: Turnbull and Judetta de Montigny; the 1417 ban"}}
+          - {to: 30, text: "A man of the garrison is fined by the church court at Rouen for fornication.", wars: [henry_v], source: {url: "https://reading-clone.eprints-hosting.org/85212/1/RMS-1988-02_A._Curry%2C_Sex_and_the_Soldier_in_Lancastrian_Normandy%2C_1415-1450.pdf", note: "Curry 1988, pp. 29, 36: Rouen registers, 1424-25 and 1439-40"}}
+          - {to: 33, text: "The common women are driven out of the garrison town; a man's woman goes with them.", wars: [henry_v], hook: "Henry's order of 1417: a broken arm after one warning.", source: {url: "https://reading-clone.eprints-hosting.org/85212/1/RMS-1988-02_A._Curry%2C_Sex_and_the_Soldier_in_Lancastrian_Normandy%2C_1415-1450.pdf", note: "Curry 1988, pp. 19-22: Henry V 1417; Talbot 1438"}}
+          - {to: 35, text: "A quarrel over a woman in a brothel ends with a man of the garrison dead.", stress: hard_sight, wars: [henry_v], source: {url: "https://reading-clone.eprints-hosting.org/85212/1/RMS-1988-02_A._Curry%2C_Sex_and_the_Soldier_in_Lancastrian_Normandy%2C_1415-1450.pdf", note: "Curry 1988, p. 32: William Quat, Dieppe, October 1428"}}
+          - {to: 37, text: "A soldier tries to carry off a local girl, draws on the man who stops him, and is killed.", stress: hard_sight, locals: -1, wars: [henry_v], source: {url: "https://reading-clone.eprints-hosting.org/85212/1/RMS-1988-02_A._Curry%2C_Sex_and_the_Soldier_in_Lancastrian_Normandy%2C_1415-1450.pdf", note: "Curry 1988, p. 26: Jenkin Regnault, La Ferté-Frénel, 1425; the orders of April 1421 to 37 towns"}}
+          - {to: 42, text: "Men take carts, corn and beasts from peasants who hold the king's bullette.", locals: -1, hook: "Taking a working beast without payment is a hanging matter.", source: {url: "https://eprints.soton.ac.uk/63717/1/63717CURRY30.pdf", note: "Curry, ordinances: the proclamation of April 1419 and clause mm"}}
+          - {to: 45, text: "The captain's bailiff pays for the carts and corn: the bullette is honoured.", locals: 1, if_locals: [hostile, uneasy], source: {url: "https://eprints.soton.ac.uk/63717/1/63717CURRY30.pdf", note: "Curry, ordinances: the 1419 proclamation and the 1421 garrison code against taking without payment; the people's goodwill for it is ours"}}
+          - {to: 46, text: "The crown grants one of the men a house in the town he guards.", wars: [henry_v], hook: "Hugh Tomson, archer, was granted a house near St Martin's, Harfleur, in 1420, and mustered there for 25 years.", source: {url: "https://medievalsoldier.org/help/research-guides/did-you-ancestor-serve-in-the-garrisons-of-normandy-1415-1450", note: "medievalsoldier.org guide; 497 grants at Harfleur (Drewitt-Wex p. 56)"}}
+          - {to: 50, text: "An old quarrel between two shires' men flares up again.", hook: "The ordinance makes renewing an old feud a hanging matter.", source: {url: "https://eprints.soton.ac.uk/63717/1/63717CURRY30.pdf", note: "Curry, ordinances, clause i"}}
+          - {to: 54, text: "Two men claim the same prisoner, and the captain claims his third.", hook: "Half shares where one man fells him and another takes his pledge.", source: {url: "https://eprints.soton.ac.uk/63717/1/63717CURRY30.pdf", note: "Curry, ordinances, clauses l and p; Martyn's false ransom suit (Drewitt-Wex p. 71)"}}
+          - {to: 58, text: "A letter from the lord: have horse and harness ready, in haste.", wars: [roses_edward, roses_lancaster], hook: "Where, and against whom, the letter does not say.", source: {url: "https://gutenberg.org/cache/epub/41081/pg41081-images.html", note: "Paston Letters no. 511, John Paston, Stamford, 13 March 1462"}}
+          - {to: 62, text: "Rumour of an invasion: a power is ready to land in three parts of the land.", wars: [roses_edward, roses_lancaster], hook: "Most of it is wrong.", source: {url: "https://gutenberg.org/cache/epub/41081/pg41081-images.html", note: "Paston Letters no. 509, February 1462"}}
+          - {to: 66, text: "The country grows wild while the lords are away: a lord's men gather wheat, malt and money.", wars: [roses_edward, roses_lancaster], locals: -1, source: {url: "https://gutenberg.org/cache/epub/41081/pg41081-images.html", note: "Paston Letters nos. 504 and 522, 1462"}}
+          - {to: 68, text: "A man who served is hanged for seditious talk in an alehouse.", stress: hard_sight, wars: [roses_edward, roses_lancaster], source: {url: "https://cris.winchester.ac.uk/ws/portalfiles/portal/3894768/Thomas_Drewitt_Wex_Thesis_Electronic_Copy.pdf", note: "Drewitt-Wex pp. 71-72: Parker 'alias sawdier' and Brompton 'sowdyour', about 1450"}}
+          - {to: 71, text: "Men of the household are fined for poaching and an assault.", wars: [roses_edward, roses_lancaster], source: {url: "https://cris.winchester.ac.uk/ws/portalfiles/portal/3894768/Thomas_Drewitt_Wex_Thesis_Electronic_Copy.pdf", note: "Drewitt-Wex p. 84: Castle Combe 1439, 40s in all"}}
+          - {to: 100, text: "Watch, the butts and idleness.", quiet: true}
+      near:
+        chance: 10
+        approx: true
+        note: "a day of the march or the campaign: an estimate"
+        rows:
+          - {to: 10, text: "The ordinances are cried through the host: no sacrilege, no burning, hands off the women.", hook: "Someone will be made an example.", source: {url: "https://eprints.soton.ac.uk/63717/1/63717CURRY30.pdf", note: "Curry, ordinances: the proclamations of 1415 and 1417 in the Gesta, Pseudo-Elmham and Tito Livio"}}
+          - {to: 18, text: "Two companies want the same lodging; the harbingers' marks are ignored.", hook: "No riot over lodgings, says the ordinance; the leaders lose horse and harness.", source: {url: "https://eprints.soton.ac.uk/63717/1/63717CURRY30.pdf", note: "Curry, ordinances, clauses e and h"}}
+          - {to: 23, text: "A man is found with a pyx from a church in his sleeve; the king has him hanged.", stress: hard_sight, wars: [henry_v], source: {url: "https://gutenberg.org/cache/epub/20489/pg20489-images.html", note: "Tyler, Henry of Monmouth, ch. XXIII: near Corbie, 1415"}}
+          - {to: 30, text: "Wine found in such plenty that the king must forbid excess.", rest: 1, source: {url: "https://gutenberg.org/cache/epub/20489/pg20489-images.html", note: "Tyler ch. XXIII, the 1415 march"}}
+          - {to: 38, text: "Provisions nearly gone: hungry, weary and sore-travelled.", hungry: true, source: {url: "https://internetshakespeare.uvic.ca/doc/Holinshed_H5/section/Agincourt/index.html", note: "Holinshed on 1415; Tyler: provisions 'nearly exhausted'"}}
+          - {to: 46, text: "A man comes breathless: the enemy approaches in countless numbers.", hook: "Or the scouts never come home with any tidings.", source: {url: "https://gutenberg.org/cache/epub/20489/pg20489-images.html", note: "Tyler pp. 162-163, 1415; Gregory on Dunstable, 1461"}}
+          - {to: 52, text: "A false cry of 'to horse' in the night: the host stands to arms for nothing.", fatigue: 1, hook: "The ordinance pays an informer 100s to name who cried it.", source: {url: "https://eprints.soton.ac.uk/63717/1/63717CURRY30.pdf", note: "Curry, ordinances, clauses j and k (the 1419 text)"}}
+          - {to: 57, text: "The priests hear confessions late into the night; men make their peace.", rest: 1, source: {url: "https://gutenberg.org/cache/epub/20489/pg20489-images.html", note: "Tyler, before Agincourt; Holinshed: 'housel and shrift'"}}
+          - {to: 62, text: "No leave to go home: any man who slips away will be sharply punished.", wars: [roses_edward, roses_lancaster], hook: "One of the men asks for money by Christmas Eve.", source: {url: "https://www.medievalfamilylife.amdigital.co.uk/Documents/Detail/john-paston-the-youngest-to-john-paston-the-elder/595986", note: "John Paston the youngest, Newcastle, 11 December 1462"}}
+          - {to: 69, text: "The host robs as it goes through a friendly town.", locals: -1, wars: [roses_edward, roses_lancaster], source: {url: "https://prod.british-history.ac.uk/node/38172", note: "Gregory's Chronicle: the northern men at St Albans, 1461"}}
+          - {to: 73, text: "The enemy's carts are taken, and the bread and victual shared out.", wars: [roses_edward, roses_lancaster], source: {url: "https://prod.british-history.ac.uk/node/38172", note: "Gregory's Chronicle, 1461"}}
+          - {to: 75, text: "The king's banner is in the field against your lord, and a pardon is cried for any who come over.", wars: [roses_edward, roses_lancaster], hook: "At Ludford in 1459 Trollope's Calais men went over in the night. Go over, or stay?", source: {url: "https://en.wikipedia.org/wiki/Rout_of_Ludford_Bridge", note: "Ludford Bridge, 12-13 October 1459"}}
+          - {to: 100, text: "Mud, the road and the harbingers shouting.", quiet: true}
+      in:
+        chance: 12
+        approx: true
+        note: "a day in the siege lines: an estimate"
+        rows:
+          - {to: 12, text: "Working parties on the siege ditch, its stakes and turnpikes.", fatigue: 1, source: {url: "https://prod.british-history.ac.uk/node/38162", note: "John Page, The Siege of Rouen: 'a dyche of grete coste'"}}
+          - {to: 22, text: "Rain on the lines, day after day.", fatigue: 1, source: {url: "https://prod.british-history.ac.uk/node/38162", note: "Page: 'The wedyr was unto them a payne'"}}
+          - {to: 29, text: "The town has put out its poor: they lie starving in the ditch between the lines.", stress: hard_sight, wars: [henry_v], hook: "At Rouen 'oure men gaffe them of oure brede'.", source: {url: "https://prod.british-history.ac.uk/node/38162", note: "Page, Rouen 1418-19"}}
+          - {to: 31, text: "Christmas Day: heralds under safe conduct, and food carried to the poor in the ditch.", rest: 1, wars: [henry_v], source: {url: "https://prod.british-history.ac.uk/node/38162", note: "Page, Rouen, Christmas 1418"}}
+          - {to: 37, text: "Heralds pass between the lines: 'solas to sene'.", source: {url: "https://prod.british-history.ac.uk/node/38162", note: "Page, Rouen"}}
+          - {to: 43, text: "A foraging raid from the lines scours the country round.", locals: -1, source: {url: "https://gutenberg.org/cache/epub/20489/pg20489-images.html", note: "Monstrelet on the Irish at Rouen, quoted in Tyler ch. XXV-XXVI"}}
+          - {to: 47, text: "A trumpeter mocks the king from the walls.", wars: [henry_v], hook: "At Meaux he was remembered when the town fell.", source: {url: "https://en.wikipedia.org/wiki/Siege_of_Meaux", note: "Meaux 1421-22, citing Jones 2024"}}
+          - {to: 52, text: "Ordnance and victual come up to the siege in plenty.", wars: [roses_edward, roses_lancaster], source: {url: "https://www.medievalfamilylife.amdigital.co.uk/Documents/Detail/john-paston-the-youngest-to-john-paston-the-elder/595986", note: "John Paston the youngest, 11 December 1462: ordnance 'inowe' from Newcastle"}}
+          - {to: 58, text: "Victual runs short, and the powder and arrows fail.", hungry: true, wars: [roses_edward, roses_lancaster], source: {url: "https://www.medievalfamilylife.amdigital.co.uk/Documents/Detail/margaret-paston-to-sir-john-paston/595413", note: "Margaret Paston, 12 September 1469: Caister 'lakke vetayll'"}}
+          - {to: 60, text: "Steel crossbows break at practice.", wars: [roses_edward, roses_lancaster], source: {url: "https://thisispaston.co.uk/caistersiege.html", note: "Caister 1469, three or four broken before the siege (a local-history site)"}}
+          - {to: 64, text: "A letter gets through the lines, of relief or terms.", wars: [roses_edward, roses_lancaster], source: {url: "https://thisispaston.co.uk/caistersiege.html", note: "Caister 1469: the Pastons' letters"}}
+          - {to: 72, text: "Your turn on the night watch.", stress: no_sleep, hook: "A captain who leaves the watch loses his head.", source: {url: "https://eprints.soton.ac.uk/63717/1/63717CURRY30.pdf", note: "Curry, ordinances, clause t"}}
+          - {to: 76, text: "Flux in the siege camp: men go home sick by the hundred.", hook: "Treat the week's hygiene as poor on the camp disease roll.", source: {url: "https://blog.nationalarchives.gov.uk/baptism-fire-steel-stone-henry-vs-army-siege-harfleur/", note: "Harfleur 1415: about 1,330 invalided home"}}
+          - {to: 100, text: "Watching the walls and waiting.", quiet: true}
   thirty_years:
     rates:
       desert:   {camp: 0.0003, march: 0.0005, withdraw: 0.002, source: {url: "https://www.oocities.org/ao1617/life.html", note: "Army of Flanders: 0.7-2% a month all causes, about half desertion (after Parker); a starving camp ran 5e-3 (Nuremberg 1632); march and withdrawal are estimates"}}

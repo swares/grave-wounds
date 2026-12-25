@@ -1037,8 +1037,9 @@ for each man whether he serves and where he stands, and the team's **posture** f
   people's default standing, gives nothing. Each row goes to the log and the journal, with its
   hook. Its stress event or rest goes to each man with the battalion. A court-martial tries one of
   the team or its followers (a named man as often as his share). Men a row costs come off the
-  followers, the last first. So far only the horse-and-musket era has camp tables, so only the
-  Peninsula draws them.
+  followers, the last first. So far the horse-and-musket and medieval eras have camp tables, so the
+  Peninsula, Henry V's war and both Wars of the Roses draw them, each its own war's rows (Henry V's
+  garrisons in Normandy; the Pastons' England for the Roses).
 
   **Choices in camp.** A row's choice, and the plea against a flogging, wait on the season panel
   under *Choices in camp*, with a button for each option (as on the travel map; docs/travel.md,
