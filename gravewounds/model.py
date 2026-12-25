@@ -1910,18 +1910,22 @@ CAMP_KEYS = {"to", "text", "hook", "quiet", "types", "min_men", "max_men", "lose
              "unpaid", "if_unpaid", "hungry", "court_martial", "locals", "if_locals", "choice", "source", "approx"}
 
 
+def _camp_row_flag_errors(rat: str, r: dict, steps: tuple) -> list[str]:
+    """A camp row's people and pay: locals a step of -1 or +1, known standings, pay flags true or false."""
+    errors = [] if r.get("locals") in (None, -1, 1) else [f"{rat}: locals must be -1 or 1"]
+    if r.get("if_locals") and not set(r["if_locals"]) <= set(steps):
+        errors.append(f"{rat}: if_locals names unknown standings {r['if_locals']}")
+    return errors + [f"{rat}: {k} must be true or false" for k in ("unpaid", "if_unpaid") if k in r and not isinstance(r[k], bool)]
+
+
 def _camp_row_errors(at: str, r: dict, ftypes: set, wars: set, stress: set, steps: tuple = ()) -> list[str]:
     """One camp row: known keys, force types, wars, stress event and standings; lose as [low, high];
     locals a step of -1 or +1; text unless quiet."""
-    errors, rat = [], f"{at} row {r.get('to')}"
-    if r.get("locals") not in (None, -1, 1):
-        errors.append(f"{rat}: locals must be -1 or 1")
-    if r.get("if_locals") and not set(r["if_locals"]) <= set(steps):
-        errors.append(f"{rat}: if_locals names unknown standings {r['if_locals']}")
+    rat = f"{at} row {r.get('to')}"
+    errors = _camp_row_flag_errors(rat, r, steps)
     unknown = set(r) - CAMP_KEYS
     if unknown:
         errors.append(f"{rat}: unknown keys {sorted(unknown)}")
-    errors += [f"{rat}: {k} must be true or false" for k in ("unpaid", "if_unpaid") if k in r and not isinstance(r[k], bool)]
     if r.get("types") and not set(r["types"]) <= ftypes:
         errors.append(f"{rat}: unknown types {r['types']}")
     if r.get("wars") and not set(r["wars"]) <= wars:

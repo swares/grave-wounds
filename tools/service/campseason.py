@@ -67,7 +67,7 @@ def run(pw):
     check("Choices in camp" in panel and "Plead for him" in panel and "Let it stand (default)" in panel,
           "the plea waits on the season panel, a button an option")
     talker = pg.evaluate("""() => { const men = svcMenNow(); men[0].skills.persuade = 95;   // the accused, the best talker of all: he may not plead for himself
-      const c = men.find((m, k) => k > 0); c.skills.persuade = 70; for (const m of men) if (m !== men[0] && m !== c) m.skills.persuade = 10; return c.name }""")
+      const chooser = svcChooser(men), c = men.find((m, k) => k > 0 && m !== chooser); c.skills.persuade = 70; for (const m of men) if (m !== men[0] && m !== c) m.skills.persuade = 10; return c.name }""")
     pg.evaluate(SCRIPTED, [1, 1])
     pg.click("button[data-svchoice='0'][data-opt='plead']")
     log = pg.evaluate("() => S.svclog.join(' | ')")

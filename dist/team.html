@@ -4272,11 +4272,14 @@ function svcAnswer(k, id){                          // a choice answered (or its
     svcChoiceEffect(ch, e, who, men, lines);
     if (e.halve && trial) trial = evHalve(TD.events, TD.service.rules.disease, trial, svcD100);
   }
-  const chk = r.check ? ` (${opt.check.skill[0].toUpperCase() + opt.check.skill.slice(1)} ${r.check.target}, rolled ${r.check.roll})` : "";
-  const speaks = opt.check && maker && maker !== who ? `; ${maker.name} speaks for him` : "";
-  lines.unshift(`${who ? who.name : "The team"}: ${opt.label.toLowerCase()}${speaks}${chk}. ${said.join(" ")}`.trim());
+  lines.unshift(`${who ? who.name : "The team"}: ${opt.label.toLowerCase()}${svcCheckText(opt, r, maker, who)}. ${said.join(" ")}`.trim());
   if (ch.kind === "plea") svcFlog(ch.era, trial, S.team.find(c => c.pid === ch.accused) || null, men, lines);
   return lines;
+}
+function svcCheckText(opt, r, maker, who){          // "; X speaks for him (Persuade 33, rolled 32)": who made an option's check, and how
+  if (!r.check) return "";
+  const sk = opt.check.skill, speaks = maker && maker !== who ? `; ${maker.name} speaks for him` : "";
+  return `${speaks} (${sk[0].toUpperCase() + sk.slice(1)} ${r.check.target}, rolled ${r.check.roll})`;
 }
 function svcOptButton(k, o, def, why){              // an option's button: closed, with why, if he cannot pay
   const shut = why ? ` disabled title="${esc(why)}"` : "", mark = o.id === def.default ? " (default)" : "";
