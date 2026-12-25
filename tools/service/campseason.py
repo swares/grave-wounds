@@ -53,6 +53,10 @@ def season_state(pg):
     check(rep["reps"] == 0 and rep["rows"] > 300, f"a season never draws the same row twice (redraws) ({rep})")
     roses = pg.evaluate("""() => { const t = []; for (let i = 0; i < 300; i++) for (const o of evSeason(TD.events, TD.service.rules.disease, 'medieval', 'out', { men: 20, named: 4, wars: ['roses_edward'], draws: 3 }, svcD100)) t.push(o.row.text); return t.filter(x => x.includes('bullette')).length }""")
     check(roses == 0, f"the king's bullette is Henry V's Normandy, never the Roses ({roses})")
+    mend = pg.evaluate("""() => { const up = (war, st) => { const t = new Set(); for (let i = 0; i < 400; i++) for (const o of evSeason(TD.events, TD.service.rules.disease, 'medieval', st, { men: 20, named: 4, wars: [war], draws: 3, standing: 'hostile' }, svcD100)) if (o.row.locals > 0) t.add(o.row.text.split(':')[0]); return [...t].sort() };
+      return { edOut: up('roses_edward', 'out'), edNear: up('roses_edward', 'near'), lanNear: up('roses_lancaster', 'near') } }""")
+    check(mend["edOut"] == ["The sheriff's replevin comes"] and mend["edNear"] == ["The king's orders are cried"] and mend["lanNear"] == ["Letters from the queen"],
+          f"the Roses can win the people back: the sheriff's replevin; Edward's orders of 1461; the queen's letters ({mend})")
     sw = pg.evaluate("""() => [svcWeather({ id: '1916-spring', factors: { filth: 1 } }), svcWeather({ id: '1862-autumn', factors: {} }),
       svcWeather({ id: '1416-summer' }), svcWeather({ id: '1943-autumn', factors: { warm: 1, cold_wet: 1, marsh: 2 } })]""")
     check(sw == [[], ["cold_wet"], ["warm"], ["warm", "cold_wet"]], f"a season naming no weather takes its time of year's: spring neither, autumn cold and wet, summer warm; its own when named ({sw})")
