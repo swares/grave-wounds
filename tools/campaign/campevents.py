@@ -71,8 +71,8 @@ with sync_playwright() as p:
     seen = [t for t in pen if any(t in x for x in lines)]
     check(seen, f"on a Peninsula map its own rows come up ({len(seen)} of {len(pen)} seen)")
     for state in ("near", "in"):
-        ls = weeks(pg, 200, state)
-        check(10 < len(ls) < 80, f"{state} contact, a chance each night: {len(ls)} events in 200 nights")
+        ls = weeks(pg, 400, state)   # about 30 expected near (10% a night, less the rows that need other people), 40 in
+        check(12 < len(ls) < 160, f"{state} contact, a chance each night: {len(ls)} events in 400 nights")
 
     # A court-martial on a force of three named men: the accused is always one of them; flogged, his
     # back goes on his wound track and the log says so.
