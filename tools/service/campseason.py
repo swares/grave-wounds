@@ -126,6 +126,20 @@ def run(pw):
     check(med["hvOwn"] and not med["hvRoses"] and med["roOwn"] and not med["roHenry"],
           f"medieval seasons draw their own war's rows: Normandy's in Henry V's garrisons, the Pastons' England in the Roses ({med})")
     pg.evaluate("() => { S.svcChoices = [] }")
+    acw = pg.evaluate("""() => { const rows = TD.events.eras.civil_war.camp.out.rows, tagged = w => rows.filter(r => (r.wars || []).includes(w)).map(r => r.text.replace(/[.]$/, ''));
+      const seen = wid => { const W = SVC.war(wid), s = W.seasons.find(x => W.states[x.state].contact === 'out'), all = [];
+        for (let i = 0; i < 150; i++){ const lines = []; svcCamp(W, s, S.team.slice(0, 2), namedStore(), lines); all.push(...lines) } return all.join(' | ') };
+      const u = seen('acw_union_east'), c = seen('acw_confederate_east');
+      const has = (txt, w) => tagged(w).some(t => txt.includes(t));
+      return { uOwn: has(u, 'acw_union_east'), uOther: has(u, 'acw_confederate_east'), cOwn: has(c, 'acw_confederate_east'), cOther: has(c, 'acw_union_east'),
+               punished: /tried for [^|]*: (bucked and gagged|marched through camp|tied up|knapsack drill|hard labour|a month's pay|the Black List|the guardhouse)/.test(u + c), flogged: /flogged/.test(u + c) } }""")
+    check(acw["uOwn"] and not acw["uOther"] and acw["cOwn"] and not acw["cOther"], f"each Civil War army draws its own rows: the sutler for the Union, the barefoot winter for Lee's ({acw})")
+    check(acw["punished"] and not acw["flogged"], "its courts give a camp punishment, never a flogging")
+    pun = pg.evaluate("""() => { const W = SVC.war('acw_union_east'), men = svcMenNow(), c = men[0], lines = [];
+      svcTrial('civil_war', { who: 0, offence: 'disobedience', flogged: false, punishment: { text: 'bucked and gagged', stress: 'punished' } }, men, lines, { accused: c, plea: true });
+      return { lines, more: (((readXp()[c.pid] || {}).stressLog || [])[0] || {}).source === 'punished' ? 1 : 0, open: (S.svcChoices || []).length } }""")
+    check(any("tried for disobedience: bucked and gagged" in x for x in pun["lines"]) and pun["more"] == 1 and pun["open"] == 0,
+          f"bucked and gagged: the Strain of it for him, and no plea, as no flogging ({pun})")
 
     other = pg.evaluate("""() => { const W = SVC.war('western_front'), s = W.seasons[0], lines = [];
       svcCamp(W, s, S.team.slice(0, 2), namedStore(), lines); return lines }""")

@@ -165,6 +165,16 @@ with sync_playwright() as p:
       return { roses: t('roses'), henry: t('henry_v'), wars: DATA.map_wars['towton-1461'] } }""")
     check(any(t in x for t in tag["roses"] for x in med) and not any(t in x for t in tag["henry"] for x in med),
           f"on Towton ({tag['wars']}) the medieval camp table brings the Roses' rows, never Normandy's ({len(med)} events)")
+    pg.select_option(SEL_MAP, "bull-run-1861")
+    acw = pg.evaluate("""() => { const f = forcesHere()[0]; S.sel[S.mapId] = f.id; f.men = 3; f.log = []; f.choice = null;
+      const all = {}; for (const k of [1, 2, 3]) all['u' + k] = { name: 'Private ' + k, map: S.mapId, force: f.id, pid: 'pu' + k, skills: { command: 10 * k } };
+      localStorage.setItem(NAMED_KEY, JSON.stringify(all));
+      for (let i = 0; i < 40; i++) courtMartial(f, 'civil_war');
+      const logs = Object.keys(all).map(k => ((readXp()['p' + k] || {}).stressLog || []).filter(x => x.source === 'punished').length);
+      return { log: f.log.filter(x => x.includes('tried for')), open: !!f.choice, punished: logs.reduce((a, b) => a + b, 0) } }""")
+    check(len(acw["log"]) == 40 and not any("flogged" in x or "lashes" in x for x in acw["log"]) and not acw["open"],
+          f"a Civil War court never flogs and asks for no plea: {acw['log'][:1]}")
+    check(acw["punished"] > 0, f"its harsher punishments give the man the Strain of being punished ({acw['punished']} times in 40 trials)")
     check(not errors, f"no page errors {errors[:3]}")
     br.close()
 server.shutdown()

@@ -194,11 +194,13 @@ def flog_case(d: Data, given: int, rng) -> dict:
 
 def trial(d: Data, era: str, men: int, named: int, rng) -> dict:
     """A regimental court-martial on one of a force's `men` fit men, the first `named` of them its named
-    men (in their order). Dice: the accused, the offence, flogged or not, the lashes sentenced, the
-    share given (d100 %), and his back's fever day.
+    men (in their order). Dice: the accused, the offence, flogged or not, then if flogged the lashes
+    sentenced, the share given (d100 %) and his back's fever day; if not, and the era lists
+    `punishments`, a d100 for his punishment.
     -> {"who" (the accused's index among the named men, or None for another man), "offence",
-        "flogged", "sentenced", "given", "case" (his back on the wound track, or None)}"""
-    out = {"who": None, "offence": None, "flogged": False, "sentenced": 0, "given": 0, "case": None}
+        "flogged", "sentenced", "given", "case" (his back on the wound track, or None),
+        "punishment" (the punishments row, or None)}"""
+    out = {"who": None, "offence": None, "flogged": False, "sentenced": 0, "given": 0, "case": None, "punishment": None}
     C = ((d.events.get("eras") or {}).get(era) or {}).get("court_martial")
     if not C or men <= 0:
         return out
@@ -208,6 +210,9 @@ def trial(d: Data, era: str, men: int, named: int, rng) -> dict:
     off = next(o for o in C["offences"] if roll <= o["to"])
     out["offence"] = off["name"]
     if rng() > C["flogged"]:
+        if C.get("punishments"):
+            roll = rng()
+            out["punishment"] = next(x for x in C["punishments"] if roll <= x["to"])
         return out
     out["flogged"] = True
     out["sentenced"] = _pick_wide(off["lashes"][0], off["lashes"][1], rng)
@@ -219,7 +224,7 @@ def trial(d: Data, era: str, men: int, named: int, rng) -> dict:
 def trial_text(t: dict, who: str, era_cm: dict) -> str:
     """A trial in words: '<who>, tried for drunkenness: flogged, 120 of 200 lashes' or '... : confined, ...'."""
     if not t["flogged"]:
-        return f"{who}, tried for {t['offence']}: {era_cm.get('otherwise', 'not flogged')}"
+        return f"{who}, tried for {t['offence']}: {(t.get('punishment') or {}).get('text') or era_cm.get('otherwise', 'not flogged')}"
     return f"{who}, tried for {t['offence']}: flogged, {t['given']} of {t['sentenced']} lashes"
 
 

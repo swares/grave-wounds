@@ -663,6 +663,7 @@ function makeTravelDay(DATA, RULES, env = {}){
     if (man) tried(man, t, cm, f);
     writeNamed(all);
     if (t.flogged && DATA.stress) flogStress(f, namedWith(all, f).filter(([, n]) => ableNow(n) || n === man), man);
+    else if (t.punishment?.stress && man?.pid && DATA.stress) stressOn(f, man, t.punishment.stress, "punished");   // an era without flogging: his punishment's Strain
   }
   function tried(man, t, cm, f){                  // the accused named man: his own log, and his back on his wound track if flogged
     man.log = [`${dateText(f.day, true)}: ${evTrialText(t, man.name, cm)}.`, ...(man.log || [])].slice(0, 20);

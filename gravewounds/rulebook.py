@@ -300,7 +300,7 @@ ERA_TABLES = {"tongue_armies": "Each army's tongues", "courses": "Training cours
               "prisoners": "Prisoners: what captors did", "kit_life": "How long boots and clothing last",
               "supplies": "Rations and water carried", "women": "Women under arms", "money_days": "The Day in each army's coin",
               "rank_pay": "Pay by rank", "prices": "Prices", "camp_events": "Camp events",
-              "courts_martial": "Courts-martial", "camp_choices": "Choices in camp"}
+              "courts_martial": "Courts-martial", "punishments": "Punishments without flogging", "camp_choices": "Choices in camp"}
 
 
 def tables(d: Data, only: set | None = None) -> dict:
@@ -623,6 +623,8 @@ def _camp_tables(d: Data, keep) -> dict:
     out = {f"camp_events_{e}": _camp_era_events(d, x["camp"]) for e, x in eras.items() if x.get("camp")}
     out["courts_martial"] = _md(["Era", "d100", "Offence", "Flogged", "Lashes sentenced", "Otherwise"],
                                 [[names.get(e, e), *row] for e, x in eras.items() if x.get("court_martial") for row in _cm_rows(x["court_martial"])])
+    out["punishments"] = _md(["Era", "d100", "Punishment", "Strain"],
+                             [[names.get(e, e), *row] for e, x in eras.items() for row in _punish_rows(d, (x.get("court_martial") or {}).get("punishments") or [])])
     out["camp_choices"] = _md(["Era", "When", "The question", "Options"],
                               [[names.get(e, e), _choice_row_text(x, cid), c["ask"], "<br>".join(_choice_option(d, o, c["default"]) for o in c["options"])]
                                for e, x in eras.items() for cid, c in (x.get("choices") or {}).items()])
@@ -646,8 +648,20 @@ def _cm_rows(cm: dict) -> list:
     """An era's offences, d100, with its flogged chance and what else a trial ends in."""
     rows, lo = [], 1
     for o in cm["offences"]:
-        rows.append([_span(lo, o["to"]), o["name"].capitalize(), f"{cm['flogged']}%", f"{o['lashes'][0]}–{o['lashes'][1]}", cm.get("otherwise", "not flogged")])
+        lashes = f"{o['lashes'][0]}–{o['lashes'][1]}" if o.get("lashes") else "—"
+        other = "a punishment (below)" if cm.get("punishments") else cm.get("otherwise", "not flogged")
+        rows.append([_span(lo, o["to"]), o["name"].capitalize(), f"{cm['flogged']}%" if cm["flogged"] else "—", lashes, other])
         lo = o["to"] + 1
+    return rows
+
+
+def _punish_rows(d: Data, pun: list) -> list:
+    """An era's punishments without flogging, d100, with the Strain each gives the man."""
+    SX, rows, lo = (d.stress or {}).get("sources") or {}, [], 1
+    for p in pun:
+        strain = f"+{SX[p['stress']]['strain']:g}" if p.get("stress") in SX else "—"
+        rows.append([_span(lo, p["to"]), p["text"][:1].upper() + p["text"][1:], strain])
+        lo = p["to"] + 1
     return rows
 
 

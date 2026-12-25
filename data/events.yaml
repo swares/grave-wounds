@@ -419,6 +419,93 @@ eras:
       - {to: 72, text: "A whiskey seller or a hog ranch by the road.", hook: "Half the company is drunk by morning."}
       - {to: 80, text: "A prairie fire or a blizzard on the road.", fatigue: 1}
       - {to: 100, text: "Nothing worse than dust and grumbling.", quiet: true}
+    # Camp events by contact state (events.yaml `camp`): from the research for the Civil War in the
+    # east (project doc camp-events-research, part 2: Billings's Hardtack and Coffee, the Civil War
+    # Monitor, CVBT's Rappahannock letters, Freeman's Lee). Every chance is a design estimate. Rows
+    # name a war (`wars`) where only one side's army fits: the sutler law and the amnesty are the
+    # Union's, the revival, the scurvy and the barefoot winter the Army of Northern Virginia's.
+    # Rows with no war fit the frontier maps of the era too.
+    camp:
+      out:
+        chance: 50
+        approx: true
+        note: "a week in winter quarters: an estimate"
+        rows:
+          - {to: 8, text: "A man of the company is tried before a regimental court.", court_martial: true, source: {url: "https://www.archives.gov/publications/prologue/1998/winter/union-court-martials", note: "Prologue 1998: desertion 'a very common charge'; about 80,000 Federal courts-martial (Civil War News, 2023), and the colonels' summary punishments far more, uncounted. The row's weight is ours"}}
+          - {to: 14, text: "The paymaster comes at last, with two months' pay or six.", unpaid: false, if_unpaid: true, hook: "'He came like a sunbeam' (Maj. Wilder Dwight, 1862).", source: {url: "https://www.civilwarmonitor.com/article/pay-day/", note: "Civil War Monitor, 'Pay Day'"}}
+          - {to: 20, text: "No paymaster again: the regiment talks of its contract being void.", unpaid: true, if_unpaid: false, source: {url: "https://essentialcivilwarcurriculum.com/soldiers-pay.html", note: "ECWC, 'Soldiers' Pay': no more than two months behind by regulation, often four to six; the 16th Connecticut"}}
+          - {to: 24, text: "Payday's spree: two days of drink and disorder.", hook: "'We had a terrible time with the men for two days after.' Who is in the guardhouse?", source: {url: "https://www.civilwarmonitor.com/article/pay-day/", note: "Lt William Wheeler, 13th New York Light Artillery, 1 February 1862"}}
+          - {to: 29, text: "Poker and chuck-a-luck on a blanket; the provost raids the game.", hook: "In one command gamblers had half their heads shaved.", source: {url: "https://museum.dmna.ny.gov/unit-history/infantry-1/96th-infantry-regiment/general-patricks-punishment-gamblers", note: "General Patrick's punishment of gamblers, Army of the Potomac, 1863; Billings on the shaved heads"}}
+          - {to: 33, text: "A man buys on the sutler's credit, and signs away his pay.", wars: [acw_union_east], hook: "Rancid butter at a dollar a pound; one officer's regiment was 'mortgaged' to its sutler.", source: {url: "https://civilwarnotebook.blogspot.com/2012/01/sutler-law.html", note: "the sutler law of 1862: a lien of no more than a sixth of a month's pay; Billings and ECWC on prices"}}
+          - {to: 36, text: "Men pull down the sutler's tent in the night and loot it.", wars: [acw_union_east], hook: "A case of whiskey hidden in a manure pile at Brandy Station; the company searched.", source: {url: "https://gutenberg.org/cache/epub/72532/pg72532-images.html", note: "Billings, Hardtack and Coffee, ch. XI, 'Raiding the Sutler'"}}
+          - {to: 41, text: "A box from home: whole, rifled on the way, or the liquor taken out at the provost's.", hook: "Whiskey in a turkey.", source: {url: "https://cvbt.org/?p=1792", note: "CVBT, 'Write Soon and Write Often'; Billings"}}
+          - {to: 46, text: "Letters from home, or none: sixteen written since the battle, three answered.", source: {url: "https://cvbt.org/?p=1792", note: "Adjutant James Thomas, 107th Pennsylvania, January 1863"}}
+          - {to: 51, text: "A revival in the brigade's log chapel: men come forward by the score.", rest: 1, wars: [acw_confederate_east], source: {url: "https://penelope.uchicago.edu/Thayer/E/Gazetteer/People/Robert_E_Lee/FREREL/3/14*.html", note: "Freeman, R. E. Lee, vol. 3 ch. 14: about 15,000 converted in the winter of 1863-64"}}
+          - {to: 54, text: "A snowball battle between brigades: black eyes, skinned heads and sprained ankles.", rest: 1, source: {url: "https://www.historynet.com/deep-freeze-fight.htm", note: "the Rappahannock camps, 25 February 1863: about 10,000 men"}}
+          - {to: 57, text: "A man is bucked and gagged, or marched through camp in a barrel shirt.", hook: "Next time it may be one of the team.", source: {url: "https://gutenberg.org/cache/epub/72532/pg72532-images.html", note: "Billings; Civil War Monitor, 'Civil War Punishments'"}}
+          - {to: 60, text: "The division forms three sides of a square to see a deserter shot.", stress: hard_sight, hook: "About 500 were shot or hanged in the whole war, both sides.", source: {url: "https://encyclopediavirginia.org/entries/military-executions-during-the-civil-war/", note: "Encyclopedia Virginia; Billings saw his first near Fairfax Station, October 1863"}}
+          - {to: 63, text: "Bounty men come up to the regiment, and the old hands make them pay for it.", wars: [acw_union_east], hook: "Seven hundred dollars to enlist, by the autumn of 1864.", source: {url: "https://gutenberg.org/cache/epub/72532/pg72532-images.html", note: "Billings: town bounties of $10 to $300, later $700-1,000"}}
+          - {to: 66, text: "A stove pipe sets a tent alight in the night.", hook: "What was in it is gone.", source: {url: "https://gutenberg.org/cache/epub/72532/pg72532-images.html", note: "Billings ch. III"}}
+          - {to: 70, text: "Four ounces of bacon a day: men are sent out for wild onions and sassafras against the scurvy.", hungry: true, wars: [acw_confederate_east], source: {url: "https://csa-railroads.com/Essays/Orignial%20Docs/OR/OR%20Series%201,%20Vol.%2025,%20Part%202,%20Page%20686.htm", note: "Lee to Seddon, 27 March 1863, OR 25/2 p. 686"}}
+          - {to: 73, text: "Shoes worn through: men stand picket barefoot in the frost.", wars: [acw_confederate_east], hook: "In January 1864 one regiment had fifty men decently shod.", source: {url: "https://penelope.uchicago.edu/Thayer/E/Gazetteer/People/Robert_E_Lee/FREREL/3/14*.html", note: "Freeman vol. 3 ch. 14"}}
+          - {to: 75, text: "Thirty days' furlough for any man who brings in a recruit.", wars: [acw_confederate_east], source: {url: "https://penelope.uchicago.edu/Thayer/E/Gazetteer/People/Robert_E_Lee/FREREL/3/14*.html", note: "Freeman vol. 3 ch. 14: about 16 men in 100 home at once, winter 1863-64"}}
+          - {to: 79, text: "Foragers bring in a farmer's hams, and his fence rails burn in the camp.", locals: -1, source: {url: "https://gutenberg.org/cache/epub/72532/pg72532-images.html", note: "Billings, the foraging chapter"}}
+          - {to: 81, text: "The quartermaster gives the farmer a certificate for his corn and his rails.", locals: 1, if_locals: [hostile, uneasy], source: {url: "https://gutenberg.org/cache/epub/72532/pg72532-images.html", note: "Billings: certificates were given early in the war, and later dropped; the people's goodwill for it is ours"}}
+          - {to: 83, text: "Absentees come back to the colours under the president's amnesty.", wars: [acw_union_east], source: {url: "https://teachinghistory.org/history-content/ask-a-historian/deserters-in-the-civil-war/", note: "Lincoln's offer of March 1863, to about 125,000 absent men"}}
+          - {to: 100, text: "Drill, inspection, and the bugle from reveille to taps.", quiet: true}
+      near:
+        chance: 10
+        approx: true
+        note: "a day on campaign: an estimate"
+        rows:
+          - {to: 12, text: "Picket detail: two hours on, four off, through the night.", fatigue: 1, source: {url: "https://gutenberg.org/cache/epub/72532/pg72532-images.html", note: "Billings, the infantry relief"}}
+          - {to: 16, text: "A man is found asleep on his post.", hook: "Death, by the articles; Billings doubted it was ever done.", source: {url: "https://gutenberg.org/cache/epub/72532/pg72532-images.html", note: "Billings"}}
+          - {to: 24, text: "A foraging party comes in with hams, flour and sweet potatoes.", locals: -1, source: {url: "https://gutenberg.org/cache/epub/72532/pg72532-images.html", note: "Billings"}}
+          - {to: 31, text: "The wagons do not come up: a day, or two, with nothing to eat.", hungry: true, source: {url: "https://penelope.uchicago.edu/Thayer/E/Gazetteer/People/Robert_E_Lee/FREREL/3/14*.html", note: "Freeman: two days with no food, winter 1863-64"}}
+          - {to: 35, text: "Several hundred men are left behind for want of shoes.", wars: [acw_confederate_east], source: {url: "https://penelope.uchicago.edu/Thayer/E/Gazetteer/People/Robert_E_Lee/FREREL/3/14*.html", note: "Freeman, January 1864"}}
+          - {to: 39, text: "Paid on the eve of battle: send it home, gamble it, or carry it in.", unpaid: false, if_unpaid: true, source: {url: "https://www.civilwarmonitor.com/article/pay-day/", note: "the 19th Maine before Gettysburg; carrying cash was a risk (Oldroyd)"}}
+          - {to: 42, text: "Horse thieves at the picket rope in the night.", types: [mounted], source: {url: "https://gutenberg.org/cache/epub/72532/pg72532-images.html", note: "Billings on 'marauding cavalrymen'"}}
+          - {to: 47, text: "After the battle, scores of men come forward at the preaching.", rest: 1, source: {url: "https://encyclopediavirginia.org/entries/religious-revivals-during-the-civil-war/", note: "Encyclopedia Virginia: a chaplain on conversions after great battles"}}
+          - {to: 51, text: "A whiskey ration after a hard march: a tablespoon each.", source: {url: "https://gutenberg.org/cache/epub/72532/pg72532-images.html", note: "Billings: the issue was rare, sometimes 'not more than a tablespoonful'"}}
+          - {to: 53, text: "The quartermaster pays the farmer for what the column took.", locals: 1, if_locals: [hostile, uneasy], source: {url: "https://gutenberg.org/cache/epub/72532/pg72532-images.html", note: "Billings on certificates early in the war; ours"}}
+          - {to: 100, text: "The road, the dust and the rumours.", quiet: true}
+      in:
+        chance: 12
+        approx: true
+        note: "a day on the picket line facing the enemy: an estimate"
+        rows:
+          - {to: 10, text: "The pickets agree not to fire: they talk and joke across the river instead.", source: {url: "https://www.cvbt.org/post/cvbt-history-wire-cordial-combatants-fraternization-on-the-rappahannock", note: "CVBT, 'Cordial Combatants': Capt. A. C. Jones, 3rd Arkansas; Maj. Hilary Herbert, 8th Alabama, winter 1862-63"}}
+          - {to: 20, text: "Tobacco for coffee by toy boat, and newspapers swapped against orders.", hook: "A sailboat, kept secret from the officers.", source: {url: "https://www.cvbt.org/post/cvbt-history-wire-cordial-combatants-fraternization-on-the-rappahannock", note: "CVBT: E. D. Patterson, 20 January 1863; Milton Barrett, 18th Georgia; Thomas Mann, 18th Massachusetts"}}
+          - {to: 22, text: "Christmas across the river: coffee, sugar and pork over; corn, tobacco and persimmons back.", rest: 1, source: {url: "https://www.battlefields.org/learn/primary-sources/christmas-rappahannock", note: "John R. Paxton, 140th Pennsylvania, Christmas 1862"}}
+          - {to: 26, text: "An officer stops the trade and arrests a man who crossed.", source: {url: "https://www.cvbt.org/post/cvbt-history-wire-cordial-combatants-fraternization-on-the-rappahannock", note: "CVBT: Col. Bailey, 2nd Delaware"}}
+          - {to: 28, text: "A trader is held overnight by the other side, then sent back.", source: {url: "https://www.cvbt.org/post/cvbt-history-wire-cordial-combatants-fraternization-on-the-rappahannock", note: "CVBT: Capt. George Clark, 11th Alabama"}}
+          - {to: 32, text: "Strict orders today: no talk, so the pickets throw stones.", source: {url: "https://www.cvbt.org/post/cvbt-history-wire-cordial-combatants-fraternization-on-the-rappahannock", note: "CVBT: Capt. Charles Haydon, 2nd Michigan, 25 January 1863"}}
+          - {to: 33, text: "A note from the enemy's picket turns up in a newspaper.", source: {url: "https://www.cvbt.org/post/cvbt-history-wire-cordial-combatants-fraternization-on-the-rappahannock", note: "CVBT: the 46th New York's note in the Richmond Daily Dispatch, 21 January 1863"}}
+          - {to: 100, text: "Watching the far bank.", quiet: true}
+    # A regimental court (camp row court_martial): no flogging (Congress abolished it in the Union army
+    # in August 1861); a camp punishment instead, of the kinds both armies used, its Strain for the
+    # man (stress.yaml punished). The offences' order is
+    # from the records; their shares and the punishments' are ours.
+    court_martial:
+      approx: true
+      source: {url: "https://www.archives.gov/publications/prologue/1998/winter/union-court-martials", note: "Prologue 1998 and the Library of Congress: desertion, drunken and disorderly conduct and disobedience the common charges. Punishments from Billings, Hardtack and Coffee, and the Civil War Monitor, 'Civil War Punishments'"}
+      offences:
+        - {to: 35, name: "absence or desertion"}
+        - {to: 60, name: "drunken and disorderly conduct"}
+        - {to: 80, name: "disobedience"}
+        - {to: 90, name: "theft"}
+        - {to: 100, name: "neglect or another offence"}
+      flogged: 0
+      punishments:
+        - {to: 20, text: "bucked and gagged", stress: punished}
+        - {to: 30, text: "marched through camp in a barrel shirt", stress: punished}
+        - {to: 40, text: "tied up by the thumbs", stress: punished}
+        - {to: 55, text: "a month's pay stopped"}
+        - {to: 70, text: "the Black List: digging sinks and burying dead horses"}
+        - {to: 80, text: "knapsack drill with bricks", stress: punished}
+        - {to: 90, text: "hard labour with a ball and chain", stress: punished}
+        - {to: 100, text: "the guardhouse on bread and water"}
+      otherwise: "acquitted"
   plains_nations:
     rates:
       desert:   {camp: 0, march: 0, withdraw: 0, approx: true, note: "no desertion: men came and went as they chose"}

@@ -493,14 +493,23 @@ That puts Lawrence's 175 lashes at grave, about the "nearly three weeks" he spen
 He takes the stress event `wounded`, and the named men with the force who watch take
 `hard_sight`. The force's log, and his own, say what he was tried for and what he got.
 
+An era that did not flog sets `flogged: 0` and lists `punishments` instead: a d100 for what a man
+found guilty gets, and for some the stress event `punished` (Strain +1, ours). The Civil War's are
+the camps' own: bucked and gagged, the barrel shirt, tied up by the thumbs, knapsack drill with
+bricks, the ball and chain (Strain); pay stopped, the Black List, the guardhouse (none). Its
+offences are absence or desertion 35%, drunken and disorderly 25%, disobedience 20%, theft 10%,
+the rest 10%: the order from the records, the shares ours. No plea is offered without a flogging.
+
 Out of contact is where most of a soldier's time went, and where role-play is: discipline,
 pay, drink, billets, local people, news. Near contact brings alarms, plunder and deserters; in
 contact the weather in the works, trading with the enemy's pickets and burial parties. The
 fighting itself is not on these tables: the season's losses, the small fights and the battles
 already roll it.
 
-So far only horse-and-musket has camp tables, from the Peninsula's memoirs and records (project
-docs "camp-events-research" and "camp-events-design"). The regimental court-martial row's weight
+So far horse-and-musket has camp tables from the Peninsula's memoirs and records, the medieval
+era from Henry V's Normandy and the Pastons' England, and the Civil War from Billings, the
+Rappahannock letters and Freeman, its rows tagged by army (project docs "camp-events-research"
+and "camp-events-design"). The regimental court-martial row's weight
 rests on Zack White's count of Wellington's army's courts; every chance is otherwise a design
 estimate.
 
