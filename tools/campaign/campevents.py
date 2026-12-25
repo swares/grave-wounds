@@ -185,7 +185,7 @@ with sync_playwright() as p:
                ...(() => { f.log = []; for (let i = 0; i < 80; i++){ courtMartial(f, 'wwi'); const a = readNamed(); for (const n of Object.values(a)) delete n.detained; writeNamed(a) }   // the detained back each time, so all three stay to be tried
                  return { reduced: Object.values(readNamed()).reduce((a, n) => a + (n.reduce || 0), 0), rlog: f.log.filter(x => x.includes('is reduced a rank')).length } })() } }""")
     check(det["held"] > 0 and not any(det["able"]) and det["log"], f"on the Western Front, detention takes a named man off his force, unable until it ends ({det})")
-    check(det["reduced"] > 0 and det["reduced"] == det["rlog"], f"and a reduction is kept on his record for the team builder ({det['reduced']} in the records, {det['rlog']} in the log)")
+    check(det["reduced"] > 0 and 0 < det["rlog"] <= det["reduced"], f"and a reduction is kept on his record for the team builder ({det['reduced']} in the records, {det['rlog']} still in the force's log, which keeps only its latest lines)")
     check(not errors, f"no page errors {errors[:3]}")
     br.close()
 server.shutdown()
