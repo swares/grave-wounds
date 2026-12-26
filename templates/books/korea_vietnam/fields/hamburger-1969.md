@@ -22,7 +22,7 @@ On 10 May, after a 74-minute bombardment of about 30 possible landing zones, the
 - **Weldon F. Honeycutt** (United States, 3rd Battalion, 187th Infantry): wounded on 15 May (Traas), he would not be evacuated. On 19 May he asked to keep his battalion in the fight, and Zais let him.
 - **Robert J. Bower** (United States, 1st Battalion, 506th Infantry): fought up from the south-west for four days. Wikipedia calls him John Bowers.
 - **Robert L. German** (United States, 2nd Battalion, 501st Infantry): landed north-east of the hill on 19 May.
-- **Ngô Quang Trưởng** (South Vietnamese, 1st Division): offered his 2nd Battalion, 3rd Regiment for the last attack.
+- **Ngô Quang Trưởng** (South Vietnamese, 1st Division): one of the ARVN's four "incorruptible" generals, whose hands-on leadership had made his division one of its best. He offered his 2nd Battalion, 3rd Regiment for the last attack.
 - **Ma Vĩnh Lan** (North Vietnamese, 29th Regiment): its commander by Wikipedia, with Kiều Tam Nguyên as political commissar. No other source read for this page names them.
 - **Hồ Thị Đơm** (North Vietnamese, local forces): a Pa Cô woman who, the Vietnamese press says, commanded a local company on Đồi A Bia. It gives no date.
 
@@ -77,3 +77,5 @@ The fight was news before it ended. On 20 May Senator Edward Kennedy called the 
 - "Battle of Hamburger Hill", *Wikipedia* (citing HQ 101st Airborne Division, "Battle of Dong Ap Bia – Hill 937, 10-21 May 1969" (24 May 1969), Zaffiri, A. Wiest, *Vietnam's Forgotten Army* (2007), and Traas): https://en.wikipedia.org/wiki/Battle_of_Hamburger_Hill
 - "Operation Apache Snow" and "Dong Ap Bia", *Wikipedia*: https://en.wikipedia.org/wiki/Operation_Apache_Snow ; https://en.wikipedia.org/wiki/Dong_Ap_Bia
 - "Time in Vietnam", *Wikipedia*: https://en.wikipedia.org/wiki/Time_in_Vietnam
+- "The Four 'Incorruptible' Generals of the ARVN", US-VN History, University of Oregon: https://usvietnam.uoregon.edu/en/first-thang-second-chinh-third-thanh-fourth-truong-the-four-incorruptible-generals-of-the-arvn/
+- "Ngô Quang Trưởng", *Wikipedia*: https://en.wikipedia.com/wiki/Ngo_Quang_Truong
