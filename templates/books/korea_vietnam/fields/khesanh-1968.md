@@ -25,7 +25,7 @@ From then on the base and its hill outposts lived on what came by air: C-130s an
 - **Mirza "Harry" Baig** (US, 26th Marines): captain. He later judged that the artillery had kept the attackers' reserves away from the hill.
 - **Tom Eichler** (US, corporal, E Company): Fixler says he killed three men hand to hand and destroyed a machine gun inside the wire; he received the Silver Star.
 - **Trần Quý Hai** (North Vietnamese, local commander): major general commanding the forces round Khe Sanh, with **Lê Quang Đạo** as political commissar.
-- **Võ Nguyên Giáp** (North Vietnamese): Wikipedia names him the theatre commander.
+- **Võ Nguyên Giáp** (North Vietnamese): the victor of Dien Bien Phu, already something of a legend. Wikipedia names him the theatre commander.
 
 ### The battle
 Times are local, as the American accounts give them. Shortly after 03:00 on 5 February the North Vietnamese opened on the combat base with rockets, guns and mortars. Soon after, Captain Breeding reported about 200 North Vietnamese coming through the wire on top of Hill 861A. Sappers had cut lanes, and the infantry came up behind them under mortar and small arms fire. There were no sensors near the hill to give warning. Lownds put the whole regiment on red alert, and the 1st Battalion, 13th Marines answered with a heavy barrage round the hill.
@@ -68,3 +68,4 @@ Two days later, on the night of 6/7 February, Lang Vei was overrun by PT-76 tank
 - "325th Division (Vietnam)", *Wikipedia* (citing Shulimson and Woodruff): https://en.wikipedia.org/wiki/325th_Division_(Vietnam)
 - "Time in Vietnam", *Wikipedia*: https://en.wikipedia.org/wiki/Time_in_Vietnam
 - National Museum of the US Air Force, "Operation Niagara" gallery, photograph of an F-100 strike outside the wire at Khe Sanh, 15 March 1968: https://www.nationalmuseum.af.mil/Upcoming/Photos/igphoto/2000043498/
+- US Army War College monograph on Giáp (1973), DTIC: https://apps.dtic.mil/sti/tr/pdf/AD0761434.pdf
