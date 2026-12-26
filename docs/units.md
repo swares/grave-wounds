@@ -3322,6 +3322,26 @@ The rest of the battle, along the ridge to the east, is off the map:
 
 It is drawn by `tools/maps/make_waterloo_field.mjs`.
 
+**Inkerman, 5 November 1854** (`data/fields/inkerman-1854.yaml`). The field is 200 × 160 hexes, about
+2,190 by 1,520 yards (2,000 by 1,390 m), with north at the top and the Russians coming from the north:
+- Home Ridge (high ground) runs across the south, with the post road climbing to it from the
+  north-east and the Barrier, a wall (hex-side works), across the road below it. Fore Ridge, with the
+  Sandbag Battery (an earth bank open at the back), is north-east of it; Shell Hill is at the north.
+  The Careenage Ravine's sides (slope) run down the west, the slopes to the Tchernaya down the east,
+  and the Quarry Ravine beside the road. Brushwood (scrub) is scattered everywhere (our reading).
+- The weather is fog, the ground muddy.
+- The British, facing north: the 2nd Division's 300 pickets, Adams's 700 at the Sandbag Battery,
+  Pennefather's 1,400 of the 30th, 55th and 95th, the 47th (400) and twelve guns; Buller's 700
+  coming in at the second phase, the Guards (1,350) at the third, Cathcart's 2,000 at the fifth,
+  the two 18-pounders at the sixth and Bosquet's 5,000 French at the seventh. All veteran, with
+  rifle-muskets.
+- The Russians, facing south: Soimonov's first line (6,000) and his reserve behind Shell Hill
+  (9,000), 22 guns on Shell Hill, and Pavlov's column (15,000) coming up at the fourth phase, with
+  smoothbore muskets. They withdraw at noon, as Dannenberg ordered.
+- The objective is Home Ridge, which held.
+
+It is drawn by `tools/maps/make_inkerman_field.mjs`.
+
 **Lützen, 16 November 1632** (`data/fields/lutzen-1632.yaml`). The field is 220 × 120 hexes,
 about 2,410 by 1,140 yards (2,200 by 1,040 m), with north at the top:
 - The high road from Lützen to Leipzig runs east and west across the field. Its ditches were

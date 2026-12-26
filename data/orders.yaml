@@ -258,6 +258,13 @@ waterloo-1815:
     - "Coldstream light company (the farm)"
     - "3rd Guards light company (the garden)"
     - "Coldstream companies (sent down)"
+inkerman-1854:
+  source: "https://warfarehistorynetwork.com/article/inkerman-the-soldiers-battle/"
+  withdraw:
+    - {unit: "Soimonov's first line", at: 361, to: N}   # about noon Dannenberg orders the retreat (Warfare History Network)
+    - {unit: "Soimonov's reserve (behind Shell Hill)", at: 361, to: N}   # about noon Dannenberg orders the retreat (Warfare History Network)
+    - {unit: "Russian guns on Shell Hill", at: 361, to: N}   # about noon Dannenberg orders the retreat (Warfare History Network)
+    - {unit: "Pavlov's column", at: 361, to: N}   # about noon Dannenberg orders the retreat (Warfare History Network)
 lutzen-1632:
   source: "https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632"
   hold:

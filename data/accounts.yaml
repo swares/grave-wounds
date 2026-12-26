@@ -154,6 +154,19 @@ waterloo-1815:
         - {label: "Jérôme's 6,000, then Foy's division, the game's figures", source: "napoleon-series.org: six thousand line infantry under Jérôme"}
         - {label: "Most of Reille's corps, about 14,000 over the afternoon", source: "Wikipedia: 33 battalions", single: true, changes: [{side: 1, scale: 1.33}]}
 
+inkerman-1854:
+    - id: russians
+      question: "How many Russians came on?"
+      options:
+        - {label: "About 30,000, the game's figure", source: "Warfare History Network: Soimonov 19,000, Pavlov 16,000"}
+        - {label: "About 35,000", source: "Soimonov's 20,000 and Pavlov's 15,000 (britishbattles.com); Wikipedia's 35,000", changes: [{side: 1, scale: 1.16}]}
+        - {label: "About 42,000", source: "britishbattles.com, the whole Russian force", single: true, changes: [{side: 1, scale: 1.39}]}
+    - id: division
+      question: "How strong was the 2nd Division?"
+      options:
+        - {label: "About 2,800, the game's figure", source: "Wikipedia and britishbattles.com: 2,700"}
+        - {label: "About 3,000", source: "the 1911 Britannica; Warfare History Network", changes: [{unit: "2nd Division pickets", scale: 1.07}, {unit: "Adams's brigade (41st and 49th)", scale: 1.07}, {unit: "30th, 55th and 95th (Pennefather)", scale: 1.07}, {unit: "47th Foot", scale: 1.07}]}
+
 lutzen-1632:
     - id: swedes
       question: "How many Swedes?"

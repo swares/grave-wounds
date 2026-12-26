@@ -357,6 +357,7 @@ maps:                          # the tongue (or tongues, main first) of the peop
   breitenfeld-1631: german
   chippawa-1814: english
   guilford-1781: english
+  inkerman-1854: russian   # as the Sevastopol map
   salamanca-1812: spanish
   waterloo-1815: [walloon, french]   # Walloon Brabant: Walloon at home, French in writing (as at Mons)
   mogadishu-1993: somali
