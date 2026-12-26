@@ -22,7 +22,7 @@ In the 3rd Division's plan, the 1st and 3rd Rangers were to slip through the Ger
 - **Alvah Miller** (American, 3rd Ranger Battalion): newly in command; killed by a German tank round near dawn.
 - **Roy A. Murray** (American, 4th Ranger Battalion): his attack up the road was held all day short of Isola Bella.
 - **Robert E. Ehalt** (American, 3rd Ranger Battalion): the senior NCO who sent the last message from the perimeter.
-- **Lucian K. Truscott** (American, 3rd Infantry Division): planned the attack, with the Rangers in the lead.
+- **Lucian K. Truscott** (American, 3rd Infantry Division): feared and admired by his men, who had seen the division's name rise under him. He planned the attack, with the Rangers in the lead.
 - **John P. Lucas** (American, VI Corps): ordered the general attack of 30 January.
 - **Eberhard von Mackensen** (German, Fourteenth Army): was preparing his own counter-attack from round Cisterna.
 - **Paul Conrath** (German, Hermann Göring Division): commanded the division that held the town.
@@ -68,3 +68,4 @@ Of 767 men in the two battalions, six came back. Most of the rest were taken. Th
 - D. Moore, "He was in 1st Ranger Battalion in WW II" (interview with Lawrence Gilbert), *War Tales* (2012): https://donmooreswartales.com/2012/09/21/lawrence-gilbert/
 - "Battle of Cisterna", *Wikipedia*: https://en.wikipedia.org/wiki/Battle_of_Cisterna
 - "William Orlando Darby" and "Paul Conrath", *Wikipedia*: https://en.wikipedia.org/wiki/William_Orlando_Darby ; https://en.wikipedia.org/wiki/Paul_Conrath
+- "The Man Who Knew No Fear: General Lucian K. Truscott", HistoryNet: https://acceptance.historynet.com/?p=13723490
