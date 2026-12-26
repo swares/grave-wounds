@@ -11,6 +11,7 @@
 // lines are drawn closer together than they stood. Numbers are disputed; those here are round
 // figures for play, the guns among them (the project's breitenfeld-research doc).
 import { N, S, wobble, patch, groundGrid, unit, led, writeField } from "./field_lib.mjs";
+import { THIRTY_YEARS } from "./kinds_black_powder.mjs";
 
 const COLS = 220, ROWS = 130;                 // 2200 m east to west, about 1130 m north to south
 const RIDGES = [{ cx: 85, cy: 93, rx: 42, ry: 8, a: 0.3, b: 1.1 }, { cx: 152, cy: 95, rx: 38, ry: 8, a: 2.2, b: 0.4 }];   // the Galgenberg: a pair of gentle ridges
@@ -28,11 +29,7 @@ const grid = groundGrid(COLS, ROWS, kind);
 
 // ---------- the armies (at is [width, first column, front row]) ----------
 const SWE = { side: 0, facing: S }, IMP = { side: 1, facing: N };
-const SHOT = { quality: "regular", weapon: "matchlock_musket", kit: "none", formation: "open", mounted: false };
-const PIKE = { quality: "regular", weapon: "pike", kit: "pikeman_1630", formation: "close", mounted: false };
-const HORSE = { quality: "veteran", weapon: "sword", kit: "harquebusier_1630", formation: "close", mounted: true };
-const CUIRASS = { ...HORSE, kit: "cuirassier_1630" };
-const GUNS = { quality: "regular", weapon: "artillery_smoothbore", kit: "none", formation: "battery", mounted: false };   // ten crew to a gun
+const { SHOT, PIKE, HORSE, CUIRASS, GUNS } = THIRTY_YEARS;
 // Leaders from the accounts (heroes.field_leaders; Wikipedia, echoesofbattle, WarHistory.org): the King with
 //   Banér's horse of the right, which he led into the Imperial flank; Tott with his Finns; Horn with the
 //   left; Hepburn with his brigade of the second line; Torstensson with the guns; the Elector with his

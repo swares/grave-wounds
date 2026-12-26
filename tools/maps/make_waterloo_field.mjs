@@ -12,6 +12,7 @@
 // estimate. The rest of the battle, along the ridge to the east, is off the map. Numbers are round
 // figures for play: the sources read give units, not strengths, for most of the garrison.
 import { N, S, wobble, patch, stepHex, groundGrid, unit, led, writeField } from "./field_lib.mjs";
+import { MUSKET_ERA } from "./kinds_black_powder.mjs";
 
 const COLS = 120, ROWS = 124;                 // 1200 m east to west, about 1070 m north to south
 const FARM = { c0: 38, c1: 49, r0: 52, r1: 58 };      // the château and farm inside the high wall
@@ -51,9 +52,7 @@ const hedge = edges((c, r) => inBox(ORCHARD, c, r));
 
 // ---------- the armies (at is [width, first column, front row]) ----------
 const ALLY = { side: 0, facing: S }, FR = { side: 1, facing: N };
-const LINE = { quality: "regular", weapon: "musket_smoothbore", kit: "none", formation: "close", mounted: false };
-const RIFLES = { quality: "regular", weapon: "rifle_flintlock", kit: "none", formation: "open", mounted: false };
-const GUNS = { quality: "regular", weapon: "artillery_smoothbore", kit: "none", formation: "battery", mounted: false };   // ten crew to a gun
+const { LINE, RIFLES, GUNS } = MUSKET_ERA;
 // Leaders from the accounts (heroes.field_leaders; Wikipedia, "Hougoumont (farmhouse)"). Wellington,
 //   Napoleon, Reille and Jérôme, who led no one unit here, are not on the map.
 const units = [
