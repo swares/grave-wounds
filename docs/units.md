@@ -3381,6 +3381,25 @@ It is drawn by `tools/maps/make_antietam_field.mjs`.
 
 It is drawn by `tools/maps/make_crater_field.mjs`.
 
+**The Little Bighorn, 25 June 1876 (Custer's fight)** (`data/fields/little-bighorn-1876.yaml`). One sector
+of the battle: the field is 200 × 180 hexes, about 2,190 by 1,710 yards (2,000 by 1,560 m), with north at
+the top. The village across the river and Reno's fight four miles south are off the map:
+- The Little Bighorn's brushy bottom (wet ground) runs down the west side. Battle Ridge (high ground)
+  runs from Last Stand Hill at the north to Calhoun Hill at the south-east, with Greasy Grass Ridge
+  south-west of it. Deep Ravine, the coulee west of the ridge and Medicine Tail Coulee in the south
+  are rough ground. The rest is grass and sage.
+- The weather is fair and calm, a hot June afternoon.
+- The 7th Cavalry, facing south: Company L (45) on Calhoun Hill, Keogh's C and I (80) on Battle Ridge,
+  and Yates's E and F (85) with Custer near Last Stand Hill, dismounted, with breech-loading carbines
+  (their revolvers are left out: the arrow table has none). They fight to the end.
+- The Lakota, Cheyenne and Arapaho: 300 with rifles on Greasy Grass Ridge, Lame White Man's 200 in
+  the coulee and 300 in Deep Ravine, on foot with bows; Gall's 500 horsemen against Calhoun Hill at the
+  third phase and Crazy Horse's 500 round the north at the fourth.
+- The objective is Last Stand Hill, which the warriors took. Custer's movements have never been
+  settled; the deployment is one reading, and all the phase times are estimates.
+
+It is drawn by `tools/maps/make_little_bighorn_field.mjs`.
+
 **Lützen, 16 November 1632** (`data/fields/lutzen-1632.yaml`). The field is 220 × 120 hexes,
 about 2,410 by 1,140 yards (2,200 by 1,040 m), with north at the top:
 - The high road from Lützen to Leipzig runs east and west across the field. Its ditches were

@@ -648,6 +648,16 @@ export const UNIT_SIZES = {
     "Willcox's 3rd Division": "division",
     "Ferrero's 4th Division (US Colored Troops)": "division",
   },
+  "little-bighorn-1876": {
+    "Company L (Calhoun) on Calhoun Hill": "company",
+    "Companies C and I (Keogh) on Battle Ridge": "company",
+    "Companies E and F (Yates), with Custer": "company",
+    "Warriors on Greasy Grass Ridge (rifles)": "battalion",
+    "Lame White Man's Cheyenne (the coulee)": "company",
+    "Warriors in Deep Ravine": "battalion",
+    "Gall, Crow King and Two Moons (against Calhoun Hill)": "battalion",
+    "Crazy Horse and White Bull (round the north)": "battalion",
+  },
   "lutzen-1632": {
     "Pappenheim's foot (coming up, too late)": "brigade",
     "Swedish musketeers, first line": "regiment",

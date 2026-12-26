@@ -275,6 +275,11 @@ crater-1864:
   hold:
     - "Ransom's North Carolinians (north of the crater)"
     - "Wise's Virginians (south of the crater)"
+little-bighorn-1876:
+  source: "https://npshistory.com/publications/libi/index.htm"
+  fight_on: [0]   # none of Custer's five companies survived
+  hold:
+    - "Companies E and F (Yates), with Custer"
 lutzen-1632:
   source: "https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632"
   hold:

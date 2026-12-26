@@ -175,6 +175,19 @@ antietam-1862:
         - {label: "About 2,200", source: "Rodes's and G.B. Anderson's brigades together, a Civil War round table's handout (cwlr.org)", changes: [{unit: "Rodes's Alabama brigade (the lane, west)", scale: 0.88}, {unit: "G.B. Anderson's North Carolina brigade (the lane, east)", scale: 0.88}, {unit: "Colquitt's and McRae's men and Cobb's Legion", scale: 0.88}]}
         - {label: "About 2,600", source: "the Wikipedia article on the Bloody Lane", changes: [{unit: "Rodes's Alabama brigade (the lane, west)", scale: 1.04}, {unit: "G.B. Anderson's North Carolina brigade (the lane, east)", scale: 1.04}, {unit: "Colquitt's and McRae's men and Cobb's Legion", scale: 1.04}]}
 
+little-bighorn-1876:
+    - id: custer
+      question: "How many men rode with Custer?"
+      options:
+        - {label: "About 210, the game's figure", source: "the NPS: about 210 men lost in the five companies"}
+        - {label: "About 225", source: "the NPS brochure, when he veered north-west", changes: [{side: 0, scale: 1.07}]}
+    - id: warriors
+      question: "How many warriors fought Custer?"
+      options:
+        - {label: "About 1,800, the game's figure", source: "a round figure inside the NPS's 1,500 to 2,000 warriors in the village"}
+        - {label: "About 1,500", source: "the low end of the NPS's range", changes: [{side: 1, scale: 0.83}]}
+        - {label: "About 2,000", source: "the high end of the NPS's range", changes: [{side: 1, scale: 1.11}]}
+
 lutzen-1632:
     - id: swedes
       question: "How many Swedes?"

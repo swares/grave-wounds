@@ -38,6 +38,7 @@
  "kapyong-1951": {"won": 0, "objective": "held", "losses": "Chinese far heavier", "short": "Australians hold the hill all night (32 killed, 59 wounded), then fall back in order"},
  "keating-2009": {"won": 0, "objective": "taken, then retaken", "losses": "US 8 killed, 20+ wounded", "short": "Insurgents break in from the east; the Americans retake the outpost by the afternoon"},
  "khesanh-1968": {"won": 0, "objective": "held", "losses": "NVA far heavier", "short": "NVA break into E Company's trenches; Shanley's counter-attack throws them out (7 Marines killed, 100+ NVA dead)"},
+ "little-bighorn-1876": {"won": 1, "objective": "taken", "losses": "Custer's five companies destroyed, about 210 killed; perhaps 60 to 100 warriors killed in the whole battle", "short": "Custer's companies are driven onto Battle Ridge and destroyed piece by piece; the last die on Last Stand Hill"},
  "lundys-lane-1814": {"won": null, "objective": "taken", "losses": "both very heavy", "short": "Americans take the guns in the dark and hold the crest against three counter-attacks; both exhausted"},
  "lutzen-1632": {"won": 0, "objective": "taken", "losses": "both heavy", "short": "Swedes storm the windmill battery late; the Imperialists withdraw in the night"},
  "mogadishu-1993": {"won": 0, "objective": "held", "losses": "Somali far heavier (18 US killed)", "short": "The force holds round the crash site through the night until relieved"},
