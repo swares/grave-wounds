@@ -18,7 +18,7 @@ On the morning of 15 February the bombers came. Blumenson has the first of about
 - **The Rapido**: the river in front of the town, flooded by the Germans.
 
 ### The leaders
-- **Bernard Freyberg** (Allies, New Zealand Corps): asked for the bombing and called it, in Blumenson's report, "his considered opinion that it is a military necessity".
+- **Bernard Freyberg** (Allies, New Zealand Corps): Churchill's "salamander", a VC of the last war with some 27 wounds, and an inspiring figure to his New Zealanders. He asked for the bombing and called it, in Blumenson's report, "his considered opinion that it is a military necessity".
 - **Francis Tuker** (Allies, 4th Indian Division): had decided that the abbey must be destroyed before his men attacked; he gave up command through illness on 4 February.
 - **Harry Dimoline** (Allies, 4th Indian Division): commanded the division in Tuker's place.
 - **O. de T. Lovett** (Allies, 7th Indian Brigade): his brigade, the Royal Sussex, Punjabis and 1/2nd Gurkhas, held the ridge.
@@ -63,3 +63,5 @@ In the copse Naik Bir Bahadur Thapa, hit in about a dozen places, got through to
 - J. Rickard, "Second battle of Cassino, 15-18 February 1944", historyofwar.org (2018): https://www.historyofwar.org/articles/battles_cassino_2nd.html
 - "Second Battle of Monte Cassino order of battle February 1944", *Wikipedia* (citing Molony, Ellis and Joslen): https://en.wikipedia.org/wiki/Second_Battle_of_Monte_Cassino_order_of_battle_February_1944
 - "Battle of Monte Cassino", *Wikipedia* (citing Majdalany, Holmes, Laurie, and Hapgood and Richardson): https://en.wikipedia.org/wiki/Battle_of_Monte_Cassino
+- I. McGibbon, "Freyberg, Bernard Cyril", *Dictionary of New Zealand Biography*, Te Ara: https://teara.govt.nz/biographies/5f14/freyberg-bernard-cyril
+- "The Salamander: Bernard Freyberg", HistoryNet: https://historynet.com/the-salamander-bernard-freyberg/

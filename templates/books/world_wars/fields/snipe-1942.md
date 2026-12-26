@@ -21,7 +21,7 @@ On 26 October the 7th Motor Brigade, of the 1st Armoured Division, was ordered t
 - **Ralph Noyes** (British, artillery observer): went out to reconnoitre at 04:00 and did not come back, so the outpost had no guns on call.
 - **Raymond Briggs** (British, 1st Armoured Division): decided not to send his tanks forward to save the outpost.
 - **T. J. B. Bosvile** (British, 7th Motor Brigade): arranged the relief and the withdrawal.
-- **Erwin Rommel** (German, commander): ordered the counter-attack of 27 October.
+- **Erwin Rommel** (German, commander): the "Desert Fox", so admired among the British that Montgomery had to tell his troops to stop speaking well of him. He ordered the counter-attack of 27 October.
 - **Gustav von Vaerst** (German, 15th Panzer Division): its tanks lay north of the outpost.
 - **Stiffelmayer** (German, battle group): his Gruppe of about 35 tanks and self-propelled guns had leaguered close to the hollow. The sources give no first name or rank.
 - **Capitano Preve** (Italian, Littorio): led 13 tanks of the Littorio's tank regiment against the west side.
@@ -69,3 +69,4 @@ Three carriers took the worst wounded back over the eastern ridge in the morning
 - "Victor Buller Turner", *Wikipedia*: https://en.wikipedia.org/wiki/Victor_Buller_Turner
 - "Thomas A. Bird", *Wikipedia*: https://en.wikipedia.org/wiki/Thomas_A._Bird
 - "Thomas Bosvile" and "Gustav von Vaerst", *Wikipedia*: https://en.wikipedia.org/wiki/Thomas_Bosvile ; https://en.wikipedia.org/wiki/Gustav_von_Vaerst
+- "7 Talented Generals Who Shaped World War II", TheCollector: https://www.thecollector.com/most-talented-generals-of-word-war-ii/
