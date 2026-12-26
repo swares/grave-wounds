@@ -15,12 +15,12 @@ Morgan stopped that day at Hannah's Cowpens, a frontier grazing ground. The Broa
 - **Charlotte**: where Greene split his army in December 1780.
 
 ### The leaders
-- **Daniel Morgan** (Americans, commander): aged 45, a veteran of Quebec and Saratoga, and ill with rheumatism. He planned the battle in three lines.
-- **John Eager Howard** (Americans, the third line): commanded the Continentals and the Virginia men on the crest.
-- **Andrew Pickens** (Americans, the militia): commanded the second line of Georgia and Carolina militia.
+- **Daniel Morgan** (Americans, commander): aged 45, "the Old Wagoner" since his days driving wagons for the British army, a veteran of Quebec and Saratoga, and ill with rheumatism. He planned the battle in three lines.
+- **John Eager Howard** (Americans, the third line): a Maryland officer known since 1776 for cool courage. He commanded the Continentals and the Virginia men on the crest.
+- **Andrew Pickens** (Americans, the militia): already a legend as a militia leader. He commanded the second line of Georgia and Carolina militia.
 - **William Washington** (Americans, cavalry): commanded the Continental dragoons and the mounted militia held behind the rise.
 - **McDowell** and **Cunningham** (Americans, skirmishers): led the picked riflemen in front, about 60 each; Cunningham's were Georgians.
-- **Banastre Tarleton** (British, commander): aged 26, commander of the British Legion. He escaped.
+- **Banastre Tarleton** (British, commander): aged 26, commander of the British Legion, known for rushing his attacks. Since the Waxhaws the Patriots used "Tarleton's quarter" to mean no quarter. He escaped.
 - **Lord Cornwallis** (British, commander in the South): not on the field. He heard the news that evening.
 - **Robert Jackson** (British, surgeon): gave Tarleton his horse when Tarleton's was shot, Bearss says.
 
@@ -66,3 +66,7 @@ Washington's horse struck the British from the flank and rear, and the militia c
 - American Battlefield Trust, "Cowpens": https://www.battlefields.org/learn/revolutionary-war/battles/cowpens
 - Roger Adams, "Battle of Cowpens", George Washington's Mount Vernon, Digital Encyclopedia: https://mountvernon.org/library/digitalhistory/digital-encyclopedia/article/battle-of-cowpens
 - "Battle of Cowpens", *Wikipedia* (summarising Babits, Buchanan, Bearss and Tarleton's *Campaigns*, 1787): https://en.wikipedia.org/wiki/Battle_of_Cowpens
+- National Park Service, "Daniel Morgan", Cowpens National Battlefield: https://www.nps.gov/cowp/learn/historyculture/daniel-morgan.htm
+- J. Piecuch and J. Beakes, "Cool Deliberate Courage": John Eager Howard in the American Revolution, Kennesaw State University: https://digitalcommons.kennesaw.edu/facpubs/1961/
+- National Park Service, "People", Cowpens National Battlefield (on Pickens): https://www.nps.gov/cowp/learn/historyculture/people.htm
+- National Park Service, "Lieutenant Colonel Banastre Tarleton": https://www.nps.gov/articles/000/lieutenant-colonel-banastre-tarleton.htm
