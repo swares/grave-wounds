@@ -14,6 +14,7 @@
 // and the village are drawn by hand to that shape, not traced from any map, and are approximate;
 // numbers are round figures for play, from the division strengths in Wikipedia.
 import { N, S, wobble, patch, groundGrid, unit, led, writeField } from "./field_lib.mjs";
+import { MUSKET_ERA } from "./kinds_black_powder.mjs";
 
 const COLS = 220, ROWS = 140;                 // 2200 m east to west, about 1210 m north to south
 const CREST = c => 92 + wobble(c / 6, 0.7, 1.9);   // the line of the ridge's crest
@@ -26,9 +27,7 @@ const grid = groundGrid(COLS, ROWS, kind);
 
 // ---------- the armies (at is [width, first column, front row]) ----------
 const ALLY = { side: 0, facing: S }, FR = { side: 1, facing: N };
-const LINE = { quality: "regular", weapon: "musket_smoothbore", kit: "none", formation: "close", mounted: false };
-const HORSE = { quality: "veteran", weapon: "saber", kit: "dragoon_helmet", formation: "close", mounted: true };
-const GUNS = { quality: "regular", weapon: "artillery_smoothbore", kit: "none", formation: "battery", mounted: false };   // ten crew to a gun
+const { LINE, HORSE, GUNS } = MUSKET_ERA;
 // Leaders from the accounts (heroes.field_leaders; the Wikipedia order of battle). Leith with
 //   Greville's brigade is ours (he led the division); Wellington and Marmont, who led no one unit, are
 //   not on the map.

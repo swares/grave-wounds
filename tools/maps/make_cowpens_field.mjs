@@ -9,6 +9,7 @@
 // coming up from the south. The deployment is Morgan's three lines as most modern accounts give
 // them, in our own words; numbers are round figures for play, the guns among them.
 import { N, S, wobble, patch, groundGrid, unit, led, writeField } from "./field_lib.mjs";
+import { MUSKET_ERA } from "./kinds_black_powder.mjs";
 
 const COLS = 120, ROWS = 100;                 // 1200 m east to west, about 870 m north to south
 function kind(c, r){
@@ -22,11 +23,7 @@ const grid = groundGrid(COLS, ROWS, kind);
 
 // ---------- the armies (pos is the middle of the front row) ----------
 const US = { side: 0, facing: S }, GB = { side: 1, facing: N };
-const RIFLES = { quality: "regular", weapon: "rifle_flintlock", kit: "none", formation: "open", mounted: false };
-const MILITIA = { quality: "green", weapon: "rifle_flintlock", kit: "none", formation: "open", mounted: false };
-const LINE = { quality: "regular", weapon: "musket_smoothbore", kit: "none", formation: "close", mounted: false };
-const HORSE = { quality: "veteran", weapon: "saber", kit: "dragoon_helmet", formation: "close", mounted: true };
-const GUNS = { quality: "regular", weapon: "artillery_smoothbore", kit: "none", formation: "battery", mounted: false };   // ten crew to a gun
+const { RIFLES, MILITIA, LINE, HORSE, GUNS } = MUSKET_ERA;
 // Leaders from the accounts (heroes.field_leaders), ranks as Wikipedia's "Battle of Cowpens" gives
 //   them; Tarleton with his reserve of dragoons is ours. Morgan, who led no one unit, is not on the
 //   map, nor are the Legion's, the 7th's and the light infantry's officers (the account names none).

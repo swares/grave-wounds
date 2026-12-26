@@ -12,6 +12,7 @@
 // own words; numbers are round figures for play, from the regimental strengths the accounts give
 // (the project's guilford-research doc).
 import { N, S, wobble, patch, groundGrid, unit, led, writeField } from "./field_lib.mjs";
+import { MUSKET_ERA } from "./kinds_black_powder.mjs";
 
 const COLS = 200, ROWS = 160;                 // 2000 m east to west, about 1390 m north to south
 const FENCE = 100;                            // the first line's rail fence runs along this row
@@ -37,11 +38,7 @@ for (let c = 46; c < 160; c++) for (const dc of [0, 1]) hedge.push([[c, FENCE - 
 
 // ---------- the armies (at is [width, first column, front row]) ----------
 const US = { side: 0, facing: S }, GB = { side: 1, facing: N };
-const RIFLES = { quality: "regular", weapon: "rifle_flintlock", kit: "none", formation: "open", mounted: false };
-const MILITIA = { quality: "green", weapon: "rifle_flintlock", kit: "none", formation: "open", mounted: false };
-const LINE = { quality: "regular", weapon: "musket_smoothbore", kit: "none", formation: "close", mounted: false };
-const HORSE = { quality: "veteran", weapon: "saber", kit: "dragoon_helmet", formation: "close", mounted: true };
-const GUNS = { quality: "regular", weapon: "artillery_smoothbore", kit: "none", formation: "battery", mounted: false };   // ten crew to a gun
+const { RIFLES, MILITIA, LINE, HORSE, GUNS } = MUSKET_ERA;
 // Leaders from the accounts (heroes.field_leaders; the Wikipedia order of battle). Greene and
 //   Cornwallis, who led no one unit, are not on the map.
 const units = [
