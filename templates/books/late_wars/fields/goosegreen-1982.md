@@ -18,7 +18,7 @@ Against them was Task Force Mercedes under Lieutenant Colonel Ítalo Piaggi: his
 - **San Carlos**: the beachhead, from which the battalion came and to which its wounded went.
 
 ### The leaders
-- **H. Jones** (British, lieutenant colonel, 2 Para): killed on Darwin Hill; awarded the Victoria Cross after his death.
+- **H. Jones** (British, lieutenant colonel, 2 Para): the source of the battalion's training and its stress on speed and attack, and a man who loved action, his men said. He was killed on Darwin Hill; awarded the Victoria Cross after his death.
 - **Chris Keeble** (British, major, second-in-command of 2 Para): took command after Jones's death, closed round Goose Green and arranged the surrender. He received the DSO.
 - **Dair Farrar-Hockley** (British, major, A Company): held in the gorse gully below Darwin Hill for more than three hours.
 - **John Crosland** (British, major, B Company): fought along the western side to Boca House.
@@ -84,3 +84,5 @@ The battalion's dressing station dealt with nearly 80 British casualties on the 
 - National Army Museum, "In the Falklands with 2 Para": https://www.nam.ac.uk/whats-on/falklands-2-para
 - Ministry of Defence, Chief of Defence Staff files, record of 3 April 1982 timed in Zulu (DEFE 25/471), Margaret Thatcher Foundation: https://margaretthatcher.org/document/232140
 - "Time in the Falkland Islands", *Wikipedia*: https://en.wikipedia.org/wiki/Time_in_the_Falkland_Islands
+- ParaData, on Lieutenant Colonel H. Jones and 2 PARA: https://paradata.org.uk/content/4663598
+- History Learning Site, "H Jones and Goose Green" (John Geddes's recollections): https://www.historylearningsite.co.uk/?p=6644
