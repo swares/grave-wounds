@@ -3233,6 +3233,95 @@ their drawing code, `tools/maps/field_lib.mjs`.
 It is drawn by `tools/maps/make_visby_field.mjs`. The wall, the gate and the nunnery are
 drawn by hand to the accounts' description, not traced from any map.
 
+**Breitenfeld, 17 September 1631** (`data/fields/breitenfeld-1631.yaml`). The field is 220 × 130 hexes,
+about 2,410 by 1,420 yards (2,200 by 1,300 m), with north at the top. The fronts stood some 5 km
+(3 miles) long, so the lines are drawn closer together than they stood:
+- The Galgenberg, a pair of gentle ridges (high ground), runs across the south of the field. Tilly's
+  guns stand on its crest and his army just behind. The marshy Loberbach (wet ground) runs across the
+  north, with Podelwitz (rough ground) beyond it. Breitenfeld and Göbschelwitz are rough ground at the
+  south-west and south-east corners, and the small wood of the Walloons' last stand is south-west of
+  the ridges.
+- The weather is fair, with a strong wind from the south-west: in the accounts it blew dust and smoke
+  into the Swedish lines.
+- The Swedes, north, facing south: Tott's 1,000 Finns and Banér's 4,000 horse on the right, with 1,000
+  commanded musketeers; 4,000 veteran musketeers and 2,500 pike in the first line; 42 field guns
+  in front of them (420 men); Hepburn's 2,000 and Vitzthum's 2,500 in the second line; Horn's 3,000 horse
+  and 500 musketeers on the left.
+- The Saxons, on the allied left: 6,000 musketeers, 5,000 pike and 5,000 horse, all green, and 12 guns.
+- The Imperialists, south, facing north: Pappenheim's 4,000 cuirassiers on the left; Tilly's tercios,
+  9,000 musketeers and 8,000 pike, with 3,000 Walloons behind; 27 guns on the Galgenberg; 2,000 horse in
+  reserve; Fürstenberg's 4,000 horse and Isolani's 1,000 Croats on the right.
+- The phases follow the accounts' times: the cannonade from 12:00, Pappenheim's charges from 14:00,
+  the attack on the Saxons at 14:30, the tercios' wheel at 15:00, the King's counter-attack at 17:00,
+  and sunset and dark (worked out for the place and day). The objective is the Imperial guns on the
+  Galgenberg, which the Swedes took.
+- The Düben road's ditches, which Swedish musketeers lined, are not drawn. The Swedish regimental guns
+  are left out. The guns roll on the Peninsular table's gun wounds (borrowed), as at Lützen.
+
+It is drawn by `tools/maps/make_breitenfeld_field.mjs`.
+
+**Guilford Courthouse, 15 March 1781** (`data/fields/guilford-1781.yaml`). The field is 200 × 160
+hexes, about 2,190 by 1,520 yards (2,000 by 1,390 m), with north at the top and the British coming
+up from the south:
+- The plantation's open fields lie across the south, with Little Horsepen Creek (wet ground) behind
+  the British and woods on both flanks. A rail fence along the woods' edge, in front of the first
+  line, is drawn as a hedge (hex-side works, cover 10). Heavy woods fill the middle of the field,
+  with the road a lane through them. The clearing round the courthouse is at the north, with the
+  slight rise the Continentals held west of the road and the courthouse (rough ground) east of it.
+- The weather is fair and calm, the ground soft from the winter rains.
+- The Americans, facing south. First line: Butler's and Eaton's North Carolina militia, 500 each,
+  green riflemen behind the fence, with Singleton's two guns on the road; Lynch's 200 riflemen,
+  Kirkwood's 80 Delaware men and Washington's 90 dragoons on the right; Campbell's 200 riflemen and
+  Lee's Legion, 80 foot and 75 horse, on the left. Second line, in the woods: Stevens's and
+  Lawson's Virginia militia, 600 each, green musketmen. Third line, on the rise: Huger's 780
+  Virginia Continentals, the veteran 1st Maryland (330), the raw 2nd Maryland (300) and Finley's
+  two guns.
+- The British, facing north: the Jägers and Guards light infantry (150, rifles), the 33rd (320) and
+  23rd (260) on the left; the 71st (240) and the Regiment von Bose (310) on the right, the 1st
+  Guards (220) behind them; the 2nd Guards and the grenadiers (300) in reserve; Macleod's three guns
+  on the road; Tarleton's 160 dragoons behind.
+- The objective is the Continentals' rise by the courthouse, which the British took. At 15:30 the
+  third line, the dragoons and Kirkwood's company withdraw north, as Greene ordered.
+
+It is drawn by `tools/maps/make_guilford_field.mjs`.
+
+**Salamanca, 22 July 1812 (Le Marchant's charge)** (`data/fields/salamanca-1812.yaml`). One sector of
+the battle: the field is 220 × 140 hexes, about 2,410 by 1,320 yards (2,200 by 1,210 m), with north at
+the top. The battle ran some 5 km along the ridge; Pakenham's attack on Thomières to the west and the
+fight round the Arapiles to the east are off the map:
+- The ridge the French held runs east and west across the south of the field (high ground). Los
+  Arapiles (rough ground) is at the north-east corner. The ground between is open.
+- The weather is fair and calm, the ground dried after the night's storm.
+- The allies, north, facing south: Bradford's 1,900 Portuguese on the right; Greville's 2,300 and
+  Pringle's 2,000, both veteran, in Leith's first line, Spry's 2,000 Portuguese behind; the 5th
+  Division's six guns; Le Marchant's dragoons behind the gap between Leith and Bradford, 700 in the
+  first line and 300 of the 3rd Dragoons behind.
+- The French, on the ridge, facing north: Maucune's division in two brigades, Arnaud's 2,600 (the
+  15e and 66e) and Montfort's 2,400 (the 82e and 86e), with eight guns; Brenier's 4,300 coming up
+  behind at the fifth phase.
+- The objective is Maucune's crest, which the allies took. The guns by division are our estimate.
+
+It is drawn by `tools/maps/make_salamanca_field.mjs`.
+
+**Waterloo, 18 June 1815 (Hougoumont)** (`data/fields/waterloo-1815.yaml`). One sector of the battle:
+the field is 120 × 124 hexes, about 1,310 by 1,170 yards (1,200 by 1,070 m), with north at the top.
+The rest of the battle, along the ridge to the east, is off the map:
+- The farm of Hougoumont (buildings round a courtyard) and its walled garden stand in the middle,
+  inside a stone wall (hex-side works) with two gates, north and south. The orchard east of the
+  garden is scrub inside a hedge. The wood lies to the south, about 30 yards from the walls. The
+  hollow way (rough ground) runs behind, and the allied ridge (high ground) across the north.
+- The weather is overcast with a breeze, the ground muddy from the night's rain.
+- The allies, facing south: the Coldstream light company in the farm, the 3rd Guards' light company
+  in the garden and two 1st Guards light companies in the orchard, 100, 100 and 200, all veteran;
+  800 Nassauers and 300 Hanoverian jägers and landwehr in the wood; six guns on the ridge; 600 more
+  Coldstreamers coming down at the second phase and the 2nd Battalion, 3rd Guards (700) at the fourth.
+- The French, facing north: Bauduin's brigade (3,000, veteran) and Soye's (3,000), with six howitzers;
+  Foy's division (4,500) coming up at the third phase.
+- The objective is the farm, which held. The garrison of the farm and the garden holds where it
+  stands. The sizes of the buildings, garden, orchard and wood are our estimate.
+
+It is drawn by `tools/maps/make_waterloo_field.mjs`.
+
 **Lützen, 16 November 1632** (`data/fields/lutzen-1632.yaml`). The field is 220 × 120 hexes,
 about 2,410 by 1,140 yards (2,200 by 1,040 m), with north at the top:
 - The high road from Lützen to Leipzig runs east and west across the field. Its ditches were
@@ -3446,6 +3535,25 @@ stood inside the gorge and traded fire, and the Allies took it in 2 of 12.
 *Playing time:* about 9 minutes with the commander's orders taken and adjusted, about 15 minutes moving every unit by hand, about a minute to watch with **Run** (self-play: 37 exchanges, ended with the objective taken and held). See [selfplay-review.md](selfplay-review.md#playing-time-18-december-2026).
 
 It is drawn by `tools/maps/make_burgos_field.mjs`.
+
+**Chippawa, 5 July 1814** (`data/fields/chippawa-1814.yaml`). The field is 160 × 200 hexes, about
+1,750 by 1,890 yards (1,600 by 1,730 m), with north at the top. The two creeks lay about two miles
+apart; here they are drawn closer together:
+- Chippawa Creek (water, with the portage road's bridge) runs across the north, with the edge of
+  the village beyond it. Street's Creek (wet ground, with its bridge) runs across the south, with
+  the American camp behind it. The Niagara (water) runs down the east side, and woods fill the
+  west. The plain between is open.
+- The weather is fair and calm.
+- The British, facing south: the Royal Scots (500) and the 100th (450) in front, the King's (400)
+  in reserve, all veteran; Riall's six guns and 70 of the 19th Light Dragoons by the road; 200
+  Lincoln militia and 300 Six Nations and western warriors in the woods.
+- The Americans, facing north: Porter's 300 Pennsylvania volunteers and 300 Iroquois in the woods;
+  Scott's brigade, the 25th (350), 11th (350), 9th (300) and 22nd (300), all veteran, with Towson's
+  three guns, coming over Street's Creek at 16:30; Ripley's 21st (400) coming up too late.
+- The objective is the bridge over Street's Creek and the camp, which the British did not reach.
+  The British line withdraws north at the fifth phase, as Riall ordered.
+
+It is drawn by `tools/maps/make_chippawa_field.mjs`.
 
 **Cowpens, 17 January 1781** (`data/fields/cowpens-1781.yaml`). The field is 120 × 100 hexes,
 about 1,310 yards (1,200 m) east to west and 950 yards (870 m) north to south, with north at the

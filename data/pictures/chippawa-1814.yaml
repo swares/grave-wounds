@@ -1,0 +1,14 @@
+# Pictures for the Chippawa section of The Black-Powder Wars II. Each is public domain or openly licensed,
+# checked on its source page. The file goes in images/books/black_powder_2/ under `file`; until it is there the
+# book shows a captioned slot with this credit and source.
+# Wikimedia Commons could not be fetched directly from this session. The file description was read on an
+# English Wikipedia mirror (wiki.riteme.site, File:Chippewa.jpg), which gives the source (US Army Center of
+# Military History, DA Poster 21-39, The Battle of Chippewa), the painter, and the licence: a work of the US
+# Army, in the public domain in the United States.
+- id: chippawa-mcbarron
+  file: chippawa-mcbarron.jpg
+  caption: "Winfield Scott leads his brigade forward at Chippawa: a painting by H. Charles McBarron Jr. for the US Army, made in the 20th century."
+  credit: "H. Charles McBarron Jr. (1902-1992), The Battle of Chippewa, US Army Center of Military History, DA Poster 21-39"
+  licence: "Public domain (a work of the US Army)"
+  source: "https://commons.wikimedia.org/wiki/File:Chippewa.jpg"
+  alt: "A painting of Winfield Scott on horseback leading grey-uniformed American infantry forward in line."

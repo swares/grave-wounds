@@ -1,0 +1,14 @@
+# Pictures for the Guilford Courthouse section of The Black-Powder Wars II. Each is public domain or openly
+# licensed, checked on its source page. The file goes in images/books/black_powder_2/ under `file`; until it is
+# there the book shows a captioned slot with this credit and source.
+# Wikimedia Commons could not be fetched directly from this session. The file description was read on an
+# English Wikipedia mirror (solarspell-dls, File:Battle_of_Guiliford_Courthouse_15_March_1781.jpg), whose
+# licence tags are PD-US, PD-USGOV-MILITARY-ARMY-USACMH and PD-ART: the painting was made for the US Army
+# Center of Military History's "Soldiers of the American Revolution".
+- id: guilford-mcbarron
+  file: guilford-mcbarron.jpg
+  caption: "Washington's dragoons ride to the help of the Maryland Continentals at Guilford Courthouse: a painting by H. Charles McBarron Jr. for the US Army, made in the 20th century."
+  credit: "H. Charles McBarron Jr., Battle of Guilford Court House, from Soldiers of the American Revolution, US Army Center of Military History"
+  licence: "Public domain (a work of the US Army)"
+  source: "https://commons.wikimedia.org/wiki/File:Battle_of_Guilford_Courthouse_15_March_1781.jpg"
+  alt: "A painting of American cavalry charging past Continental infantry at the battle of Guilford Courthouse."

@@ -10,6 +10,7 @@
 // lines of foot with horse on the wings, and Pappenheim's horse coming in late on the Imperial
 // left. Numbers are disputed; those here are round figures for play, the guns among them.
 import { N, S, wobble, groundGrid, unit, led, writeField } from "./field_lib.mjs";
+import { THIRTY_YEARS } from "./kinds_black_powder.mjs";
 
 const COLS = 220, ROWS = 120;                 // 2200 m east to west, about 1040 m north to south
 const ROAD = 75;                              // the high road runs east and west along this row
@@ -32,11 +33,7 @@ for (let c = 0; c < COLS; c++){
 
 // ---------- the armies (pos is the middle of the front row) ----------
 const SWE = { side: 0, facing: N }, IMP = { side: 1, facing: S };
-const SHOT = { quality: "regular", weapon: "matchlock_musket", kit: "none", formation: "open", mounted: false };
-const PIKE = { quality: "regular", weapon: "pike", kit: "pikeman_1630", formation: "close", mounted: false };
-const HORSE = { quality: "veteran", weapon: "sword", kit: "harquebusier_1630", formation: "close", mounted: true };
-const CUIRASS = { ...HORSE, kit: "cuirassier_1630" };
-const GUNS = { quality: "regular", weapon: "artillery_smoothbore", kit: "none", formation: "battery", mounted: false };   // ten crew to a gun
+const { SHOT, PIKE, HORSE, CUIRASS, GUNS } = THIRTY_YEARS;
 // Leaders from the accounts (heroes.field_leaders; Wikipedia, "Battle of Lützen (1632)"): the King with
 //   his right-wing horse, Bernhard with the left, Knyphausen with the second line (his title "General"
 //   is ours), Pappenheim with his horse (his title ours). Wallenstein, who led no one unit, is not on

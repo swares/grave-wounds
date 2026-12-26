@@ -231,6 +231,33 @@ lundys-lane-1814:
   source: "https://en.wikipedia.org/wiki/Battle_of_Lundy%27s_Lane"
   hold:
     - "British guns on the crest"
+breitenfeld-1631:
+  source: "https://warhistory.org/article/breitenfeld-1631"
+  hold:
+    - "Walloon tercios"
+guilford-1781:
+  source: "https://en.wikipedia.org/wiki/Battle_of_Guilford_Court_House"
+  withdraw:
+    - {unit: "Huger's Virginia Continentals", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
+    - {unit: "1st Maryland", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
+    - {unit: "2nd Maryland", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
+    - {unit: "Finley's guns", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
+    - {unit: "Washington's dragoons", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
+    - {unit: "Kirkwood's Delaware company", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
+chippawa-1814:
+  source: "https://warhistory.org/article/battle-of-chippawa-5-july-1814"
+  withdraw:
+    - {unit: "Royal Scots (1/1st Foot)", at: 86, to: N}   # Riall orders the withdrawal over the Chippawa bridge after about 25 minutes of volleys (Wikipedia; the time is our estimate)
+    - {unit: "100th Foot", at: 86, to: N}   # Riall orders the withdrawal over the Chippawa bridge after about 25 minutes of volleys (Wikipedia; the time is our estimate)
+    - {unit: "8th (King's) Foot", at: 86, to: N}   # Riall orders the withdrawal over the Chippawa bridge after about 25 minutes of volleys (Wikipedia; the time is our estimate)
+    - {unit: "Riall's guns", at: 86, to: N}   # Riall orders the withdrawal over the Chippawa bridge after about 25 minutes of volleys (Wikipedia; the time is our estimate)
+    - {unit: "19th Light Dragoons", at: 86, to: N}   # Riall orders the withdrawal over the Chippawa bridge after about 25 minutes of volleys (Wikipedia; the time is our estimate)
+waterloo-1815:
+  source: "https://en.wikipedia.org/wiki/Hougoumont_(farmhouse)"
+  hold:
+    - "Coldstream light company (the farm)"
+    - "3rd Guards light company (the garden)"
+    - "Coldstream companies (sent down)"
 lutzen-1632:
   source: "https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632"
   hold:

@@ -41,6 +41,23 @@ books:
       down](rules.html#modern-down), and only for the breech-loaders: the soldiers' Springfields at the Wagon Box, and
       the carbines of Fetterman's cavalry and the civilians' repeating rifles. Muskets and rifle-muskets fight as the core
       rules say. Wounds heal and fester as the Rules' Recovery says, with no antibiotics.
+  black_powder_2:
+    title: "The Black-Powder Wars II"
+    dates: "1618–1877"
+    file: book-black-powder-2.html
+    shares: black_powder   # the same eras, armies' figures and wound tables as The Black-Powder Wars
+    fields: [breitenfeld-1631, guilford-1781, salamanca-1812, chippawa-1814, waterloo-1815]
+    intro: >-
+      More battles of the black-powder wars: Gustavus Adolphus at Breitenfeld in 1631, Greene's
+      three lines at Guilford Courthouse in 1781, Le Marchant's charge at Salamanca in 1812,
+      Scott's regulars at Chippawa in 1814, and Hougoumont at Waterloo in 1815.
+      This book shares The Black-Powder Wars' five eras: the armies' figures and wound
+      tables are repeated here so that each book stands alone. Every rule is in the Rules; this
+      book holds the battlefields.
+    switched_on: >-
+      The [Black-powder guns](rules.html#mod-black-powder) module: batteries, misfires in the
+      wet, and storming works with the bayonet. Muskets fight as the core rules say. Wounds heal
+      and fester as the Rules' Recovery says, with no antibiotics.
   world_wars:
     title: "The World Wars"
     dates: "1914–1945"

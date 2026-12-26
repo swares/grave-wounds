@@ -128,7 +128,7 @@ def era_section(d: Data, era: str, book: dict | None) -> str:
 
 
 def render(d: Data, books: dict, copyright_: str) -> str:
-    by_era = {e: B for B in books.values() for e in B["eras"]}
+    by_era = {e: B for B in books.values() if not B.get("shares") for e in B["eras"]}
     opts = "".join(f"<option value='{esc(e)}'>{esc(T['name'])}</option>" for e, T in d.teams.items())
     sections = "".join(era_section(d, e, by_era.get(e)) for e in d.teams)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

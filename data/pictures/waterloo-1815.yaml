@@ -1,0 +1,14 @@
+# Pictures for the Hougoumont section of The Black-Powder Wars II. Each is public domain or openly licensed,
+# checked on its source page. The file goes in images/books/black_powder_2/ under `file`; until it is there the
+# book shows a captioned slot with this credit and source.
+# Wikimedia Commons could not be fetched directly from this session. The Wikipedia article on Hougoumont shows
+# Denis Dighton's "The Defence of Hougoumont", dated 1815; Dighton (1792-1827) died more than 100 years ago,
+# so the painting is public domain. The Commons file name and licence tag were not seen; the source link is
+# the article that shows it.
+- id: waterloo-dighton
+  file: waterloo-dighton.jpg
+  caption: "The defence of Hougoumont, painted by Denis Dighton in 1815, the year of the battle."
+  credit: "Denis Dighton (1792-1827), The Defence of Hougoumont, 1815"
+  licence: "Public domain"
+  source: "https://en.wikipedia.org/wiki/Hougoumont_(farmhouse)"
+  alt: "A painting of British Guards defending the walled farm of Hougoumont against French infantry."

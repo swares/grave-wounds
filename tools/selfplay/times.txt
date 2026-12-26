@@ -37,3 +37,8 @@ sidon-1253 59095
 bougainville-1944 20943.5
 tumbledown-1982 4950.5
 debecka-2003 4255.5
+breitenfeld-1631 747449
+guilford-1781 17595
+salamanca-1812 9763
+chippawa-1814 6142
+waterloo-1815 88464
