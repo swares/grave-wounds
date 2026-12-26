@@ -29,7 +29,7 @@ Tiberias, about half a day's march to the south.
 - **Quneitra**: on the Golan, on the road from the ford to Damascus.
 
 ### The leaders
-- **Saladin** (Ayyubid, sultan): commanded the siege in person and had the castle razed afterwards.
+- **Saladin** (Ayyubid, sultan): praised by his own historians for his justice, generosity and courage. He commanded the siege in person and had the castle razed afterwards.
   His secretaries wrote the fullest accounts of it.
 - **Farrukh-Shah** (Ayyubid, Saladin's nephew): won the fight near Banias in April 1179 and later
   governed Damascus for his uncle. One Arabic account has him leading attacks on the castle from
@@ -38,9 +38,9 @@ Tiberias, about half a day's march to the south.
   soldiers.
 - **Al-Qadi al-Fadil** (Ayyubid, Saladin's chief secretary): his letters give the garrison's
   strength, the wall's width and the commander's death.
-- **Baldwin IV** (Kingdom of Jerusalem, king): a teenager, already gravely ill. At Marj Ayyun he could
+- **Baldwin IV** (Kingdom of Jerusalem, king): a teenager, already gravely ill, who had beaten Saladin at Montgisard in 1177. At Marj Ayyun he could
   not ride and a knight carried him to safety. His relief army arrived too late.
-- **Odo of St Amand** (Templars, master): oversaw the building. Captured at Marj Ayyun, he died in
+- **Odo of St Amand** (Templars, master): a proud and fiery fighter who feared, William of Tyre wrote, neither God nor man. He oversaw the building. Captured at Marj Ayyun, he died in
   one of Saladin's prisons in 1180.
 - **The castellan** (Templars, commander): his name is not known. Al-Fadil says he threw himself
   into the fire as the castle fell.
@@ -105,3 +105,6 @@ all and had the castle pulled down.
 - Wikipedia, "Siege of Jacob's Ford", "Battle of Marj Ayyun", "Odo of St Amand", "Farrukh Shah", "Daughters of Jacob Bridge" (consulted October 2026): https://en.wikipedia.org/wiki/Siege_of_Jacob%27s_Ford
 - "Remains of Crusader / Templar army discovered in Israel", Medievalists.net (2011): https://www.medievalists.net/2011/04/remains-of-crusader-templar-army-discovered-in-israel/
 - Walters Art Museum, Ms. W.142, William of Tyre, *Estoire d'Eracles*, description: https://thedigitalwalters.org/Data/WaltersManuscripts/html/W142/description.html
+- F. Gabrieli, *Arab Historians of the Crusades* (1969), part two, "Saladin's character", at the Internet Archive: https://archive.org/download/Book_1890/%28Routledge%20Revivals%29%20Francesco%20Gabrieli%20-%20Arab%20Historians%20Of%20The%20Crusades-Routledge%20%282010%29.pdf
+- "Saladin, commander at Hattin", HistoryNet (on Montgisard): https://www.historynet.com/saladin-commander-hattin-crusades/
+- C. G. Addison, *The History of the Knights Templar* (1842), ch. IV, quoting William of Tyre, at Sacred Texts: https://sacred-texts.com/sro/hkt/hkt06.htm

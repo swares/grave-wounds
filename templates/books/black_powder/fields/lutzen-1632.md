@@ -17,14 +17,14 @@ On 14 November Wallenstein decided to go into winter quarters round Leipzig. He 
 - **The Schwedenstein**: a boulder set up the day after the battle near where Gustavus fell. A chapel was built beside it in 1907.
 
 ### The leaders
-- **Gustavus Adolphus** (Swedes, King of Sweden): led the cavalry of the right wing. He was killed.
+- **Gustavus Adolphus** (Swedes, King of Sweden): known to his men as a king who led from the front and had fought hand to hand. He led the cavalry of the right wing. He was killed.
 - **Bernhard of Saxe-Weimar** (Swedes, left wing): took over command when the King fell and led the late attack on the windmills.
-- **Knyphausen** (Swedes, second line): held the line with the reserve when the first line broke.
+- **Knyphausen** (Swedes, second line): an old professional to whom the King often gave the hardest tasks. He held the line with the reserve when the first line broke.
 - **Nils Brahe** (Swedes): commanded the infantry of the centre, according to Niderost.
-- **Franz Albrecht of Saxe-Lauenburg** (Swedes, with the King): rode with Gustavus when he was killed, and survived.
-- **Albrecht von Wallenstein** (Imperial, commander): fought on the defensive behind the road and withdrew in the night.
-- **Gottfried Heinrich zu Pappenheim** (Imperial, cavalry): aged 38. He rode back from Halle with his horse, was mortally wounded and died on the road to Leipzig.
-- **Heinrich Holk** (Imperial): led the counter-attack on the Swedish centre.
+- **Franz Albrecht of Saxe-Lauenburg** (Swedes, with the King): rode with Gustavus when he was killed, and survived. Rumour later accused him of the King's death; Geijer finds no proof.
+- **Albrecht von Wallenstein** (Imperial, commander): feared and hated across the Empire, but his name alone could raise regiments, so great was his standing with soldiers. He fought on the defensive behind the road and withdrew in the night.
+- **Gottfried Heinrich zu Pappenheim** (Imperial, cavalry): aged 38, famous for his many wounds and the most dashing of the Imperial generals. He rode back from Halle with his horse, was mortally wounded and died on the road to Leipzig.
+- **Heinrich Holk** (Imperial): his troops had just earned an appalling name for rape and pillage in Saxony. He led the counter-attack on the Swedish centre.
 - **Ottavio Piccolomini** (Imperial, cuirassiers): his horsemen fought on the Imperial left, where the King was killed.
 - **Isolani** (Imperial, Croat light horse): held the Rippach crossing on 15 November.
 
@@ -69,3 +69,10 @@ The second phase is less well recorded. From about 15:30 the Swedes went forward
 - "Battle of Lützen", *Encyclopaedia Britannica*: https://www.britannica.com/event/Battle-of-Lutzen
 - "Battle of Lützen (1632)", *Wikipedia* (summarising Brzezinski, Wilson, Wedgwood and Schürger): https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632)
 - "Gottfried Heinrich Graf zu Pappenheim", *Wikipedia*: https://en.wikipedia.org/wiki/Gottfried_Heinrich_Graf_zu_Pappenheim
+- "True Warrior King: Gustavus II Adolphus", HistoryNet: https://www.historynet.com/true-warrior-king-gustavus-ii-adolphus.htm
+- "Dodo zu Innhausen und Knyphausen", *Wikipedia*: https://en.wikipedia.org/wiki/Dodo_zu_Innhausen_und_Knyphausen
+- Erik Gustaf Geijer, *The History of the Swedes*, tr. J. H. Turner (1845), on the Duke of Lauenburg: https://runeberg.org/histswed/0312.html
+- "Albrecht von Wallenstein 1583-1634", *History Today*: https://www.historytoday.com/archive/albrecht-von-wallenstein-1583-1634
+- J. Rickard, "Gottfried Heinrich, count of Pappenheim (d.1632)", History of War: https://www.historyofwar.org/articles/people_pappenheim.html
+- "Wallenstein's Army", WarHistory.org (on Pappenheim's wounds): https://warhistory.org/de/article/wallensteins-army?amp=0
+- Weapons and Warfare, on the Imperial army at Lützen (on Holk): https://weaponsandwarfare.com/?p=21584

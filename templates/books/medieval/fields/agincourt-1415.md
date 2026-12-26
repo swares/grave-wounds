@@ -16,7 +16,7 @@ On 8 October he set out for Calais by the coast road through Fécamp, Arques and
 - **Calais**: English since 1347, the march's goal.
 
 ### The leaders
-- **Henry V** (English, king): 29. He took the main battle in the centre and fought on foot.
+- **Henry V** (English, king): 29, known for his hard discipline: on the march he hanged a man in full view of the army for stealing a pyx. He took the main battle in the centre and fought on foot.
 - **Edward, Duke of York** (English, the vaward on the right): he had led the van on the march. He was killed in the press.
 - **Thomas, Lord Camoys** (English, the rearward on the left).
 - **Sir Thomas Erpingham** (English, the archers): about 60, an old soldier of Henry IV's. He gave the signal to advance.
@@ -68,3 +68,5 @@ Late in the fight word came that the English baggage was being plundered. At the
 - Mark Hinsley, "Archers' stakes", *The Historian* (Historical Association, Autumn 2015): https://history.org.uk/files/download/16093/1445441730
 - Jonathan Blair, "The Battle of Agincourt", myArmoury.com: https://myarmoury.com/feature_battle_agin.php
 - *Wikipedia* articles "Thomas Erpingham", "Jean II Le Maingre", "Charles I d'Albret", "Edward of Norwich, 2nd Duke of York", "Michael de la Pole, 3rd Earl of Suffolk" and "Voyennes": https://en.wikipedia.org/wiki/Thomas_Erpingham
+- D. Seward, *Henry V as Warlord* (1987), at Erenow (on the pyx): https://erenow.org/biographies/henry-v-as-warlord/11.php
+- Chapter on Henry V's military ordinances, quoting the Burgundian chroniclers on his discipline, Cambridge Core: https://www.cambridge.org/core/product/identifier/9781782045342%23C1/type/BOOK_PART

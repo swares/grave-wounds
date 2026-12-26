@@ -22,8 +22,8 @@ McDowell chose a flank march. Tyler's division would make a show at the Stone Br
 - **Samuel P. Heintzelman** (Union, division): led the Zouaves forward himself.
 - **William F. Barry** (Union, chief of artillery): sent the two regular batteries onto the hill and posted their supports.
 - **Charles Griffin** and **James B. Ricketts** (Union, regular batteries): Battery D, 5th US Artillery, and Battery I, 1st US Artillery. Ricketts was wounded and taken prisoner.
-- **Joseph E. Johnston** and **P. G. T. Beauregard** (Confederate, commanders): Johnston, the senior, fed reinforcements to the left; Beauregard ordered the general attack.
-- **Thomas J. Jackson** (Confederate, brigade): formed his Virginians and guns on the edge of Henry Hill, and got his name "Stonewall".
+- **Joseph E. Johnston** and **P. G. T. Beauregard** (Confederate, commanders): Johnston, the senior, fed reinforcements to the left; Beauregard, the South's hero since Fort Sumter, ordered the general attack.
+- **Thomas J. Jackson** (Confederate, brigade): a stiff, devout professor whose Virginia Military Institute cadets had called him "Tom Fool". He formed his Virginians and guns on the edge of Henry Hill, and got his name "Stonewall".
 - **Arthur C. Cummings** (Confederate, 33rd Virginia): a Virginia Military Institute man who had served in Mexico. He led the charge on Griffin's guns.
 - **J. E. B. Stuart** (Confederate, 1st Virginia Cavalry): guarded Jackson's left and rode into the Fire Zouaves.
 - **Kirby Smith, Arnold Elzey** and **Jubal A. Early** (Confederate, late brigades): Smith was wounded on arrival and Elzey took over. With Early they broke the Union right.
@@ -75,3 +75,6 @@ On the left, Elzey, leading after Kirby Smith fell, drove Howard's tired brigade
 - "He Turned the Tide of Battle at First Manassas" (on Cummings, from Randolph Barton's recollections), *Military Images*: https://militaryimagesmagazine.com/?p=2633
 - "The 11th New York Fire Zouaves: Seeing the Elephant, Part 2", Emerging Civil War (2021): https://emergingcivilwar.com/2021/07/22/the-11th-new-york-fire-zouaves-seeing-the-elephant-part-2/
 - Metropolitan Museum of Art, George N. Barnard, "Ruins of Mrs. Henry's House, Battlefield of Bull Run" (1862), catalogue note: https://www.metmuseum.org/art/collection/search/267887
+- J. Phillips, "The Battle of Bull Run: The End of Illusions", *Smithsonian Magazine*: https://www.smithsonianmag.com/history/the-battle-of-bull-run-the-end-of-illusions-17525927/
+- "Stonewall Jackson: Eccentric Commander", American Battlefield Trust: https://battlefields.org/learn/articles/stonewall-jackson-eccentric-commander
+- Thesis on Jackson's reputation, at CORE (on the cadets' names for him): https://core.ac.uk/download/58825211.pdf

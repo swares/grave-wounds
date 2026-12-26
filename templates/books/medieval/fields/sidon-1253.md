@@ -31,7 +31,7 @@ there.
 - **Damascus**: an-Nasir Yusuf's capital, inland beyond the mountains, from which the raid came.
 
 ### The leaders
-- **Louis IX** (France, king): the crusade's leader. He paid for Sidon's walls and came afterwards to
+- **Louis IX** (France, king): the crusade's leader, seen by his contemporaries as the ideal Christian king. He paid for Sidon's walls and came afterwards to
   bury the dead.
 - **Jean de Joinville** (France, knight): Louis's companion, who wrote the eyewitness
   account of the king at Sidon.
@@ -100,3 +100,4 @@ went into a pit cut in the ditch floor, with more laid on the surface beside it.
 - Wikipedia, "Seventh Crusade", "An-Nasir Yusuf", "Julian Grenier", "Sidon", "Sidon Sea Castle" (consulted October 2026): https://en.wikipedia.org/wiki/Seventh_Crusade
 - Walters Art Museum, Ms. W.142, William of Tyre, *Estoire d'Eracles*, description: https://thedigitalwalters.org/Data/WaltersManuscripts/html/W142/description.html
 - Wellcome Collection, "Sidon, looking towards Lebanon", lithograph by Louis Haghe after David Roberts (1843): https://wellcomecollection.org/works/ahsksps6
+- "The Life and Reign of Louis IX, the Saint King of France", TheCollector: https://www.thecollector.com/louis-ix-saint-king/
