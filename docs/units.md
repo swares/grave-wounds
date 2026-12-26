@@ -3260,6 +3260,31 @@ about 2,410 by 1,420 yards (2,200 by 1,300 m), with north at the top. The fronts
 
 It is drawn by `tools/maps/make_breitenfeld_field.mjs`.
 
+**Guilford Courthouse, 15 March 1781** (`data/fields/guilford-1781.yaml`). The field is 200 × 160
+hexes, about 2,190 by 1,520 yards (2,000 by 1,390 m), with north at the top and the British coming
+up from the south:
+- The plantation's open fields lie across the south, with Little Horsepen Creek (wet ground) behind
+  the British and woods on both flanks. A rail fence along the woods' edge, in front of the first
+  line, is drawn as a hedge (hex-side works, cover 10). Heavy woods fill the middle of the field,
+  with the road a lane through them. The clearing round the courthouse is at the north, with the
+  slight rise the Continentals held west of the road and the courthouse (rough ground) east of it.
+- The weather is fair and calm, the ground soft from the winter rains.
+- The Americans, facing south. First line: Butler's and Eaton's North Carolina militia, 500 each,
+  green riflemen behind the fence, with Singleton's two guns on the road; Lynch's 200 riflemen,
+  Kirkwood's 80 Delaware men and Washington's 90 dragoons on the right; Campbell's 200 riflemen and
+  Lee's Legion, 80 foot and 75 horse, on the left. Second line, in the woods: Stevens's and
+  Lawson's Virginia militia, 600 each, green musketmen. Third line, on the rise: Huger's 780
+  Virginia Continentals, the veteran 1st Maryland (330), the raw 2nd Maryland (300) and Finley's
+  two guns.
+- The British, facing north: the Jägers and Guards light infantry (150, rifles), the 33rd (320) and
+  23rd (260) on the left; the 71st (240) and the Regiment von Bose (310) on the right, the 1st
+  Guards (220) behind them; the 2nd Guards and the grenadiers (300) in reserve; Macleod's three guns
+  on the road; Tarleton's 160 dragoons behind.
+- The objective is the Continentals' rise by the courthouse, which the British took. At 15:30 the
+  third line, the dragoons and Kirkwood's company withdraw north, as Greene ordered.
+
+It is drawn by `tools/maps/make_guilford_field.mjs`.
+
 **Lützen, 16 November 1632** (`data/fields/lutzen-1632.yaml`). The field is 220 × 120 hexes,
 about 2,410 by 1,140 yards (2,200 by 1,040 m), with north at the top:
 - The high road from Lützen to Leipzig runs east and west across the field. Its ditches were

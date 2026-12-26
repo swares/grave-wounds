@@ -235,6 +235,15 @@ breitenfeld-1631:
   source: "https://warhistory.org/article/breitenfeld-1631"
   hold:
     - "Walloon tercios"
+guilford-1781:
+  source: "https://en.wikipedia.org/wiki/Battle_of_Guilford_Court_House"
+  withdraw:
+    - {unit: "Huger's Virginia Continentals", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
+    - {unit: "1st Maryland", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
+    - {unit: "2nd Maryland", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
+    - {unit: "Finley's guns", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
+    - {unit: "Washington's dragoons", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
+    - {unit: "Kirkwood's Delaware company", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
 lutzen-1632:
   source: "https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632"
   hold:

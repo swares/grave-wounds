@@ -46,10 +46,10 @@ books:
     dates: "1618–1877"
     file: book-black-powder-2.html
     shares: black_powder   # the same eras, armies' figures and wound tables as The Black-Powder Wars
-    fields: [breitenfeld-1631]
+    fields: [breitenfeld-1631, guilford-1781]
     intro: >-
-      More battles of the black-powder wars, beginning with Gustavus Adolphus at Breitenfeld in
-      1631. This book shares The Black-Powder Wars' five eras: the armies' figures and wound
+      More battles of the black-powder wars: Gustavus Adolphus at Breitenfeld in 1631, and
+      Greene's three lines at Guilford Courthouse in 1781. This book shares The Black-Powder Wars' five eras: the armies' figures and wound
       tables are repeated here so that each book stands alone. Every rule is in the Rules; this
       book holds the battlefields.
     switched_on: >-

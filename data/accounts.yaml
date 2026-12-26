@@ -126,6 +126,19 @@ breitenfeld-1631:
         - {label: "About 31,300, the game's figure", source: "Wikipedia: 31,400; Fletcher and the 1911 Britannica: about 32,000"}
         - {label: "About 35,000", source: "Britannica", changes: [{side: 1, scale: 1.12}]}
 
+guilford-1781:
+    - id: americans
+      question: "How many Americans?"
+      options:
+        - {label: "About 4,400, the game's figure", source: "the NPS; Wikipedia: about 4,440"}
+        - {label: "About 4,900", source: "Greene's return of 13 March: 4,943", changes: [{side: 0, scale: 1.12}]}
+        - {label: "More than 7,000", source: "Cornwallis's report, and Tarleton", single: true, changes: [{side: 0, scale: 1.6}]}
+    - id: british
+      question: "How many British?"
+      options:
+        - {label: "About 2,000, the game's figure", source: "Cornwallis's return of 15 March: 1,924 effectives; Johnson: about 2,000"}
+        - {label: "About 2,400", source: "Henry Lee", changes: [{side: 1, scale: 1.2}]}
+
 lutzen-1632:
     - id: swedes
       question: "How many Swedes?"
