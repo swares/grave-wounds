@@ -3362,6 +3362,25 @@ top. The Cornfield to the north and the Lower Bridge to the south are off the ma
 
 It is drawn by `tools/maps/make_antietam_field.mjs`.
 
+**The Crater, 30 July 1864** (`data/fields/crater-1864.yaml`). The field is 160 × 120 hexes, about
+1,750 by 1,140 yards (1,600 by 1,040 m), drawn with **west at the top**: the Confederates hold the west.
+- The Confederate trench line runs across the field, bulging towards the Union at Elliott's
+  Salient; the Union trench runs parallel about 130 m off (our estimate). Both are trenches (hex
+  works). The crater (rubble) is where the salient stood. Behind the Confederate line are the ravine
+  (wet ground) where Mahone formed, and the high ground at Blandford Church.
+- The weather is fair and calm, a July morning.
+- The Confederates, facing the Union: Ransom's North Carolinians (1,500) north of the crater,
+  Elliott's South Carolinians (900) round it and Wise's Virginians (1,500) south of it, all
+  veteran, with a few guns on the flanks; Mahone's brigades come up in turn, Weisiger's Virginians
+  (800) about 09:00, Wright's Georgians (700) about 11:00 and Sanders's Alabamians (600) about 13:00.
+- The Union: Ledlie's 1st Division (1,500) in front, Potter's (1,500) and Willcox's (1,300) at the
+  third phase and Ferrero's division of US Colored Troops (4,200) at the fourth. The Union guns,
+  which fired from behind their lines, are left out.
+- The objective is the crater, which the Confederates retook. Ransom's and Wise's men hold where
+  they stand.
+
+It is drawn by `tools/maps/make_crater_field.mjs`.
+
 **Lützen, 16 November 1632** (`data/fields/lutzen-1632.yaml`). The field is 220 × 120 hexes,
 about 2,410 by 1,140 yards (2,200 by 1,040 m), with north at the top:
 - The high road from Lützen to Leipzig runs east and west across the field. Its ditches were

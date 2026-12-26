@@ -270,6 +270,11 @@ antietam-1862:
   withdraw:
     - {unit: "Rodes's Alabama brigade (the lane, west)", at: 166, to: S}   # Lightfoot misunderstands Rodes's order and turns the 6th Alabama about; the brigade follows (the time is our estimate)
     - {unit: "G.B. Anderson's North Carolina brigade (the lane, east)", at: 171, to: S}   # most of Anderson's brigade withdraws as well (the time is our estimate)
+crater-1864:
+  source: "https://www.beyondthecrater.com/news-and-notes/siege-of-petersburg-sesquicentennial/150-years-ago-today/150-18640730-crater/"
+  hold:
+    - "Ransom's North Carolinians (north of the crater)"
+    - "Wise's Virginians (south of the crater)"
 lutzen-1632:
   source: "https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632"
   hold:

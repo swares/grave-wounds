@@ -1,0 +1,13 @@
+# Pictures for the Crater section of The Black-Powder Wars II. Each is public domain or openly licensed,
+# checked on its source page. The file goes in images/books/black_powder_2/ under `file`; until it is there the
+# book shows a captioned slot with this credit and source.
+# Alfred R. Waud's drawing of the explosion, from the Library of Congress (the World History Encyclopedia's
+# page for it links the Library's item 2004660135 and calls it public domain; the Library's own page was not
+# read in this session). A drawing made in 1864 is in the public domain in the United States.
+- id: crater-waud
+  file: crater-waud.jpg
+  caption: "The mine explodes under Elliott's Salient at sunrise, 30 July 1864: Alfred R. Waud sketched it on the spot for Harper's Weekly."
+  credit: "Alfred R. Waud (1828-1891), Scene of the explosion, July 30th 1864, pencil and Chinese white, Library of Congress, Morgan collection of Civil War drawings"
+  licence: "Public domain"
+  source: "https://www.loc.gov/pictures/item/2004660135/"
+  alt: "A pencil sketch of Union soldiers watching a great column of earth and smoke rise from the Confederate lines at Petersburg."
