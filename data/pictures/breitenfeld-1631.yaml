@@ -1,0 +1,15 @@
+# Pictures for the Breitenfeld section of The Black-Powder Wars II. Each is public domain or openly licensed,
+# checked on its source page. The file goes in images/books/black_powder_2/ under `file`; until it is there the
+# book shows a captioned slot with this credit and source.
+# Wikimedia Commons could not be fetched directly from this session. The file description was read on an
+# English Wikipedia mirror (wiki.riteme.site, File:Strasbourg_walter_gustave_adolphe.JPG), which names the
+# painter (Johann Jakob Walter, 1604-1677) and the subject; the Wikipedia article on the battle gives the date
+# (1632) and the Musée historique de Strasbourg. Public domain is confirmed by the painter's death in 1677;
+# the Commons licence tag itself was not seen.
+- id: breitenfeld-walter
+  file: breitenfeld-walter.jpg
+  caption: "Gustavus Adolphus at Breitenfeld, painted by Johann Jakob Walter of Strasbourg in 1632, the year after the battle, with the fight behind him."
+  credit: "Johann Jakob Walter (1604-1677), Gustavus Adolphus of Sweden at the Battle of Breitenfeld, 1632, Musée historique de Strasbourg"
+  licence: "Public domain"
+  source: "https://commons.wikimedia.org/wiki/File:Strasbourg_walter_gustave_adolphe.JPG"
+  alt: "A 17th-century equestrian portrait of King Gustavus Adolphus of Sweden, with the battle of Breitenfeld in the background."

@@ -3233,6 +3233,33 @@ their drawing code, `tools/maps/field_lib.mjs`.
 It is drawn by `tools/maps/make_visby_field.mjs`. The wall, the gate and the nunnery are
 drawn by hand to the accounts' description, not traced from any map.
 
+**Breitenfeld, 17 September 1631** (`data/fields/breitenfeld-1631.yaml`). The field is 220 × 130 hexes,
+about 2,410 by 1,420 yards (2,200 by 1,300 m), with north at the top. The fronts stood some 5 km
+(3 miles) long, so the lines are drawn closer together than they stood:
+- The Galgenberg, a pair of gentle ridges (high ground), runs across the south of the field. Tilly's
+  guns stand on its crest and his army just behind. The marshy Loberbach (wet ground) runs across the
+  north, with Podelwitz (rough ground) beyond it. Breitenfeld and Göbschelwitz are rough ground at the
+  south-west and south-east corners, and the small wood of the Walloons' last stand is south-west of
+  the ridges.
+- The weather is fair, with a strong wind from the south-west: in the accounts it blew dust and smoke
+  into the Swedish lines.
+- The Swedes, north, facing south: Tott's 1,000 Finns and Banér's 4,000 horse on the right, with 1,000
+  commanded musketeers; 4,000 veteran musketeers and 2,500 pike in the first line; 42 field guns
+  in front of them (420 men); Hepburn's 2,000 and Vitzthum's 2,500 in the second line; Horn's 3,000 horse
+  and 500 musketeers on the left.
+- The Saxons, on the allied left: 6,000 musketeers, 5,000 pike and 5,000 horse, all green, and 12 guns.
+- The Imperialists, south, facing north: Pappenheim's 4,000 cuirassiers on the left; Tilly's tercios,
+  9,000 musketeers and 8,000 pike, with 3,000 Walloons behind; 27 guns on the Galgenberg; 2,000 horse in
+  reserve; Fürstenberg's 4,000 horse and Isolani's 1,000 Croats on the right.
+- The phases follow the accounts' times: the cannonade from 12:00, Pappenheim's charges from 14:00,
+  the attack on the Saxons at 14:30, the tercios' wheel at 15:00, the King's counter-attack at 17:00,
+  and sunset and dark (worked out for the place and day). The objective is the Imperial guns on the
+  Galgenberg, which the Swedes took.
+- The Düben road's ditches, which Swedish musketeers lined, are not drawn. The Swedish regimental guns
+  are left out. The guns roll on the Peninsular table's gun wounds (borrowed), as at Lützen.
+
+It is drawn by `tools/maps/make_breitenfeld_field.mjs`.
+
 **Lützen, 16 November 1632** (`data/fields/lutzen-1632.yaml`). The field is 220 × 120 hexes,
 about 2,410 by 1,140 yards (2,200 by 1,040 m), with north at the top:
 - The high road from Lützen to Leipzig runs east and west across the field. Its ditches were

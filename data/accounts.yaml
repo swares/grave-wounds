@@ -107,6 +107,25 @@ fetterman-1866:
         - {label: "Nearly 3,000", source: "Carrington's telegram", single: true, changes: [{side: 1, scale: 2.97}]}
         - {label: "4,000 to 5,000", source: "Surgeon Hines, a guess", single: true, changes: [{side: 1, scale: 4.46}]}
 
+breitenfeld-1631:
+    - id: swedes
+      question: "How many Swedes?"
+      options:
+        - {label: "About 20,900, the game's figure", source: "the game's reading, a little under the lowest account"}
+        - {label: "About 23,000", source: "Britannica; the 1911 Britannica: 22,000", changes: [{unit: "Tott's Finnish horse", scale: 1.1}, {unit: "Banér's horse, the right wing", scale: 1.1}, {unit: "Commanded musketeers with the right", scale: 1.1}, {unit: "Swedish musketeers, first line", scale: 1.1}, {unit: "Swedish pike, first line", scale: 1.1}, {unit: "Torstensson's guns", scale: 1.1}, {unit: "Hepburn's brigade (second line)", scale: 1.1}, {unit: "Vitzthum's brigade (second line)", scale: 1.1}, {unit: "Horn's horse, the left wing", scale: 1.1}, {unit: "Commanded musketeers with the left", scale: 1.1}]}
+        - {label: "About 26,800", source: "the Stockholm muster list, per Dodge and Fletcher", changes: [{unit: "Tott's Finnish horse", scale: 1.28}, {unit: "Banér's horse, the right wing", scale: 1.28}, {unit: "Commanded musketeers with the right", scale: 1.28}, {unit: "Swedish musketeers, first line", scale: 1.28}, {unit: "Swedish pike, first line", scale: 1.28}, {unit: "Torstensson's guns", scale: 1.28}, {unit: "Hepburn's brigade (second line)", scale: 1.28}, {unit: "Vitzthum's brigade (second line)", scale: 1.28}, {unit: "Horn's horse, the left wing", scale: 1.28}, {unit: "Commanded musketeers with the left", scale: 1.28}]}
+    - id: saxons
+      question: "How many Saxons?"
+      options:
+        - {label: "About 16,100, the game's figure", source: "echoesofbattle: 16,000 to 20,000"}
+        - {label: "About 15,000", source: "the 1911 Britannica", changes: [{unit: "Saxon musketeers", scale: 0.93}, {unit: "Saxon pike", scale: 0.93}, {unit: "Saxon horse", scale: 0.93}]}
+        - {label: "About 20,000", source: "the top of echoesofbattle's range", changes: [{unit: "Saxon musketeers", scale: 1.24}, {unit: "Saxon pike", scale: 1.24}, {unit: "Saxon horse", scale: 1.24}]}
+    - id: imperialists
+      question: "How many Imperialists?"
+      options:
+        - {label: "About 31,300, the game's figure", source: "Wikipedia: 31,400; Fletcher and the 1911 Britannica: about 32,000"}
+        - {label: "About 35,000", source: "Britannica", changes: [{side: 1, scale: 1.12}]}
+
 lutzen-1632:
     - id: swedes
       question: "How many Swedes?"

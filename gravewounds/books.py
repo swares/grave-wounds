@@ -32,7 +32,11 @@ def load_books(d: Data, root: Path) -> dict:
     books = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("books") or {}
     seen_e, seen_f = {}, {}
     for bid, B in books.items():
-        for e in B["eras"]:
+        if B.get("shares"):   # a second book of the same wars: the first book's eras, figures and tables again
+            if B["shares"] not in books or books[B["shares"]].get("shares"):
+                raise ValueError(f"books.yaml: {bid}: shares {B['shares']}, which is not a first book")
+            B["eras"] = list(books[B["shares"]]["eras"])
+        for e in B["eras"] if not B.get("shares") else []:
             if e not in d.teams:
                 raise ValueError(f"books.yaml: {bid}: no era {e}")
             if e in seen_e:
@@ -45,6 +49,12 @@ def load_books(d: Data, root: Path) -> dict:
                 raise ValueError(f"books.yaml: battlefield {f} is in {seen_f[f]} and {bid}")
             seen_f[f] = bid
     return books
+
+
+def first_books(books: dict) -> dict:
+    """The books that hold their eras first: a second book (shares:) repeats another's eras, and the Rules
+    and the armoury point to the first."""
+    return {k: B for k, B in books.items() if not B.get("shares")}
 
 
 def other_eras(d: Data, books: dict) -> list:
@@ -92,7 +102,7 @@ def _book_links(books: dict, here: str) -> str:
 
 def _pointer(name: str, books: dict, others: list) -> str:
     """Where a Rules chapter's era table is: each book's own rows, and Other periods' for the rest."""
-    where = [f"[{B['title']}]({B['file']}#era-{name})" for B in books.values()]
+    where = [f"[{B['title']}]({B['file']}#era-{name})" for B in first_books(books).values()]
     if others:
         where.append(f"[Other periods](#other-{name}) (until their books are written)")
     return f"*{RB.ERA_TABLES[name]}: each period's figures are in its book: {', '.join(where)}.*"
