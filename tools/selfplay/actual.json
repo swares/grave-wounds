@@ -53,5 +53,6 @@
  "visby-1361": {"won": 1, "objective": null, "losses": "Gotlanders far heavier", "short": "The Danish professionals crush the Gotland levies"},
  "wagon-box-1867": {"won": 0, "objective": "held", "losses": "US 3 killed; warriors more", "short": "Breech-loaders hold the corral against mounted and foot attacks"},
  "wanat-2008": {"won": 0, "objective": "held", "losses": "US 9 killed, 27 wounded", "short": "The post is nearly overrun; reinforcements hold it until the fighters are driven off"},
+ "waterloo-1815": {"won": 0, "objective": "held", "losses": "French far heavier", "short": "Jérôme takes the wood but not the farm; the north gate is forced shut; Hougoumont burns and holds all day"},
  "xray-1965": {"won": 0, "objective": "held", "losses": "NVA far heavier (79 US killed over three days)", "short": "The landing zone holds under assault from three sides"}
 }

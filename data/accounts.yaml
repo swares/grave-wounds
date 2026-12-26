@@ -147,6 +147,13 @@ chippawa-1814:
         - {label: "About 1,800", source: "History of War: 1,500 regulars and 300 Indians and militia", changes: [{side: 1, scale: 0.9}]}
         - {label: "About 2,100", source: "the Wikipedia infobox, as mirrored", changes: [{side: 1, scale: 1.05}]}
 
+waterloo-1815:
+    - id: french
+      question: "How many French were sent against Hougoumont in the first attacks?"
+      options:
+        - {label: "Jérôme's 6,000, then Foy's division, the game's figures", source: "napoleon-series.org: six thousand line infantry under Jérôme"}
+        - {label: "Most of Reille's corps, about 14,000 over the afternoon", source: "Wikipedia: 33 battalions", single: true, changes: [{side: 1, scale: 1.33}]}
+
 lutzen-1632:
     - id: swedes
       question: "How many Swedes?"

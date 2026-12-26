@@ -252,6 +252,12 @@ chippawa-1814:
     - {unit: "8th (King's) Foot", at: 86, to: N}   # Riall orders the withdrawal over the Chippawa bridge after about 25 minutes of volleys (Wikipedia; the time is our estimate)
     - {unit: "Riall's guns", at: 86, to: N}   # Riall orders the withdrawal over the Chippawa bridge after about 25 minutes of volleys (Wikipedia; the time is our estimate)
     - {unit: "19th Light Dragoons", at: 86, to: N}   # Riall orders the withdrawal over the Chippawa bridge after about 25 minutes of volleys (Wikipedia; the time is our estimate)
+waterloo-1815:
+  source: "https://en.wikipedia.org/wiki/Hougoumont_(farmhouse)"
+  hold:
+    - "Coldstream light company (the farm)"
+    - "3rd Guards light company (the garden)"
+    - "Coldstream companies (sent down)"
 lutzen-1632:
   source: "https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632"
   hold:

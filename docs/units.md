@@ -3303,6 +3303,25 @@ fight round the Arapiles to the east are off the map:
 
 It is drawn by `tools/maps/make_salamanca_field.mjs`.
 
+**Waterloo, 18 June 1815 (Hougoumont)** (`data/fields/waterloo-1815.yaml`). One sector of the battle:
+the field is 120 × 124 hexes, about 1,310 by 1,170 yards (1,200 by 1,070 m), with north at the top.
+The rest of the battle, along the ridge to the east, is off the map:
+- The farm of Hougoumont (buildings round a courtyard) and its walled garden stand in the middle,
+  inside a stone wall (hex-side works) with two gates, north and south. The orchard east of the
+  garden is scrub inside a hedge. The wood lies to the south, about 30 yards from the walls. The
+  hollow way (rough ground) runs behind, and the allied ridge (high ground) across the north.
+- The weather is overcast with a breeze, the ground muddy from the night's rain.
+- The allies, facing south: the Coldstream light company in the farm, the 3rd Guards' light company
+  in the garden and two 1st Guards light companies in the orchard, 100, 100 and 200, all veteran;
+  800 Nassauers and 300 Hanoverian jägers and landwehr in the wood; six guns on the ridge; 600 more
+  Coldstreamers coming down at the second phase and the 2nd Battalion, 3rd Guards (700) at the fourth.
+- The French, facing north: Bauduin's brigade (3,000, veteran) and Soye's (3,000), with six howitzers;
+  Foy's division (4,500) coming up at the third phase.
+- The objective is the farm, which held. The garrison of the farm and the garden holds where it
+  stands. The sizes of the buildings, garden, orchard and wood are our estimate.
+
+It is drawn by `tools/maps/make_waterloo_field.mjs`.
+
 **Lützen, 16 November 1632** (`data/fields/lutzen-1632.yaml`). The field is 220 × 120 hexes,
 about 2,410 by 1,140 yards (2,200 by 1,040 m), with north at the top:
 - The high road from Lützen to Leipzig runs east and west across the field. Its ditches were
