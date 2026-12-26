@@ -139,6 +139,14 @@ guilford-1781:
         - {label: "About 2,000, the game's figure", source: "Cornwallis's return of 15 March: 1,924 effectives; Johnson: about 2,000"}
         - {label: "About 2,400", source: "Henry Lee", changes: [{side: 1, scale: 1.2}]}
 
+chippawa-1814:
+    - id: british
+      question: "How many British?"
+      options:
+        - {label: "About 2,000, the game's figure", source: "WarHistory.org: about 1,500 regulars, 200 militia and 300 warriors"}
+        - {label: "About 1,800", source: "History of War: 1,500 regulars and 300 Indians and militia", changes: [{side: 1, scale: 0.9}]}
+        - {label: "About 2,100", source: "the Wikipedia infobox, as mirrored", changes: [{side: 1, scale: 1.05}]}
+
 lutzen-1632:
     - id: swedes
       question: "How many Swedes?"

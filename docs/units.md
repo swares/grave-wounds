@@ -3517,6 +3517,25 @@ stood inside the gorge and traded fire, and the Allies took it in 2 of 12.
 
 It is drawn by `tools/maps/make_burgos_field.mjs`.
 
+**Chippawa, 5 July 1814** (`data/fields/chippawa-1814.yaml`). The field is 160 × 200 hexes, about
+1,750 by 1,890 yards (1,600 by 1,730 m), with north at the top. The two creeks lay about two miles
+apart; here they are drawn closer together:
+- Chippawa Creek (water, with the portage road's bridge) runs across the north, with the edge of
+  the village beyond it. Street's Creek (wet ground, with its bridge) runs across the south, with
+  the American camp behind it. The Niagara (water) runs down the east side, and woods fill the
+  west. The plain between is open.
+- The weather is fair and calm.
+- The British, facing south: the Royal Scots (500) and the 100th (450) in front, the King's (400)
+  in reserve, all veteran; Riall's six guns and 70 of the 19th Light Dragoons by the road; 200
+  Lincoln militia and 300 Six Nations and western warriors in the woods.
+- The Americans, facing north: Porter's 300 Pennsylvania volunteers and 300 Iroquois in the woods;
+  Scott's brigade, the 25th (350), 11th (350), 9th (300) and 22nd (300), all veteran, with Towson's
+  three guns, coming over Street's Creek at 16:30; Ripley's 21st (400) coming up too late.
+- The objective is the bridge over Street's Creek and the camp, which the British did not reach.
+  The British line withdraws north at the fifth phase, as Riall ordered.
+
+It is drawn by `tools/maps/make_chippawa_field.mjs`.
+
 **Cowpens, 17 January 1781** (`data/fields/cowpens-1781.yaml`). The field is 120 × 100 hexes,
 about 1,310 yards (1,200 m) east to west and 950 yards (870 m) north to south, with north at the
 top and the British coming up from the south.
