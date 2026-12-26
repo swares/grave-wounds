@@ -18,7 +18,7 @@ On the morning of 24 August the English forced the tidal ford of Blanchetaque ag
 - **Labroye (La Broye castle)**: where Philip came after dark on the night of the battle, asking to be let in.
 
 ### The leaders
-- **Edward III** (English, king): 33 years old. He chose the ground and kept the third battle, his reserve, in his own hand.
+- **Edward III** (English, king): 33 years old, held with his son to be among the most chivalrous men of their day. He chose the ground and kept the third battle, his reserve, in his own hand.
 - **Edward, Prince of Wales** (English, first battle): later the Black Prince, then 16. His battle took the brunt of the charges.
 - **William de Bohun, Earl of Northampton** (English, constable): probably led the men-at-arms at Blanchetaque, and served with the Prince's battle, or with Arundel's, depending on the account.
 - **Richard FitzAlan, Earl of Arundel** (English, commander of the second battle).
@@ -67,3 +67,4 @@ The English slept on the field. Next morning, in mist, mounted English men-at-ar
 - "Crécy campaign", *Wikipedia*: https://en.wikipedia.org/wiki/Cr%C3%A9cy_campaign
 - "Battle of Blanchetaque", *Wikipedia*: https://en.wikipedia.org/wiki/Battle_of_Blanchetaque
 - "New location for the Battle of Crécy discovered", Medievalists.net (2015), on Livingston and DeVries, *The Battle of Crécy: A Casebook*: https://www.medievalists.net/2015/09/new-location-for-the-battle-of-crecy-discovered/
+- A. Kukkonen, *Stains on Shining Armour: Perceptions of chivalry and knighthood during the reign of Edward III*, University of Tampere (2010): https://trepo.tuni.fi/bitstream/10024/81777/1/gradu04444.pdf

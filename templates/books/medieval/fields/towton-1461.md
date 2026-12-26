@@ -19,14 +19,14 @@ The Yorkists gathered round Pontefract on 27 and 28 March. Henry VI and Margaret
 - **York**: where Henry VI and Margaret waited.
 
 ### The leaders
-- **Edward IV** (York, king): 18 years old. He fought on foot and steadied his left wing when it gave way.
+- **Edward IV** (York, king): 18 years old, tall, handsome and affable, with the prestige of his victory at Mortimer's Cross. He fought on foot and steadied his left wing when it gave way.
 - **William Neville, Lord Fauconberg** (York, vanward): Warwick's uncle. He crossed at Castleford and led the archers. He was made Earl of Kent.
-- **Richard Neville, Earl of Warwick** (York): hit in the leg by an arrow at Ferrybridge.
+- **Richard Neville, Earl of Warwick** (York): the hero of Kent and London, though his defeat at St Albans in February had dented his name. He was hit in the leg by an arrow at Ferrybridge.
 - **John Mowbray, Duke of Norfolk** (York): raised men in the east. His contingent came up the old London road late in the day and turned the battle.
 - **Henry Beaufort, Duke of Somerset** (Lancaster, commander): the victor of Wakefield and St Albans. He chose to stand and let the Yorkists come to him. He escaped to Scotland.
 - **Henry Percy, Earl of Northumberland** (Lancaster): late to guard the Castleford ford on 28 March. He was killed in the battle.
 - **Sir Andrew Trollope** (Lancaster): a professional soldier, much respected. He was killed.
-- **John, Lord Clifford** (Lancaster): led the dawn attack at Ferrybridge. He was killed at Dintingdale by an arrow in the throat.
+- **John, Lord Clifford** (Lancaster): hated by the Yorkists for killing Edmund of Rutland, the new king's brother, at Wakefield; historians doubt that the name "Butcher Clifford" was used at the time. He led the dawn attack at Ferrybridge. He was killed at Dintingdale by an arrow in the throat.
 
 ### The battle
 Before dawn on 28 March Lord Clifford and John, Lord Neville fell on the Yorkists camped at Ferrybridge. Lord Fitzwalter was mortally wounded rallying his men. Warwick's half-brother, the Bastard of Salisbury, was killed. Edward fought for the narrow crossing while Fauconberg crossed upstream at Castleford. Clifford fell back and was caught and killed at Dintingdale.
@@ -68,3 +68,8 @@ The worst of the killing was at Cock Beck. The chronicles say the dead lay so th
 - C. Wilkinson and R. Neave, "The reconstruction of a face showing a healed wound", *Journal of Archaeological Science* 30 (2003), pp. 1343-1348: https://doi.org/10.1016/S0305-4403(03)00019-0
 - C. Knüsel, "The Physical Evidence of Warfare: Subtle Stigmata?" (2005), fig. 3: https://www.researchgate.net/figure/FIG-URE-3-A-healed-ante-mortem-fracture-of-the-mandible-of-Towton-16-from-the-mass_fig2_27312975
 - "Medieval Battle Injuries: What Archaeology Can Tell Us", Medievalists.net (2024), on Novak's chapter in *Blood Red Roses*: https://www.medievalists.net/2024/03/medieval-battle-injuries/
+- "Edward IV", *Wikipedia* (citing Commines): https://www.wikipedia.org/wiki/Edward_IV
+- Weapons and Warfare, on Mortimer's Cross and Edward's prestige: https://weaponsandwarfare.com/?p=22988
+- "Historical Heroes: Edward IV", Aspects of History (on Warwick's standing in 1461): https://aspectsofhistory.com/historical-heroes-edward-iv/
+- "Battle of Wakefield", *Wikipedia* (on Warwick's support in the south): https://Www.wikipedia.org/wiki/Battle_of_Wakefield
+- "John Clifford, 9th Baron Clifford", *Wikipedia*: https://en.Wikipedia.com/wiki/John_Clifford,_9th_Baron_Clifford
