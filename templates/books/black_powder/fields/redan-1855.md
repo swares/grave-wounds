@@ -14,13 +14,13 @@ The allies bombarded the town from 17 August and again, more heavily, from 5 Sep
 - **The raft bridge and the North Side**: the floating bridge across the harbour by which the garrison left that night.
 
 ### The leaders
-- **James Simpson** (British, commander): 63. He watched from the trench with his cloak over his head.
-- **Sir William Codrington** (British, Light Division): planned the attack with Markham of the 2nd Division.
+- **James Simpson** (British, commander): 63. He had taken the command reluctantly at Raglan's death. He watched from the trench with his cloak over his head.
+- **Sir William Codrington** (British, Light Division): a Guards officer who had first seen war the year before, at the Alma. He planned the attack with Markham of the 2nd Division.
 - **Charles Windham** (British, 2nd Division): led the assaulting column into the Redan. Known after as "Redan Windham".
 - **Colonel Unett** (British, 19th): senior officer of Shirley's brigade. Badly wounded before reaching the abatis.
 - **Major Augustus Welsford** (British, 97th): led half the ladder party. Killed.
-- **Sir Colin Campbell** (British, Highland Division): held the trenches that night, ready to attack again.
-- **Aimable Pélissier** (French, commander): watched from the French observatory on the right.
+- **Sir Colin Campbell** (British, Highland Division): the respected commander of the "thin red line" at Balaklava. He held the trenches that night, ready to attack again.
+- **Aimable Pélissier** (French, commander): notorious since 1845 for the Dahra caves. He watched from the French observatory on the right.
 - **Patrice de MacMahon** (French, 1st Division): took the Malakoff.
 - **Mikhail Gorchakov** (Russian, commander): withdrew the garrison to the North Side.
 - **Colonel Ventsel** (Russian, Vladimirski Regiment): ordered the counter-attack that cleared the Redan.
@@ -70,3 +70,6 @@ Simpson meant to attack again next morning with the Highlanders under Sir Colin 
 - "Battle of the Chernaya", *Wikipedia*: https://en.wikipedia.org/wiki/Battle_of_the_Chernaya
 - "Siege of Sevastopol (1854-1855)", *Wikipedia* (citing Figes): https://en.wikipedia.org/wiki/Siege_of_Sevastopol_(1854%E2%80%931855)
 - "James Simpson (British Army officer)", *Wikipedia*: https://en.wikipedia.org/wiki/James_Simpson_(British_Army_officer)
+- "William Codrington (British Army officer)", *Wikipedia*: https://en.wikipedia.com/wiki/William_Codrington_(British_Army_officer)
+- Royal Collection Trust, Roger Fenton, "Sir Colin Campbell (1792-1863)": https://www.rct.uk/collection/exhibitions/roger-fentons-photographs-of-the-crimea/the-queens-gallery-buckingham-palace/sir-colin-campbell-1792-1863
+- "Aimable Pélissier", *Wikipedia*: https://en.wikipedia.org/wiki/Aimable_P%C3%A9lissier

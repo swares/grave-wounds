@@ -16,14 +16,14 @@ That afternoon the allied cavalry under General Long fell back across the Albuer
 - **Jerumenha**: the crossing Kemmis's brigade had to use, about 30 miles round; it arrived the day after the battle.
 
 ### The leaders
-- **William Carr Beresford** (Allies, commander): a British general and marshal of the Portuguese army, which he had reformed. He kept his troops hidden behind the crest.
+- **William Carr Beresford** (Allies, commander): a British general and marshal of the Portuguese army, which he had reformed. Cashiering officers and shooting deserters had made him unpopular, though Oman finds no case of injustice. He kept his troops hidden behind the crest.
 - **Joaquín Blake** (Allies, Spanish commander): about 14,000 men; slow to turn his line to face the flank attack.
-- **José de Zayas** (Allies, Spanish division): his four battalions turned to face the French on the heights and held for over an hour.
+- **José de Zayas** (Allies, Spanish division): he had written a manual of drill and trained his battalions to it. His four battalions turned to face the French on the heights and held for over an hour.
 - **William Stewart** (Allies, 2nd Division): sent Colborne's brigade into the attack before the rest of the division was up.
-- **John Colborne** (Allies, 1st Brigade): his brigade was ridden down by the lancers.
+- **John Colborne** (Allies, 1st Brigade): "the most unselfish and generous of men", in Oman's words. His brigade was ridden down by the lancers.
 - **Daniel Hoghton** (Allies, 2nd Brigade): killed as his brigade stood in line.
-- **Lowry Cole** (Allies, 4th Division): advanced on his own decision, urged by Colonel Henry Hardinge of the Portuguese staff.
-- **Nicolas Soult** (French, commander): planned the feint at the village and the march round the allied right.
+- **Lowry Cole** (Allies, 4th Division): a "great fighting man", Oman says. He advanced on his own decision, urged by Colonel Henry Hardinge of the Portuguese staff.
+- **Nicolas Soult** (French, commander): resented in Spain for the paintings and gold he took, and mocked as "King Nicolas" for his ambitions. He planned the feint at the village and the march round the allied right.
 - **Jean-Baptiste Girard** (French, 5th Corps): led the two divisions of the turning column in one deep mass.
 - **Victor de Latour-Maubourg** (French, cavalry): sent in the lancers and hussars against Colborne's flank.
 
@@ -68,3 +68,6 @@ Beresford would not storm Soult's guns on the hill between the brooks, and anoth
 - L. Sorando Muzás, "The Flags of Albuera", The Napoleon Series: https://www.napoleon-series.org/military-info/battles/c_albueraflags.html
 - "Battle of Albuera", British Battles (quoting Fortescue, *History of the British Army*, vol. VIII): https://www.britishbattles.com/peninsular-war/battle-of-albuera/
 - "Battle of Albuera", *Wikipedia* (summarising Oman, Fortescue, Weller, Gates, Dempsey and others): https://en.wikipedia.org/wiki/Battle_of_Albuera
+- C. Oman, *Wellington's Army, 1809-1814* (1912), ch. VI-VII, at Project Gutenberg: https://gutenberg.org/files/56318/56318-0.txt
+- S. Rees, "The Battle of Albuera: A Bloody Stand", Warfare History Network (on Zayas): https://warfarehistorynetwork.com/article/the-battle-of-albuera-a-bloody-stand/
+- "Marshal Nicolas Jean de Dieu Soult", FrenchEmpire.net: https://frenchempire.net/biographies/soult

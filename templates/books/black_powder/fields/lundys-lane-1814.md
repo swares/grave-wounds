@@ -17,16 +17,16 @@ Brown answered by sending Scott north towards Queenston, to counter the threat t
 - **Fort Erie**: the American foothold on the Canadian bank, where Brown's army went afterwards.
 
 ### The leaders
-- **Jacob Brown** (American, commander): came up with the main body after dark; wounded, he ordered the retreat at midnight.
-- **Winfield Scott** (American, 1st Brigade): attacked the hill without waiting, and was badly wounded late in the night.
+- **Jacob Brown** (American, commander): a strict commander, who had once had five deserters shot before the army. He came up with the main body after dark; wounded, he ordered the retreat at midnight.
+- **Winfield Scott** (American, 1st Brigade): at 28 the youngest general in the army, whose drilled brigade had beaten Riall at Chippawa three weeks before. He attacked the hill without waiting, and was badly wounded late in the night.
 - **Thomas Jesup** (American, 25th Infantry): led his regiment round the British left in the dusk.
 - **Eleazer Ripley** (American, 2nd Brigade): held the crest and commanded after Brown and Scott were hit.
 - **James Miller** (American, 21st Infantry): took the British guns with the bayonet.
 - **Peter B. Porter** (American, volunteers and militia): led the third brigade, about 550 men.
 - **Gordon Drummond** (British, commander): born in Quebec, lieutenant governor of Upper Canada. He was shot in the neck and stayed in the field.
-- **Phineas Riall** (British, advance division): wounded in the arm and taken prisoner in the dusk.
+- **Phineas Riall** (British, advance division): beaten at Chippawa, where he had taken Scott's grey-coated regulars for militia. He was wounded in the arm and taken prisoner in the dusk.
 - **Hercules Scott** (British, 1st Brigade): his column, sent towards Queenston and back, reached the field about 21:00.
-- **Joseph Morrison** (British, 89th Foot): commanded the troops Drummond brought from Fort George.
+- **Joseph Morrison** (British, 89th Foot): the victor of Crysler's Farm. He commanded the troops Drummond brought from Fort George.
 
 ### The battle
 Scott's brigade, about 1,000 men with Towson's battery, came up the Portage road in the early evening. Drummond says the action began at six. He had formed on the hill: the 89th, the Royal Scots and the 41st's light companies behind the crest, two brass 24-pounders on top, the Glengarry Light Infantry on the right and the militia on the left. Scott attacked rather than wait for Brown, and his brigade was cut up in the open in front of the guns.
@@ -69,3 +69,7 @@ By midnight only about 700 Americans stood in line, and Brown and Scott were bot
 - Brock University Library, "Battle of Lundy's Lane" exhibit (quoting Lt Charles Anderson and Chase Clough): https://exhibits.library.brocku.ca/s/battle-of-lundy-s-lane/page/advance-to-lundy-s-lane
 - American Battlefield Trust, "Lundy's Lane": https://www.battlefields.org/learn/war-1812/battles/lundys-lane
 - "Battle of Lundy's Lane", *Wikipedia* (summarising D. E. Graves, *Where Right and Glory Lead! The Battle of Lundy's Lane, 1814* (1993, 1997), Barbuto, Elting and Cruikshank): https://en.wikipedia.org/wiki/Battle_of_Lundy%27s_Lane
+- M. Phifer, "Battle of Lundy's Lane: Slugfest", Warfare History Network: https://warfarehistorynetwork.com/article/battle-of-lundys-lane-slugfest/
+- "Battle of Chippawa", World History Encyclopedia (on Brown): https://worldhistory.org/article/2616/battle-of-chippawa
+- National Park Service, "Summer 1814: American regular troops perform superbly at the Battle of Chippawa": https://www.nps.gov/articles/battle-of-chippawa.htm
+- "Battle of Lundy's Lane", World History Encyclopedia (on Morrison): https://worldhistory.org/article/2617/battle-of-lundys-lane

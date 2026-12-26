@@ -16,7 +16,7 @@ The bombardment began on 24 June. The attack was put back from 29 June to 1 July
 - **The Newfoundland Memorial Park**: about 74 acres bought by Newfoundland in 1921, the trenches left in place under a bronze caribou. The game's field is the middle of the park, from St John's Road to the German support trench, with Y Ravine on the left; the Hawthorn crater is off the board to the north.
 
 ### The leaders
-- **Aylmer Hunter-Weston** (British, VIII Corps): wanted the Hawthorn mine fired early; it went at ten minutes before zero.
+- **Aylmer Hunter-Weston** (British, VIII Corps): "Hunter-Bunter" since Staff College, whom Sir Ian Hamilton had hailed as "a slashing man of action". He wanted the Hawthorn mine fired early; it went at ten minutes before zero.
 - **Henry de Beauvoir de Lisle** (British, 29th Division): sent in two reserve battalions at 08:45.
 - **Douglas Edward Cayley** (British, 88th Brigade): ordered the Newfoundlanders forward "as soon as possible".
 - **Arthur Lovell Hadow** (British, 1st Newfoundland Regiment): finding the communication trenches choked, he sent the battalion over the open.
@@ -76,3 +76,5 @@ The 88th Brigade's diary put most losses down to machine guns; at the Danger Tre
 - "First day on the Somme", *Wikipedia* (summarising J. E. Edmonds, *Military Operations France and Belgium, 1916*, vol. I (1932), and Middlebrook): https://en.wikipedia.org/wiki/First_day_on_the_Somme
 - "Hawthorn Ridge Redoubt", *Wikipedia* (summarising Edmonds, Malins (1920) and J. Sheldon): https://en.wikipedia.org/wiki/Hawthorn_Ridge_Redoubt
 - "Beaumont-Hamel Newfoundland Memorial", *Wikipedia* (summarising Nicholson and J. Sheldon, *The Germans at Beaumont Hamel*): https://en.wikipedia.org/wiki/Beaumont-Hamel_Newfoundland_Memorial
+- E. McFarland, *"A Slashing Man of Action": The Life of Lieutenant-General Sir Aylmer Hunter-Weston MP* (Peter Lang, 2015), summary: https://www.peterlang.com/document/1052076
+- E. McFarland, introduction to the same, on the nickname: https://beckassets.blob.core.windows.net/product/preamble/14490623/9783034302906_intro_002.pdf

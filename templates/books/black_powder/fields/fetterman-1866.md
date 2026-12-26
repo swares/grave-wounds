@@ -18,14 +18,14 @@ The Oglala, Miniconjou, Northern Cheyenne and Arapaho camped on the Tongue River
 - **Fort Laramie**: about 230 miles south-east, where John "Portugee" Phillips carried the news.
 
 ### The leaders
-- **Henry B. Carrington** (US Army, commanding): colonel of the 18th Infantry. He was later blamed for the loss.
+- **Henry B. Carrington** (US Army, commanding): colonel of the 18th Infantry, who had spent the Civil War behind a desk, and whom many of his officers thought too cautious. He was later blamed for the loss.
 - **William J. Fetterman** (US Army, captain): a brevet lieutenant colonel from the Civil War, who claimed the command by seniority. Killed.
-- **Frederick H. Brown** (US Army, captain): the quartermaster, about to be transferred. Killed.
+- **Frederick H. Brown** (US Army, captain): the quartermaster, about to be transferred. He was said to want Red Cloud's scalp before he left. Killed.
 - **George W. Grummond** (US Army, lieutenant): led the cavalry, ordered to obey Fetterman and not leave him. Killed.
-- **Red Cloud** (Oglala Lakota): the leading voice for war. Wikipedia has him present, his role unknown; the fort's history doubts he fought.
+- **Red Cloud** (Oglala Lakota): not a chief but a head warrior, the leading voice for war. Wikipedia has him present, his role unknown; the fort's history doubts he fought.
 - **High Back Bone (Hump)** (Miniconjou Lakota): named as the chief fighting leader.
-- **Crazy Horse** (Oglala Lakota): by later tradition a leader of the decoys. Monnett finds no early Indian account that puts him there.
-- **American Horse** (Oglala Lakota): named by Ricker's informants as a decoy. He said he killed Fetterman.
+- **Crazy Horse** (Oglala Lakota): known among his people since his youth for his courage. By later tradition a leader of the decoys. Monnett finds no early Indian account that puts him there.
+- **American Horse** (Oglala Lakota): a son of Old Chief Smoke, known for his courage. Named by Ricker's informants as a decoy. He said he killed Fetterman.
 - **Little Wolf** (Cheyenne), **Black Shield** and **Black Leg** (Lakota), **Medicine Man** and **Black Bear** (Arapaho): other leaders named by the fort's history.
 
 ### The battle
@@ -71,3 +71,7 @@ Captain Tenodor Ten Eyck went out with about 75 men and reached the ridge top ab
 - Review of J. H. Monnett, *Eyewitness to the Fetterman Fight: Indian Views* (2017), HistoryNet: https://historynet.com/book-review-eyewitness-fetterman-fight/
 - "Fetterman Fight", *Wikipedia* (summarising Ambrose, Bent, Calitri/Smith, Monnett and others): https://en.wikipedia.org/wiki/Fetterman_Fight
 - "Red Cloud's War", *Wikipedia*: https://en.wikipedia.org/wiki/Red_Cloud%27s_War
+- "The Falsehoods of Fetterman's Fight", HistoryNet (on Carrington and Brown): https://historynet.com/the-falsehoods-of-fettermans-fight/
+- "The Fatal Fetterman Fight", HistoryNet (on Red Cloud): https://www.historynet.com/the-fatal-fetterman-fight.htm
+- U.S. Army Heritage Center Foundation, "Crazy Horse": https://www.armyheritage.org/?p=10193
+- "American Horse (elder)", *Wikipedia*: https://www.wikipedia.org/wiki/American_Horse_(elder)

@@ -16,7 +16,7 @@ The plan was for the 6th New Zealand Brigade to take Castle Hill and clear the t
 - **Venafro**: a town about 10 air miles away, bombed in error on 15 March.
 
 ### The leaders
-- **Bernard Freyberg** (Allies, New Zealand Corps): planned the attack and recommended stopping it on 23 March.
+- **Bernard Freyberg** (Allies, New Zealand Corps): Churchill's "salamander", a VC of the last war and an inspiring figure to his New Zealanders. He planned the attack and recommended stopping it on 23 March.
 - **G. B. Parkinson** (Allies, New Zealand Division): commanded the division after Kippenberger was wounded.
 - **John McDuff** (Allies, 25th Battalion): his battalion led the attack into the town.
 - **Major Beckett** (Allies, 1/4th Essex): twice wounded, held the castle walls against the paratroops' charge.
@@ -64,3 +64,5 @@ The wounded from Castle Hill were carried along a track under fire and over the 
 - J. Rickard, "Third battle of Cassino, 15-22 March 1944", historyofwar.org (2018): https://www.historyofwar.org/articles/battles_cassino_3rd.html
 - "25th Battalion (New Zealand)", *Wikipedia* (citing Puttick, *25 Battalion* (1960)): https://en.wikipedia.org/wiki/25th_Battalion_(New_Zealand)
 - "Battle of Monte Cassino", *Wikipedia* (citing Laurie): https://en.wikipedia.org/wiki/Battle_of_Monte_Cassino
+- I. McGibbon, "Freyberg, Bernard Cyril", *Dictionary of New Zealand Biography*, Te Ara: https://teara.govt.nz/biographies/5f14/freyberg-bernard-cyril
+- "The Salamander: Bernard Freyberg", HistoryNet: https://historynet.com/the-salamander-bernard-freyberg/

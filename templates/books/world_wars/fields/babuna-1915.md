@@ -16,13 +16,13 @@ The Nelson history says about 5,000 Serbs held the heights above the northern ap
 - **Salonika**: the Greek port where the Allies landed, and where Sandes came ashore on 3 November.
 
 ### The leaders
-- **Radomir Putnik** (Serbian, commander of the army): the stand at Babuna, Nelson says, bought him time to bring the main army away.
+- **Radomir Putnik** (Serbian, commander of the army): the old vojvoda who had beaten the Austrians at Cer and the Kolubara in 1914, now so ill that he was carried in a litter. The stand at Babuna, Nelson says, bought him time to bring the main army away.
 - **Colonel Wasitch** (Serbian, Bitol Division): so Sandes calls him; the Wikipedia article on Sandes names him General Miloš Vasić. He let her stay with the regiment through the retreat and later enrolled her as a soldier.
 - **Colonel Militch** (Serbian, 2nd Regiment): the regiment's commandant, whose ambulance Sandes joined.
 - **Flora Sandes** (British, with the Serbian 2nd Regiment): a nurse aged 39, attached to the 2nd Regiment's ambulance near Babuna.
-- **August von Mackensen** (German, commander of the invasion).
+- **August von Mackensen** (German, commander of the invasion): the renowned victor of Gorlice-Tarnów, in the Death's Head hussar uniform he always wore.
 - **Georgi Todorov** (Bulgarian, Second Army): Nelson spells him Teodorov.
-- **Maurice Sarrail** (French, at Salonika): reached Salonika on 12 October and pushed the French up the Vardar.
+- **Maurice Sarrail** (French, at Salonika): a rare socialist among French generals, sacked from his army command in July 1915. He reached Salonika on 12 October and pushed the French up the Vardar.
 
 ### The battle
 The sources give no day-by-day account of the fighting at Babuna. Nelson gives the outline: a first Bulgarian attack beaten back to Izvor in the first days of November, then the main force from Veles, the Serbs pressed back to the crest, and the crest held for a week and more. Nelson says the Serbs faced in the end "the better part of six divisions". Sandes says they were outnumbered more than four to one.
@@ -62,3 +62,7 @@ A day or two later, at ten o'clock at night by Sandes's clock, the regiment was 
 - "Kosovo offensive (1915)", *Wikipedia* (citing Hall, *Balkan Breakthrough*, 2010): https://en.wikipedia.org/wiki/Kosovo_offensive_(1915)
 - "Prilep", *Wikipedia*: https://en.wikipedia.org/wiki/Prilep
 - "Flora Sandes", *Wikipedia* (citing Wheelwright, *Oxford Dictionary of National Biography*, 2004): https://en.wikipedia.org/wiki/Flora_Sandes
+- "Who's Who - Radomir Putnik", firstworldwar.com (archived): https://bac-lac.wayback.archive-it.org/web/20171107152745/http:/firstworldwar.com/bio/putnik.htm
+- "Who's Who - August von Mackensen", firstworldwar.com (archived): https://bac-lac.wayback.archive-it.org/web/20171107155659/http://firstworldwar.com/bio/mackensen.htm
+- J. Rickard, "August von Mackensen, 1849-1945", History of War: https://www.historyofwar.org/articles/people_mackensen_august.html
+- "Maurice Sarrail", *Wikipedia*: https://EN.wikipedia.com/wiki/Maurice_Sarrail

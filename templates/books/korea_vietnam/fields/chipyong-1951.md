@@ -16,10 +16,10 @@ On 13 February Lieutenant General Edward Almond, of X Corps, decided to pull the
 
 ### The leaders
 - **Paul L. Freeman** (UN, 23rd Infantry): chose the tight perimeter. Wounded in the leg by a mortar fragment on the first night, he refused to be taken out and kept command until the morning of 15 February.
-- **Raoul Magrin-Vernerey, "Monclar"** (UN, French Battalion): 58, a former général de corps d'armée who took the rank of lieutenant-colonel to lead the battalion, which held the west side.
+- **Raoul Magrin-Vernerey, "Monclar"** (UN, French Battalion): 58, a former général de corps d'armée who took the rank of lieutenant-colonel to lead the battalion, which held the west side. Wounded seven times in the First World War, he walked the lines and talked with his men through the siege.
 - **James W. Edwards** (UN, 2nd Battalion, 23rd Infantry): held the south and led the counter-attacks for G Company's hill.
 - **John H. Chiles** (UN, X Corps G-3): flown in on 14 February to take over; he took command when Freeman went out.
-- **Matthew B. Ridgway** (UN, Eighth Army): overruled Almond and ordered the town held.
+- **Matthew B. Ridgway** (UN, Eighth Army): the general who had rallied a beaten army since December, a grenade always on his harness. He overruled Almond and ordered the town held.
 - **Marcel G. Crombez** (UN, 5th Cavalry): sent his tanks ahead when the infantry could not get through in time.
 - **Edgar J. Treacy** (UN, 3rd Battalion, 5th Cavalry): rode with the column, was left behind at Koksu-ri and taken prisoner; he died in captivity.
 - **Xu Guofu** (Chinese, 119th Division): the field commander at Chipyong-ni, whose memoirs give the Chinese account.
@@ -70,3 +70,7 @@ The wounded of the 23rd lay inside the perimeter, with a platoon of the 2nd Medi
 - "Raoul Magrin-Vernerey", *Wikipedia*: https://en.wikipedia.org/wiki/Ralph_Monclar
 - "William S. Sitman", *Wikipedia* (giving his Medal of Honor citation, General Orders No. 20, 1 February 1952): https://en.wikipedia.org/wiki/William_S._Sitman
 - "23rd Infantry Regiment (United States)", *Wikipedia*: https://en.wikipedia.org/wiki/23rd_Infantry_Regiment_(United_States)
+- J. E. Spindler, "Freeman, Hall and the Battle of Chipyong-ni", Warfare History Network: https://warfarehistorynetwork.com/article/freeman-hall-battle-of-chipyong-ni/
+- "The Battle of Chipyong-ni", Military.com (2026), on Monclar's wounds: https://365.military.com/daily-news/investigations-and-features/2026/01/09/battle-of-chipyong-ni-when-encircled-american-and-french-troops-halted-chinese-advance-korea.html
+- "The Man Who Saved Korea", HistoryNet: https://historynet.com/man-saved-korea/
+- R. M. Ancell, "The Venerable General Matthew B. Ridgway", Warfare History Network: https://warfarehistorynetwork.com/article/the-venerable-general-matthew-b-ridgway/

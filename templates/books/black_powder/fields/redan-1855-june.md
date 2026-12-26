@@ -15,13 +15,13 @@ In May 1855 Pélissier replaced Canrobert in command of the French. On 7 June th
 - **Cathcart's Hill**: the British burial ground, where Sir John Campbell was buried.
 
 ### The leaders
-- **Lord Raglan** (British, commander): 66. He watched from the trenches, in the line of fire. He died of dysentery on 28 June.
+- **Lord Raglan** (British, commander): 66, a man "of remarkably kind and courteous disposition", one of his officers thought. He watched from the trenches, in the line of fire. He died of dysentery on 28 June.
 - **Sir John Campbell** (British, left column): had commanded the 4th Division until 7 June, then volunteered to lead its men. Killed.
-- **Lacy Yea** (British, right column): colonel of the 7th Royal Fusiliers, whom he had led at the Alma. Killed at the abatis.
+- **Lacy Yea** (British, right column): colonel of the 7th Royal Fusiliers, whom he had led at the Alma; harsh in peacetime, devoted to his men in the Crimea, and "as brave as a lion", one of them wrote. Killed at the abatis.
 - **Colonel Shadforth** (British, 57th): led Campbell's storming party. Killed.
-- **Aimable Pélissier** (French, commander): chose to attack at 03:00 without the further bombardment Raglan wanted.
+- **Aimable Pélissier** (French, commander): notorious since 1845 for suffocating a whole tribe in the Dahra caves of Algeria. He chose to attack at 03:00 without the further bombardment Raglan wanted.
 - **General Mayran** (French, right division): went in early and was mortally wounded.
-- **Eduard Todleben** (Russian, chief engineer): had the works repaired in the night, and set field guns on the Malakoff.
+- **Eduard Todleben** (Russian, chief engineer): his earthworks had made him a hero of the defence. He had the works repaired in the night, and set field guns on the Malakoff.
 - **General Khrulev** (Russian): commanded the infantry in the Karabelnaya.
 
 ### The battle
@@ -67,3 +67,7 @@ To the west, Eyre's brigade of about 2,000 men took the cemetery and some houses
 - "Sir John Campbell, 2nd Baronet", *Wikipedia*: https://en.wikipedia.org/wiki/Sir_John_Campbell,_2nd_Baronet
 - "Lacy Walter Giles Yea", *Wikipedia*: https://en.wikipedia.org/wiki/Lacy_Walter_Giles_Yea
 - "FitzRoy Somerset, 1st Baron Raglan", *Wikipedia*: https://en.wikipedia.org/wiki/FitzRoy_Somerset,_1st_Baron_Raglan
+- C. Hibbert, on the commanders, The Victorian Web (from *The Destruction of Lord Raglan*): https://victorianweb.org/history/crimea/commanders.html
+- S. Luscombe, "Lacy Walter Yea", British Empire (quoting Gowing): https://britishempire.co.uk/forces/armyunits/britishinfantry/fusilierswalteryea.htm
+- "Aimable Pélissier", *Wikipedia*: https://en.wikipedia.org/wiki/Aimable_P%C3%A9lissier
+- W. H. Russell, *General Todleben's History of the Defence of Sebastopol*, Cambridge University Press reissue, frontmatter: https://assets.cambridge.org/97811080/44684/frontmatter/9781108044684_frontmatter.pdf
