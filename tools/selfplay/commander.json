@@ -85,6 +85,34 @@
    ],
    "stamp": "fb0038f60c76"
   },
+  "antietam-1862": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 0.44
+     },
+     "drew": 0.0,
+     "lost_share": 0.278,
+     "side": "Union",
+     "stance": "attack",
+     "won": 0.58
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 3.21
+     },
+     "drew": 0.0,
+     "lost_share": 0.296,
+     "side": "Confederates",
+     "stance": "hold",
+     "won": 0.42
+    }
+   ],
+   "stamp": "fd9cae9c3959"
+  },
   "babuna-1915": {
    "runs": 36,
    "sides": [
@@ -505,6 +533,34 @@
    ],
    "stamp": "03d3b5e05adf"
   },
+  "crater-1864": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.12
+     },
+     "drew": 0.0,
+     "lost_share": 0.457,
+     "side": "Union",
+     "stance": "attack",
+     "won": 0.03
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 8.38
+     },
+     "drew": 0.0,
+     "lost_share": 0.116,
+     "side": "Confederates",
+     "stance": "hold",
+     "won": 0.97
+    }
+   ],
+   "stamp": "a44b73d7783e"
+  },
   "crecy-1346": {
    "runs": 36,
    "sides": [
@@ -897,6 +953,34 @@
    ],
    "stamp": "c7b39212f943"
   },
+  "inkerman-1854": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 6.98
+     },
+     "drew": 0.0,
+     "lost_share": 0.033,
+     "side": "British and French",
+     "stance": "hold",
+     "won": 1.0
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.14
+     },
+     "drew": 0.0,
+     "lost_share": 0.093,
+     "side": "Russians",
+     "stance": "attack",
+     "won": 0.0
+    }
+   ],
+   "stamp": "bd68ecdf5cf9"
+  },
   "jacobsford-1179": {
    "runs": 36,
    "sides": [
@@ -1008,6 +1092,34 @@
     }
    ],
    "stamp": "77aad40f256f"
+  },
+  "little-bighorn-1876": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 8.54
+     },
+     "drew": 0.0,
+     "lost_share": 0.181,
+     "side": "US Army",
+     "stance": "hold",
+     "won": 1.0
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.12
+     },
+     "drew": 0.0,
+     "lost_share": 0.2,
+     "side": "Lakota, Cheyenne and Arapaho",
+     "stance": "attack",
+     "won": 0.0
+    }
+   ],
+   "stamp": "e12dcfe96c97"
   },
   "lundys-lane-1814": {
    "runs": 36,

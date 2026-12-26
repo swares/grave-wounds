@@ -42,3 +42,7 @@ guilford-1781 17595
 salamanca-1812 9763
 chippawa-1814 6142
 waterloo-1815 88464
+inkerman-1854 237185
+antietam-1862 17515
+crater-1864 3733
+little-bighorn-1876 8559

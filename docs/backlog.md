@@ -125,7 +125,9 @@ not this repository.
     its deployment is one reading of movements the NPS says have never been determined.
   - The enemy commander's self-play does not reproduce the as-fought result at Guilford Courthouse
     (the Americans win all 36 runs) or Salamanca (the French win all 36), and splits Breitenfeld
-    evenly; recorded, not tuned. Breitenfeld's 36 runs were played on GitHub (a run takes about
+    evenly; nor at the Little Bighorn, where Custer's companies win all 36 (the warriors come on in
+    blocks and the troopers' breech-loaders put them down). Inkerman, the Crater and the Sunken Road
+    go as fought (the Union takes the lane in 58% of runs). Recorded, not tuned. Breitenfeld's 36 runs were played on GitHub (a run takes about
     12 minutes here); the others here.
   - The fields have no *Playing time* lines in docs/units.md yet (selfplay-review.md's method).
 
