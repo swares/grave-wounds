@@ -106,6 +106,25 @@ not this repository.
 
 ## Deferred work
 
+- **The Black-Powder Wars II: what its battlefields lack** (data/books.yaml `black_powder_2`; the
+  project's breitenfeld-, guilford-, salamanca-, chippawa- and waterloo-research docs). Five battles
+  so far, four more to come (Inkerman, Antietam, the Crater, the Little Bighorn). Gaps, as found:
+  - Breitenfeld's fronts stood some 5 km long, too wide for a 220-column field, so its lines are
+    drawn closer together; the Düben road's ditches are not drawn. Salamanca, Waterloo (and to come,
+    Antietam) are one sector each, as agreed.
+  - No count of guns by division was found for Salamanca, nor strengths for most of Hougoumont's
+    garrison; the figures are estimates, said so in each field and chapter. The sizes of Hougoumont's
+    buildings, garden, orchard and wood are estimates too.
+  - Several phase times are estimates, marked "(est.)" in the phase notes.
+  - Pictures: none of the five files is in images/books/black_powder_2/ yet, so the book shows
+    captioned slots. Commons could not be fetched from the session; three licences were read on
+    mirrors, one (the Sunken Road's, to come) on the Library of Congress's own page.
+  - The enemy commander's self-play does not reproduce the as-fought result at Guilford Courthouse
+    (the Americans win all 36 runs) or Salamanca (the French win all 36), and splits Breitenfeld
+    evenly; recorded, not tuned. Breitenfeld's 36 runs were played on GitHub (a run takes about
+    12 minutes here); the others here.
+  - The fields have no *Playing time* lines in docs/units.md yet (selfplay-review.md's method).
+
 - **Camp events by contact state: the rest of the design** (project doc "camp-events-design";
   docs/travel.md, *Events on the march*). In: the three states, the map's suggestion and the
   GM's Contact box, the roll (out of contact weekly, near and in contact nightly), and the
