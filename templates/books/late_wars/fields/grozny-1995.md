@@ -17,13 +17,13 @@ On 31 December 1994 about 6,000 Russian soldiers, Thomas says out of some 38,000
 - **Shali**: the town to the south-east where the Chechen headquarters went before the assault.
 
 ### The leaders
-- **Pavel Grachev** (Russian, defence minister): drew up the plan of three stages for the invasion.
+- **Pavel Grachev** (Russian, defence minister): he had boasted that one airborne regiment could take Grozny in two hours. He drew up the plan of three stages for the invasion.
 - **Anatoly Kvashnin** (Russian, lieutenant general): commanded the assault force.
 - **Konstantin Pulikovsky** (Russian, major general, Group North): Wikipedia places both the 131st Brigade and the 81st Regiment under him.
 - **Lev Rokhlin** (Russian, lieutenant general, Group North-East): reached the centre from the north but could not reach the trapped units.
 - **Ivan Savin** (Russian, colonel, 131st Separate Motor Rifle Brigade): held the station until 1 or 2 January; killed trying to bring out his wounded.
 - **Yaroslavtsev** (Russian, colonel, 81st Guards Motor Rifle Regiment): led the column towards the palace; Wikipedia names Burlakov as his chief of staff.
-- **Dzhokhar Dudayev** (Chechen, president): led the breakaway republic.
+- **Dzhokhar Dudayev** (Chechen, president): the Soviet Air Force's first Chechen general, he led the breakaway republic.
 - **Aslan Maskhadov** (Chechen, chief of staff): planned the defence; Wikipedia gives him the plan of letting the tanks into the centre and striking at nightfall.
 - **Shamil Basayev** and **Ruslan Gelayev** (Chechen, field commanders): led groups of fighters in the city.
 
@@ -71,3 +71,5 @@ By 3 January the brigade had lost most of its men and vehicles. The Russians fel
 - "Assault on the presidential palace in Grozny", *Wikipedia* (citing a Russian Army reconnaissance analysis on vrazvedka.ru, O. Lukin in the *MOSTOK* bulletin (2005), and C. Gall in the *New York Times*): https://en.wikipedia.org/wiki/Assault_on_the_presidential_palace_in_Grozny
 - "131st Separate Motor Rifle Brigade", *Wikipedia* (citing "Muzhestvo s maykopskoy propiskoy", *Krasnaya Zvezda*, 2006): https://en.wikipedia.org/wiki/131st_Separate_Motor_Rifle_Brigade
 - "First Chechen War", *Wikipedia*: https://en.wikipedia.org/wiki/First_Chechen_War
+- "A Small Victorious War", *The Moscow Times* (on Grachev's boast): https://www.themoscowtimes.com/archive/a-small-victorious-war
+- "Dzhokhar Dudayev", *Wikipedia*: https://wikipedia.com/wiki/Dudayev
