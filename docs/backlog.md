@@ -154,6 +154,14 @@ not this repository.
   rolled near 0 (now the best Persuade, never the accused); pay came up "at last" when it was
   never late (now `if_unpaid`, and the season keeps the team's pay); the people never got better.
 
+  Play test 22 (project doc "solo-playtest-22", every service war, 178 seasons) checked the fixes
+  (no repeats, weather rows in season, arrears paid, new people in France) and found and fixed: the
+  Civil War's seasons thin (the Union one camp line a season, 6 of 16 empty; its in-contact table
+  67% quiet with only river-picket rows): now Petersburg's trench rows (mortars, sharpshooters,
+  flooded trenches, heat, a shell at supper, half rations, the hog pen; Civil War Monitor's trench
+  voices) and digging in on the march (36% and 41% quiet); a snowball battle in a Virginia autumn
+  (now `if_when: [winter]`).
+
   Play test 21 (project doc "solo-playtest-21", the Peninsula and Italy, 112 seasons) found and
   fixed: Italy's seasons nearly empty (3-5 camp lines in 8 seasons: a row that does not fit a
   season is now drawn again, 5-11 lines); the Peninsula's pay in arrears for four years (now paid

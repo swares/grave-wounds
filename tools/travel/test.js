@@ -128,7 +128,7 @@ function events(c){                                 // a night's events and a ca
   if (c.opt) same(EVJS.evResolve(c.opt, c.skill, rng), c.res, "a choice's option");
   if (c.halved) same(EVJS.evHalve(DATA.events, DATA.disease, t, rng), c.halved, "a plea won");
   same(rng.used(), c.used_all, "dice used by the choices");
-  same(EVJS.evSeason(DATA.events, DATA.disease, c.sera, c.state, { men: c.smen, named: c.snamed, wars: c.wars, unpaid: c.sunpaid, draws: c.sdraws ?? undefined, standing: c.sstand, weather: c.sweather ?? undefined }, rng), c.season, "a season's camp events");
+  same(EVJS.evSeason(DATA.events, DATA.disease, c.sera, c.state, { men: c.smen, named: c.snamed, wars: c.wars, unpaid: c.sunpaid, draws: c.sdraws ?? undefined, standing: c.sstand, weather: c.sweather ?? undefined, when: c.swhen ?? undefined }, rng), c.season, "a season's camp events");
   same(rng.used(), c.used_season, "dice used by the season");
   const start = EVJS.evLocalsStart(DATA.events, c.mid, c.side);
   same(start, o.start, "the locals' start");

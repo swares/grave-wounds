@@ -1909,7 +1909,7 @@ def _replacement_errors(d: Data, R: dict) -> list[str]:
 
 CAMP_STATES = ("out", "near", "in")
 CAMP_KEYS = {"to", "text", "hook", "quiet", "types", "min_men", "max_men", "lose", "fatigue", "wars", "stress", "rest",
-             "unpaid", "if_unpaid", "if_weather", "hungry", "court_martial", "locals", "if_locals", "choice", "source", "approx"}
+             "unpaid", "if_unpaid", "if_weather", "if_when", "hungry", "court_martial", "locals", "if_locals", "choice", "source", "approx"}
 
 
 def _camp_row_flag_errors(rat: str, r: dict, steps: tuple) -> list[str]:
@@ -1918,6 +1918,7 @@ def _camp_row_flag_errors(rat: str, r: dict, steps: tuple) -> list[str]:
     if r.get("if_locals") and not set(r["if_locals"]) <= set(steps):
         errors.append(f"{rat}: if_locals names unknown standings {r['if_locals']}")
     errors += [f"{rat}: if_weather names {w}: cold_wet, warm or hot" for w in r.get("if_weather") or [] if w not in WEATHER]
+    errors += [f"{rat}: if_when names {w}: spring, summer, autumn or winter" for w in r.get("if_when") or [] if w not in ("spring", "summer", "autumn", "winter")]
     return errors + [f"{rat}: {k} must be true or false" for k in ("unpaid", "if_unpaid") if k in r and not isinstance(r[k], bool)]
 
 

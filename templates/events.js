@@ -60,7 +60,7 @@ function evDayText(r){                            // the night's events in words
 }
 /* Camp events by contact state (as gravewounds/events.py camp): `out` rolled once a week, `near`
    and `in` each day. Dice: the state's chance, then the row, then the men it costs. */
-function evCamp(EV, era, state, ftype, men, rng, where = {}){   // where: {wars (the service wars it is in), standing (of the people there), sure (a season's draw: no chance rolled), unpaid (its pay in arrears; undefined: not known), weather (the factors that hold: cold_wet, warm, hot; undefined: not known)}
+function evCamp(EV, era, state, ftype, men, rng, where = {}){   // where: {wars (the service wars it is in), standing (of the people there), sure (a season's draw: no chance rolled), unpaid (its pay in arrears; undefined: not known), weather (the factors that hold: cold_wet, warm, hot; undefined: not known), when (spring, summer, autumn or winter; undefined: not known)}
   const wars = where.wars || [], standing = where.standing ?? null;
   const out = { row: null, lost: 0, fatigue: 0 }, T = EV.eras[era]?.camp?.[state];
   if (!T || (!where.sure && rng() > (T.chance || 0))) return out;
@@ -69,7 +69,8 @@ function evCamp(EV, era, state, ftype, men, rng, where = {}){   // where: {wars 
     && (!row.wars?.length || wars.some(w => row.wars.includes(w)))
     && (!row.if_locals?.length || row.if_locals.includes(standing || EV.locals?.start))
     && (!("if_unpaid" in row) || where.unpaid === undefined || where.unpaid === null || !!where.unpaid === row.if_unpaid)
-    && (!row.if_weather?.length || !where.weather || row.if_weather.some(w => where.weather.includes(w)));
+    && (!row.if_weather?.length || !where.weather || row.if_weather.some(w => where.weather.includes(w)))
+    && (!row.if_when?.length || !where.when || row.if_when.includes(where.when));
   if (!fits) return out;
   out.row = row;
   if (row.lose) out.lost = Math.min(Math.max(0, men), evPick(row.lose[0], row.lose[1], rng));
@@ -111,6 +112,8 @@ function evTrialText(t, who, cm){                 // a trial in words, for the f
   return `${who}, tried for ${t.offence}: flogged, ${t.given} of ${t.sentenced} lashes`;
 }
 /* The people of a map's towns and villages (as gravewounds/events.py locals_start, locals_move). */
+const EV_WHEN = ["winter", "winter", "spring", "spring", "spring", "summer", "summer", "summer", "autumn", "autumn", "autumn", "winter"];
+const evWhen = month => EV_WHEN[(month - 1) % 12];   // a month (1-12) -> its time of year, northern hemisphere: a row's if_when
 const evLocalsStart = (EV, mapId, side) => EV.locals?.maps?.[mapId]?.[side] || EV.locals?.start || "uneasy";
 function evLocalsMove(EV, standing, step){
   const S = EV.locals.steps;
@@ -135,10 +138,10 @@ function evResolve(opt, skill, rng){
    no chance rolled, a row it already has or one that does not fit drawn again (camp.season.redraws); a row's court-martial tries one of the team; a row's choice is named, for the
    team builder to put to the team. */
 const EV_REDRAW_CAP = 20;                         // as events.py REDRAW_CAP
-function evSeason(EV, DZ, era, state, team, rng){   // team: {men, named (the first `named` of them named men), wars, unpaid (its pay in arrears), draws (a state's rotation: so many rows), standing (of the people: none, the default), weather (the season's factors)}
+function evSeason(EV, DZ, era, state, team, rng){   // team: {men, named (the first `named` of them named men), wars, unpaid (its pay in arrears), draws (a state's rotation: so many rows), standing (of the people: none, the default), weather (the season's factors), when (its time of year)}
   const { men, named, wars = [] } = team, n = team.draws ?? EV.camp?.season?.draws?.[state] ?? 0, out = [];
   let unpaid = !!team.unpaid, standing = team.standing ?? null;
-  const draw = () => evCamp(EV, era, state, "foot", men, rng, { wars, sure: true, unpaid, standing, weather: team.weather });
+  const draw = () => evCamp(EV, era, state, "foot", men, rng, { wars, sure: true, unpaid, standing, weather: team.weather, when: team.when });
   for (let k = 0; k < n; k++){
     let r = draw(), again = 0;
     for (let tries = 1; tries < EV_REDRAW_CAP && (!r.row || (!r.row.quiet && again < (EV.camp?.season?.redraws || 0) && out.some(o => o.row === r.row))); tries++){   // one that does not fit: drawn again; a row the season has: up to redraws times
