@@ -197,6 +197,34 @@
    ],
    "stamp": "9892f9c7b4ca"
   },
+  "breitenfeld-1631": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 0.48
+     },
+     "drew": 0.0,
+     "lost_share": 0.2,
+     "side": "Swedes and Saxons",
+     "stance": "attack",
+     "won": 0.5
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 0.24
+     },
+     "drew": 0.0,
+     "lost_share": 0.324,
+     "side": "Imperialists",
+     "stance": "hold",
+     "won": 0.5
+    }
+   ],
+   "stamp": "e1b009fda6df"
+  },
   "bull-run-1861": {
    "runs": 36,
    "sides": [
@@ -336,6 +364,34 @@
     }
    ],
    "stamp": "c2296cf16910"
+  },
+  "chippawa-1814": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 0.93
+     },
+     "drew": 0.0,
+     "lost_share": 0.533,
+     "side": "Americans",
+     "stance": "hold",
+     "won": 1.0
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 1.11
+     },
+     "drew": 0.0,
+     "lost_share": 0.578,
+     "side": "British",
+     "stance": "attack",
+     "won": 0.0
+    }
+   ],
+   "stamp": "b8e59f4f947b"
   },
   "chipyong-1951": {
    "runs": 36,
@@ -728,6 +784,34 @@
     }
    ],
    "stamp": "4e058df9ab87"
+  },
+  "guilford-1781": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 1.44
+     },
+     "drew": 0.0,
+     "lost_share": 0.234,
+     "side": "Americans",
+     "stance": "hold",
+     "won": 1.0
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.7
+     },
+     "drew": 0.0,
+     "lost_share": 0.737,
+     "side": "British",
+     "stance": "attack",
+     "won": 0.0
+    }
+   ],
+   "stamp": "9dfee5fe1669"
   },
   "hamburger-1969": {
    "runs": 36,
@@ -1177,6 +1261,34 @@
    ],
    "stamp": "b6860e9031de"
   },
+  "salamanca-1812": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 1.39
+     },
+     "drew": 0.0,
+     "lost_share": 0.251,
+     "side": "Allies",
+     "stance": "attack",
+     "won": 0.0
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 0.72
+     },
+     "drew": 0.0,
+     "lost_share": 0.344,
+     "side": "French",
+     "stance": "hold",
+     "won": 1.0
+    }
+   ],
+   "stamp": "e4eb6d29deec"
+  },
   "sidon-1253": {
    "runs": 36,
    "sides": [
@@ -1401,6 +1513,34 @@
    ],
    "stamp": "7cddfb36c6d7"
   },
+  "waterloo-1815": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 4.21
+     },
+     "drew": 0.0,
+     "lost_share": 0.105,
+     "side": "Allies",
+     "stance": "hold",
+     "won": 1.0
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.24
+     },
+     "drew": 0.0,
+     "lost_share": 0.12,
+     "side": "French",
+     "stance": "attack",
+     "won": 0.0
+    }
+   ],
+   "stamp": "438eb055c03e"
+  },
   "xray-1965": {
    "runs": 36,
    "sides": [
@@ -1430,5 +1570,5 @@
    "stamp": "cc84cf61ec73"
   }
  },
- "updated": "2026-11-29"
+ "updated": "2026-12-26"
 }
