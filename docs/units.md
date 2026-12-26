@@ -3285,6 +3285,24 @@ up from the south:
 
 It is drawn by `tools/maps/make_guilford_field.mjs`.
 
+**Salamanca, 22 July 1812 (Le Marchant's charge)** (`data/fields/salamanca-1812.yaml`). One sector of
+the battle: the field is 220 × 140 hexes, about 2,410 by 1,320 yards (2,200 by 1,210 m), with north at
+the top. The battle ran some 5 km along the ridge; Pakenham's attack on Thomières to the west and the
+fight round the Arapiles to the east are off the map:
+- The ridge the French held runs east and west across the south of the field (high ground). Los
+  Arapiles (rough ground) is at the north-east corner. The ground between is open.
+- The weather is fair and calm, the ground dried after the night's storm.
+- The allies, north, facing south: Bradford's 1,900 Portuguese on the right; Greville's 2,300 and
+  Pringle's 2,000, both veteran, in Leith's first line, Spry's 2,000 Portuguese behind; the 5th
+  Division's six guns; Le Marchant's dragoons behind the gap between Leith and Bradford, 700 in the
+  first line and 300 of the 3rd Dragoons behind.
+- The French, on the ridge, facing north: Maucune's division in two brigades, Arnaud's 2,600 (the
+  15e and 66e) and Montfort's 2,400 (the 82e and 86e), with eight guns; Brenier's 4,300 coming up
+  behind at the fifth phase.
+- The objective is Maucune's crest, which the allies took. The guns by division are our estimate.
+
+It is drawn by `tools/maps/make_salamanca_field.mjs`.
+
 **Lützen, 16 November 1632** (`data/fields/lutzen-1632.yaml`). The field is 220 × 120 hexes,
 about 2,410 by 1,140 yards (2,200 by 1,040 m), with north at the top:
 - The high road from Lützen to Leipzig runs east and west across the field. Its ditches were
