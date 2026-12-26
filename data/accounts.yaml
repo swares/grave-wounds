@@ -167,6 +167,14 @@ inkerman-1854:
         - {label: "About 2,800, the game's figure", source: "Wikipedia and britishbattles.com: 2,700"}
         - {label: "About 3,000", source: "the 1911 Britannica; Warfare History Network", changes: [{unit: "2nd Division pickets", scale: 1.07}, {unit: "Adams's brigade (41st and 49th)", scale: 1.07}, {unit: "30th, 55th and 95th (Pennefather)", scale: 1.07}, {unit: "47th Foot", scale: 1.07}]}
 
+antietam-1862:
+    - id: hill
+      question: "How many Confederates held the lane?"
+      options:
+        - {label: "About 2,500, the game's figure", source: "the Wikipedia battle article: about 2,500"}
+        - {label: "About 2,200", source: "Rodes's and G.B. Anderson's brigades together, a Civil War round table's handout (cwlr.org)", changes: [{unit: "Rodes's Alabama brigade (the lane, west)", scale: 0.88}, {unit: "G.B. Anderson's North Carolina brigade (the lane, east)", scale: 0.88}, {unit: "Colquitt's and McRae's men and Cobb's Legion", scale: 0.88}]}
+        - {label: "About 2,600", source: "the Wikipedia article on the Bloody Lane", changes: [{unit: "Rodes's Alabama brigade (the lane, west)", scale: 1.04}, {unit: "G.B. Anderson's North Carolina brigade (the lane, east)", scale: 1.04}, {unit: "Colquitt's and McRae's men and Cobb's Legion", scale: 1.04}]}
+
 lutzen-1632:
     - id: swedes
       question: "How many Swedes?"

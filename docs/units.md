@@ -3342,6 +3342,26 @@ It is drawn by `tools/maps/make_waterloo_field.mjs`.
 
 It is drawn by `tools/maps/make_inkerman_field.mjs`.
 
+**Antietam, 17 September 1862 (the Sunken Road)** (`data/fields/antietam-1862.yaml`). One sector of the
+battle: the field is 160 × 140 hexes, about 1,750 by 1,320 yards (1,600 by 1,210 m), with north at the
+top. The Cornfield to the north and the Lower Bridge to the south are off the map:
+- The Sunken Road runs across the middle, rising gently to a bend and then running south-east,
+  drawn as a trench (hex works) along its length. A low ridge (high ground) runs along its front.
+  The Roulette farm is north of the ridge; the Piper farm and its cornfield (scrub) are behind the
+  lane.
+- The weather is fair and calm.
+- The Confederates, in the lane, facing north: Rodes's Alabamians (850) on the left and G.B.
+  Anderson's North Carolinians (1,200) on the right, both veteran, with 450 of Colquitt's and McRae's
+  men and Cobb's Legion; eight guns near Piper's; R.H. Anderson's division (3,400) coming up at the
+  fourth phase.
+- The Union, facing south: Weber's (1,800) and Morris's (1,800) new brigades and Kimball's veterans
+  (2,100), coming in turn; then Meagher's Irish Brigade (1,300), Caldwell's (1,000) with Barlow's two
+  regiments (350) on the flank, and Brooke's (1,300).
+- The objective is the lane, which the Union took. Rodes's and Anderson's brigades withdraw at the
+  sixth phase, as the misunderstood order took them.
+
+It is drawn by `tools/maps/make_antietam_field.mjs`.
+
 **Lützen, 16 November 1632** (`data/fields/lutzen-1632.yaml`). The field is 220 × 120 hexes,
 about 2,410 by 1,140 yards (2,200 by 1,040 m), with north at the top:
 - The high road from Lützen to Leipzig runs east and west across the field. Its ditches were

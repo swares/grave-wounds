@@ -265,6 +265,11 @@ inkerman-1854:
     - {unit: "Soimonov's reserve (behind Shell Hill)", at: 361, to: N}   # about noon Dannenberg orders the retreat (Warfare History Network)
     - {unit: "Russian guns on Shell Hill", at: 361, to: N}   # about noon Dannenberg orders the retreat (Warfare History Network)
     - {unit: "Pavlov's column", at: 361, to: N}   # about noon Dannenberg orders the retreat (Warfare History Network)
+antietam-1862:
+  source: "https://en.wikipedia.org/wiki/Battle_of_Antietam"
+  withdraw:
+    - {unit: "Rodes's Alabama brigade (the lane, west)", at: 166, to: S}   # Lightfoot misunderstands Rodes's order and turns the 6th Alabama about; the brigade follows (the time is our estimate)
+    - {unit: "G.B. Anderson's North Carolina brigade (the lane, east)", at: 171, to: S}   # most of Anderson's brigade withdraws as well (the time is our estimate)
 lutzen-1632:
   source: "https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632"
   hold:
