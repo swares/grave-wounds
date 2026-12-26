@@ -69,6 +69,11 @@ def season_state(pg):
       Object.assign(V, { war: keep.war, locals: keep.locals, localsStart: keep.start }); return { spain, france, drift, still } }""")
     check(fr == {"spain": ["good", 0], "france": ["uneasy", 1, "uneasy"], "drift": "uneasy", "still": ["uneasy", 2]},
           f"across the Bidassoa the people start afresh, uneasy, and time brings them back to that, not to Spain's good ({fr})")
+    snow = pg.evaluate("""() => { const n = when => { let k = 0; for (let i = 0; i < 300; i++) for (const o of evSeason(TD.events, TD.service.rules.disease, 'civil_war', 'out', { men: 20, named: 4, wars: ['acw_confederate_east'], draws: 3, weather: ['cold_wet'], when }, svcD100)) if (o.row.text.startsWith('A snowball battle')) k++; return k };
+      return { autumn: n('autumn'), winter: n('winter') } }""")
+    check(snow["autumn"] == 0 and snow["winter"] > 0, f"the snowball battle comes only in winter, not a cold, wet autumn (if_when) ({snow})")
+    siege = pg.evaluate("""() => { let n = 0; for (let i = 0; i < 300; i++) n += evSeason(TD.events, TD.service.rules.disease, 'civil_war', 'in', { men: 10, named: 4, wars: ['acw_union_east'], draws: 2, weather: ['warm'], when: 'summer' }, svcD100).length; return n / 300 }""")
+    check(1.0 < siege < 1.5, f"a summer at Petersburg: mortars, sharpshooters, heat and the hog pen, about the Western Front's share of quiet ({siege:.2f} events a season of 2 draws)")
     mend = pg.evaluate("""() => { const up = (war, st) => { const t = new Set(); for (let i = 0; i < 400; i++) for (const o of evSeason(TD.events, TD.service.rules.disease, 'medieval', st, { men: 20, named: 4, wars: [war], draws: 3, standing: 'hostile' }, svcD100)) if (o.row.locals > 0) t.add(o.row.text.split(':')[0]); return [...t].sort() };
       return { edOut: up('roses_edward', 'out'), edNear: up('roses_edward', 'near'), lanNear: up('roses_lancaster', 'near') } }""")
     check(mend["edOut"] == ["The sheriff's replevin comes"] and mend["edNear"] == ["The king's orders are cried"] and mend["lanNear"] == ["Letters from the queen"],

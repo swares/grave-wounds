@@ -145,12 +145,13 @@ def wars_of(d: Data, map_id: str | None) -> list:
 
 
 def camp(d: Data, era: str, state: str, ftype: str, men: int, rng, wars=(), standing: str | None = None, sure: bool = False,
-         unpaid: bool | None = None, weather=None) -> dict:
+         unpaid: bool | None = None, weather=None, when: str | None = None) -> dict:
     """One roll of the era's camp table for `state` (out, near or in contact), for a force of `men`
     fit men of type `ftype`, in `wars` (the service wars it is in: none known, empty), among people of
     `standing` (locals.steps; None: the default start), its pay in arrears or not (`unpaid`; None: not
     known, and a row's `if_unpaid` fits either way), its weather (`weather`: the disease track's factors
-    that hold, cold_wet, warm, hot; None: not known, and a row's `if_weather` fits either way). The caller rolls `out` once a week and
+    that hold, cold_wet, warm, hot; None: not known, and a row's `if_weather` fits either way), its time
+    of year (`when`: spring, summer, autumn or winter; None: not known, and a row's `if_when` fits). The caller rolls `out` once a week and
     `near` and `in` each day. Dice: the state's chance (none if `sure`: a season's draw), then the
     row, then the men it costs.
     -> {"row" (the row, or None), "lost", "fatigue"}"""
@@ -164,7 +165,8 @@ def camp(d: Data, era: str, state: str, ftype: str, men: int, rng, wars=(), stan
             and (not row.get("wars") or any(w in row["wars"] for w in wars))
             and (not row.get("if_locals") or (standing or (d.events.get("locals") or {}).get("start")) in row["if_locals"])
             and ("if_unpaid" not in row or unpaid is None or bool(unpaid) == row["if_unpaid"])
-            and (not row.get("if_weather") or weather is None or bool(set(row["if_weather"]) & set(weather))))
+            and (not row.get("if_weather") or weather is None or bool(set(row["if_weather"]) & set(weather)))
+            and (not row.get("if_when") or when is None or when in row["if_when"]))
     if not fits:
         return out
     out["row"] = row
@@ -275,13 +277,13 @@ REDRAW_CAP = 20   # draws at most for one of a season's rows: one that does not 
 
 
 def season(d: Data, era: str, state: str, men: int, named: int, rng, wars=(), unpaid: bool = False, draws: int | None = None,
-           standing: str | None = None, weather=None) -> list[dict]:
+           standing: str | None = None, weather=None, when: str | None = None) -> list[dict]:
     """A season of service's camp events: camp.season.draws[state] rows of the era's `state` table
     (out, near or in contact), no chance rolled, for a team of `men` (the first `named` its named men)
     on foot among people at the default standing, its pay in arrears or not (`unpaid`, carried through
     the draws as their rows pay it or leave it owed), `draws` rows if given (a state's rotation),
     among people of `standing` (None: the default start), moved by the rows as they come, in the
-    season's `weather` (its factors). A row the season already has, or one that does not fit it,
+    season's `weather` (its factors) and time of year (`when`). A row the season already has, or one that does not fit it,
     is drawn again, up to camp.season.redraws times. A quiet row, or one that does not fit, gives nothing. A row's court-martial tries one of the men (trial); a row's choice is named, for the
     team builder to put to the team (resolve, when it is answered). Dice, draw by draw: the row and
     the men it costs (camp), then the trial's.
@@ -291,7 +293,7 @@ def season(d: Data, era: str, state: str, men: int, named: int, rng, wars=(), un
     for _ in range(n):
         again = 0
         for _ in range(REDRAW_CAP):
-            r = camp(d, era, state, "foot", men, rng, wars, standing, sure=True, unpaid=unpaid, weather=weather)
+            r = camp(d, era, state, "foot", men, rng, wars, standing, sure=True, unpaid=unpaid, weather=weather, when=when)
             row = r["row"]
             if row and (row.get("quiet") or again >= redraws or all(o["row"] is not row for o in out)):
                 break

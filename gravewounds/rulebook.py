@@ -580,7 +580,7 @@ def _camp_effects(d: Data, r: dict) -> str:
 
 
 def _camp_when(d: Data, r: dict) -> str:
-    """When a camp row comes: its wars, its kind of force, its size, the people's standing, its pay."""
+    """When a camp row comes: its wars, its kind of force, its size, the people's standing, its pay, its weather and time of year."""
     wars = " or ".join(d.service[w]["name"].split(" (")[0] for w in r.get("wars") or [] if w in d.service)
     paid = {True: "while the pay is in arrears", False: "while the men are paid"}
     bits = [wars + " only" if r.get("wars") else "",
@@ -589,7 +589,8 @@ def _camp_when(d: Data, r: dict) -> str:
             f"{r['max_men']} men or fewer" if r.get("max_men") else "",
             "among " + " or ".join(r["if_locals"]) + " people" if r.get("if_locals") else "",
             paid.get(r.get("if_unpaid"), ""),
-            " or ".join({"cold_wet": "cold and wet", "warm": "warm", "hot": "hot"}[w] for w in r.get("if_weather") or []) + " weather" if r.get("if_weather") else ""]
+            " or ".join({"cold_wet": "cold and wet", "warm": "warm", "hot": "hot"}[w] for w in r.get("if_weather") or []) + " weather" if r.get("if_weather") else "",
+            "in " + " or ".join(r["if_when"]) if r.get("if_when") else ""]
     return "; ".join(b for b in bits if b)
 
 

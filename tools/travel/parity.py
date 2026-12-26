@@ -265,9 +265,9 @@ def events_case(d, t):
     smen, snamed = t.int(0, 12), t.int(0, 6)
     sera = t.pick(camp_eras) if camp_eras else era
     sunpaid, sdraws, sstand = t.chance(0.5), t.pick([None, 0, 1, 3]), t.pick([None, *d.events["locals"]["steps"]])
-    sweather = t.pick([None, [], ["cold_wet"], ["warm", "hot"]])
-    season = ev.season(d, sera, state, smen, min(snamed, smen), rng, wars, sunpaid, sdraws, sstand, sweather)
-    return {"kind": "events", "sweather": sweather, "unpaid": unpaid, "sunpaid": sunpaid, "sdraws": sdraws, "sstand": sstand, "sera": sera, "smen": smen, "snamed": min(snamed, smen), "season": season, "used_season": rng.used,
+    sweather, swhen = t.pick([None, [], ["cold_wet"], ["warm", "hot"]]), t.pick([None, "spring", "summer", "autumn", "winter"])
+    season = ev.season(d, sera, state, smen, min(snamed, smen), rng, wars, sunpaid, sdraws, sstand, sweather, swhen)
+    return {"kind": "events", "sweather": sweather, "swhen": swhen, "unpaid": unpaid, "sunpaid": sunpaid, "sdraws": sdraws, "sstand": sstand, "sera": sera, "smen": smen, "snamed": min(snamed, smen), "season": season, "used_season": rng.used,
             "used_all": used_all, "era": era, "ftype": ftype, "men": men, "act": act, "conds": conds, "horses": horses,
             "opt": opt, "skill": skill, "res": res, "halved": halved,
             "cera": cera, "state": state, "wars": wars, "standing": standing, "mid": mid, "side": side, "tera": tera, "named": named, "rolls": rng.rolls,

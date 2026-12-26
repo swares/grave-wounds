@@ -430,7 +430,10 @@ Each table has a % chance and d100 rows, as the incidents have (`types`, `min_me
   the snowball battle, Italy's flooded slit trenches and mud, rain on the lines (medieval) only in
   the cold and wet; the summer flux, and Italy's dust, flies and heat in the line, only in the warm (play test 19: trench foot came in the
   summers of 1916 and 1918). A season whose factors name no weather takes its time of year's
-  (`camp.season.weather`, ours: summer warm, autumn and winter cold and wet, spring neither).
+  (`camp.season.weather`, ours: summer warm, autumn and winter cold and wet, spring neither);
+- come only at some time of year (`if_when`: spring, summer, autumn or winter; on the travel map
+  from the map's date, in a season from its own): the snowball battle only in winter (play test
+  22: one came in a Virginia autumn).
 
 **Choices** (the era's `choices`, a row's `choice`, and `flogging.plea`; `events.resolve` and
 `evResolve`). Some events ask the force's **chooser** to decide: the council's leader, else its

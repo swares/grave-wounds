@@ -179,7 +179,7 @@ For [Camp events](#events).
 is In the line (**in contact**). The GM may set it either way: a quiet sector, or a picket line in
 winter quarters. Out of contact, roll the era's chance once every {{cv_week}} days; near and in
 contact, each night. Under the chance, roll d100 on the state's table. A row may need a war, a kind
-of force, a size, a standing of the people or the weather (*Only*: cold and wet, or warm, from
+of force, a size, a standing of the people, a time of year (the snowball battle only in winter) or the weather (*Only*: cold and wet, or warm, from
 the past week's weather, or a season's own, else its time of year's: summer warm, autumn and
 winter cold and wet, spring neither, unless the war says otherwise, as Italy's warm May does): if the force does not fit, nothing comes.
 
