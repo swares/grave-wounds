@@ -1,0 +1,11 @@
+# Pictures for the Vimy Ridge section of The World Wars II. Public domain, checked on its source page. The file goes in
+# images/books/world_wars_2/ under `file`; until it is there the book shows a captioned slot with this credit and source.
+# The file is on Wikimedia Commons, but its pages could not be fetched from here; `source` is the mirror page that was
+# checked (it carries the Commons description and licence). Swap in the Commons URL when someone can confirm it.
+- id: vimy-ridge-1917
+  file: vimy-ridge-1917.jpg
+  caption: "Vimy Ridge in 1917: a Canadian official war photograph."
+  credit: "Jack Turner, Canadian official photographer"
+  licence: "Public domain (Canadian Crown copyright expired; published before 1929)"
+  source: "https://download.osmand.net/wiki/File:Vimy_Ridge.jpg"
+  alt: "A black and white official war photograph taken on Vimy Ridge in 1917."

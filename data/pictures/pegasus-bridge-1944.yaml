@@ -1,0 +1,11 @@
+# Pictures for the Pegasus Bridge section of The World Wars II. Public domain, checked on its source page. The file goes
+# in images/books/world_wars_2/ under `file`; until it is there the book shows a captioned slot with this credit and
+# source. The file is on Wikimedia Commons, but its pages could not be fetched from here; `source` is the mirror page
+# that was checked (it carries the Commons description and licence). Swap in the Commons URL when someone can confirm it.
+- id: pegasus-bridge-june-1944
+  file: pegasus-bridge-june-1944.jpg
+  caption: "Transport crossing the Caen canal bridge at Bénouville, June 1944. It was renamed Pegasus Bridge after the winged horse of the British airborne forces' sign."
+  credit: "War Office official photographer, Imperial War Museums, B 5288"
+  licence: "Public domain (UK Government photograph taken before 1 June 1957)"
+  source: "https://www.wikipedia.org/wiki/File:Pegasus_Bridge,_June_1944_B5288.jpg"
+  alt: "A black and white photograph of vehicles crossing a lifting bridge over a canal."

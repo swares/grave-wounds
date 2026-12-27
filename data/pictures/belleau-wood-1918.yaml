@@ -1,0 +1,11 @@
+# Pictures for the Belleau Wood section of The World Wars II. Public domain, checked on its source page. The file goes
+# in images/books/world_wars_2/ under `file`; until it is there the book shows a captioned slot with this credit and
+# source. The file is on Wikimedia Commons, but its pages could not be fetched from here; `source` is the mirror page
+# that was checked (it carries the Commons description and licence). Swap in the Commons URL when someone can confirm it.
+- id: belleau-wood-scott
+  file: belleau-wood-scott.jpg
+  caption: "American Marines in Belleau Wood, 1918: an illustration by Georges Scott for the French magazine L'Illustration."
+  credit: "Georges Scott (1873–1943)"
+  licence: "Public domain (published before 1923; the artist died more than 70 years ago)"
+  source: "https://zhwiki.oracleblog.org/zh-hant/File:Scott_Belleau_Wood.jpg"
+  alt: "An illustration of Marines fighting among the trees of a wood."

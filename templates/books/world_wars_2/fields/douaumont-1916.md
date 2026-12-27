@@ -16,6 +16,8 @@ When the German offensive at Verdun began in February 1916, Fort Douaumont had b
 ### The battle
 On Tuesday 24 October the French artillery pounded the German positions. From the Haudromont quarries on the left to the fort in front lay Guyot de Salins' division, with its Zouaves, its Tirailleurs and the colonial regiments from Morocco. Under cover of fog the French came down from the direction of Souville Hill. Nicolaï's battalion lost its way; a German soldier, captured by other French detachments, came out of the fog, and Nicolaï asked him where the fort was. When the French went in, the fort was even emptier than it had been when the Germans took it in February. Some German parties who had taken refuge in a casemate were made to surrender that night. By the end of the day the French had some 6,000 German prisoners. The recapture brought the battle of 1916 to a close.
 
+{{picture:douaumont-interior}}
+
 ### Where the accounts disagree
 - **The February garrison.** 56 men and a few gunners (Wikipedia) or 57 (ww1battlefields.co.uk).
 - **Who took the fort.** The Colonial Infantry Regiment of Morocco (the Mémorial de Verdun and most accounts); the French Ministry of the Armed Forces also credits the Senegalese Tirailleurs; the memorial plaque names colonial soldiers from Morocco, Senegal and elsewhere.

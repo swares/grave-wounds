@@ -1,0 +1,11 @@
+# Pictures for the Pointe du Hoc section of The World Wars II. Public domain, checked on its source page. The file goes
+# in images/books/world_wars_2/ under `file`; until it is there the book shows a captioned slot with this credit and
+# source. The file is on Wikimedia Commons, but its pages could not be fetched from here; `source` is the mirror page
+# that was checked (it carries the Commons description and licence). Swap in the Commons URL when someone can confirm it.
+- id: pointe-du-hoc-ladders
+  file: pointe-du-hoc-ladders.jpg
+  caption: "Rangers show the ladders they used to storm the cliffs at Pointe du Hoc on D-Day; the photograph was first published on 12 June 1944."
+  credit: "Official US Navy photograph, National Archives"
+  licence: "Public domain (work of the US Government)"
+  source: "https://download.osmand.net/wiki/File:Rangers-pointe-du-hoc.jpg"
+  alt: "A black and white photograph of Rangers with the climbing ladders on the cliff top at Pointe du Hoc."

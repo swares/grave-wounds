@@ -14,6 +14,8 @@ The Caen canal and the river Orne run side by side to the sea a few hundred yard
 ### The battle
 The first glider came down on the east side of the canal at 00:16, with an accuracy thought impossible: its nose crashed through the wire round the bridge and it stopped within 50 yards of it. All three gliders for the canal bridge landed within 40 or 50 yards of their targets. The defenders were still in bed. "Charge!" Howard roared. As the force fought its way across, Brotheridge was shot. The defenders were quickly overrun, but not before one of them fired a flare. The two gliders under Captain Brian Priday came down a few hundred yards from the river bridge, which was also taken. The bridges were held until relieved later that day.
 
+{{picture:pegasus-bridge-june-1944}}
+
 ### Where the accounts disagree
 - **How close the gliders came.** Within 47 yards (43 m) for five of the six (Wikipedia); within 40 yards (HistoryNet); within 50 yards for the first (Beaches of Normandy).
 - **The force.** 181 men (most accounts) or 180 (Wikipedia's infobox).
