@@ -113,9 +113,9 @@ not this repository.
   - Hattin: no source read gives clock times for 4 July, so every phase time is an estimate; the Horns,
     the plateau and Hattin village are drawn by hand to the accounts' shape. The Franks' thirst and the
     smoke of the fires are not modelled. The wound tables are Sidon's (1253), borrowed.
-  - Arsuf: with no objective both sides attack from the first exchange, so Richard's knights charge at
-    once rather than in the afternoon; the battle's turn (the charge held back until the horse archers
-    tire) is not modelled. The accounts give no clock times. Wound tables borrowed from Sidon.
+  - Arsuf: the crusaders now hold the column (Saladin's objective) rather than both sides attacking, as
+    chosen after the self-play study; the battle's turn (the charge held back until the horse archers
+    tire) is still not modelled. The accounts give no clock times. Wound tables borrowed from Sidon.
   - Mansourah: no source read describes the town, so its wall, gate, streets and palace are drawn for
     play; the Egyptian numbers on the field and both armies' on the travel map are ours. Louis's fight on
     the bank is not a field. Wound tables borrowed from Sidon.
@@ -129,6 +129,8 @@ not this repository.
   - The Roses: no source read splits the battles between archers and bills, so the split is ours; Barnet's
     fog is one weather for the morning, lifting at the last phase. Bosworth has no guns (the Towton tables
     have none) and leaves Lord Stanley's men off. None of the three has a picture yet.
+  - Murten's Grünhag is now a hedge and ditch, not a palisade: the Swiss stalled against the palisade
+    (chosen after the study). Bosworth is left as it is: it ends as fought, mostly at the time limit.
   - Murten and Nancy: the ground is drawn by hand (no plan was traced); the Burgundian corps' numbers at
     Murten and every division's at Nancy are ours. Murten's picture is named from the Wikipedia infobox; Nancy
     has none yet. Both roll on Dornach's wound tables.

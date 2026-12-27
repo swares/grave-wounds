@@ -77,6 +77,7 @@ writeField({
     { name: "Richard's charges", at: 251, note: "Richard sends in the rest at six trumpet blasts. The first charge breaks Saladin's right; he halts about 1.5 km on, reforms, breaks Taqi al-Din at the second and drives them into the woods at the third (the times are our estimates)." },
   ],
   ends: { at: 361, why: "Saladin's army is driven into the forest, by late afternoon (our estimate: the accounts give no clock times)" },
+  objective: { at: [90, 120], side: 1, name: "the column", radius: 10 },   // the crusaders hold their march: Saladin attacks the column
   id: "arsuf-1191", name: "Arsuf, 7 September 1191", sides: ["Crusaders", "Saladin's army"], table: "sidon-1253-all-hits",
   travel: { map: "arsuf-1191", place: "Arsuf", within: 2, sides: ["Crusaders", "Ayyubids"] },
   weather: "{cond: fair, wind: breeze, dir: W, ground: {mud: 0, snow: 0}}", up: "E",

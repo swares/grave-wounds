@@ -27,11 +27,13 @@ function kind(c, r){
 }
 const grid = groundGrid(COLS, ROWS, kind);
 
-// The Grünhag: a palisade and ditch along the ridge, the Burgundian side first.
-const palisade = [], ditch = [];
+// The Grünhag, "the green hedge": drawn as a hedge and ditch along the ridge, the Burgundian side first. It was
+// poorly manned and quickly overrun (Historical Dictionary of Switzerland); as a palisade (no crossing, breach 12)
+// the Swiss stalled against it in self-play (project doc "medieval-2-mismatch-study").
+const hedge = [], ditch = [];
 for (let c = 50; c < 210; c++){
   const r = HEDGE(c), up = HEDGE(c - 1) === r ? [[c - 1, r - 1], [c, r - 1]] : [[c, r - 1]];
-  for (const u of up){ palisade.push([[c, r], u]); ditch.push([[c, r], u]); }
+  for (const u of up){ hedge.push([[c, r], u]); ditch.push([[c, r], u]); }
 }
 
 const SW = { side: 0, facing: S }, BU = { side: 1, facing: N };
@@ -73,7 +75,7 @@ writeField({
   id: "murten-1476", name: "Murten, 22 June 1476", sides: ["Confederates", "Burgundians"], table: "dornach-1499-all-hits",
   travel: { map: "murten-1476", place: "Murten", within: 3, sides: ["Confederates", "Burgundians"] },
   weather: "{cond: rain, wind: breeze, dir: W, ground: {mud: 1, snow: 0}}", up: "E",
-  grid, units, edgeWorks: { palisade, ditch },
+  grid, units, edgeWorks: { hedge, ditch },
   header: [
     `The battle of Murten (Morat), 22 June 1476, at 10 m a hex: ${COLS} x ${ROWS} hexes, about 2200 m north to south and 1560 m`,
     "east to west, with EAST AT THE TOP: the woods the Swiss came out of across the top, the Grünhag on the ridge below",
