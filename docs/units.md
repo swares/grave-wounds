@@ -4747,3 +4747,10 @@ the end). The Australians, from the south: a first wave of 2,000 and a second of
 teams, 600 in support and 8 field guns. Every number is ours. The objective is the Roman road and the support line.
 It is drawn by `tools/maps/make_amiens_field.mjs`.
 
+**Pegasus Bridge, 6 June 1944** (`data/fields/pegasus-bridge-1944.yaml`), in The World Wars II. The field is 90 × 80
+hexes, about 980 by 760 yards (900 by 690 m), with north at the top: the Caen canal (water) down the middle with the
+bridge across it, the café and houses at the west end, Bénouville's edge on the west, and on the east bank wire and
+weapon pits; a pillbox by the west end (ours). The British, landed by the wire facing west: three glider platoons of
+30 (Brotheridge's first, with Howard) and ten sappers. The Germans: 20 on each bank and a machine gun at the west
+end (ours). The darkness is not modelled. The objective is the bridge. It is drawn by `tools/maps/make_pegasus_field.mjs`.
+

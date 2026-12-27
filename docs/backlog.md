@@ -122,6 +122,8 @@ not this repository.
     regiment's split are ours.
   - Amiens: one slice of the Australian front, with every number ours; the tanks are the rules' generic tanks
     (machine guns, heavy armour), not Mark Vs with 6-pounders.
+  - Pegasus Bridge: the darkness is not modelled; the guard's numbers and its defences are ours; the later
+    counter-attacks are not on the field.
   - Pictures: none yet.
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
   hattin-research, arsuf-mansourah-research and

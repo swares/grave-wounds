@@ -893,6 +893,15 @@ export const UNIT_SIZES = {
     "Machine guns in the pillboxes": "platoon",
     "German counter-attack": "battalion",
   },
+  "pegasus-bridge-1944": {
+    "Brotheridge's 1st Platoon, from the first glider": "platoon",
+    "The second glider's platoon": "platoon",
+    "The third glider's platoon": "platoon",
+    "Sappers with the gliders": "section",
+    "Bridge guard, east bank": "platoon",
+    "Bridge guard, west bank and pillbox": "platoon",
+    "Machine gun at the west end": "section",
+  },
   "poitiers-1356": {
     "Archers, left": "battalion",
     "Warwick and Oxford's battle": "battalion",

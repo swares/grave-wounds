@@ -174,3 +174,26 @@ buildCampaign({
   ],
 });
 
+buildCampaign({
+  id: "pegasus-bridge-1944", script: "make_ww2_travel.mjs", title: "The Orne bridges, 6 June 1944", name: "The Orne bridges, 1944 (Ouistreham to Ranville)",
+  start_date: "1944-06-06", calendar: "gregorian", latitude: 49, climate: "maritime", climate_shift: 0, hexKm: 1,
+  bounds: [-0.36, 49.30, -0.18, 49.20], midLat: 49.25,
+  header: ["The coastline is Natural Earth's; places at their modern sites; the canal, the Orne and the roads drawn by hand.", "",
+    "What happened, briefly: just after midnight on 6 June 1944 Howard's glider force took the Caen canal and Orne river",
+    "bridges intact; the 7th Parachute Battalion came to reinforce them, and the commandos from Sword Beach relieved them",
+    "later that day. Numbers below are round figures for play."],
+  places: { pegasus: [49.2422, -0.2744], horsa: [49.2410, -0.2640], benouville: [49.2420, -0.2830], ranville: [49.2310, -0.2580], ouistreham: [49.2800, -0.2590],
+    caen: [49.2050, -0.3600], german: [49.2150, -0.2900] },
+  names: { pegasus: "Pegasus Bridge", horsa: "Horsa Bridge", benouville: "Bénouville", ranville: "Ranville", ouistreham: "Ouistreham" },
+  notes: { pegasus: "The Caen canal bridge, taken by the glider force at 00:16", horsa: "The Orne river bridge, a few hundred yards east, taken the same night", ouistreham: "Behind Sword Beach, where the commandos landed" },
+  water: [], marsh: [], woods: [], hills: [], mountains: [],
+  rivers: { canal: [[49.200, -0.330], [49.242, -0.275], [49.280, -0.250]], orne: [[49.200, -0.320], [49.241, -0.264], [49.280, -0.240]] }, majorRivers: ["canal", "orne"], streams: [], bridges: ["pegasus", "horsa"], fords: [],
+  roads: [["benouville", "pegasus", "horsa", "ranville"], ["ouistreham", "benouville"], ["benouville", "german"]],
+  towns: ["ouistreham"], villages: ["benouville", "ranville"],
+  kinds: { pegasus: "objective", horsa: "objective" }, depots: { ranville: ["British"], german: ["Germans"] },
+  forces: [
+    { name: "Howard's glider force", type: "foot", side: "British", men: 181, tools: true, at: "horsa" },
+    { name: "The bridge guards and the 736th Grenadiers' nearby companies", type: "foot", side: "Germans", men: 400, tools: true, at: "german" },
+  ],
+});
+
