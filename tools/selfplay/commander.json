@@ -197,6 +197,34 @@
    ],
    "stamp": "27efdf2ce3b1"
   },
+  "barnet-1471": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 1.34
+     },
+     "drew": 0.0,
+     "lost_share": 0.317,
+     "side": "Yorkists",
+     "stance": "attack",
+     "won": 0.56
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.93
+     },
+     "drew": 0.0,
+     "lost_share": 0.399,
+     "side": "Lancastrians",
+     "stance": "hold",
+     "won": 0.44
+    }
+   ],
+   "stamp": "379aba80bd5e"
+  },
   "beaumont-hamel-1916": {
    "runs": 36,
    "sides": [
@@ -224,6 +252,34 @@
     }
    ],
    "stamp": "e0a531d0b7a1"
+  },
+  "bosworth-1485": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 0.68
+     },
+     "drew": 0.0,
+     "lost_share": 0.19,
+     "side": "Henry Tudor's army",
+     "stance": "hold",
+     "won": 1.0
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 3.06
+     },
+     "drew": 0.0,
+     "lost_share": 0.132,
+     "side": "Richard III's army",
+     "stance": "attack",
+     "won": 0.0
+    }
+   ],
+   "stamp": "481b3334ce48"
   },
   "bougainville-1944": {
    "runs": 36,
@@ -1624,6 +1680,34 @@
     }
    ],
    "stamp": "edaa916fb32a"
+  },
+  "tewkesbury-1471": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 1.99
+     },
+     "drew": 0.0,
+     "lost_share": 0.271,
+     "side": "Yorkists",
+     "stance": "attack",
+     "won": 0.78
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.56
+     },
+     "drew": 0.0,
+     "lost_share": 0.512,
+     "side": "Lancastrians",
+     "stance": "hold",
+     "won": 0.22
+    }
+   ],
+   "stamp": "26ddb43331c8"
   },
   "topolcani-1915": {
    "runs": 36,

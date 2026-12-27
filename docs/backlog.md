@@ -133,6 +133,9 @@ not this repository.
     35, Poitiers 35, Formigny 26 and Castillon 36. Arsuf goes as fought in none: with no objective both
     sides attack, Richard's knights charge from the start, and Saladin's horse archers win every run.
     Recorded, not tuned.
+  - The Roses' self-play (36 runs each, on GitHub): Barnet goes as fought in 20 runs, Tewkesbury 28 and
+    Bosworth 36, though at Bosworth 31 of the 36 end at the time limit with Henry still standing rather than
+    with Richard killed. Recorded, not tuned.
   - Pictures: none of the files is in images/books/medieval_2/ yet, so the book shows captioned slots.
     Commons could not be fetched from the session; the licences were read on mirrors. Mansourah and Formigny have
     none yet. Poitiers' and Castillon's are named from the Wikipedia infoboxes; their Commons pages were
