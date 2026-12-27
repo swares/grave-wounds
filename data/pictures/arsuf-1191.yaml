@@ -1,0 +1,14 @@
+# Pictures for the Arsuf section of The Medieval Wars II. Each is public domain or openly licensed, checked on
+# its source page. The file goes in images/books/medieval_2/ under `file`; until it is there the book shows a
+# captioned slot with this credit and source.
+# Wikimedia Commons could not be fetched directly from this session. The file description was read on a mirror
+# of Commons (commons.wikipedia.com, File:Schlacht_von_Arsuf.jpg), which names the painter (Eloi Firmin Feron,
+# 1802-1876) and carries a PD-Art tag; the painter's death in 1876 puts the painting in the public domain. The
+# date, 1843, is from the painter's Wikipedia article.
+- id: arsuf-feron
+  file: arsuf-feron.jpg
+  caption: "The battle of Arsuf as a 19th-century French painter imagined it: Éloi Firmin Féron's history painting of 1843."
+  credit: "Éloi Firmin Féron (1802-1876), The Battle of Arsuf, 1843"
+  licence: "Public domain"
+  source: "https://commons.wikimedia.org/wiki/File:Schlacht_von_Arsuf.jpg"
+  alt: "A 19th-century history painting of mounted crusaders charging Saracen horsemen."

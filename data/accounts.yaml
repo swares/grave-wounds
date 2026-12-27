@@ -201,6 +201,18 @@ hattin-1187:
         - {label: "About 40,000", source: "Wikipedia, after France, Hosler and Tibble", changes: [{side: 1, scale: 1.33}]}
         - {label: "About 20,000", source: "the low end of Wikipedia's range; the staff ride: under 25,000 to 80,000", changes: [{side: 1, scale: 0.67}]}
 
+arsuf-1191:
+    - id: crusaders
+      question: "How many crusaders?"
+      options:
+        - {label: "About 11,200, the game's figure", source: "the Cambridge Atlas (Bennett), via Wikipedia; the Warfare History Network: about 1,200 knights and 10,000 foot"}
+        - {label: "About 20,000", source: "McLynn, via Wikipedia; Medievalists.net", changes: [{side: 0, scale: 1.8}]}
+    - id: saladin
+      question: "How many with Saladin?"
+      options:
+        - {label: "About 25,000, the game's figure", source: "Boas, via Wikipedia; the Warfare History Network"}
+        - {label: "About 35,000", source: "EBSCO's Research Starter", changes: [{side: 1, scale: 1.4}]}
+
 lutzen-1632:
     - id: swedes
       question: "How many Swedes?"

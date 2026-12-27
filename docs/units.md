@@ -3421,6 +3421,41 @@ hexes, about 2,410 by 1,520 yards (2,200 by 1,390 m), with north at the top:
 
 It is drawn by `tools/maps/make_hattin_field.mjs`.
 
+**Arsuf, 7 September 1191** (`data/fields/arsuf-1191.yaml`), in The Medieval Wars II. The field is 220 × 200
+hexes, about 2,410 by 1,890 yards (2,200 by 1,730 m), with EAST AT THE TOP, as medieval maps were drawn:
+north (the rear of the march) is on the left, Arsuf off the right-hand edge:
+- The edge of the forest of Arsuf (woods) runs across the top, with scrub below it; the sea runs along the
+  bottom. Between them is the open plain, with Arsuf's orchards (scrub) at the right-hand edge.
+- The weather is fair with a west breeze off the sea (ours).
+- The crusaders, facing landward: seven corps of knights in the column, rear to van the Hospitallers (150),
+  the Flemings and barons of Outremer (100), the French (200), the English and Normans with the standard and
+  Richard (300), the Poitevins (100), the Angevins and Bretons (150) and the Templars (200); landward of them
+  3,900 crossbowmen and 5,100 spearmen in three sections; 1,000 resting foot with the baggage on the seaward
+  side. The foot hold (data/orders.yaml).
+- Saladin's army in the plain: 2,500 Bedouin and Nubian foot archers in front; al-Adil's 6,000 Egyptian
+  horse against the rear, al-Afdal's 6,000 Syrians and Saladin's 8,000 horse archers along the column;
+  Taqi al-Din with 700 of the guard toward the van, and Saladin's 2,000 mamluks behind.
+- There is no objective: both sides attack, so Richard's knights do not wait for the afternoon as they
+  did. The accounts give dawn, mid-morning and mid-afternoon, no clock times; the phase times are estimates.
+  The wound tables are Sidon's (1253), borrowed.
+
+It is drawn by `tools/maps/make_arsuf_field.mjs`.
+
+**Mansourah, 8 February 1250** (`data/fields/mansourah-1250.yaml`), in The Medieval Wars II. The field is
+140 × 140 hexes, about 1,530 by 1,320 yards (1,400 by 1,210 m), with north at the top:
+- The Nile runs down the west side. The town's north wall (a hex-side work) crosses the field 400 m from
+  the top, with the gate on the main street drawn as a gap: Baybars had it opened. South of it are blocks of
+  houses (buildings, where horses cannot go) between lanes two hexes wide, a square, and the sultan's palace
+  (tall buildings). No source read describes the town: all of it is drawn for play.
+- The weather is fair and calm, a February morning.
+- The crusaders, outside the gate facing south: Robert of Artois's 250 knights, the 290 Templars and
+  William Longsword's 60 English, all mounted, about 600 as the accounts give. They fight on (data/orders.yaml).
+- The Egyptians: the Bahriyya under Baybars, 1,000 mounted, in the square; 1,500 rallied men of the camp
+  with bows and 2,500 townsmen in the houses on either side. These numbers are ours.
+- The objective is the palace, which the crusaders never reached. The times are estimates.
+
+It is drawn by `tools/maps/make_mansourah_field.mjs`.
+
 **Lützen, 16 November 1632** (`data/fields/lutzen-1632.yaml`). The field is 220 × 120 hexes,
 about 2,410 by 1,140 yards (2,200 by 1,040 m), with north at the top:
 - The high road from Lützen to Leipzig runs east and west across the field. Its ditches were

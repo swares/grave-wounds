@@ -107,12 +107,19 @@ not this repository.
 ## Deferred work
 
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
-  hattin-research doc). Gaps, as found:
+  hattin-research and arsuf-mansourah-research docs). Gaps, as found:
   - Hattin: no source read gives clock times for 4 July, so every phase time is an estimate; the Horns,
     the plateau and Hattin village are drawn by hand to the accounts' shape. The Franks' thirst and the
     smoke of the fires are not modelled. The wound tables are Sidon's (1253), borrowed.
+  - Arsuf: with no objective both sides attack from the first exchange, so Richard's knights charge at
+    once rather than in the afternoon; the battle's turn (the charge held back until the horse archers
+    tire) is not modelled. The accounts give no clock times. Wound tables borrowed from Sidon.
+  - Mansourah: no source read describes the town, so its wall, gate, streets and palace are drawn for
+    play; the Egyptian numbers on the field and both armies' on the travel map are ours. Louis's fight on
+    the bank is not a field. Wound tables borrowed from Sidon.
   - Pictures: none of the files is in images/books/medieval_2/ yet, so the book shows captioned slots.
-    Commons could not be fetched from the session; the licence was read on a mirror.
+    Commons could not be fetched from the session; the licences were read on mirrors. Mansourah has none
+    yet: the miniatures found are behind picture libraries' terms.
 - **The Black-Powder Wars II: what its battlefields lack** (data/books.yaml `black_powder_2`; the
   project's breitenfeld-, guilford-, salamanca-, chippawa- and waterloo-research docs, and
   bp2-later-research for Inkerman, Antietam, the Crater and the Little Bighorn). Gaps, as found:

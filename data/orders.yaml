@@ -287,6 +287,19 @@ hattin-1187:
   withdraw:
     - {unit: "Frankish foot", at: 91, to: [112, 47]}                                   # broke for the Horns and would not come down (the time is ours)
     - {unit: "Raymond's vanguard (knights of Tripoli and Galilee)", at: 121, to: E}    # charged through to the lake and escaped (the time is ours)
+arsuf-1191:
+  source: "https://en.wikipedia.org/wiki/Battle_of_Arsuf"
+  hold:   # the foot screen kept its place in the column, and the baggage marched on by the sea
+    - "Crossbowmen, rear"
+    - "Crossbowmen, centre"
+    - "Crossbowmen, van"
+    - "Spearmen, rear"
+    - "Spearmen, centre"
+    - "Spearmen, van"
+    - "Resting foot with the baggage"
+mansourah-1250:
+  source: "https://www.historyofwar.org/articles/battles_mansura.html"
+  fight_on: [0]   # of about 290 Templars who rode in, five escaped; Robert and Longsword were killed
 lutzen-1632:
   source: "https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632"
   hold:
