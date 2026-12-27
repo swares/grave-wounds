@@ -127,3 +127,26 @@ buildCampaign({
   ],
 });
 
+buildCampaign({
+  id: "belleau-wood-1918", script: "make_ww2_travel.mjs", title: "Belleau Wood, June 1918: the Marines before Château-Thierry", name: "Belleau Wood, 1918 (Lucy to Château-Thierry)",
+  start_date: "1918-06-06", calendar: "gregorian", latitude: 49, climate: "maritime", climate_shift: 1, hexKm: 1,
+  bounds: [3.18, 49.12, 3.46, 48.99], midLat: 49.06,
+  header: ["Places at their modern sites; the Marne, the woods and the roads drawn by hand and approximate.", "",
+    "What happened, briefly: on 1 June 1918 Château-Thierry and Vaux fell and the Germans moved into Belleau Wood. The US",
+    "2nd Division held the line from Hill 142 to Bouresches; on 6 June its Marines took Hill 142 and attacked the wood, which",
+    "was cleared only on 26 June. Numbers below are round figures for play."],
+  places: { belleau_wood: [49.0790, 3.2900], lucy: [49.0640, 3.2760], bouresches: [49.0640, 3.3050], hill142: [49.0800, 3.2650], torcy: [49.0920, 3.2700],
+    belleau: [49.0900, 3.3050], vaux: [49.0420, 3.3500], chateau: [49.0460, 3.4030], american: [49.0550, 3.2600], german: [49.1000, 3.3200] },
+  names: { belleau_wood: "Belleau Wood", lucy: "Lucy-le-Bocage", bouresches: "Bouresches", hill142: "Hill 142", torcy: "Torcy", belleau: "Belleau", vaux: "Vaux", chateau: "Château-Thierry" },
+  notes: { belleau_wood: "An old hunting reserve of oaks surrounded by wheat; cleared by the Marines on 26 June", hill142: "Taken by the 1st Battalion, 5th Marines, on the morning of 6 June", bouresches: "Taken by the 96th Company on the evening of 6 June" },
+  water: [], marsh: [], woods: [[[49.0790, 3.2900], 1]], hills: [[[49.0800, 3.2650], 0.6]], mountains: [],
+  rivers: { marne: [[49.030, 3.180], [49.040, 3.300], [49.046, 3.400], [49.035, 3.460]] }, majorRivers: ["marne"], streams: [], bridges: ["chateau"], fords: [],
+  roads: [["american", "lucy", "bouresches", "vaux", "chateau"], ["lucy", "hill142", "torcy"], ["torcy", "belleau", "bouresches"], ["belleau", "german"]],
+  towns: ["chateau"], villages: ["lucy", "bouresches", "torcy", "belleau", "vaux"],
+  kinds: { belleau_wood: "objective", bouresches: "objective" }, depots: { american: ["Americans"], german: ["Germans"] },
+  forces: [
+    { name: "The 4th Marine Brigade", type: "foot", side: "Americans", men: 8000, tools: true, at: "lucy" },
+    { name: "The 237th Division", type: "foot", side: "Germans", men: 8000, tools: true, at: "belleau" },
+  ],
+});
+

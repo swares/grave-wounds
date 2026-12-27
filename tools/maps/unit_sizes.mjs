@@ -217,6 +217,14 @@ export const UNIT_SIZES = {
     "RIR 119, the company in Y Ravine": "company",
     "RIR 119, the support company (third trench)": "company",
   },
+  "belleau-wood-1918": {
+    "3rd Battalion, 5th Marines (Berry), across the wheat": "battalion",
+    "3rd Battalion, 6th Marines, against the south of the wood": "battalion",
+    "461st Infantry, the west edge of the wood": "battalion",
+    "461st Infantry, in the south of the wood": "battalion",
+    "461st Infantry, reserves in the north of the wood": "battalion",
+    "German machine-gun nests at the wood's edge": "platoon",
+  },
   "bosworth-1485": {
     "Oxford's archers": "battalion",
     "Oxford's vanguard, with the French": "regiment",

@@ -4730,3 +4730,11 @@ call; the Germans' 500 in the shell holes and five machine-gun teams in the pill
 400-strong counter-attack from the village at the second phase. Every number is ours. The objective is Crest
 Farm. It is drawn by `tools/maps/make_passchendaele_field.mjs`.
 
+**Belleau Wood, 6 June 1918** (`data/fields/belleau-wood-1918.yaml`), in The World Wars II. The field is 160 × 170
+hexes, about 1,750 by 1,610 yards (1,600 by 1,470 m), with north at the top: the wood (woods, with rocky rubble) in
+the middle, the waist-high wheat (scrub) to the west and south, and the edges of Lucy-le-Bocage and Bouresches
+(buildings) in the bottom corners. The Marines: 3/5 (Berry, 900) from the west across the wheat and 3/6 (900) from
+the south, with 12 field guns on call. The 461st Infantry's 1,200 split three ways in the wood (ours) with eight
+machine-gun teams at its edge and 12 field guns. The objective is the wood, of which only small parts were taken. It
+is drawn by `tools/maps/make_belleau_wood_field.mjs`.
+

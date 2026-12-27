@@ -118,6 +118,8 @@ not this repository.
     success that morning is not on it.
   - Passchendaele: Crest Farm's attack only (the 3rd Division's on Bellevue Spur is not a field); the pillboxes
     are our placing and every number is ours.
+  - Belleau Wood: the 5 p.m. attack only (not Hill 142 in the morning); the battalions' strengths and the German
+    regiment's split are ours.
   - Pictures: none yet.
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
   hattin-research, arsuf-mansourah-research and
