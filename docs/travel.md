@@ -1799,3 +1799,9 @@ boxes of land in the sea, and Iwo Jima's southern end with its coast drawn rough
 Volga by hand too. Tanks and lorries march as the wagons type (Prokhorovka). Places are at their modern
 sites, approximate; the forces' men are round figures for play.
 
+**Korea and Vietnam II's maps** (`naktong-1950`, `wolmido-1950`, `imjin-1951`, `hook-1953`, `apbac-1963`, `albany-1965`,
+`longtan-1966`, `anloc-1972`) are made by `tools/maps/make_kv2_travel.mjs`, each a small map round its battlefield on 0.6-mile
+(1 km) hexes, or 0.3-mile (0.5 km) hexes for Inchon and Long Tan. Inchon's harbour is drawn by hand as boxes of water, the
+tidal mud flats not told apart from the sea. Rivers, canals and roads are drawn by hand; places are at their modern sites,
+approximate; the forces' men are round figures for play.
+
