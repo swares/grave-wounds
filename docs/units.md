@@ -3543,6 +3543,24 @@ household horse, and Northumberland's 4,000, holding (they stood still). Richard
 tables have none. Lord Stanley's men, who stood aside, are left off. The objective is Henry himself. It is drawn
 by `tools/maps/make_bosworth_field.mjs`.
 
+**Murten, 22 June 1476** (`data/fields/murten-1476.yaml`), in The Medieval Wars II. The field is 220 × 180 hexes,
+with EAST AT THE TOP: the woods the Swiss came out of across the top, the Grünhag (a palisade and ditch, hex-side
+works) on the ridge below them, Charles's camp on its hill (high ground), and Lake Murten and the town in the
+bottom-left corner. The weather is rain, the ground muddy. The Confederates come down from the woods: Hallwyl's
+5,000 with 1,500 knights, the main body's 11,000 and Hertenstein's 6,500, all as the Swiss National Museum gives
+them; Bubenberg's 1,500 sally from the town at the third phase. The Burgundians: 400 gunners and 1,200 English
+archers with 1,500 pikes at the Grünhag, 2,000 men-at-arms, 4,000 Lombard foot, Charles's 1,500 guard and
+Romont's 3,000 Savoyards, who leave south at the third phase. Those numbers are ours. The objective is the camp.
+It is drawn by `tools/maps/make_murten_field.mjs`.
+
+**Nancy, 5 January 1477** (`data/fields/nancy-1477.yaml`), in The Medieval Wars II. The field is 220 × 180 hexes,
+with north (Nancy) at the top: the Burgundian line on the wooded slope behind a frozen stream, the wood of Saurupt
+and the wooded slopes to the west, the Meurthe and its meadows to the east. The weather is snow. René's vanguard,
+7,000, and his 2,000 horse come up the valley, with 800 handgunners in reserve (holding); the Gewalthut, 8,000,
+comes out of the western woods onto the Burgundian flank at the second phase, soon after midday. The Burgundians:
+300 gunners, 2,500 foot, 800 archers, 600 horse on each wing and Charles's 300. The numbers are ours inside the
+accounts' totals. The objective is the Burgundian line. It is drawn by `tools/maps/make_nancy_field.mjs`.
+
 **Lützen, 16 November 1632** (`data/fields/lutzen-1632.yaml`). The field is 220 × 120 hexes,
 about 2,410 by 1,140 yards (2,200 by 1,040 m), with north at the top:
 - The high road from Lützen to Leipzig runs east and west across the field. Its ditches were

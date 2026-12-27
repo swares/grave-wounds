@@ -108,8 +108,8 @@ not this repository.
 
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
   hattin-research, arsuf-mansourah-research and
-  hundred-years-ii-research and roses-ii-research
-  docs). Gaps, as found:
+  hundred-years-ii-research, roses-ii-research and
+  swiss-ii-research docs). Gaps, as found:
   - Hattin: no source read gives clock times for 4 July, so every phase time is an estimate; the Horns,
     the plateau and Hattin village are drawn by hand to the accounts' shape. The Franks' thirst and the
     smoke of the fires are not modelled. The wound tables are Sidon's (1253), borrowed.
@@ -129,6 +129,9 @@ not this repository.
   - The Roses: no source read splits the battles between archers and bills, so the split is ours; Barnet's
     fog is one weather for the morning, lifting at the last phase. Bosworth has no guns (the Towton tables
     have none) and leaves Lord Stanley's men off. None of the three has a picture yet.
+  - Murten and Nancy: the ground is drawn by hand (no plan was traced); the Burgundian corps' numbers at
+    Murten and every division's at Nancy are ours. Murten's picture is named from the Wikipedia infobox; Nancy
+    has none yet. Both roll on Dornach's wound tables.
   - The enemy commander's self-play (36 runs each, on GitHub): Hattin goes as fought in 29 runs, Mansourah
     35, Poitiers 35, Formigny 26 and Castillon 36. Arsuf goes as fought in none: with no objective both
     sides attack, Richard's knights charge from the start, and Saladin's horse archers win every run.
