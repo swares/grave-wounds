@@ -124,6 +124,8 @@ not this repository.
     (machine guns, heavy armour), not Mark Vs with 6-pounders.
   - Pegasus Bridge: the darkness is not modelled; the guard's numbers and its defences are ours; the later
     counter-attacks are not on the field.
+  - Pointe du Hoc: the climb plays as a steep slope (the ropes are taken as given); the German garrison's numbers
+    are ours; the two days of counter-attacks are not on the field.
   - Pictures: none yet.
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
   hattin-research, arsuf-mansourah-research and

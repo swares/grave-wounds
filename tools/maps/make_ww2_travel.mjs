@@ -197,3 +197,27 @@ buildCampaign({
   ],
 });
 
+buildCampaign({
+  id: "pointe-du-hoc-1944", script: "make_ww2_travel.mjs", title: "Pointe du Hoc, 6-8 June 1944", name: "Pointe du Hoc, 1944 (Omaha Beach to Grandcamp)",
+  start_date: "1944-06-06", calendar: "gregorian", latitude: 49, climate: "maritime", climate_shift: 0, hexKm: 1,
+  bounds: [-1.08, 49.42, -0.82, 49.32], midLat: 49.37,
+  header: ["The coastline is Natural Earth's; places at their modern sites; the coast road drawn by hand.", "",
+    "What happened, briefly: on 6 June 1944 three companies of the 2nd Rangers climbed Pointe du Hoc, four miles west of",
+    "Omaha Beach, destroyed the guns inland, cut the coast road and held out until relieved from Omaha on 8 June. Numbers",
+    "below are round figures for play."],
+  places: { pointe: [49.3960, -0.9890], stpierre: [49.3880, -0.9720], grandcamp: [49.3880, -1.0450], vierville: [49.3790, -0.9020], omaha: [49.3720, -0.8800],
+    german: [49.3600, -1.0000] },
+  names: { pointe: "Pointe du Hoc", stpierre: "Saint-Pierre-du-Mont", grandcamp: "Grandcamp", vierville: "Vierville-sur-Mer", omaha: "Omaha Beach (Dog Green)" },
+  notes: { pointe: "The point with its 155 mm battery; the guns had been moved about a mile inland", omaha: "Where the rest of the Rangers landed, and the relief came from on 8 June" },
+  water: [], marsh: [], woods: [], hills: [], mountains: [],
+  rivers: {}, majorRivers: [], streams: [], bridges: [], fords: [],
+  roads: [["grandcamp", "stpierre", "vierville", "omaha"], ["pointe", "stpierre"], ["stpierre", "german"]],
+  towns: ["grandcamp"], villages: ["stpierre", "vierville"],
+  kinds: { pointe: "objective" }, depots: { omaha: ["Americans"], german: ["Germans"] },
+  forces: [
+    { name: "Force A: Companies D, E and F, 2nd Rangers", type: "foot", side: "Americans", men: 225, tools: true, at: "pointe" },
+    { name: "The 5th Rangers and the rest of the 2nd, from Omaha", type: "foot", side: "Americans", men: 700, tools: true, at: "vierville" },
+    { name: "The 914th Grenadiers", type: "foot", side: "Germans", men: 1500, tools: true, at: "german" },
+  ],
+});
+

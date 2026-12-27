@@ -902,6 +902,14 @@ export const UNIT_SIZES = {
     "Bridge guard, west bank and pillbox": "platoon",
     "Machine gun at the west end": "section",
   },
+  "pointe-du-hoc-1944": {
+    "Company D, 2nd Ranger Battalion (west side)": "company",
+    "Companies E and F (east side)": "company",
+    "Rudder's headquarters": "platoon",
+    "Battery crews and guards (2/HKAA 1260)": "company",
+    "914th Grenadiers on the point": "company",
+    "German machine guns on the cliff top": "section",
+  },
   "poitiers-1356": {
     "Archers, left": "battalion",
     "Warwick and Oxford's battle": "battalion",

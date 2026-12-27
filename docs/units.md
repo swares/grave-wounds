@@ -4754,3 +4754,11 @@ weapon pits; a pillbox by the west end (ours). The British, landed by the wire f
 30 (Brotheridge's first, with Howard) and ten sappers. The Germans: 20 on each bank and a machine gun at the west
 end (ours). The darkness is not modelled. The objective is the bridge. It is drawn by `tools/maps/make_pegasus_field.mjs`.
 
+**Pointe du Hoc, 6 June 1944** (`data/fields/pointe-du-hoc-1944.yaml`), in The World Wars II. The field is 120 × 110
+hexes, about 1,310 by 1,040 yards (1,200 by 950 m), with north at the top: the Channel, the shingle at the foot
+(rough ground), the cliff (a steep slope: the ropes are taken as given), the cratered top (high ground and rubble)
+with five casemates and the observation post (our placing), and the orchard and lane inland. The Rangers, landed
+facing south: Company D (70) on the west, Companies E and F (140) on the east and Rudder's 15, with USS Satterlee's
+guns on call. The Germans: 80 of the battery's crews and guards, 120 of the 914th Grenadiers and two machine-gun
+teams (ours). The objective is the top of the point. It is drawn by `tools/maps/make_pointe_du_hoc_field.mjs`.
+
