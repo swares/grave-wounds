@@ -85,12 +85,18 @@ jobs:
           { echo '```'; python3 tools/selfplay/report.py winners results | tail -40; python3 tools/selfplay/targets.py results; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: The benchmark, readable through the API
         # commander.json from these runs, and the winners and targets reports, each gzipped and base64'd
-        # into one annotation (artifacts and logs are not always reachable where the results are read).
+        # into annotations (artifacts and logs are not always reachable where the results are read).
         run: |
+          # An annotation holds at most 4,096 characters and a step at most ten notices, so each file goes
+          # in numbered parts of 4,000 (join them in order, then base64 -d | gunzip).
           python3 tools/selfplay/commander.py results > /dev/null
-          echo "::notice title=commander.json (gzip, base64)::$(gzip -9c tools/selfplay/commander.json | base64 -w0)"
           { python3 tools/selfplay/report.py winners results; python3 tools/selfplay/targets.py results; } > summary.txt
-          echo "::notice title=summary (gzip, base64)::$(gzip -9c summary.txt | base64 -w0)"
+          gzip -9c tools/selfplay/commander.json | base64 -w0 | fold -w 4000 > commander.b64; echo >> commander.b64
+          gzip -9c summary.txt | base64 -w0 | fold -w 4000 > summary.b64; echo >> summary.b64
+          n=$(wc -l < commander.b64); k=0
+          while read -r part; do k=$((k+1)); echo "::notice title=commander.json part $k of $n (gzip, base64)::$part"; done < commander.b64
+          m=$(wc -l < summary.b64); left=$((10 - n))
+          if [ "$m" -le "$left" ]; then k=0; while read -r part; do k=$((k+1)); echo "::notice title=summary part $k of $m (gzip, base64)::$part"; done < summary.b64; fi
       - uses: actions/upload-artifact@v6
         with:
           name: selfplay-${{ inputs.label }}

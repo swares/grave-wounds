@@ -70,6 +70,9 @@ writeField({
   travel: { map: "little-bighorn-1876", place: "Last Stand Hill", within: 2, sides: ["US Army", "Lakota and Cheyenne"] },
   weather: "{cond: fair, wind: calm, dir: S, ground: {mud: 0, snow: 0}}",
   grid, units,
+  // The camps along the river's west bank, just across from the ridge (the NPS): where the bands could get
+  // more arrows and cartridges, as their own map edge is far behind them (the project's little-bighorn-study).
+  dumps: [{ at: [12, 70], side: 1 }, { at: [16, 160], side: 1 }],
   header: [
     `One sector of the field of the Little Bighorn, 25 June 1876: Custer's fight, at 10 m a hex: ${COLS} x ${ROWS}`,
     "hexes, about 2000 m east to west and 1560 m north to south, north at the top, the river along the west.",

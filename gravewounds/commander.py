@@ -2238,11 +2238,28 @@ def _ammo_order(d: Data, us: list, i: int, t: int | None, ctx: tuple) -> dict | 
         if state == "out" or not any(U.field_range(d, u["weapon"], U.hdist(u["pos"], p)) is not None for p in seen):
             return {"act": "resupply", "target": t}
         return None
+    if state == "out" and stance == "attack" and _close_on_empty(d, us, i, t, known):
+        return None                               # its target is out of fire or pinned too: it closes and charges instead (commander.close_on_empty)
     edge = U.supply_edge(d, us, u["side"])
     if state != "out" or stance != "attack" or edge is None:
         return None
     goal = _edge_hex(edge, u["pos"], U._size(d, field))
     return _toward(d, us, i, t, (size, {**(field or {}), "objective": goal, "objective_radius": None}, stance, known, exchange), "fall_back")
+
+
+def shoots(d: Data, u: dict) -> bool:
+    """A missile weapon with fire left: out of it, a unit fights as men without missiles
+    (commander.close_on_empty)."""
+    return "range" in d.weapons[u["weapon"]] and U.ammo_state(d, u) != "out"
+
+
+def _close_on_empty(d: Data, us: list, i: int, t: int | None, known) -> bool:
+    """Attacking and out of fire with no source in reach: its target is out of fire itself or
+    pinned, and it has the odds to charge it (may_charge), so it closes instead of falling back."""
+    if not d.units["commander"].get("close_on_empty") or t is None:
+        return False
+    e = us[t]
+    return (U.ammo_state(d, e) == "out" or bool(e.get("pinned"))) and may_charge(d, us[i], _where(us, t, known), "attack", False, support(d, us, i))
 
 
 def _edge_hex(edge: str, h, size: tuple) -> list:
@@ -2573,7 +2590,7 @@ def support(d: Data, us: list, i: int) -> int:
 def may_charge(d: Data, u: dict, t: dict, stance: str = "attack", storm: bool = False, backing: int = 0) -> bool:
     """Men without missiles (or storming works), steady, with the odds its quality wants in its
     stance (charge_odds), counting the friends touching it (backing: their men times attack %)."""
-    if ("range" in d.weapons[u["weapon"]] and not storm) or u["state"] != "steady":
+    if (shoots(d, u) and not storm) or u["state"] != "steady":
         return False
     if _enveloping(u) and (_charging(u, t) or U.arc(t["facing"], U.bearing(t["pos"], u["pos"])) != "front"):
         return True                               # gone round on a plan: it charges a flank or rear (or, marked charge, its target) at any odds
@@ -2592,7 +2609,7 @@ def _best(d: Data, us: list, i: int, t: int, ctx: tuple) -> dict | None:
     free = {**u, "prone": False} if u.get("prone") else u
     base = [free if k == i else x for k, x in enumerate(us)]
     storm = storming(d, u, tu, field, stance)
-    shooter, charge = "range" in d.weapons[u["weapon"]] and not storm, may_charge(d, u, tu, stance, storm, support(d, us, i))
+    shooter, charge = shoots(d, u) and not storm, may_charge(d, u, tu, stance, storm, support(d, us, i))
     best = _first_move(d, base, i, tu, (size, field), (charge, hold, shooter, storm))
     if storm and not (best and best[2]["charge"]) and bounding(d, us, i, t):   # storming in bounds: down and firing after a bound that drew fire
         return None if u.get("prone") else {"act": "ground", "target": t}

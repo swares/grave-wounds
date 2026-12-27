@@ -1906,6 +1906,7 @@ function ammoFull(u){                              // a full load in exchanges o
   const S = UD.missile;
   return Math.max(1, Math.floor(load / ((S.rate[u.weapon] ?? S.default_rate) * A.burn) + 0.5));
 }
+const shoots = u => "range" in FD.weapons[u.weapon] && ammoState(u) !== "out";   // a missile weapon with fire left: out of it, a unit fights as men without missiles (commander.close_on_empty)
 function fireLeft(u){                            // exchanges of fire left (u.ammo, else a full load), or null
   const full = ammoFull(u);
   return full === null ? null : Math.min(full, u.ammo ?? full);
@@ -4132,10 +4133,16 @@ function ammoOrder(us, i, t, [size, field, stance, known, exchange]){   // low o
     const near = knownFoes(known || {}).some(([, m]) => fieldRange(u.weapon, hdist(u.pos, m.pos)) !== null);
     return state === "out" || !near ? { act: "resupply", target: t } : null;
   }
+  if (state === "out" && stance === "attack" && closeOnEmpty(us, i, t, known)) return null;   // its target is out of fire or pinned too: it closes and charges instead (commander.close_on_empty)
   const edge = supplyEdge(us, u.side);
   if (state !== "out" || stance !== "attack" || edge === null) return null;
   const [cols, rows] = fieldSize(field), goal = { N: [u.pos[0], 0], S: [u.pos[0], rows - 1], W: [0, u.pos[1]], E: [cols - 1, u.pos[1]] }[edge];
   return toward(us, i, t, [size, { ...(field || {}), objective: goal, objective_radius: null }, stance, known, exchange], "fall_back");
+}
+function closeOnEmpty(us, i, t, known){            // attacking and out, with no source in reach: its target is out of fire itself or pinned, and it has the odds to charge it (as commander._close_on_empty)
+  if (!UD.commander.close_on_empty || t === null) return false;
+  const tu = knownAt(us, t, known), e = us[t];
+  return (ammoState(e) === "out" || !!e.pinned) && mayCharge(us[i], tu, "attack", false, support(us, i));
 }
 function reserveOrder(us, i, t, ctx){             // a reserve held back digs in where it waits when safe, else stays facing its target (as commander._reserve_order)
   const u = us[i];
@@ -4295,8 +4302,8 @@ function support(us, i){                          // men times attack % of the s
   const u = us[i], near = new Set(footprint(u).flat().flatMap(h => [0, 1, 2, 3, 4, 5].map(n => hk(step(h, n)))));
   return us.reduce((a, x, k) => (k !== i && x.side === u.side && x.state === "steady" && !isBattery(x) && !x.vehicle && footprint(x).flat().some(h => near.has(hk(h))) ? a + x.men * quality(x.quality).attack : a), 0);
 }
-function mayCharge(u, t, stance = "attack", storm = false, backing = 0){   // men without missiles (or storming works), steady, with the odds its quality wants in its stance, counting the friends touching it
-  if (("range" in FD.weapons[u.weapon] && !storm) || u.state !== "steady") return false;
+function mayCharge(u, t, stance = "attack", storm = false, backing = 0){   // men without missiles (or out of them, or storming works), steady, with the odds its quality wants in its stance, counting the friends touching it
+  if ((shoots(u) && !storm) || u.state !== "steady") return false;
   if (enveloping(u) && (charging(u, t) || arc(t.facing, bearing(t.pos, u.pos)) !== "front")) return true;   // gone round on a plan: it charges a flank or rear (or, marked charge, its target) at any odds
   const mine = u.men * quality(u.quality).attack + backing, theirs = t.men * quality(t.quality).attack;
   return 100 * mine >= (UD.commander.charge_odds[stance][u.quality] ?? 100) * theirs;
@@ -4313,7 +4320,7 @@ function bestOrder(us, i, t, [size, field, stance, known]){   // the best-scorin
   const u = us[i], tu = knownAt(us, t, known), hold = stance === "hold";
   const free = u.prone ? { ...u, prone: false } : u, base = us.map((x, k) => (k === i ? free : x));
   const storm = storming(u, tu, field, stance);
-  const shooter = "range" in FD.weapons[u.weapon] && !storm, charge = mayCharge(u, tu, stance, storm, support(us, i));
+  const shooter = shoots(u) && !storm, charge = mayCharge(u, tu, stance, storm, support(us, i));
   const best = firstMove(base, i, tu, [size, field], [charge, hold, shooter, storm]);
   if (storm && !best?.[2].charge && bounding(us, i, t)) return u.prone ? null : { act: "ground", target: t };   // storming in bounds: down and firing after a bound that drew fire
   if (best === null){

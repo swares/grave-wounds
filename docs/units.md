@@ -1974,9 +1974,13 @@ numbers are in `ammunition` in `data/units.yaml`.
   No battlefield starts a unit short: none of the accounts used says a unit began its fight
   low on ammunition.
 - **The enemy commander.** A unit that is out, or low with no enemy it knows of within its
-  weapon's range, resupplies when a source is in reach. Attacking, a unit out with no source
-  in reach falls back toward its side's edge (straight across, as it falls back to an
-  objective); holding, it stays and fights hand to hand.
+  weapon's range, resupplies when a source is in reach. A unit that is out fights as men
+  without missiles: it may charge, with its quality's odds. Attacking, a unit out with no
+  source in reach closes on its target if that is out too or pinned and it has the odds
+  (`commander.close_on_empty`: the war bands at the Little Bighorn rode to their map edge for
+  arrows and back again while Custer's men lay out of cartridges on the hill); otherwise it
+  falls back toward its side's edge (straight across, as it falls back to an objective);
+  holding, it stays and fights hand to hand.
 - **Not yet:** riders cannot resupply aboard their carrier (they get down first), the travel
   map does not carry a force's ammunition from one fight to the next. From Vietnam on a
   helicopter can also bring a dump in (see *Landing by air*).
@@ -3395,6 +3399,8 @@ the top. The village across the river and Reno's fight four miles south are off 
 - The Lakota, Cheyenne and Arapaho: 300 with rifles on Greasy Grass Ridge, Lame White Man's 200 in
   the coulee and 300 in Deep Ravine, on foot with bows; Gall's 500 horsemen against Calhoun Hill at the
   third phase and Crazy Horse's 500 round the north at the fourth.
+- Two supply dumps of the warriors' side stand at the river, for the camps along its west bank just
+  across from the ridge: their own map edge is far behind them.
 - The objective is Last Stand Hill, which the warriors took. Custer's movements have never been
   settled; the deployment is one reading, and all the phase times are estimates.
 
