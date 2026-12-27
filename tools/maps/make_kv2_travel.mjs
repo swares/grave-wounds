@@ -164,3 +164,25 @@ buildCampaign({
     { name: "8th Battalion, 66th Regiment", type: "foot", side: "North Vietnamese", men: 1000, tools: true, at: "chupong" },
   ],
 });
+
+buildCampaign({
+  id: "anloc-1972", script: "make_kv2_travel.mjs", title: "Binh Long, April 1972: An Loc, Loc Ninh and Highway 13", name: "An Loc, 1972",
+  start_date: "1972-04-13", calendar: "gregorian", latitude: 12, climate: "tropical", climate_shift: 0, hexKm: 1,
+  bounds: [106.52, 11.74, 106.72, 11.58], midLat: 11.66,
+  header: ["Places at their sites, approximate; Highway 13 drawn by hand.", "",
+    "What happened, briefly: in April 1972 three North Vietnamese divisions came over the border into Binh Long; the 5th took",
+    "Loc Ninh, the 7th cut Highway 13 south of An Loc, and the 9th attacked An Loc, held by the ARVN 5th Division until the",
+    "siege was lifted in June. Numbers below are round figures for play."],
+  places: { anloc: [11.6560, 106.6060], quanloi: [11.6760, 106.6380], windy: [11.6300, 106.6100], north: [11.7300, 106.6000], south: [11.5900, 106.6000] },
+  names: { anloc: "An Loc", quanloi: "Quan Loi airstrip", windy: "Windy Hill", north: "Highway 13 north, to Loc Ninh", south: "Highway 13 south, to Chon Thanh" },
+  notes: { anloc: "Capital of Binh Long province; first attacked on 13 April 1972", quanloi: "Overrun by the 9th Division on 7 April" },
+  rivers: {}, majorRivers: [], streams: [], bridges: [], fords: [],
+  water: [], marsh: [], woods: [[[11.66, 106.62], 3]], hills: [[[11.6300, 106.6100], 0.5]], mountains: [],
+  roads: [["north", "anloc", "south"], ["anloc", "quanloi"]],
+  towns: ["anloc"], villages: [],
+  kinds: { anloc: "objective" }, depots: { anloc: ["South Vietnamese"], north: ["North Vietnamese"] },
+  forces: [
+    { name: "The ARVN 5th Division in An Loc", type: "foot", side: "South Vietnamese", men: 3500, tools: true, at: "anloc" },
+    { name: "The 9th Division", type: "foot", side: "North Vietnamese", men: 9000, tools: true, at: "north" },
+  ],
+});

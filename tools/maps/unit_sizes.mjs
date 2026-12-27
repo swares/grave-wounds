@@ -847,6 +847,16 @@ export const UNIT_SIZES = {
     "German machine guns": "platoon",
     "German support companies": "battalion",
   },
+  "anloc-1972": {
+    "8th Regiment in the north of the town": "regiment",
+    "3rd Ranger Group on the north-east edge": "battalion",
+    "7th Regiment in the south": "battalion",
+    "Regional and Popular Forces": "battalion",
+    "Anti-tank teams with M72 LAWs": "platoon",
+    "T-54s and PT-76s down the main street": "battalion",
+    "9th Division regiment from the north-east": "regiment",
+    "9th Division regiment from the north": "regiment",
+  },
   "antietam-1862": {
     "Rodes's Alabama brigade (the lane, west)": "brigade",
     "G.B. Anderson's North Carolina brigade (the lane, east)": "brigade",

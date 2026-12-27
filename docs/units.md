@@ -4889,3 +4889,13 @@ tail, with 12 howitzers and close air support on call. The North Vietnamese: the
 column, 400 south and 200 round the clearing, and 200 of the understrength 1st Battalion, 33rd Regiment at the tail, with six
 mortars. The battalion's 400 is the sources'; every other number is ours. The objective is the clearing, which held. It is
 drawn by `tools/maps/make_albany_field.mjs`.
+
+**An Loc, 13 April 1972** (`data/fields/anloc-1972.yaml`), in Korea and Vietnam II. The field is 140 × 170 hexes, about
+1,400 by 1,470 m, with north at the top: the town's houses and rubble (buildings and rubble) on a grid of streets, the main
+north-south street through the middle, and the rubber plantations (woods, with gaps) round it. The South Vietnamese, facing
+north: the 8th Regiment (800) in the north of the town, the 3rd Ranger Group (500) on the north-east edge, the 7th Regiment (600)
+and the Regional and Popular Forces (400) in the south, and 60 at anti-tank teams with M72 LAWs, with air strikes (Cobras, A-37s,
+B-52s) as their support. The North Vietnamese: forty T-54s and PT-76s down the main street and two regiments of the 9th Division
+(1,500 from the north-east, 1,200 from the north), with 40 guns and rocket launchers. The forty tanks and the defenders' 3,500
+are the sources'; their split and every other number are ours. The objective is the 5th Division's headquarters in the south of
+the town, which held. It is drawn by `tools/maps/make_anloc_field.mjs`.
