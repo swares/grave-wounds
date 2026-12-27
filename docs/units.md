@@ -4771,3 +4771,13 @@ Germans: Gräbner's 22 armoured cars and half-tracks (armour) and 120 panzergren
 objective is the north end of the bridge, which the Germans did not take. It is drawn by
 `tools/maps/make_arnhem_bridge_field.mjs`.
 
+**Bastogne, 25 December 1944** (`data/fields/bastogne-1944.yaml`), in The World Wars II. The field is 240 × 180
+hexes, about 2,620 by 1,710 yards (2,400 by 1,560 m), with north at the top: Champs in the north-west, the château
+at Rolle in the north, Hemroulle in the south-east with the road from Champs, a wood on the south side and snow-
+covered fields with hedges; an airborne foxhole line (trench hexes, ours) runs down the middle. The weather is snow.
+The Americans, facing west: 300 of the 502nd in Champs and 300 in reserve by Rolle, 500 glider infantry in the line,
+four tank destroyers (the rules' tanks) and 12 pack howitzers on call. The Germans: 600 Volksgrenadiers against
+Champs, the 115th Kampfgruppe's 18 tanks and 800 panzergrenadiers, with 24 guns. The tanks are the sources'; every
+other number is ours. The objective is Hemroulle and the road into Bastogne. It is drawn by
+`tools/maps/make_bastogne_field.mjs`.
+

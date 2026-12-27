@@ -128,6 +128,8 @@ not this repository.
     are ours; the two days of counter-attacks are not on the field.
   - Arnhem bridge: the morning of 18 September only; Gräbner's vehicles and men are ours (the rules' armoured
     carriers stand for armoured cars and half-tracks).
+  - Bastogne: the Champs-Hemroulle attack of Christmas morning only; the tank destroyers play as the rules' tanks;
+    every number but the 18 German tanks is ours.
   - Pictures: none yet.
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
   hattin-research, arsuf-mansourah-research and

@@ -209,6 +209,15 @@ export const UNIT_SIZES = {
     "Exeter's battle (the left)": "regiment",
     "Warwick's reserve": "battalion",
   },
+  "bastogne-1944": {
+    "A Company and 1st Battalion, 502nd PIR, in Champs": "battalion",
+    "1st Battalion, 502nd PIR, reserve by Rolle": "battalion",
+    "401st Glider Infantry in the line to the highway": "battalion",
+    "Tank destroyers by Hemroulle and Rolle": "platoon",
+    "77th Volksgrenadiers against Champs": "battalion",
+    "115th Kampfgruppe's tanks": "company",
+    "115th Panzergrenadiers with the tanks": "battalion",
+  },
   "beaumont-hamel-1916": {
     "2nd South Wales Borderers (first wave, on Y Ravine)": "battalion",
     "1st Royal Inniskilling Fusiliers (first wave, the right)": "battalion",

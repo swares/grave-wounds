@@ -246,3 +246,28 @@ buildCampaign({
   ],
 });
 
+buildCampaign({
+  id: "bastogne-1944", script: "make_ww2_travel.mjs", title: "Bastogne, December 1944: the perimeter", name: "Bastogne, 1944 (the perimeter)",
+  start_date: "1944-12-24", calendar: "gregorian", latitude: 50, climate: "continental", climate_shift: -1, hexKm: 1,
+  bounds: [5.58, 50.06, 5.84, 49.94], midLat: 50.00,
+  header: ["Places at their modern sites; the woods and the roads drawn by hand and approximate.", "",
+    "What happened, briefly: the 101st Airborne reached Bastogne on 18-19 December 1944 and was surrounded on the 20th. On",
+    "Christmas Day the Germans attacked the west of the perimeter at Champs and Hemroulle and were thrown back. Numbers",
+    "below are round figures for play."],
+  places: { bastogne: [50.0010, 5.7150], champs: [50.0250, 5.6600], hemroulle: [50.0110, 5.6850], rolle: [50.0330, 5.6780], longchamps: [50.0500, 5.6950],
+    flamierge: [50.0300, 5.6150], german: [50.0200, 5.6200], marvie: [49.9850, 5.7500] },
+  names: { bastogne: "Bastogne", champs: "Champs", hemroulle: "Hemroulle", rolle: "Rolle", longchamps: "Longchamps", flamierge: "Flamierge", marvie: "Marvie" },
+  notes: { rolle: "The château that was the 502nd's command post", hemroulle: "About a mile north-west of Bastogne; the 463rd Parachute Field Artillery's command post", champs: "Held by the 502nd; fought house to house on Christmas morning" },
+  water: [], marsh: [], woods: [[[50.040, 5.640], 2], [[49.980, 5.660], 2.5]], hills: [], mountains: [],
+  rivers: {}, majorRivers: [], streams: [], bridges: [], fords: [],
+  roads: [["flamierge", "champs", "hemroulle", "bastogne"], ["rolle", "hemroulle"], ["longchamps", "rolle"], ["german", "champs"], ["bastogne", "marvie"], ["longchamps", "bastogne"]],
+  towns: ["bastogne"], villages: ["champs", "hemroulle", "rolle", "longchamps", "flamierge", "marvie"],
+  kinds: { bastogne: "objective", hemroulle: "objective" }, depots: { bastogne: ["Americans"], german: ["Germans"] },
+  forces: [
+    { name: "The 502nd Parachute Infantry", type: "foot", side: "Americans", men: 2000, tools: true, at: "rolle" },
+    { name: "The 327th and 401st Glider Infantry", type: "foot", side: "Americans", men: 2000, tools: true, at: "hemroulle" },
+    { name: "The 77th Volksgrenadiers", type: "foot", side: "Germans", men: 2000, tools: true, at: "german" },
+    { name: "The 115th Kampfgruppe", type: "foot", side: "Germans", men: 2500, tools: true, at: "flamierge" },
+  ],
+});
+
