@@ -114,6 +114,7 @@ not this repository.
   - The Hook: the night of 28-29 May only (not the earlier shelling or the Black Watch's battle of November 1952); every number is ours; the ridge's shape follows its name; the fourth attack is folded into the flank battalion, and the King's who repulsed it are not on the field.
   - Long Tan: the platoons' split, the APCs' load and every Viet Cong number are ours; the helicopters' ammunition drop is a phase note, not a resupply; the Phantoms, which could not find their target in the rain, are left out; the rubber plantation is woods with gaps.
   - Ap Bac: the helicopters are not on the field (the reserve comes on where it landed, and the five shot down are a phase note); the 8th Airborne's drop at dusk is left out; the government forces' split is ours; the wound table is the 1965-70 one, borrowed for 1963.
+  - LZ Albany: the ambush on the march only; the companies' split, the guns and every North Vietnamese number are ours; the column is drawn as companies in line along the way, not in single file; the killing of the wounded in the grass and the night are not modelled beyond dusk.
   - Korea and Vietnam II pictures: none yet.
 - **The World Wars II: what its battlefields lack** (data/books.yaml `world_wars_2`; the project's
   world-wars-ii-research doc). Gaps, as found:

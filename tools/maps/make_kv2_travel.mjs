@@ -141,3 +141,26 @@ buildCampaign({
     { name: "The 261st and 514th Battalions", type: "foot", side: "Viet Cong", men: 350, tools: true, at: "apbac" },
   ],
 });
+
+buildCampaign({
+  id: "albany-1965", script: "make_kv2_travel.mjs", title: "The Ia Drang valley, November 1965: X-Ray, Albany and Columbus", name: "Ia Drang, 1965 (Albany)",
+  start_date: "1965-11-17", calendar: "gregorian", latitude: 14, climate: "central_highlands", climate_shift: 0, hexKm: 1,
+  bounds: [107.62, 13.62, 107.78, 13.52], midLat: 13.57,
+  header: ["Places at their sites, approximate; the Ia Drang and the Chu Pong massif drawn by hand.", "",
+    "What happened, briefly: after the three days at LZ X-Ray, on 17 November 1965 the 2/5th Cavalry marched to LZ Columbus and",
+    "the 2/7th Cavalry toward LZ Albany, to clear the area for B-52 strikes; the 2/7th was ambushed short of the clearing.",
+    "Numbers below are round figures for play."],
+  places: { xray: [13.567, 107.715], albany: [13.598, 107.700], columbus: [13.585, 107.735], chupong: [13.545, 107.705] },
+  names: { xray: "LZ X-Ray", albany: "LZ Albany", columbus: "LZ Columbus", chupong: "The Chu Pong massif" },
+  notes: { albany: "Where the 2/7th Cavalry was ambushed on 17 November 1965", xray: "Fought for from 14 to 16 November" },
+  rivers: { iadrang: [[13.62, 107.64], [13.61, 107.70], [13.615, 107.78]] }, majorRivers: [],
+  streams: [], bridges: [], fords: [],
+  water: [], marsh: [], woods: [[[13.59, 107.70], 2]], hills: [], mountains: [[[13.545, 107.705], 1.2]],
+  roads: [["xray", "albany"], ["xray", "columbus"]],
+  towns: [], villages: [],
+  kinds: { albany: "objective" }, depots: { columbus: ["Americans"], chupong: ["North Vietnamese"] },
+  forces: [
+    { name: "2nd Battalion, 7th Cavalry", type: "foot", side: "Americans", men: 400, tools: true, at: "xray" },
+    { name: "8th Battalion, 66th Regiment", type: "foot", side: "North Vietnamese", men: 1000, tools: true, at: "chupong" },
+  ],
+});

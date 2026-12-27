@@ -4879,3 +4879,13 @@ Mechanised Rifle Squadron's M113s (armoured carriers) at the third, with six how
 Battalion in the tree line, 80 of the 514th at Ap Bac and a machine-gun section, with one mortar. The Viet Cong's 350 is the
 sources'; every other number is ours. The objective is the tree line, which held. It is drawn by
 `tools/maps/make_apbac_field.mjs`.
+
+**LZ Albany, Ia Drang, 17 November 1965** (`data/fields/albany-1965.yaml`), in Korea and Vietnam II. The field is 180 ×
+120 hexes, about 1,800 by 1,040 m, with north at the top: the Albany clearing (open, with a clump of trees) on the east, the
+column's way through tall elephant grass and anthills (scrub and rough ground), and dense growth on the column's right. The
+Americans, the 2nd Battalion, 7th Cavalry, strung out along the column: A Company (90) at the clearing, the recon platoon and
+the company commanders with McDade (40), C Company (100), D Company and the mortars (90) and Headquarters Company (80) at the
+tail, with 12 howitzers and close air support on call. The North Vietnamese: the 8th Battalion, 66th Regiment, 450 north of the
+column, 400 south and 200 round the clearing, and 200 of the understrength 1st Battalion, 33rd Regiment at the tail, with six
+mortars. The battalion's 400 is the sources'; every other number is ours. The objective is the clearing, which held. It is
+drawn by `tools/maps/make_albany_field.mjs`.

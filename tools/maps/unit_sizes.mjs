@@ -79,6 +79,17 @@ export const UNIT_SIZES = {
     "Pack's Portuguese, east column (short ladders)": "battalion",
     "Light companies of the 1/42nd, 1/24th and 1/79th (Cocks)": "company",
   },
+  "albany-1965": {
+    "A Company at the clearing (Gwin)": "company",
+    "Recon platoon and the company commanders with McDade": "platoon",
+    "C Company in the column": "company",
+    "D Company and the mortars in the column": "company",
+    "Headquarters Company at the tail": "company",
+    "8th Battalion, 66th Regiment, north of the column": "battalion",
+    "8th Battalion, 66th Regiment, south of the column": "battalion",
+    "8th Battalion, 66th Regiment, round the clearing": "company",
+    "1st Battalion, 33rd Regiment (understrength) at the tail": "company",
+  },
   "albuera-1811": {
     "Zayas's Spanish": "brigade",
     "Colborne's brigade": "brigade",
