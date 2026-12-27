@@ -22,6 +22,8 @@ The armies formed in the morning. Gloucester halted and bombarded Somerset's bat
 
 Beset on two sides, Somerset's battle was pushed back and broke, some across the park and some across the meadow. The Lancastrian centre and left collapsed under Edward's and Hastings's attacks. Many were cut down in Bloody Meadow or died trying to escape into the rivers, the Spilgate stream or a mill-pond. Prince Edward was killed. Edward IV's victory secured his throne until his death in 1483.
 
+{{picture:tewkesbury-ghent}}
+
 ### Where the accounts disagree
 - **The armies.** About 6,000 Lancastrians and 5,000 Yorkists (britishbattles.com); the Lancastrians outnumbered from the start (Gloucestershire University's history site).
 - **Somerset and Wenlock.** Somerset killed Wenlock with his mace (EBSCO), or is "reputed" to have (britishbattles.com).

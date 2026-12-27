@@ -20,6 +20,8 @@ On 15 April the armies took up positions facing each other on the road. Kyriell 
 
 Around 7 p.m. Richemont arrived from the south with his 1,200 horse, crossing the Aure to threaten the English flank. Kyriell shifted his men to meet him as Clermont attacked again. The English were caught in the open and surrounded, broken into small groups and destroyed. About 500 archers fought on in a garden beside the brook. Kyriell was taken; Gough escaped to Bayeux. The last English field army in Normandy was gone.
 
+{{picture:formigny-vigiles}}
+
 ### Where the accounts disagree
 - **The English.** Somewhat less than 4,000, of whom 2,900 were archers (Wikipedia); about 3,800 (britishbattles.com); 3,500 to 4,500 (historyrise.com). The game's men-at-arms (1,000) fill out Wikipedia's total.
 - **The stakes.** No time to set them (Wikipedia); the front-line archers set stakes and dug a shallow trench (britishbattles.com). None are drawn.
