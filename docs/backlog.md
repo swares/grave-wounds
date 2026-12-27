@@ -120,7 +120,7 @@ not this repository.
   - Several phase times are estimates, marked "(est.)" in the phase notes.
   - Pictures: none of the files is in images/books/black_powder_2/ yet, so the book shows captioned
     slots. Commons could not be fetched from the session; most licences were read on mirrors, the
-    Sunken Road's on the Library of Congress's own page. Inkerman and the Little Bighorn have none yet.
+    Sunken Road's on the Library of Congress's own page.
   - No clock times survive for Custer's fight: all the Little Bighorn's phase times are estimates, and
     its deployment is one reading of movements the NPS says have never been determined.
   - The enemy commander's self-play does not reproduce the as-fought result at Guilford Courthouse

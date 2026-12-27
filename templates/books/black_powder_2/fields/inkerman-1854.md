@@ -30,6 +30,8 @@ About half an hour later Pavlov's column came up the post road. Its attacks on t
 
 About 09:30 two 18-pounders, dragged up from the siege park, went into action on Home Ridge. With the field batteries they began to overpower the Russian guns on Shell Hill. Bosquet's French, a regiment of line and the Zouaves, came in on the Russian flank and drove them off the crest. About noon Dannenberg ordered the retreat. By 14:00 the Russians had disengaged everywhere and the firing stopped.
 
+{{picture:inkerman-cathcarts-hill}}
+
 ### Where the accounts disagree
 - **The armies.** The Russians are given as 35,000 in the two columns, or 42,000 with 134 guns in all (britishbattles.com). The 2nd Division is given as 2,700 or 3,000. The British engaged numbered about 8,500 with 38 guns, the French 7,500 with 18 (britishbattles.com); Bosquet's whole corps was about 10,000.
 - **The columns.** Soimonov's column is 19,000 or 20,000; Pavlov's 15,000 or 16,000.

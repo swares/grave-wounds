@@ -31,6 +31,8 @@ Company C charged down into a coulee, was driven back to the ridge, and most of 
 
 Reno's and Benteen's companies held out on their hill, with 53 killed and 52 wounded.
 
+{{picture:little-bighorn-red-horse}}
+
 ### Where the accounts disagree
 - **Custer's movements.** His exact movements after he left Reno "have never been determined", the NPS says. The account here rests on the battlefield's cartridges, the men's bodies and the warriors' own accounts. How many companies waited on Nye-Cartwright Ridge is uncertain, "perhaps" three.
 - **His men.** About 210 died in the five companies (the NPS); the brochure gives about 225 with him when he turned north-west.
@@ -43,6 +45,7 @@ Reno's and Benteen's companies held out on their hill, with 53 killed and 52 wou
 - "Battle of the Little Bighorn", *Wikipedia*: https://en.wikipedia.org/wiki/Battle_of_the_Little_Bighorn
 - "The Changing Image of George Armstrong Custer", History Nebraska: https://history.nebraska.gov/the-changing-image-of-george-armstrong-custer/
 - "George Armstrong Custer", Academic (a copy of the Wikipedia article, on his nicknames): https://en-academic.com/dic.nsf/enwiki/62510
+- Red Horse pictographic account, finding aid, National Anthropological Archives: https://sirismm.si.edu/EADpdfs/NAA.MS2367A.pdf
 - "7 Players at the Little Bighorn (Greasy Grass)", TheCollector: https://www.thecollector.com/players-battle-greasy-grass-little-bighorn/
 - "A century and a half after Custer's Last Stand", *Smithsonian*: https://www.smithsonianmag.com/history/a-century-and-a-half-after-custers-last-stand-the-battle-of-little-bighorn-continues-to-mystify-180988984/
 - On Crook at the Rosebud, a journal article (journals.wichita.edu): https://journals.wichita.edu/index.php/ff/article/download/121/128/134
