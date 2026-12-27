@@ -141,6 +141,22 @@ books:
       The wounded go out by helicopter where a landing zone and a helicopter are left, as the
       Rules' After the battle says; else by motor ambulance. Wounds heal and fester as the Rules'
       Recovery says: it does not yet count the antibiotics of these wars.
+  korea_vietnam_2:
+    title: "Korea and Vietnam II"
+    dates: "1950–1972"
+    file: book-korea-vietnam-2.html
+    shares: korea_vietnam   # the same eras, armies' figures and wound tables as Korea and Vietnam
+    fields: [wolmido-1950, imjin-1951]
+    intro: >-
+      More battles of the wars in Korea and Vietnam. This book shares Korea and Vietnam's eras: the armies' figures and
+      wound tables are repeated here so that each book stands alone. Every rule is in the Rules; this book holds the
+      battlefields.
+    switched_on: >-
+      All four modules but the first: [Modern fire](rules.html#fire), [Armour and
+      mines](rules.html#vehicles), and [Air and night devices](rules.html#air), with helicopters
+      and landing by air in Vietnam. The wounded go out by helicopter where a landing zone and a
+      helicopter are left, as the Rules' After the battle says; else by motor ambulance. Wounds heal
+      and fester as the Rules' Recovery says.
   late_wars:
     title: "The Late Wars"
     dates: "1982–2014"

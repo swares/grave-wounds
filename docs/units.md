@@ -4821,3 +4821,22 @@ the left flank, 800 of 2/28 landing at the 36th exchange, 12 guns of naval gunfi
 neck, 40 at machine guns in the pillboxes, 200 on Suribachi's slopes, 12 mortars and guns on the mountain. Every number
 is ours. The objective is the western beach. It is drawn by `tools/maps/make_iwo_neck_field.mjs`.
 
+**Gloster Hill (Hill 235), Imjin River, 24-25 April 1951** (`data/fields/imjin-1951.yaml`), in Korea and Vietnam II. The
+field is 160 × 120 hexes, about 1,600 by 1,040 m, with north at the top: the hill's long, thin crest across the middle
+(high ground and rock, with weapon pits), its steep slopes, the track down into Gloster valley and the low ground round it.
+It is night until the dawn mist at the second phase. The Glosters, about 350 able to fire a rifle (the Warfare History
+Network): 70 of A and B Companies at the west end, 100 of C Company and 100 of D Company, 60 of Support Company and
+battalion headquarters, a Vickers section, with 170 Mortar Battery's 4.2-inch mortars and some 25-pounders on call. The
+Chinese: three battalions of 700, 700 and 600 from the north-west, north and east, a machine-gun section and 12 mortars.
+The 350 are the sources'; every other number is ours. The objective is the crest, which the Glosters held until they
+were let break out. It is drawn by `tools/maps/make_imjin_field.mjs`.
+
+**Wolmi-do, Inchon, 15 September 1950** (`data/fields/wolmido-1950.yaml`), in Korea and Vietnam II. The field is
+140 × 120 hexes, about 1,400 by 1,040 m, with north at the top: the island with Radio Hill (high ground, wooded slopes) in
+the middle, the harbour channel (water) round its west and north, the buildings by the causeway east to Inchon over the
+tidal mud (marsh), So-Wolmi-do on its own causeway to the south, and gun emplacements (bunker hexes, our placing). The
+Marines, facing south from Green Beach on the north-west face: G and H Companies of 3/5 Marines, 200 each, the Pershings,
+dozers and flame tank, and I Company coming ashore at the second phase, with 16 guns of naval gunfire. The North Koreans:
+150 on Radio Hill, 50 at guns in emplacements, 100 by the causeway and 100 on So-Wolmi-do. The garrison's 400 is the
+sources'; its split and the companies' strengths are ours. The objective is Radio Hill. It is drawn by
+`tools/maps/make_wolmido_field.mjs`.

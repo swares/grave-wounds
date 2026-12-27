@@ -106,6 +106,11 @@ not this repository.
 
 ## Deferred work
 
+- **Korea and Vietnam II: what its battlefields lack** (data/books.yaml `korea_vietnam_2`; the project's
+  korea-vietnam-ii-research doc). Gaps, as found:
+  - Imjin (Gloster Hill): the last night on Hill 235 only (not the crossings of the 22nd, Castle Hill, or the breakout); the 350's split between the companies, the guns on call and every Chinese number are ours; the air strikes and the bugle calls are not on the field.
+  - Wolmi-do: the morning landing only (not Red and Blue Beaches on the evening tide); the companies' strengths and the garrison's split are ours; the air strikes are folded into the naval gunfire; the travel map draws the harbour as boxes.
+  - Korea and Vietnam II pictures: none yet.
 - **The World Wars II: what its battlefields lack** (data/books.yaml `world_wars_2`; the project's
   world-wars-ii-research doc). Gaps, as found:
   - Le Cateau: the battalions' strengths and every German number on the field are ours; the British guns in

@@ -45,6 +45,7 @@
  "hattin-1187": {"won": 1, "objective": "taken", "losses": "Franks near all killed or taken", "short": "The foot break for the Horns, Raymond escapes to the lake, and the king's tent falls; Guy is taken with the True Cross"},
  "heartbreak-1951": {"won": 0, "objective": "taken", "losses": "both heavy", "short": "Night attack along the crest; Hill 931 taken before noon"},
  "hue-1968": {"won": 0, "objective": "taken", "losses": "both heavy", "short": "Marines take the provincial headquarters on 6 February with tanks, a 106 and gas, the flag up a little after 14:00"},
+ "imjin-1951": {"won": 0, "objective": "held", "losses": "Glosters heavy (622 of the battalion over the battle, most captured); the Chinese far heavier", "short": "The Glosters hold the crest of Hill 235 through the last night against repeated assaults; in the morning they are let break out, and most are captured"},
  "inkerman-1854": {"won": 0, "objective": "held", "losses": "Russians far heavier", "short": "A soldiers' battle in the fog: the British hold Home Ridge until the French come up and the Russians withdraw"},
  "iwo-jima-1945": {"won": 0, "objective": "taken", "losses": "Marines heavier on the neck (the 28th had nearly 400 casualties that day)", "short": "1/28 drives west through ash, mines and pillboxes; Company B reaches the western beach at 1035 and Suribachi is cut off"},
  "jacobsford-1179": {"won": 1, "objective": "taken", "losses": "Templars near all killed or taken", "short": "The mined corner falls at dawn and the castle is stormed; the garrison is killed or taken"},
@@ -84,5 +85,6 @@
  "v-beach-1915": {"won": 1, "objective": "held", "losses": "British far heavier", "short": "The Dublins' boats and the men out of the River Clyde are shot down; the survivors shelter under the bank until dark"},
  "wanat-2008": {"won": 0, "objective": "held", "losses": "US 9 killed, 27 wounded", "short": "The post is nearly overrun; reinforcements hold it until the fighters are driven off"},
  "waterloo-1815": {"won": 0, "objective": "held", "losses": "French far heavier", "short": "Jérôme takes the wood but not the farm; the north gate is forced shut; Hougoumont burns and holds all day"},
+ "wolmido-1950": {"won": 0, "objective": "taken", "losses": "Marines light; about 400 North Koreans dead, wounded or captured", "short": "3/5 Marines land on Green Beach, raise the flag on Radio Hill within 22 minutes, take So-Wolmi-do and block the causeway; by 0800 the island is theirs"},
  "xray-1965": {"won": 0, "objective": "held", "losses": "NVA far heavier (79 US killed over three days)", "short": "The landing zone holds under assault from three sides"}
 }

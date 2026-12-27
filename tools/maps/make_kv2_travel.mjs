@@ -1,0 +1,54 @@
+// Builds travel maps for Korea and Vietnam II at 1 km a hex. Run from this folder after editing:
+// npm ci && node make_kv2_travel.mjs
+//
+// Sources, all plain fact, and the drawing is ours (project doc "korea-vietnam-ii-research"). Places at their modern sites,
+// approximate; rivers and roads drawn by hand.
+import { buildCampaign } from "./campaign_lib.mjs";
+
+buildCampaign({
+  id: "imjin-1951", script: "make_kv2_travel.mjs", title: "The Imjin River, April 1951: the 29th Brigade's front", name: "Imjin River, 1951",
+  start_date: "1951-04-22", calendar: "gregorian", latitude: 38, climate: "korea", climate_shift: 0, hexKm: 1,
+  bounds: [126.84, 38.02, 127.06, 37.88], midLat: 37.95,
+  header: ["The Imjin and the roads drawn by hand; places at their sites, approximate.", "",
+    "What happened, briefly: on the night of 22 April 1951 the Chinese 63rd Army waded the Imjin against the British 29th",
+    "Brigade, holding a 12-mile front on the road to Seoul. The Glosters, on the left, were cut off on Hill 235 and held it",
+    "until the morning of the 25th. Numbers below are round figures for play."],
+  places: { gloster: [37.9425, 126.9392], castle: [37.965, 126.935], choksong: [37.975, 126.945], ford: [37.985, 126.935], solmari: [37.935, 126.945],
+    brigade: [37.925, 127.000] },
+  names: { gloster: "Hill 235 (Gloster Hill)", castle: "Castle Hill", choksong: "Choksong", ford: "Gloster Crossing (the ford)", solmari: "Solma-ri",
+    brigade: "29th Brigade headquarters" },
+  notes: { gloster: "Where the Glosters held out until the morning of 25 April", ford: "Where the Chinese waded the river on the night of 22 April" },
+  rivers: { imjin: [[38.00, 126.84], [37.99, 126.90], "ford", [37.99, 126.98], [38.01, 127.02], [38.02, 127.06]] }, majorRivers: ["imjin"],
+  streams: [[[37.97, 126.945], [37.94, 126.955], [37.90, 126.96]]], bridges: [], fords: ["ford"],
+  water: [], marsh: [], woods: [], hills: [[[37.9425, 126.9392], 0.8], [[37.965, 126.935], 0.6]], mountains: [],
+  roads: [["choksong", "solmari", "brigade"], ["ford", "choksong"]],
+  towns: [], villages: ["choksong", "solmari"],
+  kinds: { gloster: "objective" }, depots: { brigade: ["United Nations"], ford: ["Chinese"] },
+  forces: [
+    { name: "1st Battalion, the Gloucestershire Regiment", type: "foot", side: "United Nations", men: 800, tools: true, at: "gloster" },
+    { name: "The Chinese 187th Division", type: "foot", side: "Chinese", men: 9000, tools: true, at: "ford" },
+  ],
+});
+
+buildCampaign({
+  id: "wolmido-1950", script: "make_kv2_travel.mjs", title: "Inchon, September 1950: the harbour and the landing beaches", name: "Inchon, 1950",
+  start_date: "1950-09-15", calendar: "gregorian", latitude: 37, climate: "korea", climate_shift: 1, hexKm: 0.5,
+  bounds: [126.56, 37.51, 126.68, 37.43], midLat: 37.47, coast: "drawn",
+  header: ["The harbour, the island and the shore drawn by hand as boxes; the tidal mud flats not told apart from the sea.", "",
+    "What happened, briefly: on 15 September 1950 the 3rd Battalion, 5th Marines took Wolmi-do on the morning tide; the 5th",
+    "Marines landed at Red Beach and the 1st Marines at Blue Beach on the evening tide, and Seoul was retaken on 29 September.",
+    "Numbers below are round figures for play."],
+  places: { wolmido: [37.4745, 126.5975], red: [37.4790, 126.6160], blue: [37.4560, 126.6420], inchon: [37.4730, 126.6250], sowolmi: [37.4670, 126.5990] },
+  names: { wolmido: "Wolmi-do", red: "Red Beach", blue: "Blue Beach", inchon: "Inchon", sowolmi: "So-Wolmi-do" },
+  notes: { wolmido: "Green Beach on its north-west face; taken by 3/5 Marines on the morning of 15 September" },
+  water: [[[37.43, 126.56], [37.51, 126.56], [37.51, 126.608], [37.488, 126.608], [37.488, 126.590], [37.462, 126.590], [37.462, 126.62], [37.43, 126.62]]],
+  marsh: [], woods: [], hills: [[[37.4745, 126.5975], 0.4]], mountains: [],
+  rivers: {}, majorRivers: [], streams: [], bridges: [], fords: [],
+  roads: [["wolmido", "inchon"], ["red", "inchon", "blue"]],
+  towns: ["inchon"], villages: [],
+  kinds: { wolmido: "objective", inchon: "objective" }, depots: { wolmido: ["United Nations"], inchon: ["North Koreans"] },
+  forces: [
+    { name: "3rd Battalion, 5th Marines", type: "foot", side: "United Nations", men: 1250, tools: true, at: "wolmido" },
+    { name: "The Inchon garrison", type: "foot", side: "North Koreans", men: 2000, tools: true, at: "inchon" },
+  ],
+});
