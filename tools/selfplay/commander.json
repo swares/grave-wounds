@@ -113,6 +113,34 @@
    ],
    "stamp": "cba82009cb4d"
   },
+  "arsuf-1191": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.21
+     },
+     "drew": 0.0,
+     "lost_share": 0.608,
+     "side": "Crusaders",
+     "stance": "attack",
+     "won": 0.0
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 4.76
+     },
+     "drew": 0.0,
+     "lost_share": 0.058,
+     "side": "Saladin's army",
+     "stance": "attack",
+     "won": 1.0
+    }
+   ],
+   "stamp": "5c6979a0384c"
+  },
   "babuna-1915": {
    "runs": 36,
    "sides": [
@@ -392,6 +420,34 @@
     }
    ],
    "stamp": "6c8c93aad2db"
+  },
+  "castillon-1453": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.27
+     },
+     "drew": 0.0,
+     "lost_share": 0.963,
+     "side": "Anglo-Gascons",
+     "stance": "attack",
+     "won": 0.0
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 3.79
+     },
+     "drew": 0.0,
+     "lost_share": 0.156,
+     "side": "French",
+     "stance": "hold",
+     "won": 1.0
+    }
+   ],
+   "stamp": "814f20efb71d"
   },
   "chippawa-1814": {
    "runs": 36,
@@ -757,6 +813,34 @@
    ],
    "stamp": "563a184a112a"
   },
+  "formigny-1450": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 1.44
+     },
+     "drew": 0.0,
+     "lost_share": 0.503,
+     "side": "English",
+     "stance": "hold",
+     "won": 0.28
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 0.71
+     },
+     "drew": 0.0,
+     "lost_share": 0.335,
+     "side": "French",
+     "stance": "attack",
+     "won": 0.72
+    }
+   ],
+   "stamp": "d5f3ee25329c"
+  },
   "foxhill-1950": {
    "runs": 36,
    "sides": [
@@ -896,6 +980,34 @@
     }
    ],
    "stamp": "0b00d6172b84"
+  },
+  "hattin-1187": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.05
+     },
+     "drew": 0.0,
+     "lost_share": 0.814,
+     "side": "Franks",
+     "stance": "hold",
+     "won": 0.19
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 23.59
+     },
+     "drew": 0.0,
+     "lost_share": 0.013,
+     "side": "Saladin's army",
+     "stance": "attack",
+     "won": 0.81
+    }
+   ],
+   "stamp": "979fa9c5a950"
   },
   "heartbreak-1951": {
    "runs": 36,
@@ -1177,6 +1289,34 @@
    ],
    "stamp": "4c30d46ee6fa"
   },
+  "mansourah-1250": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.07
+     },
+     "drew": 0.0,
+     "lost_share": 0.727,
+     "side": "Crusaders",
+     "stance": "attack",
+     "won": 0.03
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 17.42
+     },
+     "drew": 0.0,
+     "lost_share": 0.006,
+     "side": "Egyptians",
+     "stance": "hold",
+     "won": 0.97
+    }
+   ],
+   "stamp": "4d80c4cd5a8b"
+  },
   "mogadishu-1993": {
    "runs": 36,
    "sides": [
@@ -1288,6 +1428,34 @@
     }
    ],
    "stamp": "1f848bd4c908"
+  },
+  "poitiers-1356": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 1.61
+     },
+     "drew": 0.0,
+     "lost_share": 0.176,
+     "side": "Anglo-Gascons",
+     "stance": "hold",
+     "won": 0.97
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.69
+     },
+     "drew": 0.0,
+     "lost_share": 0.092,
+     "side": "French",
+     "stance": "attack",
+     "won": 0.03
+    }
+   ],
+   "stamp": "9bdad71e41a8"
   },
   "porkchop-1953": {
    "runs": 36,

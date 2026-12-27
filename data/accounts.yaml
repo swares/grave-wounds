@@ -188,6 +188,60 @@ little-bighorn-1876:
         - {label: "About 1,500", source: "the low end of the NPS's range", changes: [{side: 1, scale: 0.83}]}
         - {label: "About 2,000", source: "the high end of the NPS's range", changes: [{side: 1, scale: 1.11}]}
 
+hattin-1187:
+    - id: franks
+      question: "How many Franks?"
+      options:
+        - {label: "About 14,200, the game's figure", source: "the Hattin staff ride: about 1,200 knights, 2,000 to 4,000 turcopoles and mounted sergeants, about 10,000 foot"}
+        - {label: "About 20,000", source: "Wikipedia, after Riley-Smith: 18,000 to 20,000; WarHistory.org: 20,000", changes: [{side: 0, scale: 1.4}]}
+    - id: saladin
+      question: "How many with Saladin?"
+      options:
+        - {label: "About 30,000, the game's figure", source: "WarHistory.org: about 30,000"}
+        - {label: "About 40,000", source: "Wikipedia, after France, Hosler and Tibble", changes: [{side: 1, scale: 1.33}]}
+        - {label: "About 20,000", source: "the low end of Wikipedia's range; the staff ride: under 25,000 to 80,000", changes: [{side: 1, scale: 0.67}]}
+
+arsuf-1191:
+    - id: crusaders
+      question: "How many crusaders?"
+      options:
+        - {label: "About 11,200, the game's figure", source: "the Cambridge Atlas (Bennett), via Wikipedia; the Warfare History Network: about 1,200 knights and 10,000 foot"}
+        - {label: "About 20,000", source: "McLynn, via Wikipedia; Medievalists.net", changes: [{side: 0, scale: 1.8}]}
+    - id: saladin
+      question: "How many with Saladin?"
+      options:
+        - {label: "About 25,000, the game's figure", source: "Boas, via Wikipedia; the Warfare History Network"}
+        - {label: "About 35,000", source: "EBSCO's Research Starter", changes: [{side: 1, scale: 1.4}]}
+
+poitiers-1356:
+    - id: english
+      question: "How many Anglo-Gascons?"
+      options:
+        - {label: "About 5,800, the game's figure", source: "Wikipedia: about 6,000"}
+        - {label: "About 7,000", source: "historyofwar.org; britishbattles.com", changes: [{side: 0, scale: 1.2}]}
+    - id: french
+      question: "How many French?"
+      options:
+        - {label: "About 15,300, the game's figure", source: "Wikipedia: 14,000 to 16,000; historyofwar.org's divisions"}
+        - {label: "About 35,000", source: "britishbattles.com (Froissart: 60,000)", single: true, changes: [{side: 1, scale: 2.3}]}
+formigny-1450:
+    - id: french
+      question: "How many with Clermont?"
+      options:
+        - {label: "About 3,000, the game's figure", source: "Wikipedia; britishbattles.com"}
+        - {label: "About 4,000", source: "historycollection.com: 3,000 to 4,000", changes: [{unit: "Clermont's dismounted men-at-arms", scale: 1.5}, {unit: "Clermont's archers and crossbowmen", scale: 1.3}]}
+    - id: richemont
+      question: "How many with Richemont?"
+      options:
+        - {label: "About 2,000, the game's figure", source: "Wikipedia: 1,200 horse and 800 foot; britishbattles.com"}
+        - {label: "About 1,200", source: "an older Wikipedia text: 1,200 to 2,000 Breton cavalry", changes: [{unit: "Richemont's Breton horse", scale: 0.6}, {unit: "Richemont's foot", scale: 0.6}]}
+castillon-1453:
+    - id: english
+      question: "How many English came up?"
+      options:
+        - {label: "About 4,300, the game's figure", source: "Wikipedia: Talbot's 1,300 and Lisle's 3,000"}
+        - {label: "About 6,000", source: "the infobox's range runs 5,000 to 10,000 (Wikipedia)", changes: [{side: 0, scale: 1.4}]}
+
 lutzen-1632:
     - id: swedes
       question: "How many Swedes?"

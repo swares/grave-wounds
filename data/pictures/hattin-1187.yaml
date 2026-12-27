@@ -1,0 +1,14 @@
+# Pictures for the Hattin section of The Medieval Wars II. Each is public domain or openly licensed, checked on
+# its source page. The file goes in images/books/medieval_2/ under `file`; until it is there the book shows a
+# captioned slot with this credit and source.
+# Wikimedia Commons could not be fetched directly from this session. The file description was read on a mirror
+# of Commons (download.osmand.net, File:Saladin_Guy.jpg), which gives the manuscript (Cambridge, Corpus Christi
+# College, MS 026, fol. 140r), the author (Matthew Paris, 1200-1259) and a public-domain tag for a faithful
+# reproduction of a two-dimensional work; World History Encyclopedia shows it as public domain too.
+- id: hattin-matthew-paris
+  file: hattin-matthew-paris.jpg
+  caption: "Saladin takes the True Cross from King Guy: Matthew Paris's drawing in his Chronica maiora, made at St Albans in the 13th century."
+  credit: "Matthew Paris (c. 1200-1259), Chronica maiora I, Cambridge, Corpus Christi College, MS 026, fol. 140r"
+  licence: "Public domain"
+  source: "https://commons.wikimedia.org/wiki/File:Saladin_Guy.jpg"
+  alt: "A 13th-century manuscript drawing of mounted knights and Saracens; Saladin, on the left, seizes the True Cross from King Guy."
