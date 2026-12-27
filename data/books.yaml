@@ -106,18 +106,18 @@ books:
     dates: "1914–1945"
     file: book-world-wars-2.html
     shares: world_wars   # the same eras, armies' figures and wound tables as The World Wars
-    fields: [le-cateau-1914, v-beach-1915, douaumont-1916, vimy-1917, passchendaele-1917, belleau-wood-1918, amiens-1918, pavlovs-house-1942, pegasus-bridge-1944, pointe-du-hoc-1944, arnhem-bridge-1944, bastogne-1944]
+    fields: [le-cateau-1914, v-beach-1915, douaumont-1916, vimy-1917, passchendaele-1917, belleau-wood-1918, amiens-1918, pavlovs-house-1942, prokhorovka-1943, betio-1943, pegasus-bridge-1944, pointe-du-hoc-1944, arnhem-bridge-1944, bastogne-1944, iwo-jima-1945]
     intro: >-
       More battles of the two world wars, from the guns in the open at Le Cateau in 1914 and the
       River Clyde at V Beach in 1915 to the French recapture of Fort Douaumont in 1916 the Canadians below Hill 145 at Vimy and in
-      the mud at Passchendaele in 1917, the Marines in the wheat before Belleau Wood and the tanks out of the fog at Amiens in 1918; and, from the second war, the Guardsmen in Pavlov's House at Stalingrad in 1942, the gliders at
+      the mud at Passchendaele in 1917, the Marines in the wheat before Belleau Wood and the tanks out of the fog at Amiens in 1918; and, from the second war, the Guardsmen in Pavlov's House at Stalingrad in 1942, the tank brigades against Hill 252.2 at Prokhorovka and the Marines wading across the reef at Betio in 1943, the gliders at
       Pegasus Bridge and the Rangers on the cliffs of Pointe du Hoc on D-Day, and Frost's paratroops at
-      the north end of the Arnhem bridge, and the 101st Airborne at Bastogne on Christmas Day. This book shares The World Wars' eras: the armies' figures and
+      the north end of the Arnhem bridge, and the 101st Airborne at Bastogne on Christmas Day, and the 28th Marines across the neck of Iwo Jima below Suribachi in 1945. This book shares The World Wars' eras: the armies' figures and
       wound tables are repeated here so that each book stands alone. Every rule is in the Rules;
       this book holds the battlefields.
     switched_on: >-
       [Modern fire](rules.html#fire), in full: machine guns, barrages, trenches, digging in, and
-      more men put down. [Armour and mines](rules.html#vehicles), for the tanks at Amiens. The
+      more men put down. [Armour and mines](rules.html#vehicles), for the tanks at Amiens and Prokhorovka. The
       wounded go back by motor ambulance, as the Rules' After the battle says. Wounds heal and
       fester as the Rules' Recovery says.
   korea_vietnam:

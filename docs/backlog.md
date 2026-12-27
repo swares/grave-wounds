@@ -134,6 +134,18 @@ not this repository.
     hand; the garrison's 25 and its weapons are the sources', the men at the mill and every German number ours;
     the house's four storeys play as tall buildings with a cellar, so men on the roof and upper floors are not
     told apart; the civilians in the basement are not on the field.
+  - Prokhorovka: the 29th Tank Corps' attack on Hill 252.2 only (not the 18th Tank Corps by the Psel nor Das Reich's
+    front); the ditch's line, the hill and the embankment are drawn by hand; T-34s, Panzer IVs and Tigers are all the
+    rules' generic tanks, so the Tigers' long reach and the T-34s' speed are not told apart; the 120, 55, 7 and 4
+    tanks are the sources', every other number ours; the Stukas are left out.
+  - Betio: the first day's landing on the north shore only; the tractors cannot float, so the first 1,500 start at
+    the seawall and the boat waves on the reef flat (marsh); the seawall is an earth bank; the Shermans landed that
+    day and the destroyers' fire on Shibasaki's gathering are not on the field; the split between the beaches and
+    every Japanese number but the reserve's are ours; the travel map draws the islands as boxes.
+  - Iwo Jima: the 28th Marines' crossing of the neck on D-Day only (not the other beaches, nor Suribachi itself);
+    every number is ours; the ash plays as rough ground and the terraces as a slope; the bunkers and minefields are our
+    placing; the tunnels are not modelled; the tanks that crossed at 1400 come after the field ends; the travel map's
+    coast is drawn roughly and its climate is the tropical one, a step cooler.
   - Pictures: none yet.
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
   hattin-research, arsuf-mansourah-research and

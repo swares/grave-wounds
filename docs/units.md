@@ -4790,3 +4790,33 @@ under Afanasyev and Pavlov), 30 Guardsmen at the mill and two mortars. The Germa
 eight tanks, 15 machine gunners in the ruins and four mortars. The garrison's 25 and its weapons are the sources';
 every other number is ours. The objective is the house. It is drawn by `tools/maps/make_pavlov_field.mjs`.
 
+**Prokhorovka, 12 July 1943 (Hill 252.2)** (`data/fields/prokhorovka-1943.yaml`), in The World Wars II. The field is
+260 × 180 hexes, about 2,600 by 1,560 m, with north at the top: the Oktyabrsky state farm (buildings) on the west, Hill
+252.2 with long slopes in the middle, a deep anti-tank ditch across the east slope with one narrow crossing, the railway
+embankment (rough) running south-west, and the steppe toward Prokhorovka on the east. The Soviets, facing west: the 31st
+and 32nd Tank Brigades' 120 tanks, the 25th Tank Brigade's 55 south of the embankment, 400 tank riders and motor
+riflemen, 24 guns on call. The Germans: Peiper's 400 on the hill, Ribbentrop's seven Panzer IVs west of it, Wittmann's
+four Tigers, 40 at anti-tank guns, 600 of the 1st SS Panzergrenadier Regiment south of the embankment, 18 guns on call.
+The tank numbers are the sources' (Warfare History Network); every other number is ours. The objective is the hilltop.
+It is drawn by `tools/maps/make_prokhorovka_field.mjs`.
+
+**Betio, Tarawa, 20 November 1943** (`data/fields/betio-1943.yaml`), in The World Wars II. The field is 280 × 140
+hexes, about 2,800 by 1,210 m, with north at the top: the lagoon (water), the reef flat 500 m wide (marsh, for wading),
+the long central pier, the narrow beach and the coconut-log seawall (an earth bank, high side to the sea), Red One's
+cove on the west, pillboxes and bombproofs (bunker hexes, our placing) among the palms. The Marines, facing south: by
+tractor, 400 of 3/2 on Red One, 500 of 2/2 on Red Two and 600 of 2/8 on Red Three, all at the seawall; 1,000 boat-borne
+men wading from the reef toward each of Red Two and Red Three from the eleventh exchange; 12 guns of naval gunfire. The
+Japanese: 300, 400 and 400 rikusentai behind the three beaches, four 75-mm guns in the Pocket, 40 at machine guns along
+the seawall, the reserve of 1,000 east of Red Three, eight mortars and guns. The 1,500 by tractor, the guns in the
+Pocket and the reserve are the sources'; every other number is ours. The objective is the beachhead on Red Two. It is
+drawn by `tools/maps/make_betio_field.mjs`.
+
+**Iwo Jima, 19 February 1945 (across the neck)** (`data/fields/iwo-jima-1945.yaml`), in The World Wars II. The field
+is 140 × 96 hexes, about 1,400 m south to north by 830 m west to east, with west at the top: the sea on both sides,
+Green Beach's terraces of black sand (slope) at the bottom, 700 yards of loose volcanic ash (rough) and scrub across the
+neck with pillboxes and blockhouses (bunker hexes) and hidden mixed minefields, the western beach at the top and Mount
+Suribachi's slopes on the left. The Marines, facing west: 400 of 1/28's Companies B and C abreast, 180 of Company A on
+the left flank, 800 of 2/28 landing at the 36th exchange, 12 guns of naval gunfire. The Japanese: 300 defending the
+neck, 40 at machine guns in the pillboxes, 200 on Suribachi's slopes, 12 mortars and guns on the mountain. Every number
+is ours. The objective is the western beach. It is drawn by `tools/maps/make_iwo_neck_field.mjs`.
+

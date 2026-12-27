@@ -294,3 +294,74 @@ buildCampaign({
   ],
 });
 
+
+buildCampaign({
+  id: "prokhorovka-1943", script: "make_ww2_travel.mjs", title: "Prokhorovka, July 1943: the II SS Panzer Corps and the 5th Guards Tank Army", name: "Prokhorovka, 1943",
+  start_date: "1943-07-11", calendar: "gregorian", latitude: 51, climate: "continental", climate_shift: 0, hexKm: 1,
+  bounds: [36.50, 51.12, 36.85, 50.94], midLat: 51.03,
+  header: ["Places at their sites, approximate; the Psel drawn as a stream.", "",
+    "What happened, briefly: on 11 July 1943 the Leibstandarte crossed the anti-tank ditch and took Hill 252.2 and the Oktyabrsky",
+    "state farm, about 2.5 km from Prokhorovka, where the 5th Guards Tank Army had assembled after a march of nearly 200 miles.",
+    "On the 12th it attacked out of the town. Numbers below are round figures for play."],
+  places: { prokh: [51.036, 36.736], hill: [51.022, 36.702], farm: [51.030, 36.680], storozh: [51.005, 36.700], vasil: [51.060, 36.660],
+    teterevino: [50.985, 36.630] },
+  names: { prokh: "Prokhorovka", hill: "Hill 252.2", farm: "The Oktyabrsky state farm", storozh: "Storozhevoye", vasil: "Vasilyevka", teterevino: "Teterevino" },
+  notes: { hill: "Taken by the Leibstandarte on 11 July; the 29th Tank Corps' objective on the 12th", prokh: "Where the 5th Guards Tank Army assembled" },
+  rivers: {}, majorRivers: [], streams: [[[51.075, 36.55], [51.065, 36.64], [51.075, 36.72], [51.085, 36.80]]], bridges: [], fords: [],
+  water: [], marsh: [], woods: [[[51.000, 36.705], 1.0]], hills: [[[51.022, 36.702], 1.2]], mountains: [],
+  roads: [["teterevino", "farm", "hill", "prokh"], ["storozh", "prokh"], ["vasil", "prokh"]],
+  towns: ["prokh"], villages: ["storozh", "vasil", "teterevino", "farm"],
+  kinds: { hill: "objective", prokh: "objective" }, depots: { prokh: ["Soviets"], teterevino: ["Germans"] },
+  forces: [
+    { name: "The 18th and 29th Tank Corps", type: "wagons", side: "Soviets", men: 8000, tools: true, at: "prokh" },
+    { name: "The Leibstandarte", type: "wagons", side: "Germans", men: 7000, tools: true, at: "hill" },
+  ],
+});
+
+const box = (s, n, w, e) => [[s, w], [s, e], [n, e], [n, w]];
+buildCampaign({
+  id: "betio-1943", script: "make_ww2_travel.mjs", title: "Tarawa, November 1943: Betio and Bairiki", name: "Tarawa, 1943 (Betio)",
+  start_date: "1943-11-20", calendar: "gregorian", latitude: 1, climate: "tropical", climate_shift: 0, hexKm: 0.5,
+  bounds: [172.89, 1.39, 173.02, 1.31], midLat: 1.35, coast: "drawn",
+  header: ["The islands' shapes drawn by hand as boxes; the reef and the lagoon not told apart.", "",
+    "What happened, briefly: on 20 November 1943 the 2nd Marine Division landed on the north shore of Betio, the atoll's",
+    "key island, from the lagoon. The island fell after 76 hours. Numbers below are round figures for play."],
+  places: { red2: [1.3565, 172.9300], green: [1.3535, 172.9165], airfield: [1.3530, 172.9330], tail: [1.3520, 172.9440], bairiki: [1.3300, 172.9880] },
+  names: { red2: "Red Beach Two", green: "Green Beach", airfield: "The airfield", tail: "The eastern tail", bairiki: "Bairiki" },
+  notes: { red2: "By the long central pier, where Shoup set up his command post", green: "Taken by Major Ryan's men on the second day" },
+  water: [box(1.358, 1.39, 172.89, 173.02), box(1.31, 1.325, 172.89, 173.02), box(1.325, 1.335, 172.89, 172.978), box(1.325, 1.335, 172.998, 173.02),
+    box(1.335, 1.349, 172.89, 173.02), box(1.349, 1.358, 172.89, 172.913), box(1.349, 1.358, 172.947, 173.02)],
+  marsh: [], woods: [], hills: [], mountains: [],
+  rivers: {}, majorRivers: [], streams: [], bridges: [], fords: [],
+  roads: [["green", "airfield", "tail"], ["red2", "airfield"]],
+  towns: [], villages: ["bairiki"],
+  kinds: { airfield: "objective" }, depots: { red2: ["Marines"], tail: ["Japanese"] },
+  forces: [
+    { name: "The 2nd Marines' landing teams", type: "foot", side: "Marines", men: 5000, tools: true, at: "red2" },
+    { name: "Shibasaki's garrison", type: "foot", side: "Japanese", men: 4500, tools: true, at: "airfield" },
+  ],
+});
+
+buildCampaign({
+  id: "iwo-jima-1945", script: "make_ww2_travel.mjs", title: "Iwo Jima, February 1945: the southern end", name: "Iwo Jima, 1945",
+  start_date: "1945-02-19", calendar: "gregorian", latitude: 25, climate: "tropical", climate_shift: -1, hexKm: 0.5,
+  bounds: [141.26, 24.81, 141.35, 24.74], midLat: 24.77, coast: "drawn",
+  header: ["The coast drawn by hand, roughly; places at their sites, approximate.", "",
+    "What happened, briefly: on 19 February 1945 the 4th and 5th Marine Divisions landed on the south-east beaches of Iwo Jima;",
+    "the 28th Marines crossed the neck and cut off Mount Suribachi, whose summit they took on the 23rd. Numbers below are round",
+    "figures for play."],
+  places: { green: [24.7560, 141.2960], west: [24.7560, 141.2885], suribachi: [24.7505, 141.2880], airfield: [24.7700, 141.3050], quarry: [24.7720, 141.3270] },
+  names: { green: "Green Beach", west: "The western beach", suribachi: "Mount Suribachi", airfield: "Airfield No. 1", quarry: "The quarry" },
+  notes: { suribachi: "550 feet high; the flag raised on its summit on 23 February", west: "Reached by Company B, 1/28, at 1035 on D-Day" },
+  water: [[[24.74, 141.26], [24.81, 141.26], [24.81, 141.33], [24.80, 141.32], [24.775, 141.30], [24.758, 141.287], [24.748, 141.283], [24.744, 141.287], [24.74, 141.287]],
+    [[24.74, 141.287], [24.744, 141.287], [24.749, 141.293], [24.755, 141.299], [24.762, 141.312], [24.772, 141.335], [24.795, 141.342], [24.81, 141.33], [24.81, 141.35], [24.74, 141.35]]],
+  marsh: [], woods: [], hills: [[[24.7505, 141.2880], 0.6]], mountains: [],
+  rivers: {}, majorRivers: [], streams: [], bridges: [], fords: [],
+  roads: [["green", "airfield", "quarry"], ["suribachi", "airfield"]],
+  towns: [], villages: [],
+  kinds: { suribachi: "objective", west: "objective" }, depots: { green: ["Marines"], airfield: ["Japanese"] },
+  forces: [
+    { name: "The 28th Marines", type: "foot", side: "Marines", men: 3000, tools: true, at: "green" },
+    { name: "The Suribachi garrison", type: "foot", side: "Japanese", men: 1500, tools: true, at: "suribachi" },
+  ],
+});
