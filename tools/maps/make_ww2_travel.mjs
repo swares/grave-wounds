@@ -271,3 +271,26 @@ buildCampaign({
   ],
 });
 
+buildCampaign({
+  id: "pavlovs-house-1942", script: "make_ww2_travel.mjs", title: "Stalingrad, autumn 1942: the 13th Guards' strip by the Volga", name: "Stalingrad, 1942 (the city centre)",
+  start_date: "1942-09-27", calendar: "gregorian", latitude: 49, climate: "continental", climate_shift: 0, hexKm: 1,
+  bounds: [44.46, 48.76, 44.60, 48.68], midLat: 48.72, coast: "drawn",
+  header: ["The Volga drawn by hand; places at their sites, approximate; the city's streets not drawn.", "",
+    "What happened, briefly: the 13th Guards Rifle Division crossed the Volga on the night of 14-15 September 1942 and held",
+    "a narrow strip of the city centre by the river, among the railway station, Gerhardt's Mill and the buildings round 9th",
+    "January Square, until the Soviet counter-offensive. Numbers below are round figures for play."],
+  places: { pavlov: [48.7155, 44.5390], mill: [48.7145, 44.5400], mamayev: [48.7425, 44.5370], station: [48.7110, 44.5190], landing: [48.7150, 44.5480],
+    german: [48.7180, 44.5250] },
+  names: { pavlov: "Pavlov's House", mill: "Gerhardt's Mill", mamayev: "Mamayev Kurgan", station: "The central station", landing: "The central landing stage" },
+  notes: { pavlov: "The four-storey block on 9th January Square held for 58 days", landing: "Where the 13th Guards crossed the Volga on the night of 14-15 September" },
+  water: [[[48.76, 44.565], [48.76, 44.60], [48.68, 44.60], [48.68, 44.540], [48.71, 44.548], [48.73, 44.552]]], marsh: [], woods: [], hills: [[[48.7425, 44.5370], 0.8]], mountains: [],
+  rivers: {}, majorRivers: [], streams: [], bridges: [], fords: [],
+  roads: [["landing", "pavlov", "german"], ["station", "german"], ["pavlov", "mamayev"]],
+  towns: ["station", "german"], villages: [],
+  kinds: { pavlov: "objective", station: "objective" }, depots: { landing: ["Soviets"], german: ["Germans"] },
+  forces: [
+    { name: "The 42nd Guards Rifle Regiment", type: "foot", side: "Soviets", men: 1500, tools: true, at: "pavlov" },
+    { name: "German assault groups in the centre", type: "foot", side: "Germans", men: 3000, tools: true, at: "german" },
+  ],
+});
+

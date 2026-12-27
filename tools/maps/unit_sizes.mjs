@@ -911,6 +911,15 @@ export const UNIT_SIZES = {
     "Machine guns in the pillboxes": "platoon",
     "German counter-attack": "battalion",
   },
+  "pavlovs-house-1942": {
+    "The garrison of the house (Afanasyev, Pavlov)": "platoon",
+    "Machine guns in the windows": "section",
+    "Anti-tank rifle on the roof": "section",
+    "Guardsmen at Gerhardt's Mill": "platoon",
+    "German infantry crossing the square": "company",
+    "German tanks": "section",
+    "German machine guns in the ruins": "platoon",
+  },
   "pegasus-bridge-1944": {
     "Brotheridge's 1st Platoon, from the first glider": "platoon",
     "The second glider's platoon": "platoon",

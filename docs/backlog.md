@@ -130,6 +130,10 @@ not this repository.
     carriers stand for armoured cars and half-tracks).
   - Bastogne: the Champs-Hemroulle attack of Christmas morning only; the tank destroyers play as the rules' tanks;
     every number but the 18 German tanks is ours.
+  - Pavlov's House: one attack stands for the 58 days; the square, the house and the mines' rows are drawn by
+    hand; the garrison's 25 and its weapons are the sources', the men at the mill and every German number ours;
+    the house's four storeys play as tall buildings with a cellar, so men on the roof and upper floors are not
+    told apart; the civilians in the basement are not on the field.
   - Pictures: none yet.
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
   hattin-research, arsuf-mansourah-research and

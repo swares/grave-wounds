@@ -4781,3 +4781,12 @@ Champs, the 115th Kampfgruppe's 18 tanks and 800 panzergrenadiers, with 24 guns.
 other number is ours. The objective is Hemroulle and the road into Bastogne. It is drawn by
 `tools/maps/make_bastogne_field.mjs`.
 
+**Pavlov's House, Stalingrad, autumn 1942** (`data/fields/pavlovs-house-1942.yaml`), in The World Wars II. The field
+is 100 × 80 hexes, about 1,000 by 690 m, with north at the top: German-held ruins on the west, the open 9th January
+Square, the four-storey house (tall buildings, a cellar beneath) with wire round it and a hidden mixed minefield on its
+approach, Gerhardt's Mill to the south-east with a trench to it, and the Volga on the east edge. The Soviets, facing
+west: the garrison of 25 (15 riflemen, 10 at machine guns in the windows and 5 with the anti-tank rifle on the roof,
+under Afanasyev and Pavlov), 30 Guardsmen at the mill and two mortars. The Germans: 150 infantry crossing the square,
+eight tanks, 15 machine gunners in the ruins and four mortars. The garrison's 25 and its weapons are the sources';
+every other number is ours. The objective is the house. It is drawn by `tools/maps/make_pavlov_field.mjs`.
+
