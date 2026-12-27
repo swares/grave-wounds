@@ -921,6 +921,18 @@ export const UNIT_SIZES = {
     "Charles and his guard": "regiment",
     "Romont's Savoyards (south of the town)": "regiment",
   },
+  "naktong-1950": {
+    "D Company, 2/5 Marines": "company",
+    "E Company, 2/5 Marines": "company",
+    "2/5 Marines' machine guns and mortars": "platoon",
+    "A Company, 1/5 Marines": "company",
+    "B Company, 1/5 Marines": "company",
+    "Pershings and recoilless rifles by the road": "section",
+    "18th Regiment on the ridge, south (Hills 102, 109)": "battalion",
+    "18th Regiment on the ridge, north (Hills 117, 143)": "battalion",
+    "North Korean machine guns": "platoon",
+    "T-34s down the supply route": "platoon",
+  },
   "nancy-1477": {
     "The vanguard, by the river": "division",
     "René's horse": "regiment",

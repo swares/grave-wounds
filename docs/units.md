@@ -4840,3 +4840,13 @@ dozers and flame tank, and I Company coming ashore at the second phase, with 16 
 150 on Radio Hill, 50 at guns in emplacements, 100 by the causeway and 100 on So-Wolmi-do. The garrison's 400 is the
 sources'; its split and the companies' strengths are ours. The objective is Radio Hill. It is drawn by
 `tools/maps/make_wolmido_field.mjs`.
+
+**Obong-ni Ridge, Naktong Bulge, 17 August 1950** (`data/fields/naktong-1950.yaml`), in Korea and Vietnam II. The field
+is 220 × 140 hexes, about 2,200 m south to north by 1,210 m east to west, with WEST AT THE TOP: rice paddies (marsh and open
+ground) across the bottom, the ridge's bare, steep slopes and its crest of knobs (high ground and rock, with foxholes on the
+forward slope, our placing), and the main supply route across its north end. The Marines, facing west: D and E Companies of
+2/5 Marines, 180 each, with 40 at machine guns and mortars, and a Pershing platoon by the road; A and B Companies of 1/5
+Marines relieve them at 1600 (the second phase); 18 howitzers on call. The North Koreans: the 18th Regiment, 450 on each
+half of the ridge, a machine-gun section, eight mortars, and four T-34s down the supply route late in the day. The four
+T-34s are the sources'; every other number is ours. The objective is Hills 102 and 109, taken just before dusk. It is drawn
+by `tools/maps/make_naktong_field.mjs`.

@@ -52,3 +52,26 @@ buildCampaign({
     { name: "The Inchon garrison", type: "foot", side: "North Koreans", men: 2000, tools: true, at: "inchon" },
   ],
 });
+
+buildCampaign({
+  id: "naktong-1950", script: "make_kv2_travel.mjs", title: "The Naktong Bulge, August 1950", name: "Naktong Bulge, 1950",
+  start_date: "1950-08-17", calendar: "gregorian", latitude: 35, climate: "korea", climate_shift: 1, hexKm: 1,
+  bounds: [128.38, 35.52, 128.60, 35.38], midLat: 35.45,
+  header: ["The Naktong and the roads drawn by hand; places at their sites, approximate.", "",
+    "What happened, briefly: on the night of 5-6 August 1950 the North Korean 4th Division crossed the Naktong near Yongsan",
+    "into the bulge of the river; the 24th Division and then the 1st Provisional Marine Brigade drove it back across by 19",
+    "August. Numbers below are round figures for play."],
+  places: { yongsan: [35.448, 128.530], obongni: [35.445, 128.480], cloverleaf: [35.455, 128.490], ohang: [35.455, 128.430], tugok: [35.438, 128.470] },
+  names: { yongsan: "Yongsan", obongni: "Obong-ni Ridge", cloverleaf: "Cloverleaf Hill", ohang: "Ohang ferry", tugok: "Tugok" },
+  notes: { obongni: "The strongpoint of the North Korean bridgehead; attacked by the Marines on 17 August", ohang: "Where the North Koreans crossed on the night of 5-6 August" },
+  rivers: { naktong: [[35.52, 128.44], [35.48, 128.425], "ohang", [35.42, 128.43], [35.38, 128.46]] }, majorRivers: ["naktong"],
+  streams: [], bridges: [], fords: ["ohang"],
+  water: [], marsh: [], woods: [], hills: [[[35.445, 128.480], 0.8], [[35.455, 128.490], 0.6]], mountains: [],
+  roads: [["ohang", "tugok", "obongni", "yongsan"], ["cloverleaf", "yongsan"]],
+  towns: ["yongsan"], villages: ["tugok"],
+  kinds: { obongni: "objective" }, depots: { yongsan: ["United Nations"], ohang: ["North Koreans"] },
+  forces: [
+    { name: "The 1st Provisional Marine Brigade", type: "foot", side: "United Nations", men: 4000, tools: true, at: "yongsan" },
+    { name: "The North Korean 4th Division", type: "foot", side: "North Koreans", men: 7000, tools: true, at: "obongni" },
+  ],
+});
