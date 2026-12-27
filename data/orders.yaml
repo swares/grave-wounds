@@ -329,6 +329,14 @@ bosworth-1485:
   source: "https://www.historyhit.com/facts-about-the-battle-of-bosworth/"
   hold:
     - "Northumberland's rearguard"   # stood still: no blows were given or received (Skidmore)
+murten-1476:
+  source: "https://blog.nationalmuseum.ch/en/2024/06/the-battle-of-murten/"
+  withdraw:
+    - {unit: "Romont's Savoyards (south of the town)", at: 61, to: E}   # got away round the lake to Romont; on this east-up page south is the right-hand edge (the time is ours)
+nancy-1477:
+  source: "https://en.wikipedia.org/wiki/Battle_of_Nancy"
+  hold:
+    - "The handgunners (the reserve)"
 lutzen-1632:
   source: "https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632"
   hold:

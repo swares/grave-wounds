@@ -108,8 +108,8 @@ not this repository.
 
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
   hattin-research, arsuf-mansourah-research and
-  hundred-years-ii-research and roses-ii-research
-  docs). Gaps, as found:
+  hundred-years-ii-research, roses-ii-research and
+  swiss-ii-research docs). Gaps, as found:
   - Hattin: no source read gives clock times for 4 July, so every phase time is an estimate; the Horns,
     the plateau and Hattin village are drawn by hand to the accounts' shape. The Franks' thirst and the
     smoke of the fires are not modelled. The wound tables are Sidon's (1253), borrowed.
@@ -129,6 +129,9 @@ not this repository.
   - The Roses: no source read splits the battles between archers and bills, so the split is ours; Barnet's
     fog is one weather for the morning, lifting at the last phase. Bosworth has no guns (the Towton tables
     have none) and leaves Lord Stanley's men off. None of the three has a picture yet.
+  - Murten and Nancy: the ground is drawn by hand (no plan was traced); the Burgundian corps' numbers at
+    Murten and every division's at Nancy are ours. Murten's picture is named from the Wikipedia infobox; Nancy
+    has none yet. Both roll on Dornach's wound tables.
   - The enemy commander's self-play (36 runs each, on GitHub): Hattin goes as fought in 29 runs, Mansourah
     35, Poitiers 35, Formigny 26 and Castillon 36. Arsuf goes as fought in none: with no objective both
     sides attack, Richard's knights charge from the start, and Saladin's horse archers win every run.
@@ -136,6 +139,9 @@ not this repository.
   - The Roses' self-play (36 runs each, on GitHub): Barnet goes as fought in 20 runs, Tewkesbury 28 and
     Bosworth 36, though at Bosworth 31 of the 36 end at the time limit with Henry still standing rather than
     with Richard killed. Recorded, not tuned.
+  - Murten and Nancy's self-play (36 runs each, on GitHub): Nancy goes as fought in 31 runs. Murten goes as fought
+    in only 5: in 31 the Swiss, though they lose fewer men, have not taken Charles's camp when time runs out
+    (four hours of exchanges), so the Burgundians are counted as holding. Recorded, not tuned.
   - Pictures: none of the files is in images/books/medieval_2/ yet, so the book shows captioned slots.
     Commons could not be fetched from the session; the licences were read on mirrors. Mansourah and Formigny have
     none yet. Poitiers' and Castillon's are named from the Wikipedia infoboxes; their Commons pages were

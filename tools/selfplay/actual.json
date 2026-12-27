@@ -48,6 +48,8 @@
  "lundys-lane-1814": {"won": null, "objective": "taken", "losses": "both very heavy", "short": "Americans take the guns in the dark and hold the crest against three counter-attacks; both exhausted"},
  "lutzen-1632": {"won": 0, "objective": "taken", "losses": "both heavy", "short": "Swedes storm the windmill battery late; the Imperialists withdraw in the night"},
  "mansourah-1250": {"won": 1, "objective": "held", "losses": "the knights in the town near all killed", "short": "Robert of Artois rides into the town after the fugitives and is surrounded in the streets; of about 290 Templars five escape"},
+ "murten-1476": {"won": 0, "objective": "taken", "losses": "Burgundians about 10,000, Swiss under 600", "short": "The Swiss come out of the woods in the rain, storm the Grünhag and fall on the camp; the Burgundians are driven into the lake"},
+ "nancy-1477": {"won": 0, "objective": "taken", "losses": "most of Charles's army killed", "short": "The Swiss main body marches round through the snowy woods onto the Burgundian flank; the army breaks and Charles is killed"},
  "mogadishu-1993": {"won": 0, "objective": "held", "losses": "Somali far heavier (18 US killed)", "short": "The force holds round the crash site through the night until relieved"},
  "mojkovac-1916": {"won": 0, "objective": "held", "losses": "Austro-Hungarians heavier (700 against about 205)", "short": "Montenegrins beat off the attack by noon and hold the Bojna njiva; Reinöhl killed leading his last reserves"},
  "mons-1914": {"won": 1, "objective": "taken", "losses": "Germans heavier", "short": "Rifle and machine-gun fire cut down the Germans; the British fall back by afternoon"},

@@ -1,0 +1,13 @@
+# Pictures for the Murten section of The Medieval Wars II. Each is public domain or openly licensed, checked on
+# its source page. The file goes in images/books/medieval_2/ under `file`; until it is there the book shows a
+# captioned slot with this credit and source.
+# The Zürcher Schilling illustration of the battle is the Wikipedia article's infobox image (read via Wikiwand:
+# "Illustration from the Zürcher Schilling (1480/1484)"). Public domain by age; the Commons licence tag and file
+# name were not seen and are to be confirmed when the image is fetched.
+- id: murten-schilling
+  file: murten-schilling.jpg
+  caption: "The battle of Murten in Diebold Schilling's Zürich chronicle, made within a decade of it."
+  credit: "Diebold Schilling the Elder, Zürcher Schilling, 1480-1484"
+  licence: "Public domain"
+  source: "https://wikiwand.com/en/articles/Battle_of_Morat"
+  alt: "A late 15th-century chronicle illustration of the battle of Murten."
