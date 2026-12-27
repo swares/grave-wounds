@@ -146,6 +146,15 @@ not this repository.
     every number is ours; the ash plays as rough ground and the terraces as a slope; the bunkers and minefields are our
     placing; the tunnels are not modelled; the tanks that crossed at 1400 come after the field ends; the travel map's
     coast is drawn roughly and its climate is the tropical one, a step cooler.
+  - The enemy commander's self-play (36 runs each, on GitHub): as fought in Le Cateau 19 runs, V Beach 4,
+    Douaumont 19, Vimy 1, Passchendaele 33, Belleau Wood 36, Amiens 34, Pavlov's House 36, Prokhorovka 32,
+    Betio 0, Pegasus Bridge 11, Pointe du Hoc 28, Arnhem bridge 36, Bastogne 36 and Iwo Jima 9. Mismatches:
+    V Beach (the British take the objective in 31 runs, though they lose fewer than the Ottomans' 74%); Vimy
+    (Hill 145 falls on the day in 35, the Germans losing 75% to the Canadians' 4%); Betio (no beachhead held at
+    the time limit in any run, the Marines losing 11% to the Japanese 3%); Pegasus Bridge (the guard holds or
+    both sides wear down in 25, the British losing 65%: the surprise of the gliders is not modelled); Iwo Jima
+    (the western beach reached in only 9). Some losses look too light: the British at Arnhem lose none and the
+    Australians at Amiens 0.1%. Recorded, not tuned.
   - Pictures: none yet.
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
   hattin-research, arsuf-mansourah-research and
