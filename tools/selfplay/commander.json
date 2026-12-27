@@ -370,28 +370,28 @@
    "sides": [
     {
      "bar": {
-      "outcome": "loss",
-      "ratio": 0.18
+      "outcome": "win",
+      "ratio": 0.02
      },
      "drew": 0.0,
-     "lost_share": 0.109,
+     "lost_share": 0.179,
      "side": "Marines",
      "stance": "attack",
-     "won": 0.0
+     "won": 0.58
     },
     {
      "bar": {
-      "outcome": "win",
-      "ratio": 5.53
+      "outcome": "loss",
+      "ratio": 48.42
      },
      "drew": 0.0,
-     "lost_share": 0.027,
+     "lost_share": 0.016,
      "side": "Japanese",
      "stance": "hold",
-     "won": 1.0
+     "won": 0.42
     }
    ],
-   "stamp": "39f7bc91c0bf"
+   "stamp": "07cf9f9cd0c7"
   },
   "bosworth-1485": {
    "runs": 36,
@@ -2219,27 +2219,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.61
+      "ratio": 0.28
      },
      "drew": 0.0,
-     "lost_share": 0.323,
+     "lost_share": 0.314,
      "side": "British",
      "stance": "attack",
-     "won": 0.89
+     "won": 0.61
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.66
+      "ratio": 4.03
      },
      "drew": 0.0,
-     "lost_share": 0.736,
+     "lost_share": 0.196,
      "side": "Ottomans",
      "stance": "hold",
-     "won": 0.11
+     "won": 0.39
     }
    ],
-   "stamp": "6537bd6d1e5f"
+   "stamp": "147dc33a1ae5"
   },
   "vimy-1917": {
    "runs": 36,
@@ -2247,13 +2247,13 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 7.44
+      "ratio": 7.27
      },
      "drew": 0.0,
-     "lost_share": 0.038,
+     "lost_share": 0.037,
      "side": "Canadians",
      "stance": "attack",
-     "won": 0.97
+     "won": 0.94
     },
     {
      "bar": {
@@ -2261,13 +2261,13 @@
       "ratio": 0.14
      },
      "drew": 0.0,
-     "lost_share": 0.749,
+     "lost_share": 0.756,
      "side": "Germans",
      "stance": "hold",
-     "won": 0.03
+     "won": 0.06
     }
    ],
-   "stamp": "2e31587deb70"
+   "stamp": "eb0bafc65984"
   },
   "visby-1361": {
    "runs": 36,

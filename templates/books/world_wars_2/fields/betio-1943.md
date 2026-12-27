@@ -16,6 +16,8 @@ The Central Pacific campaign against Japan began in the Gilbert Islands. Tarawa 
 ### The battle
 H-hour was put back twice, to 0900; the first tractor hit the seawall at 0910. About 87 tractors delivered roughly 1,500 Marines, losing eight to enemy fire. Schoettel's 3/2 landed on Red One, Amey's 2/2 on Red Two, Crowe's 2/8 on Red Three. The tide that had been hoped for never came: the fourth and fifth waves, in Higgins boats, ran aground all along the reef, and their men climbed out across the coral and began the slow wade ashore in waist-deep water, raked by small arms, machine guns and heavier weapons. Schoettel stayed in his boat, radioing "I have nothing more to land." Behind the seawall most of the Marines were pinned down by automatic fire. Of the 5,000 who crossed the reef that day, 1,500 had fallen by night, but the beachhead on Red Two and Red Three held. The island was taken after 76 hours.
 
+{{picture:betio-marines-storm}}
+
 ### Where the accounts disagree
 - **The garrison.** 4,500 Japanese (History.com); Naval History gives no total, but over 1,000 in reserve east of Red Three.
 - **The tractors.** 125 were wanted; about 87 took part (Naval History).

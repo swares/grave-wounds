@@ -1,0 +1,18 @@
+# Pictures for the Passchendaele section of The World Wars II. Public domain, checked on its source page. The file goes
+# in images/books/world_wars_2/ under `file`; until it is there the book shows a captioned slot with this credit and
+# source. The file is on Wikimedia Commons, but its pages could not be fetched from here; `source` is the mirror page
+# that was checked (it carries the Commons description and licence). Swap in the Commons URL when someone can confirm it.
+- id: passchendaele-pioneers
+  file: passchendaele-pioneers.jpg
+  caption: "Canadian pioneers laying tape through the mud for a road to Passchendaele, October–November 1917."
+  credit: "British official photographer, Imperial War Museums"
+  licence: "Public domain (UK Government photograph)"
+  source: "https://download.osmand.net/wiki/File:Canadian_Pioneers_laying_tape.jpg"
+  alt: "A black and white photograph of soldiers laying a tape line across a sea of mud and shell holes."
+- id: passchendaele-mud-road
+  file: passchendaele-mud-road.jpg
+  caption: "Mud Road to Passchendaele, painted in 1917 by Douglas Culham, who brought ammunition up nightly to the 3rd Canadian Division's guns in the battle."
+  credit: "Douglas W. Culham"
+  licence: "Public domain (in Canada and the United States)"
+  source: "https://en.wikipedia.com/wiki/File:Douglas_W._Culham_-_Mud_Road_to_Passchendaele.jpg"
+  alt: "A painting of a muddy road across a ruined landscape under a grey sky."
