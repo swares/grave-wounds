@@ -112,6 +112,7 @@ not this repository.
   - Wolmi-do: the morning landing only (not Red and Blue Beaches on the evening tide); the companies' strengths and the garrison's split are ours; the air strikes are folded into the naval gunfire; the travel map draws the harbour as boxes.
   - Naktong Bulge: the Marines' attack of 17 August on Obong-ni Ridge only (not the 9th Infantry at Cloverleaf Hill, nor the night counter-attack and the ridge's fall on the 18th); every number but the four T-34s is ours; the air strikes are not on the field, and a Corsair's kill of the last T-34 is the Pershings'.
   - The Hook: the night of 28-29 May only (not the earlier shelling or the Black Watch's battle of November 1952); every number is ours; the ridge's shape follows its name; the fourth attack is folded into the flank battalion, and the King's who repulsed it are not on the field.
+  - Long Tan: the platoons' split, the APCs' load and every Viet Cong number are ours; the helicopters' ammunition drop is a phase note, not a resupply; the Phantoms, which could not find their target in the rain, are left out; the rubber plantation is woods with gaps.
   - Korea and Vietnam II pictures: none yet.
 - **The World Wars II: what its battlefields lack** (data/books.yaml `world_wars_2`; the project's
   world-wars-ii-research doc). Gaps, as found:

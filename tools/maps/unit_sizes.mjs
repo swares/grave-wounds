@@ -651,6 +651,18 @@ export const UNIT_SIZES = {
     "North Vietnamese battalion (through the north wire)": "battalion",
     "North Vietnamese machine guns": "section",
   },
+  "longtan-1966": {
+    "11 Platoon (cut off forward)": "platoon",
+    "10 Platoon": "platoon",
+    "12 Platoon": "platoon",
+    "D Company headquarters, the gunners' observers and the M60s": "section",
+    "3 Troop's APCs with A Company": "company",
+    "275th Regiment battalion (the frontal attacks)": "battalion",
+    "275th Regiment battalion round the north": "battalion",
+    "275th Regiment battalion round the south": "battalion",
+    "D445 Battalion": "battalion",
+    "Viet Cong machine guns": "platoon",
+  },
   "lundys-lane-1814": {
     "Scott's brigade (9th, 11th, 22nd)": "brigade",
     "25th Infantry (Jesup)": "battalion",

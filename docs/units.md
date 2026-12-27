@@ -4859,3 +4859,13 @@ hull-down behind the ridge, and a counter-attack company of 120 at the fourth ph
 Corps artillery on call. The Chinese: an assault battalion of 600, a second of 600 at the second phase, 500 on the right flank,
 and 30 guns and mortars. Every number is ours. The objective is the Hook, which the Dukes held. It is drawn by
 `tools/maps/make_hook_field.mjs`.
+
+**Long Tan, 18 August 1966** (`data/fields/longtan-1966.yaml`), in Korea and Vietnam II. The field is 160 × 140 hexes,
+about 1,600 by 1,210 m, with north at the top: the rubber trees in their rows (woods, with gaps), the cart tracks through
+them and the jungle edge on the east. The weather is a monsoon downpour (heavy rain) with deep mud. D Company, 6 RAR, 108
+men: 11 Platoon cut off forward, 10 and 12 Platoons, and company headquarters with the gunners' observers and the M60s, with
+18 of the 1st Field Regiment's pack howitzers and the US A Battery's six 155-mm guns on call; 3 Troop's APCs with A Company
+come on from the west at the third phase. The Viet Cong: a battalion of the 275th Regiment in front (600) and one round each
+flank (450 each), D445 Battalion (300) to the south-west, a machine-gun section and six mortars. The 108 and the six 155s
+are the sources'; every other number is ours, inside the accounts' 700 to 2,500, which an accounts option sets. The objective
+is D Company's position, which held. It is drawn by `tools/maps/make_longtan_field.mjs`.

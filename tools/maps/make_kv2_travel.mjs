@@ -98,3 +98,25 @@ buildCampaign({
     { name: "The Chinese 133rd Division", type: "foot", side: "Chinese", men: 6500, tools: true, at: "chinese" },
   ],
 });
+
+buildCampaign({
+  id: "longtan-1966", script: "make_kv2_travel.mjs", title: "Long Tan, August 1966: Nui Dat and the plantation", name: "Long Tan, 1966",
+  start_date: "1966-08-18", calendar: "gregorian", latitude: 11, climate: "tropical", climate_shift: 0, hexKm: 0.5,
+  bounds: [107.20, 10.62, 107.32, 10.52], midLat: 10.57,
+  header: ["Places at their sites, approximate; the plantation's edges and the tracks drawn by hand.", "",
+    "What happened, briefly: on 17 August 1966 the 1st Australian Task Force base at Nui Dat was mortared from the east; next",
+    "day D Company, 6 RAR, sent out to find the firing positions, ran into the Viet Cong in the Long Tan rubber plantation.",
+    "Numbers below are round figures for play."],
+  places: { nuidat: [10.583, 107.236], plantation: [10.570, 107.262], longtan: [10.560, 107.282], vc: [10.585, 107.290] },
+  names: { nuidat: "Nui Dat", plantation: "Long Tan rubber plantation", longtan: "Long Tan village", vc: "The Viet Cong's camp (supposed)" },
+  notes: { nuidat: "The 1st Australian Task Force base", plantation: "Where D Company fought on 18 August 1966" },
+  rivers: {}, majorRivers: [], streams: [], bridges: [], fords: [],
+  water: [], marsh: [], woods: [[[10.570, 107.262], 1.2], [[10.590, 107.300], 1.5]], hills: [[[10.583, 107.236], 0.3]], mountains: [],
+  roads: [["nuidat", "plantation", "longtan"]],
+  towns: [], villages: ["longtan"],
+  kinds: { plantation: "objective" }, depots: { nuidat: ["Australians"], vc: ["Viet Cong"] },
+  forces: [
+    { name: "6th Battalion, Royal Australian Regiment", type: "foot", side: "Australians", men: 800, tools: true, at: "nuidat" },
+    { name: "The 275th Regiment and D445 Battalion", type: "foot", side: "Viet Cong", men: 2000, tools: true, at: "vc" },
+  ],
+});
