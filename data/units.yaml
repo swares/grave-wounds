@@ -1384,6 +1384,13 @@ commander:
   #   Easting a platoon with one M1 immobilised stayed where it was for the rest of the battle.
   #   Design choice.
   leave_disabled: true
+  # close_on_empty: a unit out of fire fights as men without missiles (it may charge, with charge_odds);
+  #   attacking, out, with no supply source in reach, it closes on a target that is out of fire too
+  #   or pinned, if it has the odds, rather than falling back to its side's edge. Self-play: at the
+  #   Little Bighorn the war bands shot out their arrows in three exchanges and rode back to the map
+  #   edge and out again, again and again, while Custer's men lay out of cartridges on the hill and
+  #   none closed (the project's little-bighorn-study). Design choice.
+  close_on_empty: true
   hesitate: {green: 30, regular: 10, veteran: 0}
   charge_odds:
     attack: {green: 100, regular: 80, veteran: 60}

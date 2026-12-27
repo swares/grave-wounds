@@ -23,6 +23,8 @@ table: indian-wars-1865-71-arrows
 travel: {map: little-bighorn-1876, place: "Last Stand Hill", within: 2, sides: ["US Army", "Lakota and Cheyenne"]}
 size: [200, 180]
 weather: {cond: fair, wind: calm, dir: S, ground: {mud: 0, snow: 0}}
+# Supply dumps placed before the battle (side 0 or 1): its units within ammunition.reach of one can resupply there.
+dumps: [{at: [12, 70], side: 1}, {at: [16, 160], side: 1}]
 # The place the battle was fought for (side: the army that attacked it; radius: the hexes round it that count): the enemy commander's objective.
 objective: {at: [122, 40], side: 1, name: "Last Stand Hill", radius: 5}
 # How long the fight went on, in exchanges from the first, by the account (Custer's battalion destroyed, a little over an hour by our estimate (no source read gives clock times), from about 16:00): self-play runs at least this long (never past commander.self_play.most).
