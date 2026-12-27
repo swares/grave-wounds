@@ -561,6 +561,16 @@ export const UNIT_SIZES = {
     "North Korean machine guns (931)": "section",
     "North Korean machine guns (the west spur)": "section",
   },
+  "hook-1953": {
+    "The Dukes' company on the Hook (the bend)": "company",
+    "The Dukes' platoons down the ridge": "company",
+    "Vickers machine guns": "platoon",
+    "Centurions hull-down behind the ridge": "section",
+    "The Dukes' counter-attack company": "company",
+    "Chinese assault battalion (first attack)": "battalion",
+    "Chinese assault battalion (second attack)": "battalion",
+    "Chinese battalion on the right flank": "battalion",
+  },
   "hue-1968": {
     "H Company, 2/5 Marines (before the headquarters)": "company",
     "G Company, 2/5 Marines (at the hospital)": "company",

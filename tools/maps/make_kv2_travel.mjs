@@ -75,3 +75,26 @@ buildCampaign({
     { name: "The North Korean 4th Division", type: "foot", side: "North Koreans", men: 7000, tools: true, at: "obongni" },
   ],
 });
+
+buildCampaign({
+  id: "hook-1953", script: "make_kv2_travel.mjs", title: "The Hook, May 1953: the Commonwealth Division's front by the Samichon", name: "The Hook, 1953",
+  start_date: "1953-05-28", calendar: "gregorian", latitude: 38, climate: "korea", climate_shift: 0, hexKm: 1,
+  bounds: [126.76, 38.08, 126.94, 37.98], midLat: 38.03,
+  header: ["The Samichon and the roads drawn by hand; places at their sites, approximate.", "",
+    "What happened, briefly: in the last months of the war the Hook, a ridge on the 1st Commonwealth Division's front, was",
+    "fought over three times; on the night of 28-29 May 1953 the Duke of Wellington's Regiment held it. Numbers below are",
+    "round figures for play."],
+  places: { hook: [38.0291, 126.8425], yongdong: [38.015, 126.860], samichon: [38.040, 126.800], chinese: [38.050, 126.845], rear: [38.000, 126.880] },
+  names: { hook: "The Hook", yongdong: "Yong Dong", samichon: "The Samichon valley", chinese: "The Chinese hills", rear: "Brigade rear" },
+  notes: { hook: "Held by the Dukes on the night of 28-29 May 1953" },
+  rivers: { samichon: [[38.08, 126.79], [38.04, 126.80], [38.00, 126.79], [37.98, 126.78]] }, majorRivers: [],
+  streams: [], bridges: [], fords: [],
+  water: [], marsh: [], woods: [], hills: [[[38.0291, 126.8425], 0.6], [[38.015, 126.860], 0.5], [[38.050, 126.845], 0.8]], mountains: [],
+  roads: [["rear", "yongdong", "hook"]],
+  towns: [], villages: [],
+  kinds: { hook: "objective" }, depots: { rear: ["United Nations"], chinese: ["Chinese"] },
+  forces: [
+    { name: "1st Battalion, the Duke of Wellington's Regiment", type: "foot", side: "United Nations", men: 800, tools: true, at: "hook" },
+    { name: "The Chinese 133rd Division", type: "foot", side: "Chinese", men: 6500, tools: true, at: "chinese" },
+  ],
+});

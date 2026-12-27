@@ -111,6 +111,7 @@ not this repository.
   - Imjin (Gloster Hill): the last night on Hill 235 only (not the crossings of the 22nd, Castle Hill, or the breakout); the 350's split between the companies, the guns on call and every Chinese number are ours; the air strikes and the bugle calls are not on the field.
   - Wolmi-do: the morning landing only (not Red and Blue Beaches on the evening tide); the companies' strengths and the garrison's split are ours; the air strikes are folded into the naval gunfire; the travel map draws the harbour as boxes.
   - Naktong Bulge: the Marines' attack of 17 August on Obong-ni Ridge only (not the 9th Infantry at Cloverleaf Hill, nor the night counter-attack and the ridge's fall on the 18th); every number but the four T-34s is ours; the air strikes are not on the field, and a Corsair's kill of the last T-34 is the Pershings'.
+  - The Hook: the night of 28-29 May only (not the earlier shelling or the Black Watch's battle of November 1952); every number is ours; the ridge's shape follows its name; the fourth attack is folded into the flank battalion, and the King's who repulsed it are not on the field.
   - Korea and Vietnam II pictures: none yet.
 - **The World Wars II: what its battlefields lack** (data/books.yaml `world_wars_2`; the project's
   world-wars-ii-research doc). Gaps, as found:

@@ -4850,3 +4850,12 @@ Marines relieve them at 1600 (the second phase); 18 howitzers on call. The North
 half of the ridge, a machine-gun section, eight mortars, and four T-34s down the supply route late in the day. The four
 T-34s are the sources'; every other number is ours. The objective is Hills 102 and 109, taken just before dusk. It is drawn
 by `tools/maps/make_naktong_field.mjs`.
+
+**The Hook, 28-29 May 1953** (`data/fields/hook-1953.yaml`), in Korea and Vietnam II. The field is 140 × 120 hexes, about
+1,400 by 1,040 m, with north at the top: the Hook's ridge (high ground and rubble), running north and bending back east, its
+trench with tunnels (cellar hexes) and the wire in front, the cratered slopes and valleys round it, and the Chinese hills along
+the top. It is night. The Dukes: a company of 120 on the bend of the Hook, 80 down the ridge, a Vickers section, Centurions
+hull-down behind the ridge, and a counter-attack company of 120 at the fourth phase, with 36 guns of Commonwealth and US I
+Corps artillery on call. The Chinese: an assault battalion of 600, a second of 600 at the second phase, 500 on the right flank,
+and 30 guns and mortars. Every number is ours. The objective is the Hook, which the Dukes held. It is drawn by
+`tools/maps/make_hook_field.mjs`.
