@@ -26,5 +26,5 @@ The naval bombardment, the battleship Texas among the ships, began at 5.50 a.m. 
 - "Pointe du Hoe", *Small Unit Actions* (US Army, Historical Division), HyperWar: https://ibiblio.org/hyperwar/USA/USA-A-Small/USA-A-Small-1.html
 - "The dramatic story of Pointe du Hoc", NPR: https://www.npr.org/2024/06/07/nx-s1-4993494/pointe-du-hoc-dday-biden-normandy-speech
 - Daniel R. Champagne, "The Pointe du Hoc Rangers", Warfare History Network: https://warfarehistorynetwork.com/article/the-pointe-du-hoc-rangers-a-madmans-d-day-mission/
-- Thomas M. Hatfield, *Rudder*, chapter 7 (Project MUSE excerpt): https://muse.jhu.edu/books/9781603442640/9781603442640-16.pdf
+- *Rudder*, chapter 7, "Pointe du Hoc, June 6–8, 1944" (Project MUSE excerpt): https://muse.jhu.edu/books/9781603442640/9781603442640-16.pdf
 - "D-Day at Pointe-du-Hoc", PBS: https://www.pbs.org/video/d-day-at-pointe-du-hoc-hl7n4j
