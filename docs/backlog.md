@@ -147,11 +147,19 @@ not this repository.
   - No clock times survive for Custer's fight: all the Little Bighorn's phase times are estimates, and
     its deployment is one reading of movements the NPS says have never been determined.
   - The enemy commander's self-play does not reproduce the as-fought result at Guilford Courthouse
-    (the Americans win all 36 runs) or Salamanca (the French win all 36), and splits Breitenfeld
-    evenly; nor at the Little Bighorn, where Custer's companies win all 36 (the warriors come on in
-    blocks and the troopers' breech-loaders put them down). Inkerman, the Crater and the Sunken Road
-    go as fought (the Union takes the lane in 58% of runs). Recorded, not tuned. Breitenfeld's 36 runs were played on GitHub (a run takes about
-    12 minutes here); the others here.
+    (the Americans win all 36 runs) or Salamanca (the French win all 36). Inkerman, the Crater and the
+    Sunken Road go as fought (the Union takes the lane in 58% of runs). Recorded, not tuned.
+  - The Little Bighorn (studied in the project doc "little-bighorn-study"): the warrior bands shot out
+    their arrows in about three exchanges and then shuttled to their map edge for more, and troopers out
+    of cartridges were never charged, so Custer's companies won all 36 runs. Two changes, as chosen: the
+    warriors' camps by the river refill them (two dumps on the field's west side), and an attacking
+    unit out of ammunition closes with an enemy that is out or pinned rather than falling back
+    (units.yaml commander.close_on_empty; units.js and commander.py). The bigger arrow load was not
+    made: the one source found gives 10 to 20 arrows a quiver. The warriors now win 14 of 36 (was 0).
+    Across all 60 fields the rule moved eight results by more than 8%: closer to the accounts at
+    Breitenfeld (the Swedes win 25 of 36, was 18), Cisterna (36, was 31), Wanat (31, was 24) and the
+    Little Bighorn; further at Bull Run (26, was 35), Mons (25, was 34), Cassino's Polish attack (15, was
+    21) and Tumbledown (20, was 23). In all, six more runs go as fought. Recorded, not tuned.
   - The fields have no *Playing time* lines in docs/units.md yet (selfplay-review.md's method).
 
 - **Camp events by contact state: the rest of the design** (project doc "camp-events-design";
