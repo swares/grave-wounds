@@ -14,6 +14,8 @@ In August 1950 the UN forces held the Pusan Perimeter in the south-east corner o
 ### The battle
 The brigade jumped off at 0800 on 17 August as the left wing of a full-scale attack by the 24th Division, reinforced by the 9th Infantry on its right; its first objective was Obong-ni Ridge. Marine air and artillery struck first. The 2nd Battalion, 5th Marines' assault companies took heavy losses on the bare slopes, and with nothing left to commit the attack stalled. At 1600 Newton's 1st Battalion relieved them on the hillsides, Company A replacing E and B replacing D. Fire came from the North Korean 18th Regiment's positions; a platoon outflanked them, and Hills 102 and 109 were taken just before dusk. Late in the day four T-34s came down the main supply route. Marine Pershings, 3.5-inch rockets and 75-mm recoilless rifles knocked out three, one Pershing killing the lead tank at close range, and a Corsair destroyed the last. That night the North Koreans counter-attacked Hill 117 and overran a platoon of Company A; next morning, after an air strike, the Marines swarmed up Hill 117, the North Koreans broke, and the rest of the ridge fell with little resistance. By 19 August the 4th Division was back across the river.
 
+{{picture:naktong-third-objective}}
+
 ### Where the accounts disagree
 - **The North Koreans.** 7,000 in the 4th Division (Wikipedia's infobox); the HistoryNet account begins with 800 men of the 3rd Battalion, 16th Regiment crossing near the Ohang ferry.
 - **Their losses.** About 1,200 killed in the whole battle (the Warfare History Network); no count for the ridge itself was found.

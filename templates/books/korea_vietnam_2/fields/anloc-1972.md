@@ -12,6 +12,8 @@ In the spring of 1972, with most American troops gone, North Vietnam launched it
 ### The battle
 In the early morning of 13 April the North Vietnamese shelled An Loc with mortars, rockets and heavy artillery. Shortly after daybreak a combined assault of infantry and about forty T-54 and PT-76 tanks came in from the north-east, the tanks storming down the main north-south street. They had no infantry with them. Most of the South Vietnamese had never faced tanks, but one of the leading tanks was knocked out by an ARVN soldier with an M72 light anti-tank weapon, which showed the infantry they could stop them, and the defenders went on to use the LAW with great success. The attackers took several hills to the north and much of the northern part of the town, held by the 8th Regiment and the 3rd Ranger Group, and pushed the defenders back toward the south before massive air strikes, B-52s among them, halted them. The ARVN held the southern half. The attacks went on, on 15 April and again on 11 May, until the siege was lifted in June.
 
+{{picture:anloc-aa-gun}}
+
 ### Where the accounts disagree
 - **The tanks.** About forty T-54s and PT-76s (the US Army), or "swarms" of T-54s (HistoryNet).
 - **The defenders.** About 3,500 (HistoryNet), or the 5th Division's 3,150 with Task Force 52's 500, the 3rd Ranger Group and some 2,000 local forces (Wikipedia).

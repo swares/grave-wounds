@@ -13,6 +13,8 @@ In April 1951 the Chinese launched their Spring Offensive. The British 29th Inde
 ### The battle
 A Company came off Castle Hill at less than half strength, every officer killed or wounded; one of D Company's platoons was shredded falling back; B Company had only 20 riflemen left to reach Hill 235 on the morning of the 24th. By the afternoon of the 24th the Glosters had about 350 men able to fire a rifle. Carne drew them in along the long, thin crest. The Glosters were on their own, clustered on Hill 235 under repeated assaults and mortar fire; when the assaults seemed overwhelming, the battalions called their own artillery onto their own positions. The Chinese reached the crest from the north-west and were thrown back, and fighter-bombers struck their concentrations. Attempts to reach the Glosters failed, the last stopped 2,000 yards short of the hill. At dawn on the 25th mist let the Chinese close unseen. The brigade was ordered back, and soon after 9.30 a.m. Carne let his company commanders try to fight their way out. Harvey's party of about 104 got through to the UN lines with 46; Carne and 459 Glosters were captured.
 
+{{picture:imjin-centurion}}
+
 ### Where the accounts disagree
 - **The Chinese.** About 27,000 in the 63rd Army (Wikipedia, DVIDS), nearly 30,000 (the Warfare History Network), or over 27,000 (Wikipedia's article on Carne).
 - **The losses.** 622 of the Glosters among the brigade's 1,091 casualties (the National Army Museum), or 620 killed, wounded or captured (the Warfare History Network). About 800 went into the battle and 217 mustered on 27 April (the Western Daily Press). Chinese losses were estimated at 70,000 for the whole battle (the National Army Museum) or at more than 10,000 (the Warfare History Network).

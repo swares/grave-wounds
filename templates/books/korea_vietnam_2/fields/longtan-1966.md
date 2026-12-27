@@ -13,6 +13,8 @@ In 1966 the 1st Australian Task Force set up its base at Nui Dat in Phuoc Tuy Pr
 ### The battle
 D Company relieved B Company at about 1 p.m. at the edge of the plantation. In the afternoon 11 Platoon, leading, met a small group of Viet Cong and then came under sustained machine-gun fire. D Company, 108 men with a three-man New Zealand artillery observer party, was cut off and outnumbered by at least ten to one, and fought for its life in the pouring rain as the ammunition dwindled. The task force's guns fired round it; close air support could not be used because the target could not be found in the weather. At 5 p.m. Smith radioed for ammunition, and two RAAF No. 9 Squadron Iroquois flew in low through the storm and dropped the boxes, wrapped in blankets, into the company's position under fire. At 6.25 p.m. 3 Troop's APCs, carrying A Company, attacked from the west into D445 Battalion, and reached the defenders after last light. D Company had withstood massed attacks for three hours. Of its men 18 were killed and 24 wounded, all but one of the dead from D Company. Next day the Australians counted 245 enemy dead in the plantation and the jungle round it, with signs that more had been carried away.
 
+{{picture:longtan-after}}
+
 ### Where the accounts disagree
 - **How many.** Some 2,500 Viet Cong, from captured documents and prisoners (the Anzac Portal), 1,500 to 2,500 (the Australian claim, Wikipedia), or 700 (Viet Cong and North Vietnamese sources, Wikipedia). An accounts option sets this.
 - **Their losses.** 245 bodies counted, with 350 wounded and 3 captured claimed (Australian figures); 50 killed and 100 wounded (Viet Cong and North Vietnamese sources, as Wikipedia gives them).

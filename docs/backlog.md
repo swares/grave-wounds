@@ -116,7 +116,9 @@ not this repository.
   - Ap Bac: the helicopters are not on the field (the reserve comes on where it landed, and the five shot down are a phase note); the 8th Airborne's drop at dusk is left out; the government forces' split is ours; the wound table is the 1965-70 one, borrowed for 1963.
   - LZ Albany: the ambush on the march only; the companies' split, the guns and every North Vietnamese number are ours; the column is drawn as companies in line along the way, not in single file; the killing of the wounded in the grass and the night are not modelled beyond dusk.
   - An Loc: the first assault of 13 April only (not the attacks of 15 April and 11 May, nor the siege); the M72 LAW plays as the rules' rocket launcher; the air strikes are folded into one support battery; the wound table is the 1965-70 one, borrowed for 1972; the town's plan is drawn as a grid.
-  - Korea and Vietnam II pictures: none yet.
+  - Korea and Vietnam II pictures: Naktong, Wolmi-do, Imjin, Long Tan and An Loc have one each, named from the
+    Naval History and Heritage Command, the Australian War Memorial and the US Air Force museum; none of the files is in
+    images/books/korea_vietnam_2/ yet, so the book shows captioned slots. The Hook, Ap Bac and LZ Albany have none yet.
 - **The World Wars II: what its battlefields lack** (data/books.yaml `world_wars_2`; the project's
   world-wars-ii-research doc). Gaps, as found:
   - Le Cateau: the battalions' strengths and every German number on the field are ours; the British guns in

@@ -1,0 +1,9 @@
+# Pictures for this section of Korea and Vietnam II. Public domain, checked on its source page. The file goes in
+# images/books/korea_vietnam_2/ under `file`; until it is there the book shows a captioned slot with this credit and source.
+- id: anloc-aa-gun
+  file: anloc-aa-gun.jpg
+  caption: "A North Vietnamese mobile anti-aircraft gun destroyed by a 500-lb bomb during the siege of An Loc, 1972."
+  credit: "US Air Force photograph, National Museum of the US Air Force"
+  licence: "Public domain (work of the US Government)"
+  source: "https://www.nationalmuseum.af.mil/Upcoming/Photos/igphoto/2000274174/"
+  alt: "A black and white photograph of a wrecked tracked anti-aircraft gun."

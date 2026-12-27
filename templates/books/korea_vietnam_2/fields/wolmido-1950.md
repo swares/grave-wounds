@@ -14,6 +14,8 @@ By late summer 1950 the North Korean army had pushed the UN forces back into the
 ### The battle
 At 0633 on 15 September, a miserable overcast day, the assault elements of 3/5 Marines landed on Wolmi-do's rocky shore with a platoon of M26 Pershing tanks, a section of dozer tanks and a flame tank, some 1,250 men in all with the tanks and engineers. They shrugged off intermittent fire and streamed inland, and within 22 minutes Sergeant Alvin Smith raised the American flag over Radio Hill. "That's it, let's get some coffee," MacArthur said. The Marines wheeled right along the shore to take So-Wolmi-do, and Taplett mined and guarded the causeway to hinder reinforcements from Inchon. Within an hour and a half the island and about 400 North Koreans, dead, wounded or captured, were in Marine hands; by 1200 the mopping up was done. Then they waited, cut off by the falling tide, until the main landings that evening.
 
+{{picture:wolmido-green-beach}}
+
 ### Where the accounts disagree
 - **When it was secured.** Within an hour and a half (an article on the landing, via ProQuest), by 0800 for most of it (the Marine Corps Heritage book), and the mopping up complete by 1200 (the United Nations Command).
 - **The landing time.** 0633 (most accounts) or 0630 (the Naval History and Heritage Command).
