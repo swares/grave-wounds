@@ -107,21 +107,27 @@ not this repository.
 ## Deferred work
 
 - **The Black-Powder Wars II: what its battlefields lack** (data/books.yaml `black_powder_2`; the
-  project's breitenfeld-, guilford-, salamanca-, chippawa- and waterloo-research docs). Five battles
-  so far, four more to come (Inkerman, Antietam, the Crater, the Little Bighorn). Gaps, as found:
+  project's breitenfeld-, guilford-, salamanca-, chippawa- and waterloo-research docs, and
+  bp2-later-research for Inkerman, Antietam, the Crater and the Little Bighorn). Gaps, as found:
   - Breitenfeld's fronts stood some 5 km long, too wide for a 220-column field, so its lines are
-    drawn closer together; the Düben road's ditches are not drawn. Salamanca, Waterloo (and to come,
-    Antietam) are one sector each, as agreed.
+    drawn closer together; the Düben road's ditches are not drawn. Salamanca, Waterloo, Antietam and
+    the Little Bighorn are one sector each, as agreed. The Sunken Road is drawn as a trench, the Crater
+    with west at the top, and the Little Bighorn's troopers have no revolvers (the arrow table offers
+    none).
   - No count of guns by division was found for Salamanca, nor strengths for most of Hougoumont's
     garrison; the figures are estimates, said so in each field and chapter. The sizes of Hougoumont's
     buildings, garden, orchard and wood are estimates too.
   - Several phase times are estimates, marked "(est.)" in the phase notes.
-  - Pictures: none of the five files is in images/books/black_powder_2/ yet, so the book shows
-    captioned slots. Commons could not be fetched from the session; three licences were read on
-    mirrors, one (the Sunken Road's, to come) on the Library of Congress's own page.
+  - Pictures: none of the files is in images/books/black_powder_2/ yet, so the book shows captioned
+    slots. Commons could not be fetched from the session; most licences were read on mirrors, the
+    Sunken Road's on the Library of Congress's own page. Inkerman and the Little Bighorn have none yet.
+  - No clock times survive for Custer's fight: all the Little Bighorn's phase times are estimates, and
+    its deployment is one reading of movements the NPS says have never been determined.
   - The enemy commander's self-play does not reproduce the as-fought result at Guilford Courthouse
     (the Americans win all 36 runs) or Salamanca (the French win all 36), and splits Breitenfeld
-    evenly; recorded, not tuned. Breitenfeld's 36 runs were played on GitHub (a run takes about
+    evenly; nor at the Little Bighorn, where Custer's companies win all 36 (the warriors come on in
+    blocks and the troopers' breech-loaders put them down). Inkerman, the Crater and the Sunken Road
+    go as fought (the Union takes the lane in 58% of runs). Recorded, not tuned. Breitenfeld's 36 runs were played on GitHub (a run takes about
     12 minutes here); the others here.
   - The fields have no *Playing time* lines in docs/units.md yet (selfplay-review.md's method).
 

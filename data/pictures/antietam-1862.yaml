@@ -1,0 +1,13 @@
+# Pictures for the Sunken Road section of The Black-Powder Wars II. Each is public domain or openly licensed,
+# checked on its source page. The file goes in images/books/black_powder_2/ under `file`; until it is there the
+# book shows a captioned slot with this credit and source.
+# Checked on the Library of Congress's own page (item 2011649971): a stereograph attributed to Alexander Gardner,
+# September 1862, in the Library's Civil War Photograph Collection. A photograph made in 1862 is in the public
+# domain in the United States.
+- id: antietam-gardner
+  file: antietam-gardner.jpg
+  caption: "Confederate dead in the Sunken Road, photographed by Alexander Gardner two days after the battle."
+  credit: "Alexander Gardner (1821-1882), The \"Sunken Road\" at Antietam, stereograph, September 1862, Library of Congress, Civil War Photograph Collection"
+  licence: "Public domain"
+  source: "https://www.loc.gov/item/2011649971"
+  alt: "A black-and-white photograph of dead Confederate soldiers lying in the sunken farm lane at Antietam."

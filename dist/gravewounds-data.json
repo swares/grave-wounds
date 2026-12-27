@@ -6661,11 +6661,20 @@
    "kapyong-1951": "korean",
    "keating-2009": "nuristani",
    "khesanh-1968": "montagnard",
+   "little-bighorn-1876": [
+    "lakota",
+    "cheyenne",
+    "arapaho",
+    "plains_sign"
+   ],
    "lundys-lane-1814": "english",
    "lutzen-1632": "german",
+   "antietam-1862": "english",
    "breitenfeld-1631": "german",
    "chippawa-1814": "english",
+   "crater-1864": "english",
    "guilford-1781": "english",
+   "inkerman-1854": "russian",
    "salamanca-1812": "spanish",
    "waterloo-1815": [
     "walloon",

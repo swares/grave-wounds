@@ -3322,6 +3322,84 @@ The rest of the battle, along the ridge to the east, is off the map:
 
 It is drawn by `tools/maps/make_waterloo_field.mjs`.
 
+**Inkerman, 5 November 1854** (`data/fields/inkerman-1854.yaml`). The field is 200 × 160 hexes, about
+2,190 by 1,520 yards (2,000 by 1,390 m), with north at the top and the Russians coming from the north:
+- Home Ridge (high ground) runs across the south, with the post road climbing to it from the
+  north-east and the Barrier, a wall (hex-side works), across the road below it. Fore Ridge, with the
+  Sandbag Battery (an earth bank open at the back), is north-east of it; Shell Hill is at the north.
+  The Careenage Ravine's sides (slope) run down the west, the slopes to the Tchernaya down the east,
+  and the Quarry Ravine beside the road. Brushwood (scrub) is scattered everywhere (our reading).
+- The weather is fog, the ground muddy.
+- The British, facing north: the 2nd Division's 300 pickets, Adams's 700 at the Sandbag Battery,
+  Pennefather's 1,400 of the 30th, 55th and 95th, the 47th (400) and twelve guns; Buller's 700
+  coming in at the second phase, the Guards (1,350) at the third, Cathcart's 2,000 at the fifth,
+  the two 18-pounders at the sixth and Bosquet's 5,000 French at the seventh. All veteran, with
+  rifle-muskets.
+- The Russians, facing south: Soimonov's first line (6,000) and his reserve behind Shell Hill
+  (9,000), 22 guns on Shell Hill, and Pavlov's column (15,000) coming up at the fourth phase, with
+  smoothbore muskets. They withdraw at noon, as Dannenberg ordered.
+- The objective is Home Ridge, which held.
+
+It is drawn by `tools/maps/make_inkerman_field.mjs`.
+
+**Antietam, 17 September 1862 (the Sunken Road)** (`data/fields/antietam-1862.yaml`). One sector of the
+battle: the field is 160 × 140 hexes, about 1,750 by 1,320 yards (1,600 by 1,210 m), with north at the
+top. The Cornfield to the north and the Lower Bridge to the south are off the map:
+- The Sunken Road runs across the middle, rising gently to a bend and then running south-east,
+  drawn as a trench (hex works) along its length. A low ridge (high ground) runs along its front.
+  The Roulette farm is north of the ridge; the Piper farm and its cornfield (scrub) are behind the
+  lane.
+- The weather is fair and calm.
+- The Confederates, in the lane, facing north: Rodes's Alabamians (850) on the left and G.B.
+  Anderson's North Carolinians (1,200) on the right, both veteran, with 450 of Colquitt's and McRae's
+  men and Cobb's Legion; eight guns near Piper's; R.H. Anderson's division (3,400) coming up at the
+  fourth phase.
+- The Union, facing south: Weber's (1,800) and Morris's (1,800) new brigades and Kimball's veterans
+  (2,100), coming in turn; then Meagher's Irish Brigade (1,300), Caldwell's (1,000) with Barlow's two
+  regiments (350) on the flank, and Brooke's (1,300).
+- The objective is the lane, which the Union took. Rodes's and Anderson's brigades withdraw at the
+  sixth phase, as the misunderstood order took them.
+
+It is drawn by `tools/maps/make_antietam_field.mjs`.
+
+**The Crater, 30 July 1864** (`data/fields/crater-1864.yaml`). The field is 160 × 120 hexes, about
+1,750 by 1,140 yards (1,600 by 1,040 m), drawn with **west at the top**: the Confederates hold the west.
+- The Confederate trench line runs across the field, bulging towards the Union at Elliott's
+  Salient; the Union trench runs parallel about 130 m off (our estimate). Both are trenches (hex
+  works). The crater (rubble) is where the salient stood. Behind the Confederate line are the ravine
+  (wet ground) where Mahone formed, and the high ground at Blandford Church.
+- The weather is fair and calm, a July morning.
+- The Confederates, facing the Union: Ransom's North Carolinians (1,500) north of the crater,
+  Elliott's South Carolinians (900) round it and Wise's Virginians (1,500) south of it, all
+  veteran, with a few guns on the flanks; Mahone's brigades come up in turn, Weisiger's Virginians
+  (800) about 09:00, Wright's Georgians (700) about 11:00 and Sanders's Alabamians (600) about 13:00.
+- The Union: Ledlie's 1st Division (1,500) in front, Potter's (1,500) and Willcox's (1,300) at the
+  third phase and Ferrero's division of US Colored Troops (4,200) at the fourth. The Union guns,
+  which fired from behind their lines, are left out.
+- The objective is the crater, which the Confederates retook. Ransom's and Wise's men hold where
+  they stand.
+
+It is drawn by `tools/maps/make_crater_field.mjs`.
+
+**The Little Bighorn, 25 June 1876 (Custer's fight)** (`data/fields/little-bighorn-1876.yaml`). One sector
+of the battle: the field is 200 × 180 hexes, about 2,190 by 1,710 yards (2,000 by 1,560 m), with north at
+the top. The village across the river and Reno's fight four miles south are off the map:
+- The Little Bighorn's brushy bottom (wet ground) runs down the west side. Battle Ridge (high ground)
+  runs from Last Stand Hill at the north to Calhoun Hill at the south-east, with Greasy Grass Ridge
+  south-west of it. Deep Ravine, the coulee west of the ridge and Medicine Tail Coulee in the south
+  are rough ground. The rest is grass and sage.
+- The weather is fair and calm, a hot June afternoon.
+- The 7th Cavalry, facing south: Company L (45) on Calhoun Hill, Keogh's C and I (80) on Battle Ridge,
+  and Yates's E and F (85) with Custer near Last Stand Hill, dismounted, with breech-loading carbines
+  (their revolvers are left out: the arrow table has none). They fight to the end.
+- The Lakota, Cheyenne and Arapaho: 300 with rifles on Greasy Grass Ridge, Lame White Man's 200 in
+  the coulee and 300 in Deep Ravine, on foot with bows; Gall's 500 horsemen against Calhoun Hill at the
+  third phase and Crazy Horse's 500 round the north at the fourth.
+- The objective is Last Stand Hill, which the warriors took. Custer's movements have never been
+  settled; the deployment is one reading, and all the phase times are estimates.
+
+It is drawn by `tools/maps/make_little_bighorn_field.mjs`.
+
 **Lützen, 16 November 1632** (`data/fields/lutzen-1632.yaml`). The field is 220 × 120 hexes,
 about 2,410 by 1,140 yards (2,200 by 1,040 m), with north at the top:
 - The high road from Lützen to Leipzig runs east and west across the field. Its ditches were

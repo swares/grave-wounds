@@ -352,11 +352,15 @@ maps:                          # the tongue (or tongues, main first) of the peop
   kapyong-1951: korean
   keating-2009: nuristani
   khesanh-1968: montagnard
+  little-bighorn-1876: [lakota, cheyenne, arapaho, plains_sign]   # the nations of the great village, as on the Phil Kearny map
   lundys-lane-1814: english
   lutzen-1632: german
+  antietam-1862: english
   breitenfeld-1631: german
   chippawa-1814: english
+  crater-1864: english
   guilford-1781: english
+  inkerman-1854: russian   # as the Sevastopol map
   salamanca-1812: spanish
   waterloo-1815: [walloon, french]   # Walloon Brabant: Walloon at home, French in writing (as at Mons)
   mogadishu-1993: somali

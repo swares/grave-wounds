@@ -258,6 +258,28 @@ waterloo-1815:
     - "Coldstream light company (the farm)"
     - "3rd Guards light company (the garden)"
     - "Coldstream companies (sent down)"
+inkerman-1854:
+  source: "https://warfarehistorynetwork.com/article/inkerman-the-soldiers-battle/"
+  withdraw:
+    - {unit: "Soimonov's first line", at: 361, to: N}   # about noon Dannenberg orders the retreat (Warfare History Network)
+    - {unit: "Soimonov's reserve (behind Shell Hill)", at: 361, to: N}   # about noon Dannenberg orders the retreat (Warfare History Network)
+    - {unit: "Russian guns on Shell Hill", at: 361, to: N}   # about noon Dannenberg orders the retreat (Warfare History Network)
+    - {unit: "Pavlov's column", at: 361, to: N}   # about noon Dannenberg orders the retreat (Warfare History Network)
+antietam-1862:
+  source: "https://en.wikipedia.org/wiki/Battle_of_Antietam"
+  withdraw:
+    - {unit: "Rodes's Alabama brigade (the lane, west)", at: 166, to: S}   # Lightfoot misunderstands Rodes's order and turns the 6th Alabama about; the brigade follows (the time is our estimate)
+    - {unit: "G.B. Anderson's North Carolina brigade (the lane, east)", at: 171, to: S}   # most of Anderson's brigade withdraws as well (the time is our estimate)
+crater-1864:
+  source: "https://www.beyondthecrater.com/news-and-notes/siege-of-petersburg-sesquicentennial/150-years-ago-today/150-18640730-crater/"
+  hold:
+    - "Ransom's North Carolinians (north of the crater)"
+    - "Wise's Virginians (south of the crater)"
+little-bighorn-1876:
+  source: "https://npshistory.com/publications/libi/index.htm"
+  fight_on: [0]   # none of Custer's five companies survived
+  hold:
+    - "Companies E and F (Yates), with Custer"
 lutzen-1632:
   source: "https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632"
   hold:
