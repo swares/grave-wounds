@@ -280,6 +280,13 @@ little-bighorn-1876:
   fight_on: [0]   # none of Custer's five companies survived
   hold:
     - "Companies E and F (Yates), with Custer"
+hattin-1187:
+  source: "https://en.wikipedia.org/wiki/Battle_of_Hattin"
+  hold:
+    - "The king's battle (knights, with the True Cross)"
+  withdraw:
+    - {unit: "Frankish foot", at: 91, to: [112, 47]}                                   # broke for the Horns and would not come down (the time is ours)
+    - {unit: "Raymond's vanguard (knights of Tripoli and Galilee)", at: 121, to: E}    # charged through to the lake and escaped (the time is ours)
 lutzen-1632:
   source: "https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632"
   hold:

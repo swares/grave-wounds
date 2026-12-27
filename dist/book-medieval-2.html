@@ -1,0 +1,3715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grave Wounds: The Medieval Wars II</title>
+<meta name="description" content="Grave Wounds: The Medieval Wars II, c.1180–1500. More battles of the medieval wars, from Saladin's victory at the Horns of Hattin in 1187. This book shares The Medieval Wars' era.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238e1b2c'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3Ed%25%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* The field-ledger palette of the other pages */
+:root{
+  --bg:#e9ecee; --panel:#f6f7f8; --ink:#1b2127; --muted:#5b6670; --line:#c5ccd2;
+  --steel:#3f4f5d; --blood:#8e1b2c; --blood-soft:#f1d9dc; --gm:#e6ebe0; --gm-edge:#5d6e4b;
+  --display:"Alegreya SC",Georgia,serif; --body:"Alegreya Sans","Gill Sans","Segoe UI",sans-serif;
+  --serif:"Alegreya",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12161a; --panel:#1a2026; --ink:#e2e6e9; --muted:#97a3ad; --line:#2f3942;
+  --steel:#a9b8c5; --blood:#e46576; --blood-soft:#3a1d23; --gm:#1f2a1c; --gm-edge:#8fa678; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161a; --panel:#1a2026; --ink:#e2e6e9; --muted:#97a3ad; --line:#2f3942;
+  --steel:#a9b8c5; --blood:#e46576; --blood-soft:#3a1d23; --gm:#1f2a1c; --gm-edge:#8fa678; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--serif)}
+a{color:var(--blood)}
+header{border-bottom:2px solid var(--ink);padding:20px 16px 14px;max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between}
+header h1{font:700 clamp(1.8rem,5vw,2.6rem)/1.05 var(--display);margin:0}
+header .eyebrow{display:block;font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+header nav{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 .95rem var(--body)}
+.layout{max-width:1180px;margin:0 auto;padding:24px 16px 64px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}
+@media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+.toc{font:400 .92rem/1.4 var(--body)}
+@media (min-width:861px){.toc{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}}
+.toc .ttl{font:700 .78rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc > div > ul > li{margin:0 0 10px}
+.toc > div > ul > li > a{font-weight:700;color:var(--ink)}
+.toc ul ul{padding-left:12px;margin-top:3px;border-left:1px solid var(--line)}
+.toc ul ul a{color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--blood)}
+main{max-width:72ch;min-width:0}
+main h1{font:700 2rem/1.15 var(--display);margin:48px 0 12px;padding-top:12px;border-top:1px solid var(--line);color:var(--ink)}
+main h1:first-child{margin-top:0;border-top:0;padding-top:0}
+main h2{font:700 1.3rem/1.25 var(--display);margin:30px 0 8px;color:var(--steel)}
+main p,main li{hyphens:auto;overflow-wrap:break-word}
+.bodychart-fig{float:right;margin:0 0 .8em 1.2em;text-align:center;max-width:170px}   /* where a table's wounds fell */
+.bodychart-fig figcaption{font-size:.78em;color:var(--muted,#666);line-height:1.3}
+.bodychart text{fill:currentColor;opacity:.6}
+.bodychart [fill-opacity]{fill:var(--heat,#9b2226);stroke:var(--muted)}   /* the heat: red on paper, a brighter red on the dark page */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bodychart{--heat:#ff6b6b}}
+:root[data-theme="dark"] .bodychart{--heat:#ff6b6b}
+@media (max-width:560px){.bodychart-fig{float:none;margin:0 auto 1em}}   /* a long web address in a source list wraps rather than widening the page */
+main strong{font-weight:700}
+main ul,main ol{padding-left:1.3em}
+main li{margin:3px 0}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font:400 .9rem/1.4 var(--body);min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink);white-space:nowrap}
+tbody tr:nth-child(even){background:var(--panel)}
+.admonition{margin:18px 0;padding:12px 16px;border-radius:4px;border:1px solid var(--line);background:var(--panel);font:400 .98rem/1.55 var(--body)}
+.admonition p{margin:6px 0}
+.admonition-title{font:700 .78rem var(--mono)!important;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px!important;color:var(--muted)}
+.admonition.example{border-left:4px solid var(--blood);background:var(--blood-soft)}
+.admonition.example .admonition-title{color:var(--blood)}
+.admonition.gm{border-left:4px solid var(--gm-edge);background:var(--gm)}
+.admonition.gm .admonition-title{color:var(--gm-edge)}
+.admonition.story{border-left:4px solid var(--muted);font-style:normal}
+.admonition.story .admonition-title{color:var(--muted)}
+figure.pic{margin:20px 0;page-break-inside:avoid}
+figure.pic img{display:block;max-width:100%;height:auto;border:1px solid var(--line)}
+figure.pic figcaption{font:400 .86rem/1.45 var(--body);color:var(--muted);margin-top:6px}
+figure.pic .credit{display:block;font-size:.8rem}
+figure.pic .slot-box{border:1px dashed var(--line);background:var(--panel);padding:28px 12px;text-align:center;font:500 .85rem var(--body);color:var(--muted)}
+.note{font:400 .85rem var(--body);color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+.index{columns:2 16rem;column-gap:28px}
+.ix{margin:0 0 4px;font-size:.9rem;break-inside:avoid}
+.ix-letter{font:700 .9rem var(--mono);color:var(--blood);margin:14px 0 4px;break-after:avoid}
+@page{margin:16mm 14mm 18mm;@bottom-center{content:counter(page);font:9pt sans-serif}}
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  header nav,.toc .noprint{display:none}
+  header{border-color:#000}
+  .layout{display:block;padding:0}
+  .toc{page-break-after:always}
+  main{max-width:none}
+  main h1{page-break-before:always;border:0}
+  main h1:first-child{page-break-before:avoid}
+  main h2,.admonition,table{page-break-inside:avoid}
+  .tw{overflow:visible}
+  table{min-width:0;width:100%;font-size:.8rem}
+  th,td{padding:4px 6px;overflow-wrap:break-word}   /* a wide table fits the paper rather than shrinking the whole book */
+  a{color:inherit;text-decoration:none}
+  .admonition{background:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><span class="eyebrow">Grave Wounds · blood, bivouac and weather · playtest rules</span><h1>The Medieval Wars II</h1></div>
+  <nav><a href="rules.html">Rules</a><a href="book-medieval.html">The Medieval Wars</a><a href="book-black-powder.html">The Black-Powder Wars</a><a href="book-black-powder-2.html">The Black-Powder Wars II</a><a href="book-world-wars.html">The World Wars</a><a href="book-korea-vietnam.html">Korea and Vietnam</a><a href="book-late-wars.html">The Late Wars</a><a href="guide.html">How to play</a><a href="campaign.html">Campaign</a><a href="roller.html">Wound roller</a><a href="team.html">Team builder</a><a href="travel.html">Travel map</a><a href="field.html">Field map</a><a href="tables.pdf">Printed tables</a><a href="../index.html">Start page</a></nav>
+</header>
+<div class="layout">
+  <aside class="toc" aria-label="Contents"><p class="ttl">Contents</p><div class="toc">
+<ul>
+<li><a href="#medieval_2">The Medieval Wars II, c.1180–1500</a><ul>
+<li><a href="#switched-on">What is switched on</a></li>
+</ul>
+</li>
+<li><a href="#medieval_2-armies">The armies</a><ul>
+<li><a href="#era-careers">Careers</a></li>
+<li><a href="#era-skills">Skills: where each starts</a></li>
+<li><a href="#era-origins">Origins (d100)</a></li>
+<li><a href="#era-career_kit">Careers: old wounds, kit and weapon</a></li>
+<li><a href="#era-terms">Career terms (d100)</a></li>
+<li><a href="#era-age_limits">Ages for service, by side</a></li>
+<li><a href="#era-age_roll">His age at enlistment (d100)</a></li>
+<li><a href="#era-ageing">Ageing: what he loses every 4 years</a></li>
+<li><a href="#era-followers">Followers</a></li>
+<li><a href="#era-ranks">Ranks</a></li>
+<li><a href="#era-jobs">Work between fights</a></li>
+<li><a href="#era-job_trouble">Trouble at work</a></li>
+<li><a href="#era-skill_uses">What each skill is for</a></li>
+<li><a href="#era-patron_fate">What becomes of a patron</a></li>
+<li><a href="#era-prisoners">Prisoners: what captors did</a></li>
+<li><a href="#era-women">Women under arms</a></li>
+<li><a href="#era-money_days">The Day in each army's coin</a></li>
+<li><a href="#era-rank_pay">Pay by rank</a></li>
+<li><a href="#era-prices">Prices</a></li>
+<li><a href="#era-tongue_armies">Each army's tongues</a></li>
+<li><a href="#era-courses">Training courses</a></li>
+<li><a href="#era-camp_events">Camp events</a></li>
+<li><a href="#era-courts_martial">Courts-martial</a></li>
+<li><a href="#era-punishments">Punishments without flogging</a></li>
+<li><a href="#era-camp_choices">Choices in camp</a></li>
+<li><a href="#era-kit_life">How long boots and clothing last</a></li>
+<li><a href="#era-supplies">Rations and water carried</a></li>
+</ul>
+</li>
+<li><a href="#medieval_2-tables">Wound tables</a><ul>
+<li><a href="#table-sidon-1253-mass-graves">Sidon, mid-13th century - crusader mass graves (bone evidence)</a></li>
+<li><a href="#table-sidon-1253-all-hits">Sidon, mid-13th century - gameplay-adjusted (before armour)</a></li>
+<li><a href="#table-visby-1361-evidence">Visby 1361 - bone evidence</a></li>
+<li><a href="#table-visby-1361-adjusted">Visby 1361 - gameplay-adjusted</a></li>
+<li><a href="#table-towton-1461-mass-grave">Towton 1461 - mass grave (bone evidence)</a></li>
+<li><a href="#table-towton-1461-all-hits">Towton 1461 - gameplay-adjusted (before armour)</a></li>
+<li><a href="#table-dornach-1499-crania">Dornach 1499 - the ossuary crania (bone evidence)</a></li>
+<li><a href="#table-dornach-1499-all-hits">Dornach 1499 - gameplay-adjusted (before armour)</a></li>
+</ul>
+</li>
+<li><a href="#medieval_2-fields">Battlefields</a><ul>
+<li><a href="#field-hattin-1187">Hattin, 4 July 1187</a></li>
+</ul>
+</li>
+<li><a href="#index">Index</a></li>
+</ul>
+</div>
+</aside>
+  <main>
+<h1 id="medieval_2">The Medieval Wars II, c.1180–1500</h1>
+<p>More battles of the medieval wars, from Saladin's victory at the Horns of Hattin in 1187. This book shares The Medieval Wars' era: the armies' figures and wound tables are repeated here so that each book stands alone. Every rule is in the Rules; this book holds the battlefields.</p>
+<p>The battlefields: <a href="#field-hattin-1187">Hattin 1187</a>.</p>
+<h2 id="switched-on">What is switched on</h2>
+<p>No module: the core rules are written for blades, bows and armour. Wounds heal and fester as the Rules' Recovery says, with no antibiotics and the camp's leech the only help.</p>
+<table>
+<thead>
+<tr>
+<th>Era</th>
+<th>Armies</th>
+<th>A career term</th>
+<th>Fighting skills</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Medieval (c.1180-1500)</td>
+<td>Latin East (c.1250), Gotland and the Baltic (c.1360), England (c.1415-1460), France (c.1415), Portugal (c.1385), Castile (c.1385), Swiss Confederates (c.1499), Swabian League and Landsknechte (c.1499), Ayyubids (c.1180)</td>
+<td>4 years, from age 16</td>
+<td>Blade, Axe and mace, Polearm, Bow, Crossbow, Sling, Brawl, Parry, Dodge</td>
+</tr>
+</tbody>
+</table>
+<h1 id="medieval_2-armies">The armies</h1>
+<h2 id="era-careers">Careers</h2>
+<p>The Rules' <a href="rules.html#team">Making a team</a> uses these same tables for its running example.</p>
+<table>
+<thead>
+<tr>
+<th>Career</th>
+<th>Main skill</th>
+<th>Second skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Man-at-arms</td>
+<td>Blade</td>
+<td>Parry</td>
+</tr>
+<tr>
+<td>Archer</td>
+<td>Bow</td>
+<td>Dodge</td>
+</tr>
+<tr>
+<td>Crossbowman</td>
+<td>Crossbow</td>
+<td>Dodge</td>
+</tr>
+<tr>
+<td>Spearman or billman</td>
+<td>Polearm</td>
+<td>Parry</td>
+</tr>
+<tr>
+<td>Mounted sergeant</td>
+<td>Ride</td>
+<td>Parry</td>
+</tr>
+<tr>
+<td>Mercenary</td>
+<td>Axe and mace</td>
+<td>Parry</td>
+</tr>
+<tr>
+<td>Sailor</td>
+<td>Seamanship</td>
+<td>Dodge</td>
+</tr>
+<tr>
+<td>Clerk or priest</td>
+<td>Letters</td>
+<td>Persuade</td>
+</tr>
+<tr>
+<td>Barber-surgeon</td>
+<td>Leechcraft</td>
+<td>Craft</td>
+</tr>
+<tr>
+<td>Forester or huntsman</td>
+<td>Fieldcraft</td>
+<td>Stealth</td>
+</tr>
+<tr>
+<td>Servant or groom</td>
+<td>Ride</td>
+<td>Watch</td>
+</tr>
+<tr>
+<td>Merchant</td>
+<td>Persuade</td>
+<td>Letters</td>
+</tr>
+<tr>
+<td>Townswoman or castle household at a siege</td>
+<td>Craft</td>
+<td>Watch</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-skills">Skills: where each starts</h2>
+<p>The tables the team builder rolls on, for the Rules' <a href="rules.html#five-steps">five steps</a> on paper; <a href="makeaman.html">Making a man on paper</a> prints them with the steps and a blank sheet.</p>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Starts at</th>
+<th>Fighting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blade</td>
+<td>Agility ÷ 2</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Axe and mace</td>
+<td>Strength ÷ 2</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Polearm</td>
+<td>Strength ÷ 2</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Bow</td>
+<td>Agility ÷ 2</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Crossbow</td>
+<td>Agility ÷ 2</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Sling</td>
+<td>Agility ÷ 3</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Brawl</td>
+<td>Strength ÷ 2</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Parry</td>
+<td>Agility ÷ 2</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Dodge</td>
+<td>Agility ÷ 3</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Ride</td>
+<td>Agility ÷ 3</td>
+<td></td>
+</tr>
+<tr>
+<td>Fieldcraft</td>
+<td>Wits ÷ 3</td>
+<td></td>
+</tr>
+<tr>
+<td>Watch</td>
+<td>Wits ÷ 2</td>
+<td></td>
+</tr>
+<tr>
+<td>Stealth</td>
+<td>Agility ÷ 3</td>
+<td></td>
+</tr>
+<tr>
+<td>Leechcraft</td>
+<td>Wits ÷ 4</td>
+<td></td>
+</tr>
+<tr>
+<td>Seamanship</td>
+<td>Wits ÷ 4</td>
+<td></td>
+</tr>
+<tr>
+<td>Craft</td>
+<td>Wits ÷ 3</td>
+<td></td>
+</tr>
+<tr>
+<td>Letters</td>
+<td>Wits ÷ 5</td>
+<td></td>
+</tr>
+<tr>
+<td>Persuade</td>
+<td>Presence ÷ 2</td>
+<td></td>
+</tr>
+<tr>
+<td>Command</td>
+<td>Presence ÷ 3</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-origins">Origins (d100)</h2>
+<table>
+<thead>
+<tr>
+<th>d100</th>
+<th>Origin</th>
+<th>Skill +15</th>
+<th>Trait</th>
+<th>Drawback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01–05</td>
+<td>Ploughman's son</td>
+<td>Fieldcraft</td>
+<td>Strong back (Strength +10)</td>
+<td>Cannot read a word (Letters -15)</td>
+</tr>
+<tr>
+<td>06–10</td>
+<td>Shepherd</td>
+<td>Watch</td>
+<td>Good with a sling (Sling +15)</td>
+<td>Uneasy in crowds (Presence -10)</td>
+</tr>
+<tr>
+<td>11–15</td>
+<td>Fisherman's son</td>
+<td>Seamanship</td>
+<td>Swims like a seal (Endurance +10)</td>
+<td>Smells of the catch (Persuade -15)</td>
+</tr>
+<tr>
+<td>16–20</td>
+<td>Smith's apprentice</td>
+<td>Craft</td>
+<td>Arms like hams (Strength +10)</td>
+<td>Half deaf from the anvil (Watch -15)</td>
+</tr>
+<tr>
+<td>21–25</td>
+<td>Carter</td>
+<td>Ride</td>
+<td>Knows every road (Fieldcraft +15)</td>
+<td>Bad back (Agility -10)</td>
+</tr>
+<tr>
+<td>26–30</td>
+<td>Townsman's apprentice</td>
+<td>Craft</td>
+<td>Quick tongue (Persuade +15)</td>
+<td>Never slept under the sky (Fieldcraft -15)</td>
+</tr>
+<tr>
+<td>31–35</td>
+<td>Merchant's son</td>
+<td>Persuade</td>
+<td>Lettered (Letters +15)</td>
+<td>Soft hands (Strength -10)</td>
+</tr>
+<tr>
+<td>36–40</td>
+<td>Huntsman's son</td>
+<td>Bow</td>
+<td>Moves quietly (Stealth +15)</td>
+<td>Known as a poacher (Presence -10)</td>
+</tr>
+<tr>
+<td>41–45</td>
+<td>Miller's son</td>
+<td>Craft</td>
+<td>Good at sums (Wits +10)</td>
+<td>Mistrusted, as millers are (Persuade -15)</td>
+</tr>
+<tr>
+<td>46–50</td>
+<td>Younger son of a knight</td>
+<td>Ride</td>
+<td>Raised to arms (Blade +15)</td>
+<td>Proud and touchy (Persuade -15)</td>
+</tr>
+<tr>
+<td>51–55</td>
+<td>A squire's bastard</td>
+<td>Blade</td>
+<td>Hard to frighten (Nerve +10)</td>
+<td>No inheritance and no patience (Presence -10)</td>
+</tr>
+<tr>
+<td>56–60</td>
+<td>Novice who left the cloister</td>
+<td>Letters</td>
+<td>Knows his herbs (Leechcraft +15)</td>
+<td>Faints at the sight of blood (Nerve -10)</td>
+</tr>
+<tr>
+<td>61–65</td>
+<td>Barber's boy</td>
+<td>Leechcraft</td>
+<td>Steady hands (Agility +10)</td>
+<td>Never stops talking (Stealth -15)</td>
+</tr>
+<tr>
+<td>66–70</td>
+<td>Groom in a great stable</td>
+<td>Ride</td>
+<td>Horse sense (Fieldcraft +15)</td>
+<td>Kicked by a horse as a boy (Endurance -10)</td>
+</tr>
+<tr>
+<td>71–75</td>
+<td>Sailor's orphan</td>
+<td>Seamanship</td>
+<td>Climbs anything (Agility +10)</td>
+<td>Cannot sit a horse (Ride -15)</td>
+</tr>
+<tr>
+<td>76–80</td>
+<td>Woodcutter</td>
+<td>Axe and mace</td>
+<td>Tireless (Endurance +10)</td>
+<td>Slow of speech (Wits -10)</td>
+</tr>
+<tr>
+<td>81–85</td>
+<td>Raised on the pilgrim roads</td>
+<td>Fieldcraft</td>
+<td>Speaks three tongues (Persuade +15)</td>
+<td>Belongs nowhere (Presence -10)</td>
+</tr>
+<tr>
+<td>86–90</td>
+<td>Street brawler</td>
+<td>Brawl</td>
+<td>Takes a punch (Endurance +10)</td>
+<td>Known to the watch (Persuade -15)</td>
+</tr>
+<tr>
+<td>91–95</td>
+<td>Servant in a great house</td>
+<td>Watch</td>
+<td>Knows how to please his betters (Persuade +15)</td>
+<td>Never held a weapon (Parry -15)</td>
+</tr>
+<tr>
+<td>96–00</td>
+<td>Herdsman of the border</td>
+<td>Polearm</td>
+<td>Grew up among raids (Nerve +10)</td>
+<td>Hot-tempered (Wits -10)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-career_kit">Careers: old wounds, kit and weapon</h2>
+<table>
+<thead>
+<tr>
+<th>Career</th>
+<th>Main</th>
+<th>Second</th>
+<th>Old wound</th>
+<th>Kit</th>
+<th>Weapon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Man-at-arms</td>
+<td>Blade</td>
+<td>Parry</td>
+<td>25% (Sword)</td>
+<td>Mail hauberk and helm (c.1100-1300); Gotland and the Baltic: Danish man-at-arms (1361); England, France, Swabian League and Landsknechte: Full plate harness (c.1450); Portugal, Castile: Coat of plates and mail (c.1350); Swiss Confederates: Brigandine, sallet and arm splints (c.1460)</td>
+<td>Sword; Swiss Confederates: Halberd</td>
+</tr>
+<tr>
+<td>Archer</td>
+<td>Bow</td>
+<td>Dodge</td>
+<td>15% (Sword)</td>
+<td>Gambeson and cap; Gotland and the Baltic: Gotland levy: mail coif, padded coat; England, France: Jack and sallet (archer or billman, c.1460)</td>
+<td>Bow; England, France, Portugal: Longbow; Swiss Confederates, Swabian League and Landsknechte: Handgun</td>
+</tr>
+<tr>
+<td>Crossbowman</td>
+<td>Crossbow</td>
+<td>Dodge</td>
+<td>15% (Crossbow)</td>
+<td>Gambeson and cap; Latin East: Hardened leather; Gotland and the Baltic: Gotland, better equipped: coif, coat of plates</td>
+<td>Crossbow</td>
+</tr>
+<tr>
+<td>Spearman or billman</td>
+<td>Polearm</td>
+<td>Parry</td>
+<td>20% (Sword)</td>
+<td>Gambeson and cap; Gotland and the Baltic: Gotland levy: mail coif, padded coat; England, France, Swabian League and Landsknechte: Jack and sallet (archer or billman, c.1460); Swiss Confederates: Brigandine, sallet and arm splints (c.1460)</td>
+<td>Spear; England: Bill; Swiss Confederates, Swabian League and Landsknechte: Pike</td>
+</tr>
+<tr>
+<td>Mounted sergeant</td>
+<td>Ride</td>
+<td>Parry</td>
+<td>20% (Sword)</td>
+<td>Mail hauberk and helm (c.1100-1300); Gotland and the Baltic: Gotland, better equipped: coif, coat of plates; England: Brigandine, sallet and arm splints (c.1460); France: Coat of plates and mail (c.1350)</td>
+<td>Spear; Ayyubids: Bow</td>
+</tr>
+<tr>
+<td>Mercenary</td>
+<td>Axe and mace</td>
+<td>Parry</td>
+<td>25% (Sword)</td>
+<td>Coat of plates and mail (c.1350); Latin East: Mail hauberk and helm (c.1100-1300); England, France: Brigandine, sallet and arm splints (c.1460)</td>
+<td>Axe</td>
+</tr>
+<tr>
+<td>Sailor</td>
+<td>Seamanship</td>
+<td>Dodge</td>
+<td>10% (Axe)</td>
+<td>Unarmoured; Gotland and the Baltic: Hardened leather</td>
+<td>Axe; Latin East: Dagger</td>
+</tr>
+<tr>
+<td>Clerk or priest</td>
+<td>Letters</td>
+<td>Persuade</td>
+<td>3% (Dagger)</td>
+<td>Unarmoured</td>
+<td>Dagger</td>
+</tr>
+<tr>
+<td>Barber-surgeon</td>
+<td>Leechcraft</td>
+<td>Craft</td>
+<td>5% (Dagger)</td>
+<td>Unarmoured; England: Jack and sallet (archer or billman, c.1460)</td>
+<td>Dagger</td>
+</tr>
+<tr>
+<td>Forester or huntsman</td>
+<td>Fieldcraft</td>
+<td>Stealth</td>
+<td>10% (Bow)</td>
+<td>Hardened leather</td>
+<td>Bow</td>
+</tr>
+<tr>
+<td>Servant or groom</td>
+<td>Ride</td>
+<td>Watch</td>
+<td>5% (Dagger)</td>
+<td>Unarmoured</td>
+<td>Dagger</td>
+</tr>
+<tr>
+<td>Merchant</td>
+<td>Persuade</td>
+<td>Letters</td>
+<td>5% (Dagger)</td>
+<td>Gambeson and cap</td>
+<td>Sword</td>
+</tr>
+<tr>
+<td>Townswoman or castle household at a siege</td>
+<td>Craft</td>
+<td>Watch</td>
+<td>10% (Crossbow)</td>
+<td>Unarmoured</td>
+<td>Dagger</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-terms">Career terms (d100)</h2>
+<table>
+<thead>
+<tr>
+<th>Career</th>
+<th>d100</th>
+<th>Skill +15</th>
+<th>Event (* an old wound)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Man-at-arms</td>
+<td>01–20</td>
+<td>Ride</td>
+<td>Rode in a lord's household for a season.</td>
+</tr>
+<tr>
+<td>Man-at-arms</td>
+<td>21–40</td>
+<td>Command</td>
+<td>Led a handful of men on a raid.</td>
+</tr>
+<tr>
+<td>Man-at-arms</td>
+<td>41–60</td>
+<td>Polearm</td>
+<td>Fought on foot at a barrier.</td>
+</tr>
+<tr>
+<td>Man-at-arms</td>
+<td>61–75</td>
+<td>Parry</td>
+<td>Came through a tournament melee.</td>
+</tr>
+<tr>
+<td>Man-at-arms</td>
+<td>76–90</td>
+<td>Watch</td>
+<td>Held the gate of a besieged town. *</td>
+</tr>
+<tr>
+<td>Man-at-arms</td>
+<td>91–00</td>
+<td>Persuade</td>
+<td>Took a knight prisoner and haggled his ransom.</td>
+</tr>
+<tr>
+<td>Archer</td>
+<td>01–20</td>
+<td>Watch</td>
+<td>Stood sentry on a border tower.</td>
+</tr>
+<tr>
+<td>Archer</td>
+<td>21–40</td>
+<td>Stealth</td>
+<td>Scouted ahead of the army.</td>
+</tr>
+<tr>
+<td>Archer</td>
+<td>41–55</td>
+<td>Fieldcraft</td>
+<td>Foraged through a hungry winter.</td>
+</tr>
+<tr>
+<td>Archer</td>
+<td>56–70</td>
+<td>Craft</td>
+<td>Made arrows by the thousand in a long siege.</td>
+</tr>
+<tr>
+<td>Archer</td>
+<td>71–85</td>
+<td>Blade</td>
+<td>Fought hand to hand when the line broke. *</td>
+</tr>
+<tr>
+<td>Archer</td>
+<td>86–00</td>
+<td>Dodge</td>
+<td>Ran from a charge of horse and lived. *</td>
+</tr>
+<tr>
+<td>Crossbowman</td>
+<td>01–20</td>
+<td>Craft</td>
+<td>Kept the windlasses and bolts of a garrison.</td>
+</tr>
+<tr>
+<td>Crossbowman</td>
+<td>21–40</td>
+<td>Watch</td>
+<td>Shot from the walls through a siege.</td>
+</tr>
+<tr>
+<td>Crossbowman</td>
+<td>41–55</td>
+<td>Seamanship</td>
+<td>Served aboard a galley.</td>
+</tr>
+<tr>
+<td>Crossbowman</td>
+<td>56–70</td>
+<td>Persuade</td>
+<td>Bargained over pay for a free company.</td>
+</tr>
+<tr>
+<td>Crossbowman</td>
+<td>71–85</td>
+<td>Parry</td>
+<td>Held a pavise in the front of the line. *</td>
+</tr>
+<tr>
+<td>Crossbowman</td>
+<td>86–00</td>
+<td>Dodge</td>
+<td>Crawled back from a sally that failed. *</td>
+</tr>
+<tr>
+<td>Spearman or billman</td>
+<td>01–20</td>
+<td>Fieldcraft</td>
+<td>Marched through a long campaign.</td>
+</tr>
+<tr>
+<td>Spearman or billman</td>
+<td>21–40</td>
+<td>Parry</td>
+<td>Held his place in the line. *</td>
+</tr>
+<tr>
+<td>Spearman or billman</td>
+<td>41–55</td>
+<td>Craft</td>
+<td>Dug ditches and threw up banks for a camp.</td>
+</tr>
+<tr>
+<td>Spearman or billman</td>
+<td>56–70</td>
+<td>Brawl</td>
+<td>Won a brawl in camp.</td>
+</tr>
+<tr>
+<td>Spearman or billman</td>
+<td>71–85</td>
+<td>Watch</td>
+<td>Guarded the baggage carts.</td>
+</tr>
+<tr>
+<td>Spearman or billman</td>
+<td>86–00</td>
+<td>Dodge</td>
+<td>Was caught in a rout and lived. *</td>
+</tr>
+<tr>
+<td>Mounted sergeant</td>
+<td>01–20</td>
+<td>Polearm</td>
+<td>Rode in a charge with couched spears.</td>
+</tr>
+<tr>
+<td>Mounted sergeant</td>
+<td>21–40</td>
+<td>Fieldcraft</td>
+<td>Carried messages across hostile country.</td>
+</tr>
+<tr>
+<td>Mounted sergeant</td>
+<td>41–55</td>
+<td>Command</td>
+<td>Kept order among the grooms and the baggage.</td>
+</tr>
+<tr>
+<td>Mounted sergeant</td>
+<td>56–70</td>
+<td>Watch</td>
+<td>Patrolled a frontier road.</td>
+</tr>
+<tr>
+<td>Mounted sergeant</td>
+<td>71–85</td>
+<td>Blade</td>
+<td>Fought in a skirmish at a ford. *</td>
+</tr>
+<tr>
+<td>Mounted sergeant</td>
+<td>86–00</td>
+<td>Persuade</td>
+<td>Bought remounts at a horse fair.</td>
+</tr>
+<tr>
+<td>Mercenary</td>
+<td>01–20</td>
+<td>Persuade</td>
+<td>Changed masters for better pay.</td>
+</tr>
+<tr>
+<td>Mercenary</td>
+<td>21–40</td>
+<td>Stealth</td>
+<td>Looted a town and kept his share hidden.</td>
+</tr>
+<tr>
+<td>Mercenary</td>
+<td>41–55</td>
+<td>Blade</td>
+<td>Fought a duel over a debt.</td>
+</tr>
+<tr>
+<td>Mercenary</td>
+<td>56–70</td>
+<td>Fieldcraft</td>
+<td>Lived off the land between contracts.</td>
+</tr>
+<tr>
+<td>Mercenary</td>
+<td>71–85</td>
+<td>Parry</td>
+<td>Stormed a breach. *</td>
+</tr>
+<tr>
+<td>Mercenary</td>
+<td>86–00</td>
+<td>Command</td>
+<td>Was made corporal of a lance.</td>
+</tr>
+<tr>
+<td>Sailor</td>
+<td>01–20</td>
+<td>Watch</td>
+<td>Kept the night watch on a cog.</td>
+</tr>
+<tr>
+<td>Sailor</td>
+<td>21–40</td>
+<td>Craft</td>
+<td>Mended sail and rigging.</td>
+</tr>
+<tr>
+<td>Sailor</td>
+<td>41–55</td>
+<td>Persuade</td>
+<td>Traded on his own account in a foreign port.</td>
+</tr>
+<tr>
+<td>Sailor</td>
+<td>56–70</td>
+<td>Brawl</td>
+<td>Fought in a dockside tavern.</td>
+</tr>
+<tr>
+<td>Sailor</td>
+<td>71–85</td>
+<td>Axe and mace</td>
+<td>Beat off pirates. *</td>
+</tr>
+<tr>
+<td>Sailor</td>
+<td>86–00</td>
+<td>Fieldcraft</td>
+<td>Was wrecked and walked home.</td>
+</tr>
+<tr>
+<td>Clerk or priest</td>
+<td>01–20</td>
+<td>Persuade</td>
+<td>Wrote letters for a lord's steward.</td>
+</tr>
+<tr>
+<td>Clerk or priest</td>
+<td>21–40</td>
+<td>Leechcraft</td>
+<td>Kept the infirmary of a religious house.</td>
+</tr>
+<tr>
+<td>Clerk or priest</td>
+<td>41–55</td>
+<td>Command</td>
+<td>Kept the accounts of a garrison.</td>
+</tr>
+<tr>
+<td>Clerk or priest</td>
+<td>56–70</td>
+<td>Watch</td>
+<td>Took down the testimony of witnesses.</td>
+</tr>
+<tr>
+<td>Clerk or priest</td>
+<td>71–85</td>
+<td>Ride</td>
+<td>Travelled as an envoy.</td>
+</tr>
+<tr>
+<td>Clerk or priest</td>
+<td>86–00</td>
+<td>Fieldcraft</td>
+<td>Went on pilgrimage on foot. *</td>
+</tr>
+<tr>
+<td>Barber-surgeon</td>
+<td>01–20</td>
+<td>Craft</td>
+<td>Pulled teeth and let blood in a market town.</td>
+</tr>
+<tr>
+<td>Barber-surgeon</td>
+<td>21–40</td>
+<td>Letters</td>
+<td>Studied an anatomy with a master.</td>
+</tr>
+<tr>
+<td>Barber-surgeon</td>
+<td>41–55</td>
+<td>Watch</td>
+<td>Worked through a pestilence.</td>
+</tr>
+<tr>
+<td>Barber-surgeon</td>
+<td>56–70</td>
+<td>Persuade</td>
+<td>Was paid by a captain to follow the army.</td>
+</tr>
+<tr>
+<td>Barber-surgeon</td>
+<td>71–85</td>
+<td>Leechcraft</td>
+<td>Cut arrows out of men after a battle.</td>
+</tr>
+<tr>
+<td>Barber-surgeon</td>
+<td>86–00</td>
+<td>Dodge</td>
+<td>Was caught when the camp was overrun. *</td>
+</tr>
+<tr>
+<td>Forester or huntsman</td>
+<td>01–20</td>
+<td>Bow</td>
+<td>Hunted deer for a lord's table.</td>
+</tr>
+<tr>
+<td>Forester or huntsman</td>
+<td>21–40</td>
+<td>Stealth</td>
+<td>Hunted poachers in the forest.</td>
+</tr>
+<tr>
+<td>Forester or huntsman</td>
+<td>41–55</td>
+<td>Watch</td>
+<td>Tracked a band of outlaws.</td>
+</tr>
+<tr>
+<td>Forester or huntsman</td>
+<td>56–70</td>
+<td>Ride</td>
+<td>Rode with a great hunt.</td>
+</tr>
+<tr>
+<td>Forester or huntsman</td>
+<td>71–85</td>
+<td>Polearm</td>
+<td>Killed a boar with a spear. *</td>
+</tr>
+<tr>
+<td>Forester or huntsman</td>
+<td>86–00</td>
+<td>Leechcraft</td>
+<td>Kept the hounds and doctored them.</td>
+</tr>
+<tr>
+<td>Servant or groom</td>
+<td>01–20</td>
+<td>Craft</td>
+<td>Kept a lord's harness and arms.</td>
+</tr>
+<tr>
+<td>Servant or groom</td>
+<td>21–40</td>
+<td>Watch</td>
+<td>Waited at table and heard everything.</td>
+</tr>
+<tr>
+<td>Servant or groom</td>
+<td>41–55</td>
+<td>Fieldcraft</td>
+<td>Pitched tents and made camp on campaign.</td>
+</tr>
+<tr>
+<td>Servant or groom</td>
+<td>56–70</td>
+<td>Persuade</td>
+<td>Bought provisions for the household.</td>
+</tr>
+<tr>
+<td>Servant or groom</td>
+<td>71–85</td>
+<td>Leechcraft</td>
+<td>Nursed his master through a fever.</td>
+</tr>
+<tr>
+<td>Servant or groom</td>
+<td>86–00</td>
+<td>Blade</td>
+<td>Fought beside his master when the camp was raided. *</td>
+</tr>
+<tr>
+<td>Merchant</td>
+<td>01–20</td>
+<td>Letters</td>
+<td>Kept the books of a trading house.</td>
+</tr>
+<tr>
+<td>Merchant</td>
+<td>21–40</td>
+<td>Seamanship</td>
+<td>Sailed with his goods to a far port.</td>
+</tr>
+<tr>
+<td>Merchant</td>
+<td>41–55</td>
+<td>Ride</td>
+<td>Travelled the fairs with a pack train.</td>
+</tr>
+<tr>
+<td>Merchant</td>
+<td>56–70</td>
+<td>Command</td>
+<td>Hired and paid guards for a caravan.</td>
+</tr>
+<tr>
+<td>Merchant</td>
+<td>71–85</td>
+<td>Watch</td>
+<td>Was cheated once and learned from it.</td>
+</tr>
+<tr>
+<td>Merchant</td>
+<td>86–00</td>
+<td>Blade</td>
+<td>Fought off robbers on the road. *</td>
+</tr>
+<tr>
+<td>Townswoman or castle household at a siege</td>
+<td>01–20</td>
+<td>Craft</td>
+<td>Baked and brewed for the garrison through a winter.</td>
+</tr>
+<tr>
+<td>Townswoman or castle household at a siege</td>
+<td>21–40</td>
+<td>Leechcraft</td>
+<td>Tended the wounded in the hall after an assault.</td>
+</tr>
+<tr>
+<td>Townswoman or castle household at a siege</td>
+<td>41–55</td>
+<td>Watch</td>
+<td>Kept watch on the walls by night.</td>
+</tr>
+<tr>
+<td>Townswoman or castle household at a siege</td>
+<td>56–70</td>
+<td>Persuade</td>
+<td>Bargained for grain brought in by the sea gate.</td>
+</tr>
+<tr>
+<td>Townswoman or castle household at a siege</td>
+<td>71–85</td>
+<td>Sling</td>
+<td>Dropped stones on the besiegers' engines from the walls.</td>
+</tr>
+<tr>
+<td>Townswoman or castle household at a siege</td>
+<td>86–00</td>
+<td>Dodge</td>
+<td>Rebuilt the barricades under the besiegers' shot. *</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-age_limits">Ages for service, by side</h2>
+<table>
+<thead>
+<tr>
+<th>Side</th>
+<th>Least age</th>
+<th>Most age</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latin East (c.1250)</td>
+<td>15</td>
+<td>60</td>
+<td>Statute of Winchester, 1285: men of 15 to 60 liable (Militia (England), Wikipedia)</td>
+</tr>
+<tr>
+<td>Gotland and the Baltic (c.1360)</td>
+<td>15</td>
+<td>60</td>
+<td>Statute of Winchester, 1285: men of 15 to 60 liable (Militia (England), Wikipedia)</td>
+</tr>
+<tr>
+<td>England (c.1415-1460)</td>
+<td>15</td>
+<td>60</td>
+<td>Statute of Winchester, 1285: men of 15 to 60 liable (Militia (England), Wikipedia)</td>
+</tr>
+<tr>
+<td>France (c.1415)</td>
+<td>15</td>
+<td>60</td>
+<td>Statute of Winchester, 1285: men of 15 to 60 liable (Militia (England), Wikipedia)</td>
+</tr>
+<tr>
+<td>Portugal (c.1385)</td>
+<td>18</td>
+<td>60</td>
+<td>No law of 1385 found: the besteiros do monte of 1468 were enrolled at 18 to 45 and retired at 60 (Costa)</td>
+</tr>
+<tr>
+<td>Castile (c.1385)</td>
+<td>20</td>
+<td>60</td>
+<td>Cortes of Valladolid, 1 December 1385: every man of 20 to 60 to keep arms (Pascual Sarria)</td>
+</tr>
+<tr>
+<td>Swiss Confederates (c.1499)</td>
+<td>16</td>
+<td>60</td>
+<td>Swiss service from 16, 14 in an emergency; older men served too (Winkler 2020, after Delbrück and Elgger)</td>
+</tr>
+<tr>
+<td>Swabian League and Landsknechte (c.1499)</td>
+<td>15</td>
+<td>60</td>
+<td>Statute of Winchester, 1285: men of 15 to 60 liable (Militia (England), Wikipedia)</td>
+</tr>
+<tr>
+<td>Ayyubids (c.1180)</td>
+<td>15</td>
+<td>60</td>
+<td>Statute of Winchester, 1285: men of 15 to 60 liable (Militia (England), Wikipedia)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-age_roll">His age at enlistment (d100)</h2>
+<table>
+<thead>
+<tr>
+<th>d100</th>
+<th>His age at enlistment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01–02</td>
+<td>A boy under age: the least less 1 to 3 years. He lied: each end of a season he is found out at 10% and sent home, until he is of age.</td>
+</tr>
+<tr>
+<td>03–98</td>
+<td>The era's start age (16), raised to the least.</td>
+</tr>
+<tr>
+<td>99–00</td>
+<td>An older recruit: 38 to the most plus 6 years, as you choose or roll. Over the most, he lied (found out as a boy is, until his first term is served). From 38 he takes twice the Wear.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-ageing">Ageing: what he loses every 4 years</h2>
+<table>
+<thead>
+<tr>
+<th>Age (middle of the 4 years)</th>
+<th>Strength</th>
+<th>Agility</th>
+<th>Endurance</th>
+<th>Wits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Under 30</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>30–39</td>
+<td>–</td>
+<td>1d3</td>
+<td>1d2</td>
+<td>–</td>
+</tr>
+<tr>
+<td>40–49</td>
+<td>1d3</td>
+<td>1d4</td>
+<td>1d4</td>
+<td>–</td>
+</tr>
+<tr>
+<td>50–59</td>
+<td>1d4</td>
+<td>1d6</td>
+<td>1d6</td>
+<td>1d2</td>
+</tr>
+<tr>
+<td>60 and over</td>
+<td>1d6</td>
+<td>2d4</td>
+<td>2d4</td>
+<td>1d2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-followers">Followers</h2>
+<table>
+<thead>
+<tr>
+<th>Quality table</th>
+<th>Green</th>
+<th>Regular</th>
+<th>Veteran</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default</td>
+<td>01–30</td>
+<td>31–80</td>
+<td>81–00</td>
+</tr>
+<tr>
+<td>Hardened</td>
+<td>01–15</td>
+<td>16–60</td>
+<td>61–00</td>
+</tr>
+<tr>
+<td>Raw</td>
+<td>01–55</td>
+<td>56–90</td>
+<td>91–00</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-ranks">Ranks</h2>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Pay (× a soldier's)</th>
+<th>Least years in the rank below</th>
+<th>Command check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Soldier</td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Vintenar</td>
+<td>2</td>
+<td>2</td>
+<td>Ordinary</td>
+</tr>
+<tr>
+<td>Man-at-arms</td>
+<td>4</td>
+<td>10</td>
+<td>Very hard</td>
+</tr>
+<tr>
+<td>Knight</td>
+<td>8</td>
+<td>4</td>
+<td>Very hard, only after a deed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-jobs">Work between fights</h2>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Skill</th>
+<th>Pay</th>
+<th>Term</th>
+<th>Where</th>
+<th>Who</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ransom broker</td>
+<td>Persuade 50</td>
+<td>3 Days a day</td>
+<td>30-90 days</td>
+<td>town, frontier, road</td>
+<td>clerk or priest, merchant, man-at-arms, mercenary</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Free-company routier</td>
+<td>Blade 45</td>
+<td>2 Days a day</td>
+<td>a month</td>
+<td>camp, frontier, road</td>
+<td>mercenary, man-at-arms, crossbowman, archer, mounted sergeant</td>
+<td>40%</td>
+</tr>
+<tr>
+<td>Man-at-arms in a retinue</td>
+<td>Blade 50</td>
+<td>2 Days a day</td>
+<td>90-365 days</td>
+<td>camp, frontier</td>
+<td>man-at-arms, mounted sergeant</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>Crossbowman on the walls of Acre</td>
+<td>Crossbow 45</td>
+<td>1½ Days a day</td>
+<td>a month</td>
+<td>city, frontier</td>
+<td>crossbowman, mercenary, spearman or billman</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Pilgrim escort</td>
+<td>Ride 45</td>
+<td>1½ Days a day</td>
+<td>7-14 days</td>
+<td>road, frontier</td>
+<td>man-at-arms, mounted sergeant, crossbowman, mercenary</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>Carpenter</td>
+<td>Craft 35</td>
+<td>1 Day a day</td>
+<td>a week</td>
+<td>town, city, village, camp</td>
+<td>anyone</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>Garrison archer</td>
+<td>Watch 40</td>
+<td>1 Day a day</td>
+<td>a month</td>
+<td>town, frontier</td>
+<td>archer, crossbowman, spearman or billman, mercenary</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>Hired scribe</td>
+<td>Letters 40</td>
+<td>1 Day a day</td>
+<td>a week</td>
+<td>town, city, camp</td>
+<td>anyone</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Indentured archer</td>
+<td>Bow 45</td>
+<td>1 Day a day</td>
+<td>90-365 days</td>
+<td>camp, frontier</td>
+<td>archer, forester or huntsman</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>Merchant's guard</td>
+<td>Watch 40</td>
+<td>1 Day a day</td>
+<td>7-21 days</td>
+<td>road</td>
+<td>anyone</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Day labourer</td>
+<td>none</td>
+<td>¾ Day a day</td>
+<td>a day</td>
+<td>town, city, village</td>
+<td>anyone</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>Debt collector</td>
+<td>Brawl 35</td>
+<td>¾ Day a day</td>
+<td>a week</td>
+<td>town, city</td>
+<td>anyone</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>Harvest hand</td>
+<td>Fieldcraft 0</td>
+<td>¾ Day a day</td>
+<td>a week</td>
+<td>village</td>
+<td>anyone</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Siege miner</td>
+<td>Craft 30</td>
+<td>¾ Day a day</td>
+<td>a week</td>
+<td>camp</td>
+<td>anyone</td>
+<td>35%</td>
+</tr>
+<tr>
+<td>Cog crew (fed)</td>
+<td>Seamanship 30</td>
+<td>½ Day a day</td>
+<td>21-42 days</td>
+<td>sea, town</td>
+<td>anyone</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Minstrel</td>
+<td>Persuade 30</td>
+<td>½ Day a day</td>
+<td>a day</td>
+<td>town, city, village, camp</td>
+<td>anyone</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>Sick-nurse (fed)</td>
+<td>Leechcraft 30</td>
+<td>½ Day a day</td>
+<td>a week</td>
+<td>town, city, camp</td>
+<td>anyone</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>Tournament servitor (fed)</td>
+<td>Ride 30</td>
+<td>½ Day a day</td>
+<td>3-7 days</td>
+<td>town, city</td>
+<td>anyone</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>Carter (fed)</td>
+<td>Ride 20</td>
+<td>¼ Day a day</td>
+<td>a month</td>
+<td>village, road</td>
+<td>anyone</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>Hired watchman</td>
+<td>Watch 0</td>
+<td>¼ Day a day</td>
+<td>a week</td>
+<td>town, city</td>
+<td>anyone</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>Ostler or tapster (fed)</td>
+<td>Persuade 0</td>
+<td>¼ Day a day</td>
+<td>a month</td>
+<td>town, city, road</td>
+<td>anyone</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>Battlefield stripper †</td>
+<td>Stealth 0</td>
+<td>2 Days a day</td>
+<td>a day</td>
+<td>camp, frontier</td>
+<td>anyone</td>
+<td>35%</td>
+</tr>
+<tr>
+<td>Wool smuggler †</td>
+<td>Seamanship 30</td>
+<td>2 Days a day</td>
+<td>2-5 days</td>
+<td>sea, village</td>
+<td>anyone</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>Highway robber †</td>
+<td>Stealth 35</td>
+<td>1½ Days a day</td>
+<td>a week</td>
+<td>road</td>
+<td>anyone</td>
+<td>45%</td>
+</tr>
+<tr>
+<td>Poacher †</td>
+<td>Stealth 30</td>
+<td>½ Day a day</td>
+<td>a week</td>
+<td>village, frontier</td>
+<td>anyone</td>
+<td>25%</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-job_trouble">Trouble at work</h2>
+<table>
+<thead>
+<tr>
+<th>d10</th>
+<th>Trouble</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Hurt at the work: a fall, a kick or a blade. A light wound, and the rest of the term's pay is lost.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The employer won't pay, pays short or pays in clipped coin: half, unless he can be made to pay.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Taken before the justices for wages above the statute, or for vagrancy: fined a week's pay.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A brawl with rival workers, soldiers or locals: a Brawl check or a wound, and a grudge either way.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Fever, flux or plague in the lodging: a recovery check, or a week sick.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Robbed on the road or in bed: the term's earnings are gone.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Pressed into a lord's array or onto a king's ship, willing or not.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Falsely accused of theft or worse: find a witness, flee, or face the court.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Raiders, enemy soldiers or pirates fall on the place: a fight with a real enemy.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>He saw something he should not have: a powerful man wants his silence, and may buy it or end it.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-skill_uses">What each skill is for</h2>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Use</th>
+<th>Usually</th>
+<th>Against</th>
+<th>Success</th>
+<th>Failure</th>
+<th>Fumble</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Persuade</td>
+<td><strong>Haggle</strong>: Beat down a price.</td>
+<td>Ordinary</td>
+<td>the seller (Persuade)</td>
+<td>A tenth off (a quarter on a critical).</td>
+<td>The list price.</td>
+<td>No sale today.</td>
+</tr>
+<tr>
+<td>Persuade</td>
+<td><strong>Find a billet</strong>: Talk a village or a householder into a bed and a meal.</td>
+<td>Ordinary</td>
+<td>the householder or headman (Presence)</td>
+<td>Fed and bedded tonight: no keep to pay.</td>
+<td>He pays his keep, or sleeps rough.</td>
+<td>The village turns against the party: trouble.</td>
+</tr>
+<tr>
+<td>Persuade</td>
+<td><strong>Talk past a guard</strong>: Get by a sentry, a gate or the provost without the right papers.</td>
+<td>Hard</td>
+<td>the sentry or provost (Wits)</td>
+<td>Through.</td>
+<td>Turned back.</td>
+<td>Held as a deserter or a spy.</td>
+</tr>
+<tr>
+<td>Persuade</td>
+<td><strong>Question a prisoner</strong>: Get a prisoner or a local to talk.</td>
+<td>Ordinary</td>
+<td>the prisoner (Nerve)</td>
+<td>He tells what he knows (the GM decides how much is true).</td>
+<td>Nothing.</td>
+<td>He lies, and is believed.</td>
+</tr>
+<tr>
+<td>Command</td>
+<td><strong>Drive a hard task</strong>: Get men to do something hard and tiring: dig all night, march on after dark, cross a river.</td>
+<td>Ordinary</td>
+<td>—</td>
+<td>Done.</td>
+<td>Done slowly, or only half.</td>
+<td>They refuse.</td>
+</tr>
+<tr>
+<td>Command</td>
+<td><strong>Keep order</strong>: Stop plunder, drinking or a mutinous mood.</td>
+<td>Hard</td>
+<td>—</td>
+<td>They obey.</td>
+<td>Some slip away to it.</td>
+<td>They turn on him.</td>
+</tr>
+<tr>
+<td>Letters</td>
+<td><strong>Read or write</strong>: Read an order, a letter or a map's names; write a report.</td>
+<td>Easy</td>
+<td>—</td>
+<td>Read or written.</td>
+<td>Slowly, or with mistakes.</td>
+<td>He gets it wrong and does not know it.</td>
+</tr>
+<tr>
+<td>Letters</td>
+<td><strong>Forge a pass</strong>: Make a pass, an order or a billeting ticket that will be believed.</td>
+<td>Hard</td>
+<td>whoever checks it (Watch)</td>
+<td>It passes.</td>
+<td>Doubted: Talk past a guard instead.</td>
+<td>Seen through: held as a deserter or a spy.</td>
+</tr>
+<tr>
+<td>Craft</td>
+<td><strong>Mend kit</strong>: Mend a weapon, harness, boots, a cart or a radio set; a day's work.</td>
+<td>Ordinary</td>
+<td>—</td>
+<td>Mended.</td>
+<td>Not yet: another day.</td>
+<td>Ruined.</td>
+</tr>
+<tr>
+<td>Craft</td>
+<td><strong>Make something</strong>: Make ladders, a raft, a shelter, snowshoes or a litter from what is to hand.</td>
+<td>Ordinary</td>
+<td>—</td>
+<td>Made.</td>
+<td>Takes twice as long.</td>
+<td>It fails when it is used.</td>
+</tr>
+<tr>
+<td>Ride</td>
+<td><strong>Ride hard</strong>: Outride a pursuer, or catch a man who rides away.</td>
+<td>Ordinary</td>
+<td>the pursuer or the pursued (Ride)</td>
+<td>Away, or caught.</td>
+<td>Still close.</td>
+<td>Thrown: roll a fall as a wound.</td>
+</tr>
+<tr>
+<td>Ride</td>
+<td><strong>Swim a horse</strong>: Cross a deep ford or swim a river mounted.</td>
+<td>Hard</td>
+<td>—</td>
+<td>Across.</td>
+<td>Turned back.</td>
+<td>Swept away: Endurance check or drowned.</td>
+</tr>
+<tr>
+<td>Seamanship</td>
+<td><strong>Handle a boat</strong>: Take a boat across a river or along a coast; in rough water, hard.</td>
+<td>Ordinary</td>
+<td>—</td>
+<td>Across.</td>
+<td>Driven back.</td>
+<td>Swamped: Endurance check or drowned.</td>
+</tr>
+<tr>
+<td>Fieldcraft</td>
+<td><strong>Track</strong>: Follow men or animals.</td>
+<td>Ordinary</td>
+<td>the men being followed (Stealth)</td>
+<td>On their trail.</td>
+<td>Lost it.</td>
+<td>On the wrong trail.</td>
+</tr>
+<tr>
+<td>Fieldcraft</td>
+<td><strong>Find the way</strong>: Cross country without roads or a guide; at night, hard.</td>
+<td>Ordinary</td>
+<td>—</td>
+<td>On the way.</td>
+<td>Half a day lost.</td>
+<td>Lost: a day, or into the enemy.</td>
+</tr>
+<tr>
+<td>Fieldcraft</td>
+<td><strong>Hunt or gather</strong>: Find food or water for himself in the country.</td>
+<td>Ordinary</td>
+<td>—</td>
+<td>Fed today: no keep to pay.</td>
+<td>Nothing found.</td>
+<td>Something that makes him ill.</td>
+</tr>
+<tr>
+<td>Watch</td>
+<td><strong>Spot</strong>: See an ambush, a man hiding, a trap or a thing out of place.</td>
+<td>Ordinary</td>
+<td>whoever is hiding (Stealth)</td>
+<td>Seen.</td>
+<td>Missed.</td>
+<td>Sure there is nothing there.</td>
+</tr>
+<tr>
+<td>Watch</td>
+<td><strong>Search</strong>: Search a house, a body or a baggage wagon.</td>
+<td>Easy</td>
+<td>—</td>
+<td>Found what there is.</td>
+<td>Missed it.</td>
+<td>Missed it and left traces.</td>
+</tr>
+<tr>
+<td>Stealth</td>
+<td><strong>Sneak</strong>: Get past sentries, into a camp or away from one.</td>
+<td>Ordinary</td>
+<td>the sentries (Watch)</td>
+<td>Unseen.</td>
+<td>Seen, but not yet caught.</td>
+<td>Walks into them.</td>
+</tr>
+<tr>
+<td>Stealth</td>
+<td><strong>Steal</strong>: Lift a purse, a horse or rations unseen.</td>
+<td>Hard</td>
+<td>the owner or the guard (Watch)</td>
+<td>Taken.</td>
+<td>Not taken.</td>
+<td>Caught in the act: the provost.</td>
+</tr>
+<tr>
+<td>Leechcraft</td>
+<td><strong>Diagnose</strong>: Tell what a sick man has, and whether it will spread.</td>
+<td>Ordinary</td>
+<td>—</td>
+<td>Named: the GM tells which sickness.</td>
+<td>Unsure.</td>
+<td>Wrong.</td>
+</tr>
+<tr>
+<td>Strength</td>
+<td><strong>Force or carry</strong>: Force a door, lift a beam, carry a wounded man.</td>
+<td>Ordinary</td>
+<td>—</td>
+<td>Done.</td>
+<td>Not alone.</td>
+<td>Strained: a step of fatigue.</td>
+</tr>
+<tr>
+<td>Agility</td>
+<td><strong>Climb or jump</strong>: Climb a wall, jump a ditch, keep his feet on ice.</td>
+<td>Ordinary</td>
+<td>—</td>
+<td>Over.</td>
+<td>Not this way.</td>
+<td>Falls: roll a fall as a wound.</td>
+</tr>
+<tr>
+<td>Endurance</td>
+<td><strong>Endure</strong>: Keep going: swim, go without sleep, hold out in the cold.</td>
+<td>Ordinary</td>
+<td>—</td>
+<td>Holds out.</td>
+<td>A step of fatigue.</td>
+<td>Collapses, or goes under.</td>
+</tr>
+<tr>
+<td>Wits</td>
+<td><strong>Notice or remember</strong>: Recall a face, a road or a password; work something out.</td>
+<td>Ordinary</td>
+<td>—</td>
+<td>Yes.</td>
+<td>No.</td>
+<td>Remembers it wrong.</td>
+</tr>
+<tr>
+<td>Nerve</td>
+<td><strong>Keep his head</strong>: Stay calm out of a fight: under shelling in a dugout, at a hanging, before an officer.</td>
+<td>Ordinary</td>
+<td>—</td>
+<td>Steady.</td>
+<td>Shaken: −10 to his next check.</td>
+<td>Breaks: runs, freezes or lashes out.</td>
+</tr>
+<tr>
+<td>Presence</td>
+<td><strong>Impress</strong>: Stare a man down, make a first impression, be remembered.</td>
+<td>Ordinary</td>
+<td>the other man (Presence)</td>
+<td>He gives way.</td>
+<td>No effect.</td>
+<td>Made an enemy.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-patron_fate">What becomes of a patron</h2>
+<p>For the Rules' <a href="rules.html#patrons">Patrons</a>.</p>
+<table>
+<thead>
+<tr>
+<th>d100</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3% dies, 2% falls from favour, 1% changes sides</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-prisoners">Prisoners: what captors did</h2>
+<p>For the Rules' <a href="rules.html#prisoners">Prisoners</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Captors</th>
+<th>Killed at or under</th>
+<th>Stripped at or under</th>
+<th>Released a season</th>
+<th>Dies a season</th>
+<th>Also</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Taken in the field</td>
+<td>45</td>
+<td>85</td>
+<td>5%</td>
+<td>3%</td>
+<td>ransom</td>
+</tr>
+<tr>
+<td>A man of rank, held for ransom</td>
+<td>10</td>
+<td>40</td>
+<td>5%</td>
+<td>1%</td>
+<td>ransom</td>
+</tr>
+<tr>
+<td>Portugal and Castile, 1383-93: held for ransom or the peace</td>
+<td>30</td>
+<td>70</td>
+<td>3%</td>
+<td>3%</td>
+<td>ransom</td>
+</tr>
+<tr>
+<td>Taken by Saladin's army (1179-87)</td>
+<td>50</td>
+<td>85</td>
+<td>5%</td>
+<td>3%</td>
+<td>ransom</td>
+</tr>
+<tr>
+<td>The Swabian War, 1499: no quarter sworn</td>
+<td>70</td>
+<td>90</td>
+<td>20%</td>
+<td>1%</td>
+<td>ransom</td>
+</tr>
+<tr>
+<td>Caught in the rout by the countryfolk</td>
+<td>70</td>
+<td>95</td>
+<td>5%</td>
+<td>3%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-women">Women under arms</h2>
+<p>For the Rules' <a href="rules.html#women">Women under arms</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Army</th>
+<th>Share</th>
+<th>Careers open to women</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Medieval: England (c.1415-1460)</td>
+<td>chosen, never rolled</td>
+<td>townswoman or castle household at a siege (100%)</td>
+</tr>
+<tr>
+<td>Medieval: France (c.1415)</td>
+<td>chosen, never rolled</td>
+<td>townswoman or castle household at a siege (100%)</td>
+</tr>
+<tr>
+<td>Medieval: Portugal (c.1385)</td>
+<td>chosen, never rolled</td>
+<td>townswoman or castle household at a siege (100%)</td>
+</tr>
+<tr>
+<td>Medieval: Castile (c.1385)</td>
+<td>chosen, never rolled</td>
+<td>townswoman or castle household at a siege (100%)</td>
+</tr>
+<tr>
+<td>Medieval: Swiss Confederates (c.1499)</td>
+<td>chosen, never rolled</td>
+<td>townswoman or castle household at a siege (100%)</td>
+</tr>
+<tr>
+<td>Medieval: Swabian League and Landsknechte (c.1499)</td>
+<td>chosen, never rolled</td>
+<td>townswoman or castle household at a siege (100%)</td>
+</tr>
+<tr>
+<td>Medieval: Ayyubids (c.1180)</td>
+<td>chosen, never rolled</td>
+<td>townswoman or castle household at a siege (100%)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-money_days">The Day in each army's coin</h2>
+<p>For the Rules' <a href="rules.html#money-days">The Day in each army's coin</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Army</th>
+<th>Coin</th>
+<th>A Day</th>
+<th>From</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latin East (c.1250)</td>
+<td>Saracen bezants of Acre (24 quarrobles)</td>
+<td>8 q.</td>
+<td>a crossbowman at Acre, about 10½ bezants a month (1266)</td>
+</tr>
+<tr>
+<td>Gotland and the Baltic (c.1360)</td>
+<td>Gotland marks (8 öre, 24 örtugar, 288 penningar)</td>
+<td>3 örtugar</td>
+<td>a labourer's 1 öre a day at Nyköping (1365), standing in for a soldier's (an estimate)</td>
+</tr>
+<tr>
+<td>England (c.1415-1460)</td>
+<td>English pounds, shillings and pence</td>
+<td>6d</td>
+<td>an archer's 6d a day (1415)</td>
+</tr>
+<tr>
+<td>France (c.1415)</td>
+<td>French livres tournois (20 sous, 240 deniers)</td>
+<td>2 s. 8 d.</td>
+<td>an archer's 48 livres a year (the 1434 scale, near enough to 1415) (an estimate)</td>
+</tr>
+<tr>
+<td>Portugal (c.1385)</td>
+<td>Portuguese libras (20 soldos, 240 dinheiros), in the money of 1380</td>
+<td>1 libra</td>
+<td>a blacksmith's 20 soldos a day (1380), standing in for a soldier's: no Portuguese pay for 1383-85 was found. The libra lost two-thirds of its silver in 1384-85 (66 to the mark in 1385, 22 in 1380): prices from other years are turned into 1380 money by the mark (an estimate)</td>
+</tr>
+<tr>
+<td>Castile (c.1385)</td>
+<td>Castilian maravedís of the old money (10 dineros)</td>
+<td>1 mr 3 d.</td>
+<td>a crossbowman's 13 dineros a day (Cortes of Burgos, 1338; a lancer 1 maravedí), the nearest found to 1385 (an estimate)</td>
+</tr>
+<tr>
+<td>Swiss Confederates (c.1499)</td>
+<td>Swiss gulden (Bern, 1492: 15 Batzen, 60 Kreuzer, 2 Pfund, 480 Pfennig)</td>
+<td>2 bz. 2 kr.</td>
+<td>a Swiss foot soldier's 5 Rhenish gulden a month in papal service (1485), the gulden taken as the Swiss one: no Swiss pay for 1499 was found (an estimate)</td>
+</tr>
+<tr>
+<td>Swabian League and Landsknechte (c.1499)</td>
+<td>Rhenish gulden (60 Kreuzer)</td>
+<td>8 kr.</td>
+<td>a Landsknecht's 4 gulden a month (the German standard from the late 15th century), often late or partial</td>
+</tr>
+<tr>
+<td>Ayyubids (c.1180)</td>
+<td>Ayyubid gold dinars (24 qirat)</td>
+<td>8 q.</td>
+<td>no Ayyubid soldier's pay was found (troopers held land grants, iqta', and drew a monthly jamakiyya): the Acre crossbowman's third of a bezant a day (1266) stands in, the bezant being struck after the dinar (an estimate)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-rank_pay">Pay by rank</h2>
+<p>For the Rules' <a href="rules.html#money-pay">Pay by rank</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Army</th>
+<th>A day's pay by rank, before stoppages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latin East (c.1250)</td>
+<td>Soldier 8 q. · Vintenar 16 q. · Man-at-arms 1 bezant 8 q. · Knight 2 bezants 16 q.</td>
+</tr>
+<tr>
+<td>Gotland and the Baltic (c.1360)</td>
+<td>Soldier 3 örtugar · Vintenar 6 örtugar · Man-at-arms 12 örtugar · Knight 1 mark</td>
+</tr>
+<tr>
+<td>England (c.1415-1460)</td>
+<td>Soldier 6d · Vintenar 1s · Man-at-arms 2s · Knight 4s</td>
+</tr>
+<tr>
+<td>France (c.1415)</td>
+<td>Soldier 2 s. 8 d. · Vintenar 5 s. 4 d. · Man-at-arms 10 s. 8 d. · Knight 1 l. 1 s. 4 d.</td>
+</tr>
+<tr>
+<td>Portugal (c.1385)</td>
+<td>Soldier 1 libra · Vintenar 2 libras · Man-at-arms 4 libras · Knight 8 libras</td>
+</tr>
+<tr>
+<td>Castile (c.1385)</td>
+<td>Soldier 1 mr 3 d. · Vintenar 2 mrs 6 d. · Man-at-arms 5 mrs 2 d. · Knight 10 mrs 4 d.</td>
+</tr>
+<tr>
+<td>Swiss Confederates (c.1499)</td>
+<td>Soldier 2 bz. 2 kr. · Vintenar 5 bz. · Man-at-arms 10 bz. · Knight 1 gl. 5 bz.</td>
+</tr>
+<tr>
+<td>Swabian League and Landsknechte (c.1499)</td>
+<td>Soldier 8 kr. · Vintenar 16 kr. · Man-at-arms 32 kr. · Knight 1 fl. 4 kr.</td>
+</tr>
+<tr>
+<td>Ayyubids (c.1180)</td>
+<td>Soldier 8 q. · Vintenar 16 q. · Man-at-arms 1 dinar 8 q. · Knight 2 dinars 16 q.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-prices">Prices</h2>
+<p>For the Rules' <a href="rules.html#money-prices">Prices</a>.</p>
+<h3 id="era-prices-medieval">Medieval (c.1180-1500)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>When</th>
+<th>Price</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Milanese harness, ready-made</td>
+<td>1441</td>
+<td>£8 6s 8d</td>
+<td>333¼ Days</td>
+</tr>
+<tr>
+<td>Squire's armour</td>
+<td>1441</td>
+<td>£5–£6 16s 8d</td>
+<td>236¾ Days</td>
+</tr>
+<tr>
+<td>Brigandine</td>
+<td>1460s</td>
+<td>12s–£1 10s</td>
+<td>42 Days</td>
+</tr>
+<tr>
+<td>Sallet with half-visor</td>
+<td>1460s</td>
+<td>7s 4d</td>
+<td>14¾ Days</td>
+</tr>
+<tr>
+<td>Shaffron (horse's head armour)</td>
+<td>1460s</td>
+<td>4s 2d</td>
+<td>8¼ Days</td>
+</tr>
+<tr>
+<td>Plain sallet</td>
+<td>1460s</td>
+<td>2s</td>
+<td>4 Days</td>
+</tr>
+<tr>
+<td>Doublet of fence (a padded jack)</td>
+<td>1460s</td>
+<td>1s 8d</td>
+<td>3¼ Days</td>
+</tr>
+<tr>
+<td>Mail hauberk</td>
+<td></td>
+<td>£1–£2</td>
+<td>60 Days</td>
+</tr>
+<tr>
+<td>Gambeson (padded coat)</td>
+<td></td>
+<td>5s–10s</td>
+<td>15 Days</td>
+</tr>
+<tr>
+<td>Hardened leather coat</td>
+<td></td>
+<td>5s–10s</td>
+<td>15 Days</td>
+</tr>
+<tr>
+<td>Crossbow</td>
+<td></td>
+<td>5s–£1</td>
+<td>25 Days</td>
+</tr>
+<tr>
+<td>Soldier's sword</td>
+<td>16th c.</td>
+<td>6s</td>
+<td>12 Days</td>
+</tr>
+<tr>
+<td>Poleaxe</td>
+<td></td>
+<td>3s–6s</td>
+<td>9 Days</td>
+</tr>
+<tr>
+<td>Sheaf of 24 arrows</td>
+<td>1482</td>
+<td>4s</td>
+<td>8 Days</td>
+</tr>
+<tr>
+<td>Longbow</td>
+<td>16th c.</td>
+<td>2s–3s 4d</td>
+<td>5¼ Days</td>
+</tr>
+<tr>
+<td>War axe</td>
+<td></td>
+<td>1s–3s</td>
+<td>4 Days</td>
+</tr>
+<tr>
+<td>Bill</td>
+<td></td>
+<td>1s–2s</td>
+<td>3 Days</td>
+</tr>
+<tr>
+<td>Halberd</td>
+<td></td>
+<td>1s 6d–3s</td>
+<td>4½ Days</td>
+</tr>
+<tr>
+<td>Handgun (with match, powder and ball)</td>
+<td></td>
+<td>10s–£1</td>
+<td>30 Days</td>
+</tr>
+<tr>
+<td>Spear</td>
+<td></td>
+<td>6d–2s</td>
+<td>2½ Days</td>
+</tr>
+<tr>
+<td>Bow stave</td>
+<td>1483</td>
+<td>5d–1s 7d</td>
+<td>2 Days</td>
+</tr>
+<tr>
+<td>Dagger</td>
+<td></td>
+<td>4d–1s</td>
+<td>1¼ Days</td>
+</tr>
+<tr>
+<td>Great destrier</td>
+<td>13th-14th c.</td>
+<td>£80–£100</td>
+<td>3,600 Days</td>
+</tr>
+<tr>
+<td>Warhorse</td>
+<td>1337</td>
+<td>£8–£13 6s 8d</td>
+<td>426¾ Days</td>
+</tr>
+<tr>
+<td>Riding horse (hackney)</td>
+<td></td>
+<td>13s 4d–£2</td>
+<td>53¼ Days</td>
+</tr>
+<tr>
+<td>Packhorse</td>
+<td></td>
+<td>10s–£1</td>
+<td>30 Days</td>
+</tr>
+<tr>
+<td>Saddle</td>
+<td></td>
+<td>2s–10s</td>
+<td>12 Days</td>
+</tr>
+<tr>
+<td>Cart, two-wheeled and iron-bound (its beasts not included)</td>
+<td>c. 1350</td>
+<td>4s</td>
+<td>8 Days</td>
+</tr>
+<tr>
+<td>Draught ox</td>
+<td>mid-14th c.</td>
+<td>13s 1¼d</td>
+<td>26¼ Days</td>
+</tr>
+<tr>
+<td>Gown in good cloth</td>
+<td></td>
+<td>£1</td>
+<td>40 Days</td>
+</tr>
+<tr>
+<td>Good cloth (tawny, russet) (yard)</td>
+<td>1480</td>
+<td>6s</td>
+<td>12 Days</td>
+</tr>
+<tr>
+<td>Cloak of 3-4 yards of frieze</td>
+<td></td>
+<td>3s</td>
+<td>6 Days</td>
+</tr>
+<tr>
+<td>Doublet</td>
+<td></td>
+<td>2s–5s</td>
+<td>7 Days</td>
+</tr>
+<tr>
+<td>Double cap</td>
+<td>1455</td>
+<td>1s 8d</td>
+<td>3¼ Days</td>
+</tr>
+<tr>
+<td>Boots</td>
+<td>1454-72</td>
+<td>1s–2s 6d</td>
+<td>3½ Days</td>
+</tr>
+<tr>
+<td>Felt hat</td>
+<td>1457</td>
+<td>10d</td>
+<td>1¾ Days</td>
+</tr>
+<tr>
+<td>Frieze (rough wool cloth) (yard)</td>
+<td>1431</td>
+<td>8d–1s 1d</td>
+<td>1¾ Days</td>
+</tr>
+<tr>
+<td>Shoes</td>
+<td>1457</td>
+<td>6½d</td>
+<td>1 Day</td>
+</tr>
+<tr>
+<td>Linen shirt</td>
+<td>1482</td>
+<td>6d</td>
+<td>1 Day</td>
+</tr>
+<tr>
+<td>Hood</td>
+<td></td>
+<td>6d</td>
+<td>1 Day</td>
+</tr>
+<tr>
+<td>Hose</td>
+<td></td>
+<td>5d</td>
+<td>¾ Day</td>
+</tr>
+<tr>
+<td>Gloves</td>
+<td>1457</td>
+<td>4d</td>
+<td>¾ Day</td>
+</tr>
+<tr>
+<td>Belt (girdle)</td>
+<td></td>
+<td>4d</td>
+<td>¾ Day</td>
+</tr>
+<tr>
+<td>Purse</td>
+<td>1470s</td>
+<td>1½d</td>
+<td>¼ Day</td>
+</tr>
+<tr>
+<td>Ox</td>
+<td>1434</td>
+<td>15s</td>
+<td>30 Days</td>
+</tr>
+<tr>
+<td>Pig</td>
+<td>1434</td>
+<td>2s–3s 4d</td>
+<td>5¼ Days</td>
+</tr>
+<tr>
+<td>Sheep</td>
+<td>14th c.</td>
+<td>1s 5d</td>
+<td>2¾ Days</td>
+</tr>
+<tr>
+<td>Wheat (bushel)</td>
+<td>1434</td>
+<td>8d</td>
+<td>1¼ Days</td>
+</tr>
+<tr>
+<td>Salt (bushel)</td>
+<td>1434</td>
+<td>7d</td>
+<td>1¼ Days</td>
+</tr>
+<tr>
+<td>Wine (Gascon to Rhenish) (gallon)</td>
+<td>1331</td>
+<td>4d–8d</td>
+<td>1 Day</td>
+</tr>
+<tr>
+<td>Eggs (100)</td>
+<td>1434</td>
+<td>5d</td>
+<td>¾ Day</td>
+</tr>
+<tr>
+<td>Goose</td>
+<td>1434</td>
+<td>4d</td>
+<td>¾ Day</td>
+</tr>
+<tr>
+<td>A yeoman's food for a day</td>
+<td>c.1380</td>
+<td>3d</td>
+<td>½ Day</td>
+</tr>
+<tr>
+<td>Hen</td>
+<td>1434</td>
+<td>2d</td>
+<td>¼ Day</td>
+</tr>
+<tr>
+<td>Good ale (gallon)</td>
+<td></td>
+<td>1d–1¼d</td>
+<td>¼ Day</td>
+</tr>
+<tr>
+<td>Bed at an inn, a night</td>
+<td>1331</td>
+<td>1d–2d</td>
+<td>¼ Day</td>
+</tr>
+<tr>
+<td>A knight's lodging at Acre, a month</td>
+<td>1266</td>
+<td>3 bezants–9 bezants</td>
+<td>18 Days</td>
+</tr>
+<tr>
+<td>Courier to Paris</td>
+<td>1415</td>
+<td>5 l.</td>
+<td>37½ Days</td>
+</tr>
+<tr>
+<td>Great lantern</td>
+<td>1478</td>
+<td>2s 4d</td>
+<td>4¾ Days</td>
+</tr>
+<tr>
+<td>Horn lantern (iron frame)</td>
+<td></td>
+<td>8d</td>
+<td>1¼ Days</td>
+</tr>
+<tr>
+<td>Wax candles (lb)</td>
+<td></td>
+<td>6½d</td>
+<td>1 Day</td>
+</tr>
+<tr>
+<td>Candle wick yarn (lb)</td>
+<td>1455</td>
+<td>6d</td>
+<td>1 Day</td>
+</tr>
+<tr>
+<td>Tallow candles (lb)</td>
+<td></td>
+<td>1½d</td>
+<td>¼ Day</td>
+</tr>
+<tr>
+<td>Glass for an oil lamp</td>
+<td>1452</td>
+<td>1½d</td>
+<td>¼ Day</td>
+</tr>
+<tr>
+<td>Canvas for a lord's pavilion</td>
+<td>1513</td>
+<td>£3 12s</td>
+<td>144 Days</td>
+</tr>
+<tr>
+<td>Soldier's tent of oiled cloth</td>
+<td></td>
+<td>10s</td>
+<td>20 Days</td>
+</tr>
+<tr>
+<td>Pair of sheets</td>
+<td>1450</td>
+<td>3s 6d</td>
+<td>7 Days</td>
+</tr>
+<tr>
+<td>Blanket cloth (yard)</td>
+<td>1447</td>
+<td>1s 2d</td>
+<td>2¼ Days</td>
+</tr>
+<tr>
+<td>Blanket</td>
+<td></td>
+<td>1s</td>
+<td>2 Days</td>
+</tr>
+<tr>
+<td>Canvas (ell)</td>
+<td></td>
+<td>1½d–4½d</td>
+<td>½ Day</td>
+</tr>
+<tr>
+<td>Mattress</td>
+<td>1457</td>
+<td>2d</td>
+<td>¼ Day</td>
+</tr>
+<tr>
+<td>Mariner's compass (ships only)</td>
+<td>1561</td>
+<td>2s 8d</td>
+<td>5¼ Days</td>
+</tr>
+<tr>
+<td>Guide for a night</td>
+<td>14th c.</td>
+<td>1d</td>
+<td>¼ Day</td>
+</tr>
+<tr>
+<td>Flint, fire-steel and fungus tinder</td>
+<td></td>
+<td>2d</td>
+<td>¼ Day</td>
+</tr>
+<tr>
+<td>Hemp (stone)</td>
+<td></td>
+<td>10d</td>
+<td>1¾ Days</td>
+</tr>
+<tr>
+<td>Halter</td>
+<td></td>
+<td>2d</td>
+<td>¼ Day</td>
+</tr>
+<tr>
+<td>Rope (fathom)</td>
+<td></td>
+<td>1d</td>
+<td>¼ Day</td>
+</tr>
+<tr>
+<td>Oakum (loose hemp) (lb)</td>
+<td></td>
+<td>1d</td>
+<td>¼ Day</td>
+</tr>
+<tr>
+<td>Brass cooking pot</td>
+<td></td>
+<td>1s–3s</td>
+<td>4 Days</td>
+</tr>
+<tr>
+<td>Chest</td>
+<td>1457</td>
+<td>2s 2d</td>
+<td>4¼ Days</td>
+</tr>
+<tr>
+<td>Axe (tool)</td>
+<td>1457</td>
+<td>5d</td>
+<td>¾ Day</td>
+</tr>
+<tr>
+<td>Sheet</td>
+<td>1457</td>
+<td>4d</td>
+<td>¾ Day</td>
+</tr>
+<tr>
+<td>Spade and shovel</td>
+<td>1457</td>
+<td>3d</td>
+<td>½ Day</td>
+</tr>
+<tr>
+<td>Saffron (lb)</td>
+<td>1438</td>
+<td>14s 8d</td>
+<td>29¼ Days</td>
+</tr>
+<tr>
+<td>Ginger (lb)</td>
+<td>1438</td>
+<td>2s 4d</td>
+<td>4¾ Days</td>
+</tr>
+<tr>
+<td>Sugar (lb)</td>
+<td>1438</td>
+<td>2s</td>
+<td>4 Days</td>
+</tr>
+<tr>
+<td>Army surgeon, a day (assistant 6d)</td>
+<td>1415</td>
+<td>1s</td>
+<td>2 Days</td>
+</tr>
+<tr>
+<td>Honey (for wounds) (gallon)</td>
+<td></td>
+<td>11d</td>
+<td>1¾ Days</td>
+</tr>
+<tr>
+<td>Linen for bandages (ell)</td>
+<td>1482</td>
+<td>4d</td>
+<td>¾ Day</td>
+</tr>
+<tr>
+<td>Salve or plaster</td>
+<td></td>
+<td>2d</td>
+<td>¼ Day</td>
+</tr>
+<tr>
+<td>Young mare (Portugal)</td>
+<td>1369</td>
+<td>12 libras 4 soldos 5 d.</td>
+<td>12¼ Days</td>
+</tr>
+<tr>
+<td>Wheat, an alqueire (about 13 litres; Portugal)</td>
+<td>1359-65</td>
+<td>15 soldos 1 d.</td>
+<td>¾ Day</td>
+</tr>
+<tr>
+<td>Wine, an almude (about 17 litres; Portugal)</td>
+<td>1394</td>
+<td>3 soldos 6 d.</td>
+<td>¼ Day</td>
+</tr>
+<tr>
+<td>A hen, in the siege of Lisbon (Portugal)</td>
+<td>1384</td>
+<td>2 libras 8 soldos 11 d.</td>
+<td>2½ Days</td>
+</tr>
+<tr>
+<td>Horse of a man-at-arms (Castile)</td>
+<td>1312-50</td>
+<td>600 mrs–800 mrs</td>
+<td>538½ Days</td>
+</tr>
+<tr>
+<td>Saddle, plain to Moroccan leather (Castile)</td>
+<td>1351</td>
+<td>30 mrs–200 mrs</td>
+<td>88½ Days</td>
+</tr>
+<tr>
+<td>Horseman's shield (Castile)</td>
+<td>1351</td>
+<td>100 mrs–120 mrs</td>
+<td>84½ Days</td>
+</tr>
+<tr>
+<td>Adarga (leather shield; Castile)</td>
+<td>1351</td>
+<td>7 mrs–18 mrs</td>
+<td>9½ Days</td>
+</tr>
+<tr>
+<td>Men's shoes, goatskin to cordovan (Castile)</td>
+<td>1351</td>
+<td>2 mrs 5 d.–5 mrs</td>
+<td>3 Days</td>
+</tr>
+<tr>
+<td>A mule and its man for a day's carting (Castile)</td>
+<td>1351</td>
+<td>3 mrs 6 d.</td>
+<td>2¾ Days</td>
+</tr>
+<tr>
+<td>Ransom of López de Ayala after Aljubarrota (30,000 dobras and 30 horses)</td>
+<td>1385</td>
+<td>1,050,000 mrs</td>
+<td>807,692¼ Days</td>
+</tr>
+<tr>
+<td>Ransom of a man, Jerusalem 1187 (a woman half, a child a fifth)</td>
+<td>1187</td>
+<td>10 dinars</td>
+<td>30 Days</td>
+</tr>
+<tr>
+<td>A goatskin of water carried to put out a mine's fire (Saladin's bounty)</td>
+<td>1179</td>
+<td>1 dinar</td>
+<td>3 Days</td>
+</tr>
+<tr>
+<td>A dressed stone for the castle at Jacob's Ford</td>
+<td>1179</td>
+<td>4 dinars</td>
+<td>12 Days</td>
+</tr>
+<tr>
+<td>Spelt (Kernen), a Mütt (about 80 litres; the Swiss)</td>
+<td>late 15th c.</td>
+<td>3 bz. 3 kr.</td>
+<td>1½ Days</td>
+</tr>
+<tr>
+<td>Pork (the Swiss) (lb)</td>
+<td>late 15th c.</td>
+<td>1 kr. 2 pf.–1 kr. 4 pf.</td>
+<td>¼ Day</td>
+</tr>
+<tr>
+<td>Wine, a Saum (about 160 litres; the Swiss)</td>
+<td>late 15th c.</td>
+<td>1 gl.</td>
+<td>6 Days</td>
+</tr>
+<tr>
+<td>Ox or horse (the Swiss)</td>
+<td>late 15th c.</td>
+<td>5 gl.–7 gl.</td>
+<td>36 Days</td>
+</tr>
+<tr>
+<td>A bed (the Swiss)</td>
+<td>late 15th c.</td>
+<td>11 bz. 1 kr.</td>
+<td>4½ Days</td>
+</tr>
+<tr>
+<td>Fourteen days' oatmeal, salt, bread, cheese and butter, and spare shoes (what a Swiss soldier carried)</td>
+<td>1499</td>
+<td>11 bz. 1 kr.</td>
+<td>4½ Days</td>
+</tr>
+<tr>
+<td>A month's pay for a Landsknecht</td>
+<td>c.1500</td>
+<td>4 fl.</td>
+<td>30 Days</td>
+</tr>
+<tr>
+<td>Ransom of a man-at-arms taken at Agincourt (650 ducats and up)</td>
+<td>1415</td>
+<td>£135</td>
+<td>5,400 Days</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-tongue_armies">Each army's tongues</h2>
+<p>For the Rules' <a href="rules.html#tongues-full">Tongues in full</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Army</th>
+<th>His own tongue (d100)</th>
+<th>Others he may have: chance (figure)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latin East (c.1250)</td>
+<td>French 70%, Italian 15%, Arabic 15%</td>
+<td>Arabic 30% (10-40), Latin 10% (20-50), Greek 5% (10-40), French 40% (20-50)</td>
+</tr>
+<tr>
+<td>Gotland and the Baltic (c.1360)</td>
+<td>Gutnish 50%, Low German 30%, Danish 20%</td>
+<td>Low German 30% (10-40), Latin 5% (20-50)</td>
+</tr>
+<tr>
+<td>England (c.1415-1460)</td>
+<td>English 85%, Welsh 10%, French 5%</td>
+<td>French 15% (10-50), Latin 5% (20-50)</td>
+</tr>
+<tr>
+<td>France (c.1415)</td>
+<td>French 90%, Breton 5%, Italian 5%</td>
+<td>Latin 5% (20-50), English 5% (10-40)</td>
+</tr>
+<tr>
+<td>Portugal (c.1385)</td>
+<td>Portuguese 92%, English 6%, French 2%</td>
+<td>Spanish 50% (30-60), Latin 5% (20-50), French 5% (10-40)</td>
+</tr>
+<tr>
+<td>Ayyubids (c.1180)</td>
+<td>Arabic 45%, Turkish 30%, Kurdish 25%</td>
+<td>Arabic 40% (20-60), Turkish 10% (10-40), Persian 5% (20-50), French 5% (10-40)</td>
+</tr>
+<tr>
+<td>Swiss Confederates (c.1499)</td>
+<td>German 95%, French 5%</td>
+<td>French 10% (10-40), Italian 3% (10-40), Latin 5% (20-50)</td>
+</tr>
+<tr>
+<td>Swabian League and Landsknechte (c.1499)</td>
+<td>German 80%, Low German 12%, French 8%</td>
+<td>French 10% (10-40), Latin 5% (20-50)</td>
+</tr>
+<tr>
+<td>Castile (c.1385)</td>
+<td>Spanish 72%, Portuguese 15%, French 7%, Basque 4%, Italian 2%</td>
+<td>Portuguese 40% (20-50), Latin 5% (20-50), Arabic 2% (10-40)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-courses">Training courses</h2>
+<p>For the Rules' <a href="rules.html#training-full">Training in full</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Course</th>
+<th>Eras</th>
+<th>Away</th>
+<th>Gains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A year as an apprentice</td>
+<td>Medieval, Thirty Years' War, Horse and musket, Crimean War, Civil War and frontier</td>
+<td>52 weeks</td>
+<td>craft +10, letters +2</td>
+</tr>
+<tr>
+<td>A year in a knight's household (page or squire)</td>
+<td>Medieval</td>
+<td>52 weeks</td>
+<td>blade +5, ride +5, command +3, letters +2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-camp_events">Camp events</h2>
+<p>For the Rules' <a href="rules.html#camp-full">Camp events in full</a>.</p>
+<h3 id="era-camp-events-medieval">Medieval (c.1180-1500)</h3>
+<p><strong>Out of contact</strong>: 50% once a week, then d100:</p>
+<table>
+<thead>
+<tr>
+<th>d100</th>
+<th>Event</th>
+<th>What it does</th>
+<th>Only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01–10</td>
+<td>Muster day: the captain's clerk counts men, harness and bows. <em>A man shown with borrowed harness, or not at all, loses his wages.</em></td>
+<td>a hook for the GM</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11–17</td>
+<td>The wages are late again: men borrow, sell kit, or squeeze the country.</td>
+<td>pay in arrears</td>
+<td>while the men are paid</td>
+</tr>
+<tr>
+<td>18–24</td>
+<td>The wages come in at last, a quarter's worth. <em>Tailboys' captured money was 'a very holsum salfe' for Montagu's unpaid men.</em></td>
+<td>paid</td>
+<td>while the pay is in arrears</td>
+</tr>
+<tr>
+<td>25–28</td>
+<td>One of the men takes up with a Norman woman, and talks of marrying her. <em>The king's ban of 1417, the church court and the captain all have a view.</em></td>
+<td>a hook for the GM</td>
+<td>Henry V's war in France only</td>
+</tr>
+<tr>
+<td>29–30</td>
+<td>A man of the garrison is fined by the church court at Rouen for fornication.</td>
+<td>a hook for the GM</td>
+<td>Henry V's war in France only</td>
+</tr>
+<tr>
+<td>31–33</td>
+<td>The common women are driven out of the garrison town; a man's woman goes with them. <em>Henry's order of 1417: a broken arm after one warning.</em></td>
+<td>a hook for the GM</td>
+<td>Henry V's war in France only</td>
+</tr>
+<tr>
+<td>34–35</td>
+<td>A quarrel over a woman in a brothel ends with a man of the garrison dead.</td>
+<td>Strain: a hard sight or deed</td>
+<td>Henry V's war in France only</td>
+</tr>
+<tr>
+<td>36–37</td>
+<td>A soldier tries to carry off a local girl, draws on the man who stops him, and is killed.</td>
+<td>Strain: a hard sight or deed; the people a step worse</td>
+<td>Henry V's war in France only</td>
+</tr>
+<tr>
+<td>38–42</td>
+<td>Men take carts, corn and beasts from peasants who hold the king's bullette. <em>Taking a working beast without payment is a hanging matter.</em></td>
+<td>the people a step worse</td>
+<td>Henry V's war in France only</td>
+</tr>
+<tr>
+<td>43–45</td>
+<td>The captain's bailiff pays for the carts and corn: the bullette is honoured.</td>
+<td>the people a step better</td>
+<td>Henry V's war in France only; among hostile or uneasy people</td>
+</tr>
+<tr>
+<td>46</td>
+<td>The crown grants one of the men a house in the town he guards. <em>Hugh Tomson, archer, was granted a house near St Martin's, Harfleur, in 1420, and mustered there for 25 years.</em></td>
+<td>a hook for the GM</td>
+<td>Henry V's war in France only</td>
+</tr>
+<tr>
+<td>47–50</td>
+<td>An old quarrel between two shires' men flares up again. <em>The ordinance makes renewing an old feud a hanging matter.</em></td>
+<td>a hook for the GM</td>
+<td>—</td>
+</tr>
+<tr>
+<td>51–54</td>
+<td>Two men claim the same prisoner, and the captain claims his third. <em>Half shares where one man fells him and another takes his pledge.</em></td>
+<td>a hook for the GM</td>
+<td>—</td>
+</tr>
+<tr>
+<td>55–58</td>
+<td>A letter from the lord: have horse and harness ready, in haste. <em>Where, and against whom, the letter does not say.</em></td>
+<td>a hook for the GM</td>
+<td>The Wars of the Roses, with Edward of March or The Wars of the Roses, with the northern Lancastrians only</td>
+</tr>
+<tr>
+<td>59–62</td>
+<td>Rumour of an invasion: a power is ready to land in three parts of the land. <em>Most of it is wrong.</em></td>
+<td>a hook for the GM</td>
+<td>The Wars of the Roses, with Edward of March or The Wars of the Roses, with the northern Lancastrians only</td>
+</tr>
+<tr>
+<td>63–66</td>
+<td>The country grows wild while the lords are away: a lord's men gather wheat, malt and money.</td>
+<td>the people a step worse</td>
+<td>The Wars of the Roses, with Edward of March or The Wars of the Roses, with the northern Lancastrians only</td>
+</tr>
+<tr>
+<td>67–68</td>
+<td>A man who served is hanged for seditious talk in an alehouse.</td>
+<td>Strain: a hard sight or deed</td>
+<td>The Wars of the Roses, with Edward of March or The Wars of the Roses, with the northern Lancastrians only</td>
+</tr>
+<tr>
+<td>69–71</td>
+<td>Men of the household are fined for poaching and an assault.</td>
+<td>a hook for the GM</td>
+<td>The Wars of the Roses, with Edward of March or The Wars of the Roses, with the northern Lancastrians only</td>
+</tr>
+<tr>
+<td>72–74</td>
+<td>The sheriff's replevin comes: the tenants' beasts in the pinfold are given back. <em>Seventy-seven beasts were driven from Drayton in May 1465; the duchy's replevin was refused, the sheriff's seal obeyed.</em></td>
+<td>the people a step better</td>
+<td>The Wars of the Roses, with Edward of March or The Wars of the Roses, with the northern Lancastrians only; among hostile or uneasy people</td>
+</tr>
+<tr>
+<td>75–100</td>
+<td>Watch, the butts and idleness.</td>
+<td>nothing</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Near contact</strong>: 10% each night, then d100:</p>
+<table>
+<thead>
+<tr>
+<th>d100</th>
+<th>Event</th>
+<th>What it does</th>
+<th>Only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01–10</td>
+<td>The ordinances are cried through the host: no sacrilege, no burning, hands off the women. <em>Someone will be made an example.</em></td>
+<td>a hook for the GM</td>
+<td>Henry V's war in France only</td>
+</tr>
+<tr>
+<td>11–18</td>
+<td>Two companies want the same lodging; the harbingers' marks are ignored. <em>No riot over lodgings, says the ordinance; the leaders lose horse and harness.</em></td>
+<td>a hook for the GM</td>
+<td>—</td>
+</tr>
+<tr>
+<td>19–23</td>
+<td>A man is found with a pyx from a church in his sleeve; the king has him hanged.</td>
+<td>Strain: a hard sight or deed</td>
+<td>Henry V's war in France only</td>
+</tr>
+<tr>
+<td>24–30</td>
+<td>Wine found in such plenty that the king must forbid excess.</td>
+<td>a day's rest</td>
+<td>Henry V's war in France only</td>
+</tr>
+<tr>
+<td>31–38</td>
+<td>Provisions nearly gone: hungry, weary and sore-travelled.</td>
+<td>short of food</td>
+<td>—</td>
+</tr>
+<tr>
+<td>39–46</td>
+<td>A man comes breathless: the enemy approaches in countless numbers. <em>Or the scouts never come home with any tidings.</em></td>
+<td>a hook for the GM</td>
+<td>—</td>
+</tr>
+<tr>
+<td>47–52</td>
+<td>A false cry of 'to horse' in the night: the host stands to arms for nothing. <em>The ordinance pays an informer 100s to name who cried it.</em></td>
+<td>a step of fatigue</td>
+<td>—</td>
+</tr>
+<tr>
+<td>53–57</td>
+<td>The priests hear confessions late into the night; men make their peace.</td>
+<td>a day's rest</td>
+<td>—</td>
+</tr>
+<tr>
+<td>58–62</td>
+<td>No leave to go home: any man who slips away will be sharply punished. <em>One of the men asks for money by Christmas Eve.</em></td>
+<td>a hook for the GM</td>
+<td>The Wars of the Roses, with Edward of March or The Wars of the Roses, with the northern Lancastrians only</td>
+</tr>
+<tr>
+<td>63–69</td>
+<td>The host robs as it goes through a friendly town.</td>
+<td>the people a step worse</td>
+<td>The Wars of the Roses, with Edward of March or The Wars of the Roses, with the northern Lancastrians only</td>
+</tr>
+<tr>
+<td>70–73</td>
+<td>The enemy's carts are taken, and the bread and victual shared out.</td>
+<td>a hook for the GM</td>
+<td>The Wars of the Roses, with Edward of March or The Wars of the Roses, with the northern Lancastrians only</td>
+</tr>
+<tr>
+<td>74–75</td>
+<td>The king's banner is in the field against your lord, and a pardon is cried for any who come over. <em>At Ludford in 1459 Trollope's Calais men went over in the night. Go over, or stay?</em></td>
+<td>a hook for the GM</td>
+<td>The Wars of the Roses, with Edward of March or The Wars of the Roses, with the northern Lancastrians only</td>
+</tr>
+<tr>
+<td>76–79</td>
+<td>The king's orders are cried: any man who robs, spoils a church or forces a woman dies for it. <em>Edward's march north, March 1461, through country the queen's northerners had stripped.</em></td>
+<td>the people a step better</td>
+<td>The Wars of the Roses, with Edward of March only; among hostile or uneasy people</td>
+</tr>
+<tr>
+<td>80–83</td>
+<td>Letters from the queen: the towns ahead will not be robbed, despoiled or wronged. <em>London shut its gates to her army all the same, February 1461.</em></td>
+<td>the people a step better</td>
+<td>The Wars of the Roses, with the northern Lancastrians only; among hostile or uneasy people</td>
+</tr>
+<tr>
+<td>84–100</td>
+<td>Mud, the road and the harbingers shouting.</td>
+<td>nothing</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>In contact</strong>: 12% each night, then d100:</p>
+<table>
+<thead>
+<tr>
+<th>d100</th>
+<th>Event</th>
+<th>What it does</th>
+<th>Only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01–12</td>
+<td>Working parties on the siege ditch, its stakes and turnpikes.</td>
+<td>a step of fatigue</td>
+<td>—</td>
+</tr>
+<tr>
+<td>13–22</td>
+<td>Rain on the lines, day after day.</td>
+<td>a step of fatigue</td>
+<td>cold and wet weather</td>
+</tr>
+<tr>
+<td>23–29</td>
+<td>The town has put out its poor: they lie starving in the ditch between the lines. <em>At Rouen 'oure men gaffe them of oure brede'.</em></td>
+<td>Strain: a hard sight or deed</td>
+<td>Henry V's war in France only</td>
+</tr>
+<tr>
+<td>30–31</td>
+<td>Christmas Day: heralds under safe conduct, and food carried to the poor in the ditch.</td>
+<td>a day's rest</td>
+<td>Henry V's war in France only</td>
+</tr>
+<tr>
+<td>32–37</td>
+<td>Heralds pass between the lines: 'solas to sene'.</td>
+<td>a hook for the GM</td>
+<td>—</td>
+</tr>
+<tr>
+<td>38–43</td>
+<td>A foraging raid from the lines scours the country round.</td>
+<td>the people a step worse</td>
+<td>—</td>
+</tr>
+<tr>
+<td>44–47</td>
+<td>A trumpeter mocks the king from the walls. <em>At Meaux he was remembered when the town fell.</em></td>
+<td>a hook for the GM</td>
+<td>Henry V's war in France only</td>
+</tr>
+<tr>
+<td>48–52</td>
+<td>Ordnance and victual come up to the siege in plenty.</td>
+<td>a hook for the GM</td>
+<td>The Wars of the Roses, with Edward of March or The Wars of the Roses, with the northern Lancastrians only</td>
+</tr>
+<tr>
+<td>53–58</td>
+<td>Victual runs short, and the powder and arrows fail.</td>
+<td>short of food</td>
+<td>The Wars of the Roses, with Edward of March or The Wars of the Roses, with the northern Lancastrians only</td>
+</tr>
+<tr>
+<td>59–60</td>
+<td>Steel crossbows break at practice.</td>
+<td>a hook for the GM</td>
+<td>The Wars of the Roses, with Edward of March or The Wars of the Roses, with the northern Lancastrians only</td>
+</tr>
+<tr>
+<td>61–64</td>
+<td>A letter gets through the lines, of relief or terms.</td>
+<td>a hook for the GM</td>
+<td>The Wars of the Roses, with Edward of March or The Wars of the Roses, with the northern Lancastrians only</td>
+</tr>
+<tr>
+<td>65–72</td>
+<td>Your turn on the night watch. <em>A captain who leaves the watch loses his head.</em></td>
+<td>Strain: two days without sleep, cold and wet</td>
+<td>—</td>
+</tr>
+<tr>
+<td>73–76</td>
+<td>Flux in the siege camp: men go home sick by the hundred. <em>Treat the week's hygiene as poor on the camp disease roll.</em></td>
+<td>a hook for the GM</td>
+<td>—</td>
+</tr>
+<tr>
+<td>77–100</td>
+<td>Watching the walls and waiting.</td>
+<td>nothing</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-courts_martial">Courts-martial</h2>
+<p>For the Rules' <a href="rules.html#camp-full">Camp events in full</a>.</p>
+<p>None.</p>
+<h2 id="era-punishments">Punishments without flogging</h2>
+<p>For the Rules' <a href="rules.html#camp-full">Camp events in full</a>.</p>
+<p>None.</p>
+<h2 id="era-camp_choices">Choices in camp</h2>
+<p>For the Rules' <a href="rules.html#camp-full">Camp events in full</a>.</p>
+<p>None.</p>
+<h2 id="era-kit_life">How long boots and clothing last</h2>
+<p>For the Rules' <a href="rules.html#kit-full">Boots and clothing in full</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Boots (marching days)</th>
+<th>Clothing (days)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>60</td>
+<td>180</td>
+</tr>
+</tbody>
+</table>
+<h2 id="era-supplies">Rations and water carried</h2>
+<p>For the Rules' <a href="rules.html#supplies-full">Supplies in full</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Rations carried (days)</th>
+<th>Water carried (L a man)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h1 id="medieval_2-tables">Wound tables</h1>
+<p>Each battle rolls its wounds on a table built from the record of that war, and these are the notes on where each one comes from. The tables themselves are in the <a href="tables.pdf">printed tables</a> and the <a href="roller.html">wound roller</a>. A <em>gameplay-adjusted</em> table is re-weighted from bone evidence to stand for every blow that landed, not only the ones that marked bone; an <em>evidence</em> table is the record itself.</p>
+<h2 id="table-sidon-1253-mass-graves">Sidon, mid-13th century - crusader mass graves (bone evidence)</h2>
+<figure class="bodychart-fig"><svg class="bodychart" viewBox="0 0 220 382" width="150" role="img" aria-label="Sidon, mid-13th century - crusader mass graves (bone evidence): where the wounds fell, darkest most often: neck 24%; face 6%; hand (left) 6%"><text x="44" y="20" font-size="10" fill="#666">R</text><text x="130" y="20" font-size="10" fill="#666">L</text><text x="189" y="72" font-size="9" text-anchor="middle" fill="#666" letter-spacing="1">BACK</text><path d="M90,12 A22,27 0 0 0 90,66 Z" fill="#9b2226" fill-opacity="0.235" stroke="#555" stroke-width="0.6"><title>Skull (right): 5%</title></path><path d="M90,12 A22,27 0 0 1 90,66 Z" fill="#9b2226" fill-opacity="0.235" stroke="#555" stroke-width="0.6"><title>Skull (left): 5%</title></path><ellipse cx="90" cy="46" rx="12" ry="14" fill="#9b2226" fill-opacity="0.270" stroke="#555" stroke-width="0.6"><title>Face: 6%</title></ellipse><rect x="82" y="66" width="16" height="14" rx="3" fill="#9b2226" fill-opacity="0.900" stroke="#555" stroke-width="0.6"><title>Neck: 24%</title></rect><ellipse cx="63" cy="90" rx="13" ry="11" fill="#9b2226" fill-opacity="0.235" stroke="#555" stroke-width="0.6"><title>Shoulder (right): 5%</title></ellipse><ellipse cx="117" cy="90" rx="13" ry="11" fill="#9b2226" fill-opacity="0.235" stroke="#555" stroke-width="0.6"><title>Shoulder (left): 5%</title></ellipse><rect x="68" y="80" width="22" height="46" rx="3" fill="#9b2226" fill-opacity="0.165" stroke="#555" stroke-width="0.6"><title>Chest (right): 3%</title></rect><rect x="90" y="80" width="22" height="46" rx="3" fill="#9b2226" fill-opacity="0.165" stroke="#555" stroke-width="0.6"><title>Chest (left): 3%</title></rect><rect x="68" y="126" width="44" height="40" rx="3" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Abdomen: 0%</title></rect><rect x="71" y="166" width="38" height="22" rx="6" fill="#9b2226" fill-opacity="0.095" stroke="#555" stroke-width="0.6"><title>Groin / pelvis: 1%</title></rect><rect x="45" y="100" width="14" height="50" rx="6" fill="#9b2226" fill-opacity="0.130" stroke="#555" stroke-width="0.6"><title>Upper arm (right): 2%</title></rect><rect x="121" y="100" width="14" height="50" rx="6" fill="#9b2226" fill-opacity="0.130" stroke="#555" stroke-width="0.6"><title>Upper arm (left): 2%</title></rect><rect x="41" y="152" width="14" height="52" rx="6" fill="#9b2226" fill-opacity="0.130" stroke="#555" stroke-width="0.6"><title>Forearm (right): 2%</title></rect><rect x="125" y="152" width="14" height="52" rx="6" fill="#9b2226" fill-opacity="0.130" stroke="#555" stroke-width="0.6"><title>Forearm (left): 2%</title></rect><ellipse cx="48" cy="216" rx="9" ry="12" fill="#9b2226" fill-opacity="0.270" stroke="#555" stroke-width="0.6"><title>Hand (right): 6%</title></ellipse><ellipse cx="132" cy="216" rx="9" ry="12" fill="#9b2226" fill-opacity="0.270" stroke="#555" stroke-width="0.6"><title>Hand (left): 6%</title></ellipse><rect x="70" y="190" width="18" height="68" rx="6" fill="#9b2226" fill-opacity="0.270" stroke="#555" stroke-width="0.6"><title>Thigh (right): 6%</title></rect><rect x="92" y="190" width="18" height="68" rx="6" fill="#9b2226" fill-opacity="0.270" stroke="#555" stroke-width="0.6"><title>Thigh (left): 6%</title></rect><rect x="71" y="260" width="16" height="17" rx="6" fill="#9b2226" fill-opacity="0.095" stroke="#555" stroke-width="0.6"><title>Knee (right): 1%</title></rect><rect x="93" y="260" width="16" height="17" rx="6" fill="#9b2226" fill-opacity="0.095" stroke="#555" stroke-width="0.6"><title>Knee (left): 1%</title></rect><rect x="72" y="279" width="14" height="78" rx="6" fill="#9b2226" fill-opacity="0.130" stroke="#555" stroke-width="0.6"><title>Lower leg (right): 2%</title></rect><rect x="94" y="279" width="14" height="78" rx="6" fill="#9b2226" fill-opacity="0.130" stroke="#555" stroke-width="0.6"><title>Lower leg (left): 2%</title></rect><ellipse cx="75" cy="366" rx="12" ry="7" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Foot (right): 0%</title></ellipse><ellipse cx="105" cy="366" rx="12" ry="7" fill="#9b2226" fill-opacity="0.095" stroke="#555" stroke-width="0.6"><title>Foot (left): 1%</title></ellipse><rect x="172" y="80" width="34" height="46" rx="3" fill="#9b2226" fill-opacity="0.130" stroke="#555" stroke-width="0.6"><title>Upper back: 2%</title></rect><rect x="172" y="126" width="34" height="40" rx="3" fill="#9b2226" fill-opacity="0.130" stroke="#555" stroke-width="0.6"><title>Lower back: 2%</title></rect></svg><figcaption>Where the wounds fell: the stronger the red, the oftener (point at a place for its %)</figcaption></figure>
+
+<p>Bones of at least 25 men killed when Mamluk (1253) or Mongol (1260) forces sacked crusader Sidon, later gathered into the town ditch. Killed only.</p>
+<p><em>How sure:</em> taken directly from a source. From the study's table of bones with definite battle injuries (100 bones; 62 sharp, 35 blunt and 5 penetrating injuries) by body region. Sides are not recorded, and each region is shared among its locations by body exposure. Swords and axes roll on the sharp-force bones, the mace (spiked club) on the blunt-force ones and the spear on the penetrating ones (spiked mace, arrow, lance or javelin, the authors suggest); other weapons use all bones together.</p>
+<p><em>Rolled by:</em> no battle here: it is the evidence the others are built from.</p>
+<p><em>Sources:</em></p>
+<ul>
+<li>Mikulski R.N.R., Schutkowski H., Smith M.J., Doumet-Serhal C. and Mitchell P.D., 'Weapon injuries in the crusader mass graves from a 13th century attack on the port city of Sidon (Lebanon)', PLoS ONE 16(8): e0256517 (2021), open access: S1 Table (elements with definite peri-mortem trauma by region).</li>
+<li>Same study: more wounds on the back of the body than the front (men attacked as they fled); blows concentrated on the head, neck and shoulders, compatible with mounted attackers striking down at men on foot; one man had at least 12 injuries on 16 bones.</li>
+<li>Tally: data/sources/sidon-1253-mass-graves.csv.</li>
+</ul>
+<h2 id="table-sidon-1253-all-hits">Sidon, mid-13th century - gameplay-adjusted (before armour)</h2>
+<figure class="bodychart-fig"><svg class="bodychart" viewBox="0 0 220 382" width="150" role="img" aria-label="Sidon, mid-13th century - gameplay-adjusted (before armour): where the wounds fell, darkest most often: skull (left) 8%; skull (right) 8%; chest (left) 7%"><text x="44" y="20" font-size="10" fill="#666">R</text><text x="130" y="20" font-size="10" fill="#666">L</text><text x="189" y="72" font-size="9" text-anchor="middle" fill="#666" letter-spacing="1">BACK</text><path d="M90,12 A22,27 0 0 0 90,66 Z" fill="#9b2226" fill-opacity="0.900" stroke="#555" stroke-width="0.6"><title>Skull (right): 8%</title></path><path d="M90,12 A22,27 0 0 1 90,66 Z" fill="#9b2226" fill-opacity="0.900" stroke="#555" stroke-width="0.6"><title>Skull (left): 8%</title></path><ellipse cx="90" cy="46" rx="12" ry="14" fill="#9b2226" fill-opacity="0.690" stroke="#555" stroke-width="0.6"><title>Face: 6%</title></ellipse><rect x="82" y="66" width="16" height="14" rx="3" fill="#9b2226" fill-opacity="0.375" stroke="#555" stroke-width="0.6"><title>Neck: 3%</title></rect><ellipse cx="63" cy="90" rx="13" ry="11" fill="#9b2226" fill-opacity="0.375" stroke="#555" stroke-width="0.6"><title>Shoulder (right): 3%</title></ellipse><ellipse cx="117" cy="90" rx="13" ry="11" fill="#9b2226" fill-opacity="0.375" stroke="#555" stroke-width="0.6"><title>Shoulder (left): 3%</title></ellipse><rect x="68" y="80" width="22" height="46" rx="3" fill="#9b2226" fill-opacity="0.795" stroke="#555" stroke-width="0.6"><title>Chest (right): 7%</title></rect><rect x="90" y="80" width="22" height="46" rx="3" fill="#9b2226" fill-opacity="0.795" stroke="#555" stroke-width="0.6"><title>Chest (left): 7%</title></rect><rect x="68" y="126" width="44" height="40" rx="3" fill="#9b2226" fill-opacity="0.795" stroke="#555" stroke-width="0.6"><title>Abdomen: 7%</title></rect><rect x="71" y="166" width="38" height="22" rx="6" fill="#9b2226" fill-opacity="0.375" stroke="#555" stroke-width="0.6"><title>Groin / pelvis: 3%</title></rect><rect x="45" y="100" width="14" height="50" rx="6" fill="#9b2226" fill-opacity="0.270" stroke="#555" stroke-width="0.6"><title>Upper arm (right): 2%</title></rect><rect x="121" y="100" width="14" height="50" rx="6" fill="#9b2226" fill-opacity="0.270" stroke="#555" stroke-width="0.6"><title>Upper arm (left): 2%</title></rect><rect x="41" y="152" width="14" height="52" rx="6" fill="#9b2226" fill-opacity="0.375" stroke="#555" stroke-width="0.6"><title>Forearm (right): 3%</title></rect><rect x="125" y="152" width="14" height="52" rx="6" fill="#9b2226" fill-opacity="0.375" stroke="#555" stroke-width="0.6"><title>Forearm (left): 3%</title></rect><ellipse cx="48" cy="216" rx="9" ry="12" fill="#9b2226" fill-opacity="0.480" stroke="#555" stroke-width="0.6"><title>Hand (right): 4%</title></ellipse><ellipse cx="132" cy="216" rx="9" ry="12" fill="#9b2226" fill-opacity="0.480" stroke="#555" stroke-width="0.6"><title>Hand (left): 4%</title></ellipse><rect x="70" y="190" width="18" height="68" rx="6" fill="#9b2226" fill-opacity="0.585" stroke="#555" stroke-width="0.6"><title>Thigh (right): 5%</title></rect><rect x="92" y="190" width="18" height="68" rx="6" fill="#9b2226" fill-opacity="0.585" stroke="#555" stroke-width="0.6"><title>Thigh (left): 5%</title></rect><rect x="71" y="260" width="16" height="17" rx="6" fill="#9b2226" fill-opacity="0.165" stroke="#555" stroke-width="0.6"><title>Knee (right): 1%</title></rect><rect x="93" y="260" width="16" height="17" rx="6" fill="#9b2226" fill-opacity="0.165" stroke="#555" stroke-width="0.6"><title>Knee (left): 1%</title></rect><rect x="72" y="279" width="14" height="78" rx="6" fill="#9b2226" fill-opacity="0.375" stroke="#555" stroke-width="0.6"><title>Lower leg (right): 3%</title></rect><rect x="94" y="279" width="14" height="78" rx="6" fill="#9b2226" fill-opacity="0.375" stroke="#555" stroke-width="0.6"><title>Lower leg (left): 3%</title></rect><ellipse cx="75" cy="366" rx="12" ry="7" fill="#9b2226" fill-opacity="0.165" stroke="#555" stroke-width="0.6"><title>Foot (right): 1%</title></ellipse><ellipse cx="105" cy="366" rx="12" ry="7" fill="#9b2226" fill-opacity="0.270" stroke="#555" stroke-width="0.6"><title>Foot (left): 2%</title></ellipse><rect x="172" y="80" width="34" height="46" rx="3" fill="#9b2226" fill-opacity="0.375" stroke="#555" stroke-width="0.6"><title>Upper back: 3%</title></rect><rect x="172" y="126" width="34" height="40" rx="3" fill="#9b2226" fill-opacity="0.375" stroke="#555" stroke-width="0.6"><title>Lower back: 3%</title></rect></svg><figcaption>Where the wounds fell: the stronger the red, the oftener (point at a place for its %)</figcaption></figure>
+
+<p>Where blows land on a man fighting in the sack of a crusader town, before armour, re-weighted from the Sidon bone evidence without the neck cuts.</p>
+<p><em>How sure:</em> a design estimate from analogous evidence.</p>
+<p><em>Built from:</em> <a href="#table-sidon-1253-mass-graves">Sidon, mid-13th century - crusader mass graves (bone evidence)</a>.</p>
+<p><em>Rolled by:</em> the battlefields of <a href="#field-hattin-1187">Hattin 1187</a>; the armies of Latin East (c.1250), Ayyubids (c.1180).</p>
+<p><em>Sources:</em></p>
+<ul>
+<li>Derived from sidon-1253-mass-graves (Mikulski et al. 2021, S1 Table).</li>
+</ul>
+<h2 id="table-visby-1361-evidence">Visby 1361 - bone evidence</h2>
+<figure class="bodychart-fig"><svg class="bodychart" viewBox="0 0 220 382" width="150" role="img" aria-label="Visby 1361 - bone evidence: where the wounds fell, darkest most often: lower leg (left) 22%; skull (left) 13%; skull (right) 10%"><text x="44" y="20" font-size="10" fill="#666">R</text><text x="130" y="20" font-size="10" fill="#666">L</text><text x="189" y="72" font-size="9" text-anchor="middle" fill="#666" letter-spacing="1">BACK</text><path d="M90,12 A22,27 0 0 0 90,66 Z" fill="#9b2226" fill-opacity="0.442" stroke="#555" stroke-width="0.6"><title>Skull (right): 10%</title></path><path d="M90,12 A22,27 0 0 1 90,66 Z" fill="#9b2226" fill-opacity="0.556" stroke="#555" stroke-width="0.6"><title>Skull (left): 13%</title></path><ellipse cx="90" cy="46" rx="12" ry="14" fill="#9b2226" fill-opacity="0.213" stroke="#555" stroke-width="0.6"><title>Face: 4%</title></ellipse><rect x="82" y="66" width="16" height="14" rx="3" fill="#9b2226" fill-opacity="0.098" stroke="#555" stroke-width="0.6"><title>Neck: 1%</title></rect><ellipse cx="63" cy="90" rx="13" ry="11" fill="#9b2226" fill-opacity="0.098" stroke="#555" stroke-width="0.6"><title>Shoulder (right): 1%</title></ellipse><ellipse cx="117" cy="90" rx="13" ry="11" fill="#9b2226" fill-opacity="0.136" stroke="#555" stroke-width="0.6"><title>Shoulder (left): 2%</title></ellipse><rect x="68" y="80" width="22" height="46" rx="3" fill="#9b2226" fill-opacity="0.098" stroke="#555" stroke-width="0.6"><title>Chest (right): 1%</title></rect><rect x="90" y="80" width="22" height="46" rx="3" fill="#9b2226" fill-opacity="0.098" stroke="#555" stroke-width="0.6"><title>Chest (left): 1%</title></rect><rect x="68" y="126" width="44" height="40" rx="3" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Abdomen: 0%</title></rect><rect x="71" y="166" width="38" height="22" rx="6" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Groin / pelvis: 0%</title></rect><rect x="45" y="100" width="14" height="50" rx="6" fill="#9b2226" fill-opacity="0.136" stroke="#555" stroke-width="0.6"><title>Upper arm (right): 2%</title></rect><rect x="121" y="100" width="14" height="50" rx="6" fill="#9b2226" fill-opacity="0.136" stroke="#555" stroke-width="0.6"><title>Upper arm (left): 2%</title></rect><rect x="41" y="152" width="14" height="52" rx="6" fill="#9b2226" fill-opacity="0.175" stroke="#555" stroke-width="0.6"><title>Forearm (right): 3%</title></rect><rect x="125" y="152" width="14" height="52" rx="6" fill="#9b2226" fill-opacity="0.175" stroke="#555" stroke-width="0.6"><title>Forearm (left): 3%</title></rect><ellipse cx="48" cy="216" rx="9" ry="12" fill="#9b2226" fill-opacity="0.136" stroke="#555" stroke-width="0.6"><title>Hand (right): 2%</title></ellipse><ellipse cx="132" cy="216" rx="9" ry="12" fill="#9b2226" fill-opacity="0.098" stroke="#555" stroke-width="0.6"><title>Hand (left): 1%</title></ellipse><rect x="70" y="190" width="18" height="68" rx="6" fill="#9b2226" fill-opacity="0.213" stroke="#555" stroke-width="0.6"><title>Thigh (right): 4%</title></rect><rect x="92" y="190" width="18" height="68" rx="6" fill="#9b2226" fill-opacity="0.289" stroke="#555" stroke-width="0.6"><title>Thigh (left): 6%</title></rect><rect x="71" y="260" width="16" height="17" rx="6" fill="#9b2226" fill-opacity="0.175" stroke="#555" stroke-width="0.6"><title>Knee (right): 3%</title></rect><rect x="93" y="260" width="16" height="17" rx="6" fill="#9b2226" fill-opacity="0.251" stroke="#555" stroke-width="0.6"><title>Knee (left): 5%</title></rect><rect x="72" y="279" width="14" height="78" rx="6" fill="#9b2226" fill-opacity="0.442" stroke="#555" stroke-width="0.6"><title>Lower leg (right): 10%</title></rect><rect x="94" y="279" width="14" height="78" rx="6" fill="#9b2226" fill-opacity="0.900" stroke="#555" stroke-width="0.6"><title>Lower leg (left): 22%</title></rect><ellipse cx="75" cy="366" rx="12" ry="7" fill="#9b2226" fill-opacity="0.098" stroke="#555" stroke-width="0.6"><title>Foot (right): 1%</title></ellipse><ellipse cx="105" cy="366" rx="12" ry="7" fill="#9b2226" fill-opacity="0.136" stroke="#555" stroke-width="0.6"><title>Foot (left): 2%</title></ellipse><rect x="172" y="80" width="34" height="46" rx="3" fill="#9b2226" fill-opacity="0.098" stroke="#555" stroke-width="0.6"><title>Upper back: 1%</title></rect><rect x="172" y="126" width="34" height="40" rx="3" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Lower back: 0%</title></rect></svg><figcaption>Where the wounds fell: the stronger the red, the oftener (point at a place for its %)</figcaption></figure>
+
+<p>Melee, Gotland peasant levy (mail, shields, few helmets) vs Danish professional troops.</p>
+<p><em>How sure:</em> estimated to match published summary figures.</p>
+<p><em>Rolled by:</em> no battle here: it is the evidence the others are built from.</p>
+<p><em>Sources:</em></p>
+<ul>
+<li>Thordeman, B. (ed.), Armour from the Battle of Wisby 1361, vol. I, 1939 - ch. IV, Ingelmark, B. E., 'The Skeletons', p. 149ff. (NOT YET READ - counts pending)</li>
+<li>Summary figures: 1,185 individuals; 456 cut wounds; head wounds in 42.3% / 52.3% / 5.4% of graves 1-3 (Ingelmark, via Medievalists.net 2024).</li>
+<li>Swedish History Museum: visible wounds concentrate on arms, legs and skulls; torso protected by mail and shields.</li>
+</ul>
+<h2 id="table-visby-1361-adjusted">Visby 1361 - gameplay-adjusted</h2>
+<figure class="bodychart-fig"><svg class="bodychart" viewBox="0 0 220 382" width="150" role="img" aria-label="Visby 1361 - gameplay-adjusted: where the wounds fell, darkest most often: lower leg (left) 9%; skull (left) 8%; skull (right) 7%"><text x="44" y="20" font-size="10" fill="#666">R</text><text x="130" y="20" font-size="10" fill="#666">L</text><text x="189" y="72" font-size="9" text-anchor="middle" fill="#666" letter-spacing="1">BACK</text><path d="M90,12 A22,27 0 0 0 90,66 Z" fill="#9b2226" fill-opacity="0.713" stroke="#555" stroke-width="0.6"><title>Skull (right): 7%</title></path><path d="M90,12 A22,27 0 0 1 90,66 Z" fill="#9b2226" fill-opacity="0.807" stroke="#555" stroke-width="0.6"><title>Skull (left): 8%</title></path><ellipse cx="90" cy="46" rx="12" ry="14" fill="#9b2226" fill-opacity="0.433" stroke="#555" stroke-width="0.6"><title>Face: 4%</title></ellipse><rect x="82" y="66" width="16" height="14" rx="3" fill="#9b2226" fill-opacity="0.247" stroke="#555" stroke-width="0.6"><title>Neck: 2%</title></rect><ellipse cx="63" cy="90" rx="13" ry="11" fill="#9b2226" fill-opacity="0.340" stroke="#555" stroke-width="0.6"><title>Shoulder (right): 3%</title></ellipse><ellipse cx="117" cy="90" rx="13" ry="11" fill="#9b2226" fill-opacity="0.340" stroke="#555" stroke-width="0.6"><title>Shoulder (left): 3%</title></ellipse><rect x="68" y="80" width="22" height="46" rx="3" fill="#9b2226" fill-opacity="0.620" stroke="#555" stroke-width="0.6"><title>Chest (right): 6%</title></rect><rect x="90" y="80" width="22" height="46" rx="3" fill="#9b2226" fill-opacity="0.713" stroke="#555" stroke-width="0.6"><title>Chest (left): 7%</title></rect><rect x="68" y="126" width="44" height="40" rx="3" fill="#9b2226" fill-opacity="0.713" stroke="#555" stroke-width="0.6"><title>Abdomen: 7%</title></rect><rect x="71" y="166" width="38" height="22" rx="6" fill="#9b2226" fill-opacity="0.247" stroke="#555" stroke-width="0.6"><title>Groin / pelvis: 2%</title></rect><rect x="45" y="100" width="14" height="50" rx="6" fill="#9b2226" fill-opacity="0.247" stroke="#555" stroke-width="0.6"><title>Upper arm (right): 2%</title></rect><rect x="121" y="100" width="14" height="50" rx="6" fill="#9b2226" fill-opacity="0.247" stroke="#555" stroke-width="0.6"><title>Upper arm (left): 2%</title></rect><rect x="41" y="152" width="14" height="52" rx="6" fill="#9b2226" fill-opacity="0.340" stroke="#555" stroke-width="0.6"><title>Forearm (right): 3%</title></rect><rect x="125" y="152" width="14" height="52" rx="6" fill="#9b2226" fill-opacity="0.340" stroke="#555" stroke-width="0.6"><title>Forearm (left): 3%</title></rect><ellipse cx="48" cy="216" rx="9" ry="12" fill="#9b2226" fill-opacity="0.153" stroke="#555" stroke-width="0.6"><title>Hand (right): 1%</title></ellipse><ellipse cx="132" cy="216" rx="9" ry="12" fill="#9b2226" fill-opacity="0.153" stroke="#555" stroke-width="0.6"><title>Hand (left): 1%</title></ellipse><rect x="70" y="190" width="18" height="68" rx="6" fill="#9b2226" fill-opacity="0.527" stroke="#555" stroke-width="0.6"><title>Thigh (right): 5%</title></rect><rect x="92" y="190" width="18" height="68" rx="6" fill="#9b2226" fill-opacity="0.713" stroke="#555" stroke-width="0.6"><title>Thigh (left): 7%</title></rect><rect x="71" y="260" width="16" height="17" rx="6" fill="#9b2226" fill-opacity="0.247" stroke="#555" stroke-width="0.6"><title>Knee (right): 2%</title></rect><rect x="93" y="260" width="16" height="17" rx="6" fill="#9b2226" fill-opacity="0.340" stroke="#555" stroke-width="0.6"><title>Knee (left): 3%</title></rect><rect x="72" y="279" width="14" height="78" rx="6" fill="#9b2226" fill-opacity="0.527" stroke="#555" stroke-width="0.6"><title>Lower leg (right): 5%</title></rect><rect x="94" y="279" width="14" height="78" rx="6" fill="#9b2226" fill-opacity="0.900" stroke="#555" stroke-width="0.6"><title>Lower leg (left): 9%</title></rect><ellipse cx="75" cy="366" rx="12" ry="7" fill="#9b2226" fill-opacity="0.153" stroke="#555" stroke-width="0.6"><title>Foot (right): 1%</title></ellipse><ellipse cx="105" cy="366" rx="12" ry="7" fill="#9b2226" fill-opacity="0.247" stroke="#555" stroke-width="0.6"><title>Foot (left): 2%</title></ellipse><rect x="172" y="80" width="34" height="46" rx="3" fill="#9b2226" fill-opacity="0.340" stroke="#555" stroke-width="0.6"><title>Upper back: 3%</title></rect><rect x="172" y="126" width="34" height="40" rx="3" fill="#9b2226" fill-opacity="0.247" stroke="#555" stroke-width="0.6"><title>Lower back: 2%</title></rect></svg><figcaption>Where the wounds fell: the stronger the red, the oftener (point at a place for its %)</figcaption></figure>
+
+<p>Same fight as the evidence table, re-weighted to where blows land before armour.</p>
+<p><em>How sure:</em> a design estimate from analogous evidence.</p>
+<p><em>Built from:</em> <a href="#table-visby-1361-evidence">Visby 1361 - bone evidence</a>.</p>
+<p><em>Rolled by:</em> the armies of Gotland and the Baltic (c.1360).</p>
+<p><em>Sources:</em></p>
+<ul>
+<li>Derived from visby-1361-evidence.</li>
+</ul>
+<h2 id="table-towton-1461-mass-grave">Towton 1461 - mass grave (bone evidence)</h2>
+<figure class="bodychart-fig"><svg class="bodychart" viewBox="0 0 220 382" width="150" role="img" aria-label="Towton 1461 - mass grave (bone evidence): where the wounds fell, darkest most often: skull (left) 32%; skull (right) 22%; face 14%"><text x="44" y="20" font-size="10" fill="#666">R</text><text x="130" y="20" font-size="10" fill="#666">L</text><text x="189" y="72" font-size="9" text-anchor="middle" fill="#666" letter-spacing="1">BACK</text><path d="M90,12 A22,27 0 0 0 90,66 Z" fill="#9b2226" fill-opacity="0.637" stroke="#555" stroke-width="0.6"><title>Skull (right): 22%</title></path><path d="M90,12 A22,27 0 0 1 90,66 Z" fill="#9b2226" fill-opacity="0.900" stroke="#555" stroke-width="0.6"><title>Skull (left): 32%</title></path><ellipse cx="90" cy="46" rx="12" ry="14" fill="#9b2226" fill-opacity="0.427" stroke="#555" stroke-width="0.6"><title>Face: 14%</title></ellipse><rect x="82" y="66" width="16" height="14" rx="3" fill="#9b2226" fill-opacity="0.191" stroke="#555" stroke-width="0.6"><title>Neck: 5%</title></rect><ellipse cx="63" cy="90" rx="13" ry="11" fill="#9b2226" fill-opacity="0.086" stroke="#555" stroke-width="0.6"><title>Shoulder (right): 1%</title></ellipse><ellipse cx="117" cy="90" rx="13" ry="11" fill="#9b2226" fill-opacity="0.086" stroke="#555" stroke-width="0.6"><title>Shoulder (left): 1%</title></ellipse><rect x="68" y="80" width="22" height="46" rx="3" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Chest (right): 0%</title></rect><rect x="90" y="80" width="22" height="46" rx="3" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Chest (left): 0%</title></rect><rect x="68" y="126" width="44" height="40" rx="3" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Abdomen: 0%</title></rect><rect x="71" y="166" width="38" height="22" rx="6" fill="#9b2226" fill-opacity="0.086" stroke="#555" stroke-width="0.6"><title>Groin / pelvis: 1%</title></rect><rect x="45" y="100" width="14" height="50" rx="6" fill="#9b2226" fill-opacity="0.086" stroke="#555" stroke-width="0.6"><title>Upper arm (right): 1%</title></rect><rect x="121" y="100" width="14" height="50" rx="6" fill="#9b2226" fill-opacity="0.086" stroke="#555" stroke-width="0.6"><title>Upper arm (left): 1%</title></rect><rect x="41" y="152" width="14" height="52" rx="6" fill="#9b2226" fill-opacity="0.139" stroke="#555" stroke-width="0.6"><title>Forearm (right): 3%</title></rect><rect x="125" y="152" width="14" height="52" rx="6" fill="#9b2226" fill-opacity="0.112" stroke="#555" stroke-width="0.6"><title>Forearm (left): 2%</title></rect><ellipse cx="48" cy="216" rx="9" ry="12" fill="#9b2226" fill-opacity="0.244" stroke="#555" stroke-width="0.6"><title>Hand (right): 7%</title></ellipse><ellipse cx="132" cy="216" rx="9" ry="12" fill="#9b2226" fill-opacity="0.191" stroke="#555" stroke-width="0.6"><title>Hand (left): 5%</title></ellipse><rect x="70" y="190" width="18" height="68" rx="6" fill="#9b2226" fill-opacity="0.086" stroke="#555" stroke-width="0.6"><title>Thigh (right): 1%</title></rect><rect x="92" y="190" width="18" height="68" rx="6" fill="#9b2226" fill-opacity="0.086" stroke="#555" stroke-width="0.6"><title>Thigh (left): 1%</title></rect><rect x="71" y="260" width="16" height="17" rx="6" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Knee (right): 0%</title></rect><rect x="93" y="260" width="16" height="17" rx="6" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Knee (left): 0%</title></rect><rect x="72" y="279" width="14" height="78" rx="6" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Lower leg (right): 0%</title></rect><rect x="94" y="279" width="14" height="78" rx="6" fill="#9b2226" fill-opacity="0.086" stroke="#555" stroke-width="0.6"><title>Lower leg (left): 1%</title></rect><ellipse cx="75" cy="366" rx="12" ry="7" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Foot (right): 0%</title></ellipse><ellipse cx="105" cy="366" rx="12" ry="7" fill="#9b2226" fill-opacity="0.112" stroke="#555" stroke-width="0.6"><title>Foot (left): 2%</title></ellipse><rect x="172" y="80" width="34" height="46" rx="3" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Upper back: 0%</title></rect><rect x="172" y="126" width="34" height="40" rx="3" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Lower back: 0%</title></rect></svg><figcaption>Where the wounds fell: the stronger the red, the oftener (point at a place for its %)</figcaption></figure>
+
+<p>Death wounds on the men buried at Towton Hall after the battle of 29 March 1461, most likely Lancastrians caught in the rout. Killed only.</p>
+<p><em>How sure:</em> taken directly from a source. Counted wound by wound from the study's tables: 124 head wounds (79 blade, 32 blunt, 13 penetrating) on 31 skulls and 56 injured bones below the head (52 blade, 4 blunt). Head wounds are counted per wound and body injuries per bone, as published, so the body is slightly under-counted. Blade weapons roll on the blade wounds, the poleaxe on the blunt ones and the dagger on the penetrating ones (arrow, bolt, dagger and poleaxe-spike wounds to the skull). Bows use all the wounds together. Unsided skull wounds (frontal, occipital, both parietals) are shared between left and right.</p>
+<p><em>Rolled by:</em> no battle here: it is the evidence the others are built from.</p>
+<p><em>Sources:</em></p>
+<ul>
+<li>Holst M. and Sutherland T., 'Towton Revisited - Analysis of the Human Remains from the Battle of Towton 1461', in Eickhoff S. and Schopper F. (eds), Schlachtfeld und Massengrab: Spektren interdisziplinärer Auswertung von Orten der Gewalt (Zossen 2014), pp. 97-129: Tab. 9 (post-cranial injuries) and Tab. 12 (peri-mortem cranial weapon trauma).</li>
+<li>Same chapter: 36% of the skeletons had peri-mortem injuries below the head (56 in all), mostly to the hands and forearms; the back of the skull, left parietal and left frontal took the most blade wounds. Its text gives 33 blunt (25%) and 13 penetrating (10%) head wounds; its table lists 124 head wounds, which this table follows.</li>
+<li>Fiorato V., Boylston A. and Knüsel C. (eds), Blood Red Roses: the archaeology of a mass grave from the Battle of Towton AD 1461 (Oxbow, 2000; 2nd ed. 2007): the original excavation and analysis (Novak, 'Battle-related trauma').</li>
+<li>Wound-by-wound tally: data/sources/towton-1461-mass-grave.csv.</li>
+</ul>
+<h2 id="table-towton-1461-all-hits">Towton 1461 - gameplay-adjusted (before armour)</h2>
+<figure class="bodychart-fig"><svg class="bodychart" viewBox="0 0 220 382" width="150" role="img" aria-label="Towton 1461 - gameplay-adjusted (before armour): where the wounds fell, darkest most often: skull (left) 12%; skull (right) 9%; chest (left) 7%"><text x="44" y="20" font-size="10" fill="#666">R</text><text x="130" y="20" font-size="10" fill="#666">L</text><text x="189" y="72" font-size="9" text-anchor="middle" fill="#666" letter-spacing="1">BACK</text><path d="M90,12 A22,27 0 0 0 90,66 Z" fill="#9b2226" fill-opacity="0.690" stroke="#555" stroke-width="0.6"><title>Skull (right): 9%</title></path><path d="M90,12 A22,27 0 0 1 90,66 Z" fill="#9b2226" fill-opacity="0.900" stroke="#555" stroke-width="0.6"><title>Skull (left): 12%</title></path><ellipse cx="90" cy="46" rx="12" ry="14" fill="#9b2226" fill-opacity="0.480" stroke="#555" stroke-width="0.6"><title>Face: 6%</title></ellipse><rect x="82" y="66" width="16" height="14" rx="3" fill="#9b2226" fill-opacity="0.340" stroke="#555" stroke-width="0.6"><title>Neck: 4%</title></rect><ellipse cx="63" cy="90" rx="13" ry="11" fill="#9b2226" fill-opacity="0.130" stroke="#555" stroke-width="0.6"><title>Shoulder (right): 1%</title></ellipse><ellipse cx="117" cy="90" rx="13" ry="11" fill="#9b2226" fill-opacity="0.200" stroke="#555" stroke-width="0.6"><title>Shoulder (left): 2%</title></ellipse><rect x="68" y="80" width="22" height="46" rx="3" fill="#9b2226" fill-opacity="0.480" stroke="#555" stroke-width="0.6"><title>Chest (right): 6%</title></rect><rect x="90" y="80" width="22" height="46" rx="3" fill="#9b2226" fill-opacity="0.550" stroke="#555" stroke-width="0.6"><title>Chest (left): 7%</title></rect><rect x="68" y="126" width="44" height="40" rx="3" fill="#9b2226" fill-opacity="0.550" stroke="#555" stroke-width="0.6"><title>Abdomen: 7%</title></rect><rect x="71" y="166" width="38" height="22" rx="6" fill="#9b2226" fill-opacity="0.270" stroke="#555" stroke-width="0.6"><title>Groin / pelvis: 3%</title></rect><rect x="45" y="100" width="14" height="50" rx="6" fill="#9b2226" fill-opacity="0.200" stroke="#555" stroke-width="0.6"><title>Upper arm (right): 2%</title></rect><rect x="121" y="100" width="14" height="50" rx="6" fill="#9b2226" fill-opacity="0.200" stroke="#555" stroke-width="0.6"><title>Upper arm (left): 2%</title></rect><rect x="41" y="152" width="14" height="52" rx="6" fill="#9b2226" fill-opacity="0.270" stroke="#555" stroke-width="0.6"><title>Forearm (right): 3%</title></rect><rect x="125" y="152" width="14" height="52" rx="6" fill="#9b2226" fill-opacity="0.270" stroke="#555" stroke-width="0.6"><title>Forearm (left): 3%</title></rect><ellipse cx="48" cy="216" rx="9" ry="12" fill="#9b2226" fill-opacity="0.340" stroke="#555" stroke-width="0.6"><title>Hand (right): 4%</title></ellipse><ellipse cx="132" cy="216" rx="9" ry="12" fill="#9b2226" fill-opacity="0.340" stroke="#555" stroke-width="0.6"><title>Hand (left): 4%</title></ellipse><rect x="70" y="190" width="18" height="68" rx="6" fill="#9b2226" fill-opacity="0.340" stroke="#555" stroke-width="0.6"><title>Thigh (right): 4%</title></rect><rect x="92" y="190" width="18" height="68" rx="6" fill="#9b2226" fill-opacity="0.340" stroke="#555" stroke-width="0.6"><title>Thigh (left): 4%</title></rect><rect x="71" y="260" width="16" height="17" rx="6" fill="#9b2226" fill-opacity="0.130" stroke="#555" stroke-width="0.6"><title>Knee (right): 1%</title></rect><rect x="93" y="260" width="16" height="17" rx="6" fill="#9b2226" fill-opacity="0.130" stroke="#555" stroke-width="0.6"><title>Knee (left): 1%</title></rect><rect x="72" y="279" width="14" height="78" rx="6" fill="#9b2226" fill-opacity="0.200" stroke="#555" stroke-width="0.6"><title>Lower leg (right): 2%</title></rect><rect x="94" y="279" width="14" height="78" rx="6" fill="#9b2226" fill-opacity="0.270" stroke="#555" stroke-width="0.6"><title>Lower leg (left): 3%</title></rect><ellipse cx="75" cy="366" rx="12" ry="7" fill="#9b2226" fill-opacity="0.130" stroke="#555" stroke-width="0.6"><title>Foot (right): 1%</title></ellipse><ellipse cx="105" cy="366" rx="12" ry="7" fill="#9b2226" fill-opacity="0.200" stroke="#555" stroke-width="0.6"><title>Foot (left): 2%</title></ellipse><rect x="172" y="80" width="34" height="46" rx="3" fill="#9b2226" fill-opacity="0.340" stroke="#555" stroke-width="0.6"><title>Upper back: 4%</title></rect><rect x="172" y="126" width="34" height="40" rx="3" fill="#9b2226" fill-opacity="0.270" stroke="#555" stroke-width="0.6"><title>Lower back: 3%</title></rect></svg><figcaption>Where the wounds fell: the stronger the red, the oftener (point at a place for its %)</figcaption></figure>
+
+<p>Where blows and arrows land on a man in the press at Towton, before armour, re-weighted from the bone evidence. Use for the Wars of the Roses.</p>
+<p><em>How sure:</em> a design estimate from analogous evidence.</p>
+<p><em>Built from:</em> <a href="#table-towton-1461-mass-grave">Towton 1461 - mass grave (bone evidence)</a>.</p>
+<p><em>Rolled by:</em> the armies of England (c.1415-1460), France (c.1415), Portugal (c.1385), Castile (c.1385).</p>
+<p><em>Sources:</em></p>
+<ul>
+<li>Derived from towton-1461-mass-grave (Holst and Sutherland 2014, Tab. 9 and 12).</li>
+</ul>
+<h2 id="table-dornach-1499-crania">Dornach 1499 - the ossuary crania (bone evidence)</h2>
+<figure class="bodychart-fig"><svg class="bodychart" viewBox="0 0 220 382" width="150" role="img" aria-label="Dornach 1499 - the ossuary crania (bone evidence): where the wounds fell, darkest most often: skull (left) 48%; skull (right) 44%; face 7%"><text x="44" y="20" font-size="10" fill="#666">R</text><text x="130" y="20" font-size="10" fill="#666">L</text><text x="189" y="72" font-size="9" text-anchor="middle" fill="#666" letter-spacing="1">BACK</text><path d="M90,12 A22,27 0 0 0 90,66 Z" fill="#9b2226" fill-opacity="0.830" stroke="#555" stroke-width="0.6"><title>Skull (right): 44%</title></path><path d="M90,12 A22,27 0 0 1 90,66 Z" fill="#9b2226" fill-opacity="0.900" stroke="#555" stroke-width="0.6"><title>Skull (left): 48%</title></path><ellipse cx="90" cy="46" rx="12" ry="14" fill="#9b2226" fill-opacity="0.182" stroke="#555" stroke-width="0.6"><title>Face: 7%</title></ellipse><rect x="82" y="66" width="16" height="14" rx="3" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Neck: 0%</title></rect><ellipse cx="63" cy="90" rx="13" ry="11" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Shoulder (right): 0%</title></ellipse><ellipse cx="117" cy="90" rx="13" ry="11" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Shoulder (left): 0%</title></ellipse><rect x="68" y="80" width="22" height="46" rx="3" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Chest (right): 0%</title></rect><rect x="90" y="80" width="22" height="46" rx="3" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Chest (left): 0%</title></rect><rect x="68" y="126" width="44" height="40" rx="3" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Abdomen: 0%</title></rect><rect x="71" y="166" width="38" height="22" rx="6" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Groin / pelvis: 0%</title></rect><rect x="45" y="100" width="14" height="50" rx="6" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Upper arm (right): 0%</title></rect><rect x="121" y="100" width="14" height="50" rx="6" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Upper arm (left): 0%</title></rect><rect x="41" y="152" width="14" height="52" rx="6" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Forearm (right): 0%</title></rect><rect x="125" y="152" width="14" height="52" rx="6" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Forearm (left): 0%</title></rect><ellipse cx="48" cy="216" rx="9" ry="12" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Hand (right): 0%</title></ellipse><ellipse cx="132" cy="216" rx="9" ry="12" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Hand (left): 0%</title></ellipse><rect x="70" y="190" width="18" height="68" rx="6" fill="#9b2226" fill-opacity="0.077" stroke="#555" stroke-width="0.6"><title>Thigh (right): 1%</title></rect><rect x="92" y="190" width="18" height="68" rx="6" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Thigh (left): 0%</title></rect><rect x="71" y="260" width="16" height="17" rx="6" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Knee (right): 0%</title></rect><rect x="93" y="260" width="16" height="17" rx="6" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Knee (left): 0%</title></rect><rect x="72" y="279" width="14" height="78" rx="6" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Lower leg (right): 0%</title></rect><rect x="94" y="279" width="14" height="78" rx="6" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Lower leg (left): 0%</title></rect><ellipse cx="75" cy="366" rx="12" ry="7" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Foot (right): 0%</title></ellipse><ellipse cx="105" cy="366" rx="12" ry="7" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Foot (left): 0%</title></ellipse><rect x="172" y="80" width="34" height="46" rx="3" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Upper back: 0%</title></rect><rect x="172" y="126" width="34" height="40" rx="3" fill="#9b2226" fill-opacity="0.060" stroke="#555" stroke-width="0.6"><title>Lower back: 0%</title></rect></svg><figcaption>Where the wounds fell: the stronger the red, the oftener (point at a place for its %)</figcaption></figure>
+
+<p>Skulls and thigh bones of men killed when the Swiss Confederates fell on the imperial camp below Dorneck on 22 July 1499, most of them the imperial dead, left out for a time and gathered into the ossuary. Killed only; skulls (no jaws) and femora.</p>
+<p><em>How sure:</em> taken directly from a source. From 417 perimortem injuries on 102 of 106 crania (315 cut, 69 point, 28 blunt, 5 gunshot) and 6 on 4 of 33 femora (Cooper 2010). Skull wounds are shared between the left and right of the skull by the author's sides for each kind (Table 28), midline ones evenly; the face's share is our tally from her catalogue. Swords and halberds (and the poleaxe) roll on the cuts, pikes and spears on the point wounds (thrust, stab and crossbow bolt counted together), the war hammer (spiked club) on the blunt ones, the handgun (and the matchlock) on the gunshot ones; others on all together.</p>
+<p><em>Rolled by:</em> no battle here: it is the evidence the others are built from.</p>
+<p><em>Sources:</em></p>
+<ul>
+<li>Cooper C., Forensisch-anthropologische und traumatologische Untersuchungen an den menschlichen Skeletten aus der spätmittelalterlichen Schlacht von Dornach (1499 n. Chr.), Dr. phil. dissertation, Universität Mainz (2010), https://openscience.ub.uni-mainz.de/handle/20.500.12030/981 : Tables 23-32 and the lesion catalogue.</li>
+<li>Cooper C., 'Kriegsverletzungen an historischen Skeletten aus der Schweiz', in Piek and Terberger (eds) (2008): a pilot of 12 skulls, 57 lesions.</li>
+<li>Tally: data/sources/dornach-1499-crania.csv (the region of each lesion is our tally from the catalogue).</li>
+</ul>
+<h2 id="table-dornach-1499-all-hits">Dornach 1499 - gameplay-adjusted (before armour)</h2>
+<figure class="bodychart-fig"><svg class="bodychart" viewBox="0 0 220 382" width="150" role="img" aria-label="Dornach 1499 - gameplay-adjusted (before armour): where the wounds fell, darkest most often: skull (left) 11%; skull (right) 10%; chest (left) 7%"><text x="44" y="20" font-size="10" fill="#666">R</text><text x="130" y="20" font-size="10" fill="#666">L</text><text x="189" y="72" font-size="9" text-anchor="middle" fill="#666" letter-spacing="1">BACK</text><path d="M90,12 A22,27 0 0 0 90,66 Z" fill="#9b2226" fill-opacity="0.824" stroke="#555" stroke-width="0.6"><title>Skull (right): 10%</title></path><path d="M90,12 A22,27 0 0 1 90,66 Z" fill="#9b2226" fill-opacity="0.900" stroke="#555" stroke-width="0.6"><title>Skull (left): 11%</title></path><ellipse cx="90" cy="46" rx="12" ry="14" fill="#9b2226" fill-opacity="0.518" stroke="#555" stroke-width="0.6"><title>Face: 6%</title></ellipse><rect x="82" y="66" width="16" height="14" rx="3" fill="#9b2226" fill-opacity="0.365" stroke="#555" stroke-width="0.6"><title>Neck: 4%</title></rect><ellipse cx="63" cy="90" rx="13" ry="11" fill="#9b2226" fill-opacity="0.136" stroke="#555" stroke-width="0.6"><title>Shoulder (right): 1%</title></ellipse><ellipse cx="117" cy="90" rx="13" ry="11" fill="#9b2226" fill-opacity="0.213" stroke="#555" stroke-width="0.6"><title>Shoulder (left): 2%</title></ellipse><rect x="68" y="80" width="22" height="46" rx="3" fill="#9b2226" fill-opacity="0.518" stroke="#555" stroke-width="0.6"><title>Chest (right): 6%</title></rect><rect x="90" y="80" width="22" height="46" rx="3" fill="#9b2226" fill-opacity="0.595" stroke="#555" stroke-width="0.6"><title>Chest (left): 7%</title></rect><rect x="68" y="126" width="44" height="40" rx="3" fill="#9b2226" fill-opacity="0.595" stroke="#555" stroke-width="0.6"><title>Abdomen: 7%</title></rect><rect x="71" y="166" width="38" height="22" rx="6" fill="#9b2226" fill-opacity="0.289" stroke="#555" stroke-width="0.6"><title>Groin / pelvis: 3%</title></rect><rect x="45" y="100" width="14" height="50" rx="6" fill="#9b2226" fill-opacity="0.213" stroke="#555" stroke-width="0.6"><title>Upper arm (right): 2%</title></rect><rect x="121" y="100" width="14" height="50" rx="6" fill="#9b2226" fill-opacity="0.213" stroke="#555" stroke-width="0.6"><title>Upper arm (left): 2%</title></rect><rect x="41" y="152" width="14" height="52" rx="6" fill="#9b2226" fill-opacity="0.289" stroke="#555" stroke-width="0.6"><title>Forearm (right): 3%</title></rect><rect x="125" y="152" width="14" height="52" rx="6" fill="#9b2226" fill-opacity="0.289" stroke="#555" stroke-width="0.6"><title>Forearm (left): 3%</title></rect><ellipse cx="48" cy="216" rx="9" ry="12" fill="#9b2226" fill-opacity="0.365" stroke="#555" stroke-width="0.6"><title>Hand (right): 4%</title></ellipse><ellipse cx="132" cy="216" rx="9" ry="12" fill="#9b2226" fill-opacity="0.365" stroke="#555" stroke-width="0.6"><title>Hand (left): 4%</title></ellipse><rect x="70" y="190" width="18" height="68" rx="6" fill="#9b2226" fill-opacity="0.365" stroke="#555" stroke-width="0.6"><title>Thigh (right): 4%</title></rect><rect x="92" y="190" width="18" height="68" rx="6" fill="#9b2226" fill-opacity="0.365" stroke="#555" stroke-width="0.6"><title>Thigh (left): 4%</title></rect><rect x="71" y="260" width="16" height="17" rx="6" fill="#9b2226" fill-opacity="0.136" stroke="#555" stroke-width="0.6"><title>Knee (right): 1%</title></rect><rect x="93" y="260" width="16" height="17" rx="6" fill="#9b2226" fill-opacity="0.136" stroke="#555" stroke-width="0.6"><title>Knee (left): 1%</title></rect><rect x="72" y="279" width="14" height="78" rx="6" fill="#9b2226" fill-opacity="0.213" stroke="#555" stroke-width="0.6"><title>Lower leg (right): 2%</title></rect><rect x="94" y="279" width="14" height="78" rx="6" fill="#9b2226" fill-opacity="0.289" stroke="#555" stroke-width="0.6"><title>Lower leg (left): 3%</title></rect><ellipse cx="75" cy="366" rx="12" ry="7" fill="#9b2226" fill-opacity="0.136" stroke="#555" stroke-width="0.6"><title>Foot (right): 1%</title></ellipse><ellipse cx="105" cy="366" rx="12" ry="7" fill="#9b2226" fill-opacity="0.213" stroke="#555" stroke-width="0.6"><title>Foot (left): 2%</title></ellipse><rect x="172" y="80" width="34" height="46" rx="3" fill="#9b2226" fill-opacity="0.365" stroke="#555" stroke-width="0.6"><title>Upper back: 4%</title></rect><rect x="172" y="126" width="34" height="40" rx="3" fill="#9b2226" fill-opacity="0.289" stroke="#555" stroke-width="0.6"><title>Lower back: 3%</title></rect></svg><figcaption>Where the wounds fell: the stronger the red, the oftener (point at a place for its %)</figcaption></figure>
+
+<p>Where blows land on a man in a pike-and-halberd fight of about 1500, before armour: Towton's body with the head shared out as the Dornach skulls show. Use for the Swabian War and the Swiss and Landsknechte.</p>
+<p><em>How sure:</em> a design estimate from analogous evidence.</p>
+<p><em>Built from:</em> <a href="#table-dornach-1499-crania">Dornach 1499 - the ossuary crania (bone evidence)</a>.</p>
+<p><em>Rolled by:</em> the armies of Swiss Confederates (c.1499), Swabian League and Landsknechte (c.1499).</p>
+<p><em>Sources:</em></p>
+<ul>
+<li>Derived from dornach-1499-crania (Cooper 2010, Tables 23-32 and the catalogue) for the head, and from towton-1461-all-hits for the rest of the body.</li>
+</ul>
+<h1 id="medieval_2-fields">Battlefields</h1>
+<p>Each battlefield lays out on the <a href="field.html">field map</a> under <em>Battlefield</em>. What follows is what the field and its phases hold, and, briefly, what happened there.</p>
+<h2 id="field-hattin-1187">Hattin, 4 July 1187</h2>
+<ul>
+<li><em>The armies:</em> Franks and Saladin's army.</li>
+<li><em>Fought for:</em> the Horns of Hattin, attacked by the Saladin's army.</li>
+<li><em>The field:</em> 220 by 160 hexes of 10 m, about 2,200 by 1,390 m, north at the top.</li>
+<li><em>The weather:</em> Fair, breeze from the west.</li>
+<li><em>Wounds:</em> <a href="#table-sidon-1253-all-hits">Sidon, mid-13th century - gameplay-adjusted (before armour)</a>.</li>
+<li><em>On the travel map:</em> Hattin, 1187 (Saforie to Tiberias), at the Horns of Hattin.</li>
+<li><em>The record:</em> the fight lasted about 361 exchanges (a minute each).</li>
+</ul>
+<h3 id="the-campaign">The campaign</h3>
+<p>In May 1187 Gökböri's horse beat the Templars at the springs of Cresson. Gerard de Ridefort lost about 150 knights and 300 foot. In late May Saladin gathered around 40,000 men, about 12,000 of them regular cavalry, and on 30 June he crossed the Jordan. On 2 July he assaulted Tiberias, Raymond of Tripoli's town, while his main army waited at Kafr Sabt. A tower was mined and fell within a day. Raymond's wife, Eschiva of Bures, held out in the citadel.</p>
+<p>King Guy of Lusignan had gathered the whole army of the kingdom at the springs of Saforie, with the military orders and men drawn from the castle garrisons. At the council that night Raymond argued against marching across the waterless country to Tiberias. Gerard and Reynald of Châtillon called him a coward, and Guy resolved to march.</p>
+<p>On 3 July the army set out in three divisions: Raymond in the vanguard, the king in the centre with the True Cross, and Balian of Ibelin and the military orders in the rearguard. Muslim mounted archers harassed it all day. It passed the springs of Tur'an, which could not water it. At midday Raymond and Guy turned toward the springs of Hattin, about six miles off, but the Muslims put themselves between the army and the water. The Franks camped for the night on the dry plateau near Maskana, surrounded.</p>
+<h3 id="the-places">The places</h3>
+<ul>
+<li><strong>The Horns of Hattin</strong>: twin hilltops, an extinct volcano, beside the pass on the road down to the lake. The foot fled up them, and the king's tent fell on them.</li>
+<li><strong>The plateau</strong>: high, dry ground with scrub and no trees. Early July days are over 90 °F (32 °C).</li>
+<li><strong>Hattin and its springs</strong>: below the Horns, the water the army turned toward and never reached.</li>
+<li><strong>Saforie</strong>: the springs where the army gathered, and where the council was held.</li>
+<li><strong>Tur'an</strong>: the springs the army passed on the 3rd, too small to water it.</li>
+<li><strong>Maskana</strong>: where the army camped on the night of the 3rd.</li>
+<li><strong>Kafr Sabt</strong>: where Saladin's main army waited.</li>
+<li><strong>Tiberias and the Sea of Galilee</strong>: Raymond's town, which Saladin took on 2 July, and the lake his camels brought water from.</li>
+<li><strong>Cresson</strong>: the springs near Nazareth where the Templars were beaten in May.</li>
+</ul>
+<h3 id="the-leaders">The leaders</h3>
+<ul>
+<li><strong>Guy of Lusignan</strong> (Franks, King of Jerusalem): most chroniclers treat him as a fop; some recent historians see him as capable but poorly supported. He commanded the army and was taken at the end.</li>
+<li><strong>Raymond III of Tripoli</strong> (Franks, vanguard): portrayed well by both Frankish and Muslim chroniclers. He had learned Arabic in captivity, and his ties to Muslims drew criticism. He argued against the march, and escaped from the battle.</li>
+<li><strong>Gerard de Ridefort</strong> (Franks, Master of the Temple): hot-headed, and moved partly by hatred of Raymond. He pressed the king to march and to fight. He was taken, and was the one Templar Saladin spared.</li>
+<li><strong>Reynald of Châtillon</strong> (Franks, with the king): heavily criticised, especially in Muslim sources. Saladin had vowed to kill him, and did.</li>
+<li><strong>Balian of Ibelin</strong> (Franks, rearguard): led the rearguard with the military orders and escaped. He surrendered Jerusalem to Saladin on 2 October.</li>
+<li><strong>Saladin</strong> (Ayyubids, Sultan): credited in both Muslim and Frankish sources as pious, generous and a man of his word. He held the centre.</li>
+<li><strong>Taqi al-Din</strong> (Ayyubids, right wing): al-Muzaffar Umar, who commanded Saladin's right.</li>
+<li><strong>Gökböri</strong> (Ayyubids, left wing): the victor of Cresson. His mounted archers, given 400 loads of arrows, shot into the Franks on the 4th.</li>
+<li><strong>al-Afdal</strong> (Ayyubids, Saladin's son): seventeen at the battle; his account of its end, through Ibn al-Athir, is the best-known.</li>
+</ul>
+<h3 id="the-battle">The battle</h3>
+<p>Through the night the Muslims sang, drummed and set fire to the dry grass. Ibn al-Athir says the Franks were despondent and tormented by thirst. At first light the smoke blinded them, and Gökböri's archers shot into them. The army broke camp and pushed on toward the springs of Hattin, and was blocked.</p>
+<p>The foot, tortured by thirst, smoke and heat, broke ranks, climbed the Horns and would not come down to fight. Thirsty men were killed or taken. Raymond charged with his knights twice; the second charge got him through to the lake, and he escaped. Guy had his tent pitched on the Horns. His knights fought on and charged Saladin's position three times, and were thrown back.</p>
+<p>Al-Afdal, beside his father, cried out as the Franks were driven back that they were beaten. Saladin told him to be quiet: they were not beaten until the tent fell. When it fell, Saladin prostrated himself in thanks to God. The True Cross was taken.</p>
+<p>Saladin gave the king water. Guy passed the cup to Reynald, and Saladin struck it away and killed Reynald, by Baha al-Din's report with one stroke. He told Guy that kings do not kill kings. About 200 knights of the Temple and the Hospital were beheaded, and the captured turcopoles were killed too. The rest of the prisoners were sold as slaves. Only about 200 knights escaped. Fifty-two towns and castles fell after the battle, and Jerusalem surrendered on 2 October.</p>
+<figure class="pic slot"><div class="slot-box" role="img" aria-label="A 13th-century manuscript drawing of mounted knights and Saracens; Saladin, on the left, seizes the True Cross from King Guy.">Picture to come<br><code>images/books/medieval_2/hattin-matthew-paris.jpg</code></div><figcaption>Saladin takes the True Cross from King Guy: Matthew Paris's drawing in his Chronica maiora, made at St Albans in the 13th century. <span class="credit">Matthew Paris (c. 1200-1259), Chronica maiora I, Cambridge, Corpus Christi College, MS 026, fol. 140r. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Saladin_Guy.jpg">Source</a>.</span></figcaption></figure>
+
+<h3 id="where-the-accounts-disagree">Where the accounts disagree</h3>
+<ul>
+<li><strong>The Franks.</strong> About 18,000 to 20,000 (Wikipedia, after Riley-Smith; WarHistory.org: 20,000, with 1,300 knights); the staff ride gives about 1,200 knights, 2,000 to 4,000 turcopoles and mounted sergeants and about 10,000 foot.</li>
+<li><strong>Saladin's army.</strong> About 40,000 (Wikipedia, after France, Hosler and Tibble), about 30,000 (WarHistory.org), or anywhere from under 25,000 to 80,000 (the staff ride).</li>
+<li><strong>Where Raymond went.</strong> To Tyre (Wikipedia) or to Tripoli (the staff ride).</li>
+<li><strong>Who escaped.</strong> Raymond alone of the leaders in some accounts; Raymond and Balian with a few others in others (WarHistory.org, the Crusades Atlas).</li>
+<li><strong>The day.</strong> No dependable account of the fighting on the 4th survives (WarHistory.org), and none read gives clock times: every phase time on the field is an estimate.</li>
+<li><strong>The losses.</strong> No firm figures survive for either side (the Crusades Atlas).</li>
+</ul>
+<h3 id="sources">Sources</h3>
+<ul>
+<li>"Battle of Hattin", <em>Wikipedia</em>: https://en.wikipedia.org/wiki/Battle_of_Hattin</li>
+<li>"The Battle of the Horns of Hattin (3-4 July 1187): Staff Ride and Battlefield Tour", archive.org: https://ia800701.us.archive.org/9/items/battle-of-hattin/Battle%20Of%20Hattin.pdf</li>
+<li>"Hattin: The Battle", WarHistory.org: https://warhistory.org/article/hattin-the-battle</li>
+<li>"Battle of Hattin (1187)", Crusades Atlas: https://crusadesatlas.org/en/olay/hittin-muharebesi</li>
+</ul>
+<h3 id="how-the-field-is-drawn">How the field is drawn</h3>
+<p>The field of Hattin, 4 July 1187, at 10 m a hex: 220 x 160 hexes, about 2200 m east to west and 1390 m north to south, north at the top, the Horns in the north and Hattin village below them. The Horns, the plateau and its scrub, the slopes and the village are drawn by hand to the shape the accounts give, not traced from any map. The deployment is in our own words, with round numbers for play inside the accounts' wide ranges; the wind is ours.</p>
+<h3 id="the-armies-as-drawn-up">The armies as drawn up</h3>
+<p><strong>The Franks</strong> (14,200 men):</p>
+<table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Men</th>
+<th>Quality</th>
+<th>Weapon</th>
+<th>Armour</th>
+<th>Formation</th>
+<th>Comes on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raymond's vanguard (knights of Tripoli and Galilee)</td>
+<td>300</td>
+<td>veteran</td>
+<td>Sword</td>
+<td>Mail hauberk and helm (c.1100-1300)</td>
+<td>Close order</td>
+<td>at the start</td>
+</tr>
+<tr>
+<td>The king's battle (knights, with the True Cross)</td>
+<td>500</td>
+<td>veteran</td>
+<td>Sword</td>
+<td>Mail hauberk and helm (c.1100-1300)</td>
+<td>Close order</td>
+<td>at the start</td>
+</tr>
+<tr>
+<td>Frankish crossbowmen and archers</td>
+<td>3,000</td>
+<td>regular</td>
+<td>Crossbow</td>
+<td>Gambeson and cap</td>
+<td>Open order</td>
+<td>at the start</td>
+</tr>
+<tr>
+<td>Frankish foot</td>
+<td>7,000</td>
+<td>green</td>
+<td>Spear</td>
+<td>Gambeson and cap</td>
+<td>Close order</td>
+<td>at the start</td>
+</tr>
+<tr>
+<td>Turcopoles, left</td>
+<td>1,500</td>
+<td>regular</td>
+<td>Bow</td>
+<td>Hardened leather</td>
+<td>Open order</td>
+<td>at the start</td>
+</tr>
+<tr>
+<td>Turcopoles, right</td>
+<td>1,500</td>
+<td>regular</td>
+<td>Bow</td>
+<td>Hardened leather</td>
+<td>Open order</td>
+<td>at the start</td>
+</tr>
+<tr>
+<td>Balian and the military orders (rearguard)</td>
+<td>400</td>
+<td>veteran</td>
+<td>Sword</td>
+<td>Mail hauberk and helm (c.1100-1300)</td>
+<td>Close order</td>
+<td>at the start</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The Saladin's army</strong> (30,000 men):</p>
+<table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Men</th>
+<th>Quality</th>
+<th>Weapon</th>
+<th>Armour</th>
+<th>Formation</th>
+<th>Comes on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Taqi al-Din's horse archers (barring the way to Hattin)</td>
+<td>7,000</td>
+<td>veteran</td>
+<td>Bow</td>
+<td>Hardened leather</td>
+<td>Open order</td>
+<td>at the start</td>
+</tr>
+<tr>
+<td>Taqi al-Din's heavy horse</td>
+<td>2,000</td>
+<td>veteran</td>
+<td>Spear</td>
+<td>Mail hauberk and helm (c.1100-1300)</td>
+<td>Close order</td>
+<td>at the start</td>
+</tr>
+<tr>
+<td>Gökböri's horse archers</td>
+<td>8,000</td>
+<td>veteran</td>
+<td>Bow</td>
+<td>Hardened leather</td>
+<td>Open order</td>
+<td>at the start</td>
+</tr>
+<tr>
+<td>Saladin's horse archers (behind the Franks)</td>
+<td>9,000</td>
+<td>veteran</td>
+<td>Bow</td>
+<td>Hardened leather</td>
+<td>Open order</td>
+<td>at the start</td>
+</tr>
+<tr>
+<td>Saladin's guard</td>
+<td>4,000</td>
+<td>veteran</td>
+<td>Spear</td>
+<td>Mail hauberk and helm (c.1100-1300)</td>
+<td>Close order</td>
+<td>at the start</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-phases">The phases</h3>
+<table>
+<thead>
+<tr>
+<th>From exchange</th>
+<th>Phase</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Dawn on the plateau</td>
+<td>About dawn (est.) the Franks, without water since Tur'an, move on toward the springs of Hattin, surrounded. The Muslims hold back as the heat rises and fire the scrub.</td>
+</tr>
+<tr>
+<td>91</td>
+<td>The foot break for the Horns</td>
+<td>The foot, tortured by thirst, smoke and heat, break ranks and climb the Horns, and will not come down to fight (the time is our estimate).</td>
+</tr>
+<tr>
+<td>121</td>
+<td>Raymond's charge</td>
+<td>Raymond charges twice with his knights; the second charge gets him through to the lake, and he escapes (the time is our estimate).</td>
+</tr>
+<tr>
+<td>181</td>
+<td>The king's tent</td>
+<td>Guy has his tent pitched on the Horns. The knights hold through several attacks until thirst and the loss of their horses end it; the tent falls and the king is taken (the time is our estimate).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-accounts-to-choose">The accounts to choose</h3>
+<p>Where the sources disagree on something the battle turns on, the <a href="field.html">field map</a> asks which account to fight (or rolls it, each as likely). The first is the game's own, and the enemy commander's benchmark is run on it; a battle on another is scored against history only.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>The accounts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How many Franks?</td>
+<td>About 14,200, the game's figure (the Hattin staff ride: about 1,200 knights, 2,000 to 4,000 turcopoles and mounted sergeants, about 10,000 foot) (the game's own); About 20,000 (Wikipedia, after Riley-Smith: 18,000 to 20,000; WarHistory.org: 20,000)</td>
+</tr>
+<tr>
+<td>How many with Saladin?</td>
+<td>About 30,000, the game's figure (WarHistory.org: about 30,000) (the game's own); About 40,000 (Wikipedia, after France, Hosler and Tibble); About 20,000 (the low end of Wikipedia's range; the staff ride: under 25,000 to 80,000)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="index">Index</h1>
+<div class="index">
+<h3 class="ix-letter">A</h3>
+<p class="ix"><b>Al-Afdal</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<h3 class="ix-letter">B</h3>
+<p class="ix"><b>Balian of Ibelin</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<h3 class="ix-letter">C</h3>
+<p class="ix"><b>Climb or jump</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Cresson</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<h3 class="ix-letter">D</h3>
+<p class="ix"><b>Day</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<p class="ix"><b>Diagnose</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Drive a hard task</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<h3 class="ix-letter">E</h3>
+<p class="ix"><b>Endure</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<h3 class="ix-letter">F</h3>
+<p class="ix"><b>Find a billet</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Find the way</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Force or carry</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Forge a pass</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Franks</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<h3 class="ix-letter">G</h3>
+<p class="ix"><b>Gerard de Ridefort</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<p class="ix"><b>Guy of Lusignan</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<p class="ix"><b>Gökböri</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<h3 class="ix-letter">H</h3>
+<p class="ix"><b>Haggle</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Handle a boat</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Hattin and its springs</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<p class="ix"><b>Horns of Hattin</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<p class="ix"><b>Hunt or gather</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<h3 class="ix-letter">I</h3>
+<p class="ix"><b>Impress</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>In contact</b>: <a href="#era-camp_events">Camp events</a></p>
+<h3 class="ix-letter">K</h3>
+<p class="ix"><b>Kafr Sabt</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<p class="ix"><b>Keep his head</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Keep order</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<h3 class="ix-letter">L</h3>
+<p class="ix"><b>Losses</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<h3 class="ix-letter">M</h3>
+<p class="ix"><b>Make something</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Maskana</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<p class="ix"><b>Mend kit</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<h3 class="ix-letter">N</h3>
+<p class="ix"><b>Near contact</b>: <a href="#era-camp_events">Camp events</a></p>
+<p class="ix"><b>Notice or remember</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<h3 class="ix-letter">O</h3>
+<p class="ix"><b>Out of contact</b>: <a href="#era-camp_events">Camp events</a></p>
+<h3 class="ix-letter">P</h3>
+<p class="ix"><b>Plateau</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<h3 class="ix-letter">Q</h3>
+<p class="ix"><b>Question a prisoner</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<h3 class="ix-letter">R</h3>
+<p class="ix"><b>Raymond III of Tripoli</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<p class="ix"><b>Read or write</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Reynald of Châtillon</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<p class="ix"><b>Ride hard</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<h3 class="ix-letter">S</h3>
+<p class="ix"><b>Saforie</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<p class="ix"><b>Saladin</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<p class="ix"><b>Saladin's army</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<p class="ix"><b>Search</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Sneak</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Spot</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Steal</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Swim a horse</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<h3 class="ix-letter">T</h3>
+<p class="ix"><b>Talk past a guard</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Taqi al-Din</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<p class="ix"><b>Track</b>: <a href="#era-skill_uses">What each skill is for</a></p>
+<p class="ix"><b>Tur'an</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<h3 class="ix-letter">W</h3>
+<p class="ix"><b>Where Raymond went</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+<p class="ix"><b>Who escaped</b>: <a href="#field-hattin-1187">Hattin, 4 July 1187</a></p>
+</div>
+
+<p style="margin-top:2em"><a href="../index.html#updates">Sign up for Grave Wounds news</a>: playtests and releases only. <a href="https://docs.google.com/forms/d/e/1FAIpQLSfGgYKRfBpDth3odGXHWHI1iXSNCmscYczxBW7BE_2Pv9-Hwg/viewform" target="_blank" rel="noopener">Tell me what you think</a>.</p>
+<p class="note">Every number in this book is filled in from the game's data when it is built, so it says what the pages do. The repository's docs go into more detail on each part, and the printed tables hold every table. Print this book from the browser for a paper copy.</p>
+<p class="note">© 2026 Scott Wares. All rights reserved.</p>
+  </main>
+</div>
+<script>
+// tables scroll sideways on a phone rather than widening the page
+for (const t of document.querySelectorAll("main table")){ const w = document.createElement("div"); w.className = "tw"; t.replaceWith(w); w.appendChild(t) }
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "34e0ca2720c9491aad85bbb9561bbdac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

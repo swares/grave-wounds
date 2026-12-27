@@ -106,6 +106,13 @@ not this repository.
 
 ## Deferred work
 
+- **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
+  hattin-research doc). Gaps, as found:
+  - Hattin: no source read gives clock times for 4 July, so every phase time is an estimate; the Horns,
+    the plateau and Hattin village are drawn by hand to the accounts' shape. The Franks' thirst and the
+    smoke of the fires are not modelled. The wound tables are Sidon's (1253), borrowed.
+  - Pictures: none of the files is in images/books/medieval_2/ yet, so the book shows captioned slots.
+    Commons could not be fetched from the session; the licence was read on a mirror.
 - **The Black-Powder Wars II: what its battlefields lack** (data/books.yaml `black_powder_2`; the
   project's breitenfeld-, guilford-, salamanca-, chippawa- and waterloo-research docs, and
   bp2-later-research for Inkerman, Antietam, the Crater and the Little Bighorn). Gaps, as found:

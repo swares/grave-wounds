@@ -3400,6 +3400,27 @@ the top. The village across the river and Reno's fight four miles south are off 
 
 It is drawn by `tools/maps/make_little_bighorn_field.mjs`.
 
+**Hattin, 4 July 1187** (`data/fields/hattin-1187.yaml`), in The Medieval Wars II. The field is 220 × 160
+hexes, about 2,410 by 1,520 yards (2,200 by 1,390 m), with north at the top:
+- The Horns of Hattin, twin hilltops (high ground) on a hill whose slopes run down all round them,
+  stand in the north of the field; the steep fall to Hattin village (buildings) and its springs runs
+  along the top edge. The rest is the dry plateau, open, with scattered scrub (one hex in nine): the
+  accounts give scrub and no trees.
+- The weather is fair with a west breeze (ours; the valley's summer winds are westerly).
+- The Franks, facing north toward the springs: Raymond's 300 knights in front, the king's 500 with the
+  True Cross behind them, 3,000 crossbowmen and archers screening 7,000 green foot, 1,500 turcopoles on
+  each flank, and Balian's 400 knights of the rearguard facing back.
+- Saladin's army round them: Taqi al-Din's 7,000 horse archers and 2,000 heavy horse to the north-east
+  between the Franks and the lake, Gökböri's 8,000 horse archers to the west, and Saladin's 9,000 horse
+  archers and his 4,000 guard to the south.
+- The orders: the foot break for the Horns at the second phase and Raymond's knights ride off east at
+  the third; the king's battle holds. The objective is the Horns, which Saladin's army took.
+- No source read gives clock times for the 4th: every phase time is an estimate. Numbers are round
+  figures inside the accounts' wide ranges. The Franks' thirst, the fires' smoke and the heat are not
+  modelled beyond the weather; the wound tables are Sidon's (1253), the nearest in place and time.
+
+It is drawn by `tools/maps/make_hattin_field.mjs`.
+
 **Lützen, 16 November 1632** (`data/fields/lutzen-1632.yaml`). The field is 220 × 120 hexes,
 about 2,410 by 1,140 yards (2,200 by 1,040 m), with north at the top:
 - The high road from Lützen to Leipzig runs east and west across the field. Its ditches were

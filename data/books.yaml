@@ -19,6 +19,19 @@ books:
     switched_on: >-
       No module: the core rules are written for blades, bows and armour. Wounds heal and fester as
       the Rules' Recovery says, with no antibiotics and the camp's leech the only help.
+  medieval_2:
+    title: "The Medieval Wars II"
+    dates: "c.1180–1500"
+    file: book-medieval-2.html
+    shares: medieval   # the same era, armies' figures and wound tables as The Medieval Wars
+    fields: [hattin-1187]
+    intro: >-
+      More battles of the medieval wars, from Saladin's victory at the Horns of Hattin in 1187. This
+      book shares The Medieval Wars' era: the armies' figures and wound tables are repeated here so
+      that each book stands alone. Every rule is in the Rules; this book holds the battlefields.
+    switched_on: >-
+      No module: the core rules are written for blades, bows and armour. Wounds heal and fester as
+      the Rules' Recovery says, with no antibiotics and the camp's leech the only help.
   black_powder:
     title: "The Black-Powder Wars"
     dates: "1618–1877"
