@@ -397,6 +397,14 @@ export const UNIT_SIZES = {
     "Swabian and Alsatian levies": "regiment",
     "The Welsche Garde (Louis de Vaudrey)": "battalion",
   },
+  "douaumont-1916": {
+    "RICM, 8th Battalion (Nicolaï): the fort": "battalion",
+    "RICM, the other two battalions": "regiment",
+    "Zouaves and Tirailleurs on the left": "regiment",
+    "German garrison of the fort": "company",
+    "German infantry in the shell holes before the fort": "battalion",
+    "German machine guns": "platoon",
+  },
   "easting73-1991": {
     "Eagle Troop's tanks (the troop commander and the north platoon)": "platoon",
     "Eagle Troop's tanks (the south platoon)": "platoon",

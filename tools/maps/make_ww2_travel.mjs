@@ -58,3 +58,27 @@ buildCampaign({
   ],
 });
 
+buildCampaign({
+  id: "douaumont-1916", script: "make_ww2_travel.mjs", title: "Verdun, 24 October 1916: the French offensive on the right bank", name: "Verdun, 1916 (Souville to Douaumont)",
+  start_date: "1916-10-24", calendar: "gregorian", latitude: 49, climate: "maritime", climate_shift: 0, hexKm: 1,
+  bounds: [5.30, 49.27, 5.55, 49.14], midLat: 49.20,
+  header: ["Places at their modern sites; the Meuse and the roads drawn by hand and approximate.", "",
+    "What happened, briefly: on 24 October 1916 three French divisions attacked in fog on the right bank of the Meuse",
+    "north-east of Verdun, retook Fort Douaumont and the village, and took some 6,000 prisoners; Fort Vaux held out until",
+    "the Germans left it on 2 November. Numbers below are round figures for play."],
+  places: { verdun: [49.160, 5.384], douaumont: [49.2172, 5.4378], souville: [49.1900, 5.4280], vaux: [49.2006, 5.4706], fleury: [49.1960, 5.4180],
+    bras: [49.2170, 5.3900], german: [49.240, 5.440] },
+  names: { verdun: "Verdun", douaumont: "Fort Douaumont", souville: "Fort Souville", vaux: "Fort Vaux", fleury: "Fleury (destroyed)", bras: "Bras-sur-Meuse" },
+  notes: { douaumont: "Taken by the Germans almost without a fight on 25 February 1916, retaken by the French on 24 October", souville: "The French attacked from the direction of Souville", vaux: "Held out against the attack of 24 October; abandoned by the Germans on 2 November" },
+  water: [], marsh: [], woods: [[[49.230, 5.410], 2], [[49.200, 5.500], 2]], hills: [], mountains: [],
+  rivers: { meuse: [[49.140, 5.370], [49.160, 5.382], [49.200, 5.380], [49.240, 5.360], [49.270, 5.340]] }, majorRivers: ["meuse"], streams: [], bridges: ["verdun", "bras"], fords: [],
+  roads: [["verdun", "souville", "douaumont"], ["souville", "vaux"], ["verdun", "bras", "douaumont"], ["douaumont", "german"], ["fleury", "souville"]],
+  towns: ["verdun"], villages: ["bras", "fleury"],
+  kinds: { douaumont: "objective", vaux: "objective", verdun: "camp" }, depots: { verdun: ["French"], german: ["Germans"] },
+  forces: [
+    { name: "Guyot de Salins' division", type: "foot", side: "French", men: 12000, tools: true, at: "souville" },
+    { name: "The other two attacking divisions", type: "foot", side: "French", men: 24000, tools: true, at: "fleury" },
+    { name: "The German line before Douaumont", type: "foot", side: "Germans", men: 15000, tools: true, at: "german" },
+  ],
+});
+

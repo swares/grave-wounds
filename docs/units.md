@@ -4703,3 +4703,13 @@ third (the ship cannot stand on the water). The Ottomans, holding: 200 of the 10
 the castle and village, 50 at the fort and one gun team. The objective is the trench. It is drawn by
 `tools/maps/make_v_beach_field.mjs`.
 
+**Fort Douaumont, 24 October 1916** (`data/fields/douaumont-1916.yaml`), in The World Wars II. The field is 160 × 160
+hexes, about 1,750 by 1,520 yards (1,600 by 1,390 m), with north at the top: the fort (tall buildings) in the upper
+middle with its wrecked glacis, Douaumont village's ruins in the north-east, and craters everywhere (rubble and
+rough ground). The weather is fog, the ground muddy. The French, facing north: the RICM's 8th Battalion (Nicolaï,
+700) for the fort, its other two battalions (1,400) and 1,500 Zouaves and Tirailleurs, with 36 field guns and 12
+heavy howitzers on call. The Germans: 100 in the fort, 800 in the shell holes before it and four machine guns,
+with 12 field guns on call. Every number is ours. The objective is the fort. It is drawn by
+`tools/maps/make_douaumont_field.mjs`. This is the French recapture, not the German capture of 25 February, which
+was taken almost without a fight.
+

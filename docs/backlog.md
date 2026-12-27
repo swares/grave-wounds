@@ -112,7 +112,9 @@ not this repository.
     the open are a battery on call with a place, not units that can be overrun and lost (38 were).
   - V Beach: the River Clyde cannot stand on the water, so her men come on at the bow as they got ashore;
     the defenders' numbers and their guns (Maxims or Nordenfelts) are disputed; the navy's fire is left out.
-  - Pictures: none yet for either.
+  - Douaumont: the recapture of 24 October is the field (the February capture had almost no fight); every
+    number on both sides is ours.
+  - Pictures: none yet.
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
   hattin-research, arsuf-mansourah-research and
   hundred-years-ii-research, roses-ii-research and
