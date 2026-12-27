@@ -3441,8 +3441,9 @@ north (the rear of the march) is on the left, Arsuf off the right-hand edge:
 - Saladin's army in the plain: 2,500 Bedouin and Nubian foot archers in front; al-Adil's 6,000 Egyptian
   horse against the rear, al-Afdal's 6,000 Syrians and Saladin's 8,000 horse archers along the column;
   Taqi al-Din with 700 of the guard toward the van, and Saladin's 2,000 mamluks behind.
-- There is no objective: both sides attack, so Richard's knights do not wait for the afternoon as they
-  did. The accounts give dawn, mid-morning and mid-afternoon, no clock times; the phase times are estimates.
+- The objective is the column (Saladin's, radius 10): the crusaders hold their march and Saladin attacks,
+  as chosen after the self-play study (project doc "medieval-2-mismatch-study"). Richard's held-back charge
+  itself is still not modelled. The accounts give dawn, mid-morning and mid-afternoon, no clock times; the phase times are estimates.
   The wound tables are Sidon's (1253), borrowed.
 
 It is drawn by `tools/maps/make_arsuf_field.mjs`.
@@ -3544,8 +3545,8 @@ tables have none. Lord Stanley's men, who stood aside, are left off. The objecti
 by `tools/maps/make_bosworth_field.mjs`.
 
 **Murten, 22 June 1476** (`data/fields/murten-1476.yaml`), in The Medieval Wars II. The field is 220 × 180 hexes,
-with EAST AT THE TOP: the woods the Swiss came out of across the top, the Grünhag (a palisade and ditch, hex-side
-works) on the ridge below them, Charles's camp on its hill (high ground), and Lake Murten and the town in the
+with EAST AT THE TOP: the woods the Swiss came out of across the top, the Grünhag ("the green hedge": a hedge and ditch,
+hex-side works, after the self-play study) on the ridge below them, Charles's camp on its hill (high ground), and Lake Murten and the town in the
 bottom-left corner. The weather is rain, the ground muddy. The Confederates come down from the woods: Hallwyl's
 5,000 with 1,500 knights, the main body's 11,000 and Hertenstein's 6,500, all as the Swiss National Museum gives
 them; Bubenberg's 1,500 sally from the town at the third phase. The Burgundians: 400 gunners and 1,200 English

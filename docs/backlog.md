@@ -113,9 +113,9 @@ not this repository.
   - Hattin: no source read gives clock times for 4 July, so every phase time is an estimate; the Horns,
     the plateau and Hattin village are drawn by hand to the accounts' shape. The Franks' thirst and the
     smoke of the fires are not modelled. The wound tables are Sidon's (1253), borrowed.
-  - Arsuf: with no objective both sides attack from the first exchange, so Richard's knights charge at
-    once rather than in the afternoon; the battle's turn (the charge held back until the horse archers
-    tire) is not modelled. The accounts give no clock times. Wound tables borrowed from Sidon.
+  - Arsuf: the crusaders now hold the column (Saladin's objective) rather than both sides attacking, as
+    chosen after the self-play study; the battle's turn (the charge held back until the horse archers
+    tire) is still not modelled. The accounts give no clock times. Wound tables borrowed from Sidon.
   - Mansourah: no source read describes the town, so its wall, gate, streets and palace are drawn for
     play; the Egyptian numbers on the field and both armies' on the travel map are ours. Louis's fight on
     the bank is not a field. Wound tables borrowed from Sidon.
@@ -129,19 +129,23 @@ not this repository.
   - The Roses: no source read splits the battles between archers and bills, so the split is ours; Barnet's
     fog is one weather for the morning, lifting at the last phase. Bosworth has no guns (the Towton tables
     have none) and leaves Lord Stanley's men off. Bosworth has no picture yet.
+  - Murten's Grünhag is now a hedge and ditch, not a palisade: the Swiss stalled against the palisade
+    (chosen after the study). Bosworth is left as it is: it ends as fought, mostly at the time limit.
   - Murten and Nancy: the ground is drawn by hand (no plan was traced); the Burgundian corps' numbers at
     Murten and every division's at Nancy are ours. Murten's and Nancy's pictures are
     named from Wikipedia and museum records. Both roll on Dornach's wound tables.
   - The enemy commander's self-play (36 runs each, on GitHub): Hattin goes as fought in 29 runs, Mansourah
-    35, Poitiers 35, Formigny 26 and Castillon 36. Arsuf goes as fought in none: with no objective both
-    sides attack, Richard's knights charge from the start, and Saladin's horse archers win every run.
-    Recorded, not tuned.
+    35, Poitiers 35, Formigny 26 and Castillon 36. Arsuf went as fought in none with no objective (both
+    sides attacked and Saladin's horse archers won every run); with the column as the crusaders' objective
+    it goes as fought in 14 (13 end with the column held, 14 at the time limit, 9 with an army gone), the
+    crusaders still losing 63% against Saladin's 9%.
   - The Roses' self-play (36 runs each, on GitHub): Barnet goes as fought in 20 runs, Tewkesbury 28 and
     Bosworth 36, though at Bosworth 31 of the 36 end at the time limit with Henry still standing rather than
     with Richard killed. Recorded, not tuned.
-  - Murten and Nancy's self-play (36 runs each, on GitHub): Nancy goes as fought in 31 runs. Murten goes as fought
-    in only 5: in 31 the Swiss, though they lose fewer men, have not taken Charles's camp when time runs out
-    (four hours of exchanges), so the Burgundians are counted as holding. Recorded, not tuned.
+  - Murten and Nancy's self-play (36 runs each, on GitHub): Nancy goes as fought in 31 runs. Murten went as fought
+    in only 5 with the Grünhag a palisade; as a hedge and ditch it goes as fought in 1: 35 of 36 end at the
+    time limit with the Swiss losing 20% to the Burgundians' 6%, short of Charles's camp. The palisade was
+    not what held them. Recorded, not tuned further.
   - Pictures: none of the files is in images/books/medieval_2/ yet, so the book shows captioned slots.
     Commons could not be fetched from the session; the licences were read on mirrors. Mansourah and Bosworth
     have none yet (the Mansourah miniatures found are behind picture libraries' terms). Poitiers', Castillon's,
