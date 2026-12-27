@@ -1,0 +1,12 @@
+# Pictures for the Inkerman section of The Black-Powder Wars II. Each is public domain or openly licensed,
+# checked on its source page. The file goes in images/books/black_powder_2/ under `file`; until it is there the
+# book shows a captioned slot with this credit and source.
+# Checked on the Wellcome Collection's own page (work qdttq7yu, reference 21445i): the work's credit line gives
+# the Public Domain Mark.
+- id: inkerman-cathcarts-hill
+  file: inkerman-cathcarts-hill.jpg
+  caption: "The graves on Cathcart's Hill of the 4th Division's officers who fell at Inkerman, Cathcart among them: drawn by William Simpson and published in March 1855."
+  credit: "Charles Haghe after William Simpson, The graves in the Fort on Cathcart's Hill, coloured lithograph, Day & Son, 1 March 1855, Wellcome Collection 21445i"
+  licence: "Public domain (Public Domain Mark)"
+  source: "https://wellcomecollection.org/works/qdttq7yu"
+  alt: "A coloured lithograph of soldiers' graves inside a low earth fort on a hill, with the camps before Sevastopol beyond."
