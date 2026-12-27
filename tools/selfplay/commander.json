@@ -119,27 +119,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.21
+      "ratio": 0.84
      },
      "drew": 0.0,
-     "lost_share": 0.608,
+     "lost_share": 0.634,
      "side": "Crusaders",
-     "stance": "attack",
-     "won": 0.0
+     "stance": "hold",
+     "won": 0.39
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 4.76
+      "ratio": 2.16
      },
      "drew": 0.0,
-     "lost_share": 0.058,
+     "lost_share": 0.088,
      "side": "Saladin's army",
      "stance": "attack",
-     "won": 1.0
+     "won": 0.61
     }
    ],
-   "stamp": "5c6979a0384c"
+   "stamp": "f4836cf23b10"
   },
   "babuna-1915": {
    "runs": 36,
@@ -1463,27 +1463,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.93
+      "ratio": 0.15
      },
      "drew": 0.0,
-     "lost_share": 0.212,
+     "lost_share": 0.199,
      "side": "Confederates",
      "stance": "attack",
-     "won": 0.14
+     "won": 0.03
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.07
+      "ratio": 6.85
      },
      "drew": 0.0,
-     "lost_share": 0.368,
+     "lost_share": 0.056,
      "side": "Burgundians",
      "stance": "hold",
-     "won": 0.86
+     "won": 0.97
     }
    ],
-   "stamp": "828bb9063de5"
+   "stamp": "d67ca9d1eadd"
   },
   "nancy-1477": {
    "runs": 36,

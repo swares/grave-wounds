@@ -1,0 +1,13 @@
+# Pictures for the Nancy section of The Medieval Wars II. Each is public domain or openly licensed, checked on
+# its source page. The file goes in images/books/medieval_2/ under `file`; until it is there the book shows a
+# captioned slot with this credit and source.
+# Eugène Delacroix's The Battle of Nancy (1831), in the Musée des Beaux-Arts de Nancy (Wikipedia; the French
+# Ministry of Culture's POP database gives Delacroix's death in 1863), so public domain by age. The Commons file
+# page itself was not read; the file name is to be confirmed when the image is fetched.
+- id: nancy-delacroix
+  file: nancy-delacroix.jpg
+  caption: "The death of Charles the Bold at Nancy as Eugène Delacroix painted it in 1831."
+  credit: "Eugène Delacroix (1798-1863), The Battle of Nancy, 1831, Musée des Beaux-Arts de Nancy"
+  licence: "Public domain"
+  source: "https://pop.culture.gouv.fr/notice/joconde/05120000138"
+  alt: "Eugène Delacroix's 1831 painting of the battle of Nancy."
