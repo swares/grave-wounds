@@ -56,6 +56,7 @@
  "mojkovac-1916": {"won": 0, "objective": "held", "losses": "Austro-Hungarians heavier (700 against about 205)", "short": "Montenegrins beat off the attack by noon and hold the Bojna njiva; Reinöhl killed leading his last reserves"},
  "mons-1914": {"won": 1, "objective": "taken", "losses": "Germans heavier", "short": "Rifle and machine-gun fire cut down the Germans; the British fall back by afternoon"},
  "osan-1950": {"won": 1, "objective": "taken", "losses": "UN heavier (about 180 v 130)", "short": "Tanks drive through; infantry work round both flanks; Task Force Smith withdraws"},
+ "passchendaele-1917": {"won": 0, "objective": "taken", "losses": "Canadians heavy for a few hundred metres", "short": "In driving rain the 4th Division takes Crest Farm and beats off the counter-attack with the captured machine guns"},
  "poitiers-1356": {"won": 0, "objective": "held", "losses": "French far heavier (about 2,500 men-at-arms killed, the King taken)", "short": "The French waves break on the hedge one by one; the Prince counter-attacks, the Captal strikes their rear, and King John is taken"},
  "porkchop-1953": {"won": 0, "objective": "taken, then retaken", "losses": "both heavy", "short": "Chinese overrun the trenches; K and L Companies take the hill back"},
  "redan-1855": {"won": 1, "objective": "taken, then lost", "losses": "British heavy", "short": "British reach the salient, stall on the parapet, and are thrown back"},

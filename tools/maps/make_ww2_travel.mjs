@@ -104,3 +104,26 @@ buildCampaign({
   ],
 });
 
+buildCampaign({
+  id: "passchendaele-1917", script: "make_ww2_travel.mjs", title: "Passchendaele, October 1917: the Canadian Corps in the salient", name: "Passchendaele, 1917 (Ypres to Passchendaele)",
+  start_date: "1917-10-30", calendar: "gregorian", latitude: 51, climate: "maritime", climate_shift: 0, hexKm: 1,
+  bounds: [2.85, 50.94, 3.10, 50.82], midLat: 50.88,
+  header: ["Places at their modern sites; the ridges, the streams and the roads drawn by hand and approximate. The ground",
+    "between them is mud.", "",
+    "What happened, briefly: the Canadian Corps relieved II Anzac Corps on 18 October 1917 and attacked on 26 and 30",
+    "October and 6 and 10 November, taking Passchendaele village on the 6th. Numbers below are round figures for play."],
+  places: { passchendaele: [50.9000, 3.0200], crestfarm: [50.8960, 3.0090], bellevue: [50.9060, 2.9960], ypres: [50.8510, 2.8850], zonnebeke: [50.8720, 2.9870],
+    gravenstafel: [50.8930, 2.9650], canadian: [50.8900, 2.9800], german: [50.9100, 3.0400] },
+  names: { passchendaele: "Passchendaele", crestfarm: "Crest Farm", bellevue: "Bellevue Spur", ypres: "Ypres", zonnebeke: "Zonnebeke", gravenstafel: "Gravenstafel" },
+  notes: { crestfarm: "The outer fort of Passchendaele, taken by the 4th Canadian Division on 30 October", bellevue: "The spur west of the village, taken by the 3rd Division on 26-27 October" },
+  water: [], marsh: [[[50.895, 2.990], 2.5], [[50.880, 2.960], 2.5]], woods: [], hills: [[[50.900, 3.018], 1.5]], mountains: [],
+  rivers: {}, majorRivers: [], streams: [[[50.880, 2.970], [50.895, 2.995], [50.905, 3.010]]], bridges: [], fords: [],
+  roads: [["ypres", "zonnebeke", "passchendaele"], ["gravenstafel", "bellevue", "passchendaele"], ["canadian", "crestfarm", "passchendaele"], ["passchendaele", "german"]],
+  towns: ["ypres"], villages: ["passchendaele", "zonnebeke", "gravenstafel"],
+  kinds: { passchendaele: "objective", crestfarm: "objective" }, depots: { ypres: ["Canadians"], german: ["Germans"] },
+  forces: [
+    { name: "The 3rd and 4th Canadian Divisions", type: "foot", side: "Canadians", men: 24000, tools: true, at: "canadian" },
+    { name: "The German defenders of the ridge", type: "foot", side: "Germans", men: 15000, tools: true, at: "german" },
+  ],
+});
+

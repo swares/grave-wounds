@@ -870,6 +870,13 @@ export const UNIT_SIZES = {
     "18th Regiment, battalion moving down the railroad": "battalion",
     "4th Division machine guns": "section",
   },
+  "passchendaele-1917": {
+    "4th Canadian Division, the attack on Crest Farm": "regiment",
+    "4th Canadian Division, support": "battalion",
+    "German infantry in the shell holes": "battalion",
+    "Machine guns in the pillboxes": "platoon",
+    "German counter-attack": "battalion",
+  },
   "poitiers-1356": {
     "Archers, left": "battalion",
     "Warwick and Oxford's battle": "battalion",

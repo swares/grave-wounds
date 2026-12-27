@@ -116,6 +116,8 @@ not this repository.
     number on both sides is ours.
   - Vimy: the field is one division's front, below Hill 145; every number is ours; the Canadians' wider
     success that morning is not on it.
+  - Passchendaele: Crest Farm's attack only (the 3rd Division's on Bellevue Spur is not a field); the pillboxes
+    are our placing and every number is ours.
   - Pictures: none yet.
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
   hattin-research, arsuf-mansourah-research and

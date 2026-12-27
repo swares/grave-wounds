@@ -4721,3 +4721,12 @@ with the creeping barrage (60 field guns) and 24 heavies on call; the Germans' 6
 support line, five machine guns on Hill 145 and 600 on the crest, with 12 field guns. Every number is ours. The
 objective is Hill 145, which held out past noon, when the field ends. It is drawn by `tools/maps/make_vimy_field.mjs`.
 
+**Passchendaele, 30 October 1917** (`data/fields/passchendaele-1917.yaml`), in The World Wars II. The field is
+120 × 140 hexes, about 1,310 by 1,320 yards (1,200 by 1,210 m), with EAST AT THE TOP: valley mud and flooded shell
+holes (marsh and rubble) across the bottom and both sides, the firmer main ridge (slopes) up the middle with Crest
+Farm's ruins and five pillboxes on it (our placing), and Passchendaele's ruins along the top edge. The weather is
+driving rain. The 4th Canadian Division's attack (1,200) and support (600), with 40 field guns and 16 heavies on
+call; the Germans' 500 in the shell holes and five machine-gun teams in the pillboxes, with 16 field guns, and a
+400-strong counter-attack from the village at the second phase. Every number is ours. The objective is Crest
+Farm. It is drawn by `tools/maps/make_passchendaele_field.mjs`.
+
