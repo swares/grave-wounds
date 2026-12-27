@@ -3456,6 +3456,59 @@ It is drawn by `tools/maps/make_arsuf_field.mjs`.
 
 It is drawn by `tools/maps/make_mansourah_field.mjs`.
 
+**Poitiers, 19 September 1356** (`data/fields/poitiers-1356.yaml`), in The Medieval Wars II. The field is
+220 × 170 hexes, about 2,410 by 1,610 yards (2,200 by 1,470 m), with north (Poitiers) at the top:
+- A thorn hedge with a ditch in front (hex-side works) runs across the field 800 m from the top, open where
+  the road north to Poitiers runs through. Behind it are scattered orchards and hedges (scrub) and the rise
+  that hid the horses (high ground); the Miosson's valley (slopes, with its marshy stream) cuts across the
+  south-west corner.
+- The weather is fair and calm.
+- The Anglo-Gascons, on foot behind the hedge facing north: 1,000 archers on each flank, Warwick and
+  Oxford's 1,000 men-at-arms, the Prince's 1,200 and Salisbury's 1,000 between them, and the Prince's
+  reserve of 400. The Captal de Buch's 160 mounted Gascons come on behind the French at the fourth phase.
+  The split between archers and men-at-arms is ours.
+- The French, facing south, in their four waves: the marshals' 300 mounted knights with 2,000 crossbowmen,
+  the Dauphin's 4,000, the Duke of Orléans's 3,000 (who leave the field at the third phase) and the King's
+  6,000, all on foot but the marshals'.
+- The objective is the gap in the hedge, which the French never took. The battle lasted about seven hours;
+  the phase times within it are estimates. The wound tables are Towton's, as at Crécy and Agincourt.
+
+It is drawn by `tools/maps/make_poitiers_field.mjs`.
+
+**Formigny, 15 April 1450** (`data/fields/formigny-1450.yaml`), in The Medieval Wars II. The field is 220 × 170
+hexes, about 2,410 by 1,610 yards (2,200 by 1,470 m), with WEST AT THE TOP: Carentan up the road, the brook
+behind the English along the bottom, and south (Richemont's side) on the left:
+- The Carentan-Bayeux road runs down the middle. The brook (wet ground, with a slope beyond) runs along the
+  bottom, with the edge of Formigny (buildings) beside the road above it. Hedges and orchards (scrub) are
+  scattered over the fields. No stakes are drawn (the accounts disagree).
+- The weather is fair with a west breeze (ours).
+- The English, facing west: 1,450 archers either side of the road, Kyriell's and Gough's battles of 500
+  men-at-arms behind them, poleaxes and plate. They fight on (data/orders.yaml).
+- Clermont's French, facing east: 1,500 dismounted men-at-arms, 700 archers and crossbowmen, two culverins
+  on the road, and 400 horse on each flank. Richemont's 1,200 Breton horse and 800 foot come on from the
+  south at the third phase, around 7 p.m. (the only clock time in the accounts read).
+- The objective is the English line on the road, which the French took. The wound tables are Dornach's,
+  the nearest with guns.
+
+It is drawn by `tools/maps/make_formigny_field.mjs`.
+
+**Castillon, 17 July 1453** (`data/fields/castillon-1453.yaml`), in The Medieval Wars II. The field is 220 × 170
+hexes, about 2,410 by 1,610 yards (2,200 by 1,470 m), with WEST AT THE TOP: Castillon up the page, the
+Lidoire on the left, Bureau's camp in the middle:
+- The camp is a plain rectangle about 600 by 400 m (Drouyn's reading; Bureau's wavy line is not drawn), with
+  a ditch and palisade (hex-side works) on its west, north and east faces and the Lidoire's steep bank
+  (slopes above the stream's wet bed) on its south. Vines and hedges (scrub) lie toward the town.
+- The weather is fair and calm, a July day.
+- The Anglo-Gascons, coming east from the top: Talbot's 500 men-at-arms and 800 mounted archers on foot,
+  with Lisle's 3,000 coming up at the second phase.
+- The French: Bureau's 300 guns in three batteries on the camp's faces (120 west, 90 north, 90 east), 3,000
+  archers and foot in the camp, all holding; the 1,000 Breton horse come on from the north (the right) at
+  the third phase.
+- The objective is the camp, which the English never took. No clock times survive: the phase times are
+  estimates. The wound tables are Dornach's, the nearest with guns.
+
+It is drawn by `tools/maps/make_castillon_field.mjs`.
+
 **Lützen, 16 November 1632** (`data/fields/lutzen-1632.yaml`). The field is 220 × 120 hexes,
 about 2,410 by 1,140 yards (2,200 by 1,040 m), with north at the top:
 - The high road from Lützen to Leipzig runs east and west across the field. Its ditches were

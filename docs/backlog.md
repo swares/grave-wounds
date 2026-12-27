@@ -107,7 +107,8 @@ not this repository.
 ## Deferred work
 
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
-  hattin-research and arsuf-mansourah-research docs). Gaps, as found:
+  hattin-research, arsuf-mansourah-research and
+  hundred-years-ii-research docs). Gaps, as found:
   - Hattin: no source read gives clock times for 4 July, so every phase time is an estimate; the Horns,
     the plateau and Hattin village are drawn by hand to the accounts' shape. The Franks' thirst and the
     smoke of the fires are not modelled. The wound tables are Sidon's (1253), borrowed.
@@ -117,9 +118,17 @@ not this repository.
   - Mansourah: no source read describes the town, so its wall, gate, streets and palace are drawn for
     play; the Egyptian numbers on the field and both armies' on the travel map are ours. Louis's fight on
     the bank is not a field. Wound tables borrowed from Sidon.
+  - Poitiers: no source read splits the Anglo-Gascons between archers and men-at-arms; the split is ours.
+    The battle's times are estimates inside "early morning" and "about seven hours".
+  - Formigny: the accounts disagree whether the archers had stakes; none are drawn. The English
+    men-at-arms' and Clermont's divisions' numbers are ours inside the accounts' totals.
+  - Castillon: the camp is a plain rectangle after Drouyn's reading (its site is disputed); Bureau's wavy
+    line, which let the guns enfilade, is not drawn, and the 300 guns' split between the faces is ours.
+  - Formigny and Castillon roll on Dornach's wound tables (the nearest with guns); Poitiers on Towton's.
   - Pictures: none of the files is in images/books/medieval_2/ yet, so the book shows captioned slots.
-    Commons could not be fetched from the session; the licences were read on mirrors. Mansourah has none
-    yet: the miniatures found are behind picture libraries' terms.
+    Commons could not be fetched from the session; the licences were read on mirrors. Mansourah and Formigny have
+    none yet. Poitiers' and Castillon's are named from the Wikipedia infoboxes; their Commons pages were
+    not read.
 - **The Black-Powder Wars II: what its battlefields lack** (data/books.yaml `black_powder_2`; the
   project's breitenfeld-, guilford-, salamanca-, chippawa- and waterloo-research docs, and
   bp2-later-research for Inkerman, Antietam, the Crater and the Little Bighorn). Gaps, as found:

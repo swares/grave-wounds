@@ -1,0 +1,14 @@
+# Pictures for the Castillon section of The Medieval Wars II. Each is public domain or openly licensed, checked on
+# its source page. The file goes in images/books/medieval_2/ under `file`; until it is there the book shows a
+# captioned slot with this credit and source.
+# The miniature is named in the Wikipedia article's infobox ("The death of John Talbot, Earl of Shrewsbury at the
+# battle of Castillon from Vigilles de Charles VII by Martial d'Auvergne (1484)") and in Revue Conflits' caption,
+# which places the manuscript at the BnF (Hérodote). Public domain by age (a 15th-century manuscript); the Commons
+# licence tag was not seen, and the Commons file name is to be confirmed when the image is fetched.
+- id: castillon-talbot
+  file: castillon-talbot.jpg
+  caption: "The death of Talbot at Castillon, from Martial d'Auvergne's Vigiles de Charles VII, made about 1484."
+  credit: "Martial d'Auvergne, Les Vigiles de Charles VII, c. 1484, Bibliothèque nationale de France"
+  licence: "Public domain"
+  source: "https://en.wikipedia.org/wiki/Battle_of_Castillon"
+  alt: "A 15th-century manuscript miniature of the battle of Castillon and the death of Talbot."

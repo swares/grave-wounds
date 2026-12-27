@@ -1,0 +1,14 @@
+# Pictures for the Poitiers section of The Medieval Wars II. Each is public domain or openly licensed, checked on
+# its source page. The file goes in images/books/medieval_2/ under `file`; until it is there the book shows a
+# captioned slot with this credit and source.
+# Wikimedia Commons could not be fetched from this session, nor the file's own page: the painting is named in the
+# Wikipedia article's infobox (read via Wikiwand), "The Battle of Poitiers, by Eugène Delacroix, 1830". Public
+# domain by age (Delacroix died in 1863); the Commons licence tag itself was not seen, and the file name below is
+# to be confirmed when the image is fetched.
+- id: poitiers-delacroix
+  file: poitiers-delacroix.jpg
+  caption: "The battle of Poitiers as the Romantics saw it: Eugène Delacroix's painting of 1830."
+  credit: "Eugène Delacroix (1798-1863), The Battle of Poitiers, 1830"
+  licence: "Public domain"
+  source: "https://www.wikiwand.com/en/Battle_of_Poitiers"
+  alt: "Eugène Delacroix's 1830 painting of the battle of Poitiers."

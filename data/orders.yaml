@@ -300,6 +300,20 @@ arsuf-1191:
 mansourah-1250:
   source: "https://www.historyofwar.org/articles/battles_mansura.html"
   fight_on: [0]   # of about 290 Templars who rode in, five escaped; Robert and Longsword were killed
+poitiers-1356:
+  source: "https://www.historyofwar.org/articles/battles_poitiers.html"
+  withdraw:
+    - {unit: "The Duke of Orléans's division", at: 181, to: N}   # left the field with most of its men when the Dauphin's division broke (the time is ours)
+formigny-1450:
+  source: "https://britishbattles.com/one-hundred-years-war/battle-of-formigny"
+  fight_on: [0]   # the English army was annihilated; the French records claim 3,774 dead
+castillon-1453:
+  source: "https://en.wikipedia.org/wiki/Battle_of_Castillon"
+  hold:
+    - "Bureau's guns on the west face"
+    - "Bureau's guns on the north face"
+    - "Bureau's guns on the east face"
+    - "French archers and foot in the camp"
 lutzen-1632:
   source: "https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632"
   hold:

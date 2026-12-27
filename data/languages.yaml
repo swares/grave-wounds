@@ -351,6 +351,9 @@ maps:                          # the tongue (or tongues, main first) of the peop
   hattin-1187: arabic
   arsuf-1191: arabic
   mansourah-1250: arabic
+  poitiers-1356: french
+  formigny-1450: french
+  castillon-1453: french   # Gascony spoke Gascon; the game lists French
   iadrang-1965: montagnard
   kapyong-1951: korean
   keating-2009: nuristani
