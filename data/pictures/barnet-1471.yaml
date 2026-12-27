@@ -1,0 +1,13 @@
+# Pictures for the Barnet section of The Medieval Wars II. Each is public domain or openly licensed, checked on
+# its source page. The file goes in images/books/medieval_2/ under `file`; until it is there the book shows a
+# captioned slot with this credit and source.
+# The file description was read on mirrors of Commons (wiki.riteme.site, solarspell): the Ghent manuscript, late
+# 15th century, Ghent University library MS 236; public domain in its country of origin (author unknown, life plus
+# 70 years or fewer). Luminarium gives the shelfmark as MS 263.
+- id: barnet-ghent
+  file: barnet-ghent.jpg
+  caption: "The battle of Barnet in the Ghent manuscript, made in the late 15th century."
+  credit: "Unknown artist, the Ghent manuscript, late 15th century, Ghent University Library"
+  licence: "Public domain"
+  source: "https://commons.wikimedia.org/wiki/File:MS_Ghent_-_Battle_of_Barnet.jpg"
+  alt: "A late 15th-century manuscript illustration of the battle of Barnet."

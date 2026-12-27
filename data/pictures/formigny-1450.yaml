@@ -1,0 +1,13 @@
+# Pictures for the Formigny section of The Medieval Wars II. Each is public domain or openly licensed, checked on
+# its source page. The file goes in images/books/medieval_2/ under `file`; until it is there the book shows a
+# captioned slot with this credit and source.
+# Commons could not be fetched from this session; the file description was read on a mirror of Commons
+# (solarspell-dls.sfis.asu.edu): Martial d'Auvergne's Vigiles de Charles VII, 15th century, public domain because
+# its copyright has expired.
+- id: formigny-vigiles
+  file: formigny-vigiles.jpg
+  caption: "The battle of Formigny in Martial d'Auvergne's Vigiles de Charles VII, made about 1484."
+  credit: "Martial d'Auvergne, Les Vigiles de Charles VII, c. 1484, Bibliothèque nationale de France"
+  licence: "Public domain"
+  source: "https://commons.wikimedia.org/wiki/File:Vigiles_du_roi_Charles_VII_32.jpg"
+  alt: "A 15th-century manuscript miniature of the battle of Formigny."

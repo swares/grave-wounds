@@ -16,6 +16,8 @@ Told that René's army was coming, Charles drew up most of his men on the wooded
 
 The Gewalthut came out of the woods a little behind the Burgundian position and formed a wedge. Soon after midday the Swiss horns sounded three times, and the Swiss charged downhill. The knights on Charles's right gave way; the guns could not be raised enough to bear, and their one volley killed two men. Charles tried in vain to move men from his left to stop them, but the weight of numbers was too great, and the Burgundian army broke and fled toward Nancy. Charles's party was surrounded by Swiss, and he was struck in the head by a halberdier and killed. His body was found two days later, already stripped. Most of his army was killed in the battle and the retreat.
 
+{{picture:nancy-delacroix}}
+
 ### Where the accounts disagree
 - **Charles's army.** 12,000 for the siege (the Historical Dictionary of Switzerland); 2,000 to 8,000 at the battle (Wikipedia); about 3,000 (Military Wiki); 8,000 to 10,000 (another summary).
 - **René's army.** About 20,000, more than 8,000 of them Swiss (the Historical Dictionary of Switzerland), or 10,000 to 12,000 with 8,000 to 10,000 Swiss (Wikipedia).
