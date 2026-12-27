@@ -368,6 +368,7 @@ maps:                          # the tongue (or tongues, main first) of the peop
   amiens-1918: french
   pegasus-bridge-1944: french
   pointe-du-hoc-1944: french
+  arnhem-bridge-1944: flemish   # Dutch: the game lists Flemish, its nearest tongue
   iadrang-1965: montagnard
   kapyong-1951: korean
   keating-2009: nuristani

@@ -221,3 +221,28 @@ buildCampaign({
   ],
 });
 
+buildCampaign({
+  id: "arnhem-bridge-1944", script: "make_ww2_travel.mjs", title: "Arnhem, September 1944: the road to the bridge", name: "Arnhem, 1944 (Wolfheze to the road bridge)",
+  start_date: "1944-09-17", calendar: "gregorian", latitude: 52, climate: "maritime", climate_shift: 0, hexKm: 1,
+  bounds: [5.72, 52.02, 5.96, 51.90], midLat: 51.96,
+  header: ["Places at their modern sites; the Nederrijn and the roads drawn by hand and approximate.", "",
+    "What happened, briefly: the 1st Airborne Division dropped about eight miles west of Arnhem on 17 September 1944. Only",
+    "Frost's force reached the road bridge, by the riverside road; the rest were blocked and fell back to Oosterbeek.",
+    "Numbers below are round figures for play."],
+  places: { bridge: [51.9780, 5.9120], oosterbeek: [51.9870, 5.8370], wolfheze: [52.0000, 5.7900], heelsum: [51.9930, 5.7550], dz: [51.9980, 5.7700],
+    elst: [51.9180, 5.8460], arnhem: [51.9850, 5.9100], german: [51.9950, 5.9300] },
+  names: { bridge: "Arnhem road bridge", oosterbeek: "Oosterbeek", wolfheze: "Wolfheze", heelsum: "Heelsum", dz: "The drop zones", elst: "Elst", arnhem: "Arnhem" },
+  notes: { bridge: "The north end held by Frost's force from the evening of 17 September to the 21st", dz: "Where the 1st Parachute Brigade landed, about eight miles west of the bridge" },
+  water: [], marsh: [], woods: [[[52.000, 5.800], 2], [[51.990, 5.860], 1.5]], hills: [], mountains: [],
+  rivers: { nederrijn: [[51.975, 5.720], [51.978, 5.800], [51.975, 5.860], [51.978, 5.912], [51.970, 5.960]] }, majorRivers: ["nederrijn"], streams: [], bridges: ["bridge"], fords: [],
+  roads: [["dz", "heelsum", [51.982, 5.800], "oosterbeek", "arnhem", "bridge", "elst"], ["dz", "wolfheze", "oosterbeek"], ["arnhem", "german"]],
+  towns: ["arnhem", "oosterbeek"], villages: ["wolfheze", "heelsum", "elst"],
+  kinds: { bridge: "objective", dz: "camp" }, depots: { dz: ["British"], german: ["Germans"] },
+  forces: [
+    { name: "Frost's force", type: "foot", side: "British", men: 740, tools: true, at: "dz" },
+    { name: "The 1st and 3rd Parachute Battalions", type: "foot", side: "British", men: 1200, tools: true, at: "heelsum" },
+    { name: "The 9th SS reconnaissance battalion", type: "mounted", side: "Germans", men: 400, tools: false, at: "elst" },
+    { name: "SS battle groups in Arnhem", type: "foot", side: "Germans", men: 2000, tools: true, at: "german" },
+  ],
+});
+

@@ -4762,3 +4762,12 @@ facing south: Company D (70) on the west, Companies E and F (140) on the east an
 guns on call. The Germans: 80 of the battery's crews and guards, 120 of the 914th Grenadiers and two machine-gun
 teams (ours). The objective is the top of the point. It is drawn by `tools/maps/make_pointe_du_hoc_field.mjs`.
 
+**Arnhem bridge, 18 September 1944** (`data/fields/arnhem-bridge-1944.yaml`), in The World Wars II. The field is
+120 × 130 hexes, about 1,310 by 1,240 yards (1,200 by 1,130 m), with north at the top: the town's houses and streets,
+the raised ramp and bridge over the Nederrijn (water), and the open polder south of it. The British, in the houses
+facing south (holding, prone): the 2nd Parachute Battalion's 340, Brigade HQ's 110, the sappers' 75, 45 of the 3rd
+Battalion's C Company, and five six-pounders (anti-tank guns), after War History's estimate of the garrison. The
+Germans: Gräbner's 22 armoured cars and half-tracks (armour) and 120 panzergrenadiers following on foot (ours). The
+objective is the north end of the bridge, which the Germans did not take. It is drawn by
+`tools/maps/make_arnhem_bridge_field.mjs`.
+

@@ -113,6 +113,15 @@ export const UNIT_SIZES = {
     "Right wing: the Master of Calatrava (Pedro Álvares Pereira)": "battalion",
     "Juan I's main battle (three mounted bodies)": "regiment",
   },
+  "arnhem-bridge-1944": {
+    "2nd Parachute Battalion (A Company by the ramp)": "battalion",
+    "1st Parachute Brigade HQ and Defence Platoon": "company",
+    "1st Parachute Squadron, RE": "company",
+    "3rd Parachute Battalion, C Company men": "platoon",
+    "Six-pounders covering the ramp": "platoon",
+    "Gräbner's armoured cars and half-tracks": "company",
+    "Panzergrenadiers following on foot": "company",
+  },
   "arsuf-1191": {
     "The Hospitallers (rearguard)": "company",
     "Flemings and the barons of Outremer": "company",
