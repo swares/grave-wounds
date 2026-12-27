@@ -1,0 +1,11 @@
+# Pictures for the V Beach section of The World Wars II. Public domain, checked on its source page. The file goes in
+# images/books/world_wars_2/ under `file`; until it is there the book shows a captioned slot with this credit and source.
+# The file is on Wikimedia Commons, but its pages could not be fetched from here; `source` is the mirror page that was
+# checked (it carries the Commons description and licence). Swap in the Commons URL when someone can confirm it.
+- id: v-beach-river-clyde
+  file: v-beach-river-clyde.jpg
+  caption: "The River Clyde, the collier run ashore on V Beach at Sedd el Bahr during the landings, photographed in 1915."
+  credit: "Ernest Brooks, Imperial War Museums, Q 13236"
+  licence: "Public domain (UK Government photograph taken before 1 June 1957)"
+  source: "https://download.osmand.net/wiki/File:River_Clyde_at_Gallipoli_May_1915_IWM_Q_13236.jpg"
+  alt: "A black and white photograph of a steamship aground off a beach below an old fort."

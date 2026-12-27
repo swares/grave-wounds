@@ -155,7 +155,9 @@ not this repository.
     both sides wear down in 25, the British losing 65%: the surprise of the gliders is not modelled); Iwo Jima
     (the western beach reached in only 9). Some losses look too light: the British at Arnhem lose none and the
     Australians at Amiens 0.1%. Recorded, not tuned.
-  - Pictures: none yet.
+  - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
+    Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
+    book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
   hattin-research, arsuf-mansourah-research and
   hundred-years-ii-research, roses-ii-research and

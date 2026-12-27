@@ -16,6 +16,8 @@ Deadlock on the Western Front led the Allies to plan an attack on Turkey through
 ### The battle
 At 6.25 a.m. three companies of the Dublin Fusiliers struggled in open boats against the current toward the strand, beside the River Clyde with about 2,100 men aboard. When the escorting warships began pounding the shore, a storm of fire lashed the boats. Only 20 or 30 yards from the beach, every rifle and gun in the castle, the town above it and the trenched hill along the bay opened on the ship and the boats. Men came out of the ship's ports onto the lighters and were shot down; of the first 200, only 21 reached the shore. The survivors of the Dublins and Munsters and two companies of the Hampshires lay under the bank, unable to move; the brigadier and his brigade-major were killed. Only at nightfall were the rest landed from the River Clyde and the beach taken, and the next day the Dublins and Munsters fought their way into Sedd el Bahr. It was the threat from the more successful landings on either side that made the Ottomans give up the slopes above the beach.
 
+{{picture:v-beach-river-clyde}}
+
 ### Where the accounts disagree
 - **The defenders.** One company of the 3rd Battalion, 26th Regiment, the battalion "reduced to 800... no support from any weapons, except the rifles in their hands" (Mahmut Sabri); 400 to 500 with 2 pom-poms and 6 machine guns (a British report). The game puts about 360 on the field.
 - **Machine guns.** The British were sure of them; Turkish historians and records refute them, though they admit Nordenfelt quick-firers, and two Maxims are reported at V Beach by other accounts. The game gives the defenders one gun team and leaves the type open.

@@ -14,6 +14,10 @@ The German spring offensives of 1918 had been aimed at last at Amiens, a vital r
 ### The battle
 The infantry moved into their assembly positions in the small hours. A dense fog gathered, and aircraft droning overhead drowned the noise of the tanks. At exactly 4.20 a.m., with no bombardment beforehand, the guns opened and the infantry and tanks went forward along a 13.5 km front, moving in the fog in what they hoped was the right direction. Some tanks lagged behind on boggy ground. In just over three hours the German front line had been overrun. By 8.20 the fog was thinning and fresh troops went on. The Allies advanced about 11 km (7 miles) that day, one of the greatest advances of the war; more than 13,000 Germans were taken prisoner and more than 200 guns captured, besides the French's 3,500 prisoners. "We have reached the limits of our capacity," the Kaiser told Ludendorff.
 
+{{picture:amiens-5th-brigade}}
+
+{{picture:amiens-longstaff}}
+
 ### Where the accounts disagree
 - **The tanks.** More than 500 (the IWM's Amiens 1918 story, the Tank Museum), all 552 of the Tank Corps (SBS) or 430 (the Department of Veterans' Affairs).
 - **The prisoners.** More than 13,000 on 8 August (the Anzac Portal); 15,000 (the Tank Museum); 29,144 with 338 guns over the whole battle (the Australian War Memorial).
