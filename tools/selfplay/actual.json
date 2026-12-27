@@ -2,6 +2,7 @@
  "agincourt-1415": {"won": 0, "objective": null, "losses": "French far heavier", "short": "English win; French vanguard cut down in the mud; rearguard never came on"},
  "albuera-1811": {"won": 0, "objective": "held", "losses": "both very heavy, allies heavier", "short": "French columns take the heights' edge; Allies stand and Cole drives the French off"},
  "aljubarrota-1385": {"won": 0, "objective": "held", "losses": "Castilians far heavier", "short": "The French and Castilian attack breaks in the pits and the narrow front in under an hour; Juan I flees"},
+ "amiens-1918": {"won": 0, "objective": "taken", "losses": "Germans far heavier (more than 13,000 prisoners)", "short": "Out of the fog with tanks and no warning bombardment, the infantry overrun the German front line in three hours"},
  "antietam-1862": {"won": 0, "objective": "taken", "losses": "both heavy, about 3,000 Union and 2,600 Confederate", "short": "Brigade after brigade is cut down before the lane until Barlow's flank fire and a mistaken order break the Confederate line"},
  "babuna-1915": {"won": 0, "objective": "held", "losses": "not known; Bulgarians likely heavier", "short": "Serbs hold the crest all day against the Bulgarians, then retreat on orders at 22:00"},
  "arsuf-1191": {"won": 0, "objective": null, "losses": "Saladin's far heavier", "short": "The column holds under the horse archers until the Hospitallers charge; Richard's three charges drive Saladin's army into the forest"},

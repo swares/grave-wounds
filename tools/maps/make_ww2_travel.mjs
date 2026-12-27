@@ -150,3 +150,27 @@ buildCampaign({
   ],
 });
 
+buildCampaign({
+  id: "amiens-1918", script: "make_ww2_travel.mjs", title: "Amiens, 8 August 1918: the black day of the German army", name: "Amiens, 1918 (Villers-Bretonneux to Harbonnières)",
+  start_date: "1918-08-08", calendar: "gregorian", latitude: 50, climate: "maritime", climate_shift: 1, hexKm: 1,
+  bounds: [2.45, 49.93, 2.78, 49.78], midLat: 49.86,
+  header: ["Places at their modern sites; the Somme, the Luce and the roads drawn by hand and approximate.", "",
+    "What happened, briefly: on 8 August 1918 the Australian and Canadian Corps, with British III Corps on the left and the",
+    "French First Army on the right, attacked east of Amiens on a 13.5 km front and advanced about 11 km. Numbers below are",
+    "round figures for play."],
+  places: { villers: [49.8690, 2.5150], harbonnieres: [49.8500, 2.6670], hangard: [49.8350, 2.5150], warfusee: [49.8640, 2.5850], cerisy: [49.8930, 2.6200],
+    caix: [49.8140, 2.6450], allies: [49.8550, 2.4900], german: [49.8600, 2.7200] },
+  names: { villers: "Villers-Bretonneux", harbonnieres: "Harbonnières", hangard: "Hangard", warfusee: "Warfusée", cerisy: "Cerisy", caix: "Caix" },
+  notes: { villers: "Where the German advance on Amiens was halted on 4 April; the Australians attacked east from here", hangard: "The first German wounded were brought in from Hangard Wood at 6.30 a.m." },
+  water: [], marsh: [], woods: [[[49.8380, 2.5250], 1]], hills: [], mountains: [],
+  rivers: { somme: [[49.910, 2.450], [49.900, 2.550], [49.905, 2.650], [49.920, 2.780]], luce: [[49.810, 2.700], [49.825, 2.600], [49.835, 2.520], [49.840, 2.450]] }, majorRivers: ["somme"], streams: [], bridges: [], fords: [],
+  roads: [["allies", "villers", "warfusee", "harbonnieres", "german"], ["hangard", "caix", "harbonnieres"], ["cerisy", "warfusee"]],
+  towns: ["villers"], villages: ["harbonnieres", "hangard", "warfusee", "cerisy", "caix"],
+  kinds: { harbonnieres: "objective", villers: "camp" }, depots: { villers: ["Allies"], german: ["Germans"] },
+  forces: [
+    { name: "The Australian Corps", type: "foot", side: "Allies", men: 40000, tools: true, at: "allies" },
+    { name: "The Canadian Corps", type: "foot", side: "Allies", men: 40000, tools: true, at: "hangard" },
+    { name: "The German Second Army's front divisions", type: "foot", side: "Germans", men: 30000, tools: true, at: "german" },
+  ],
+});
+

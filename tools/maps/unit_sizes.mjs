@@ -737,6 +737,14 @@ export const UNIT_SIZES = {
     "Russian guns on Shell Hill": "battery",
     "Pavlov's column": "division",
   },
+  "amiens-1918": {
+    "Australian infantry, first wave": "regiment",
+    "Australian infantry, second wave": "regiment",
+    "Mark V tanks with the infantry": "platoon",
+    "German front-line infantry": "battalion",
+    "German machine guns": "platoon",
+    "German support companies": "battalion",
+  },
   "antietam-1862": {
     "Rodes's Alabama brigade (the lane, west)": "brigade",
     "G.B. Anderson's North Carolina brigade (the lane, east)": "brigade",

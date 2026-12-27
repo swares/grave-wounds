@@ -4738,3 +4738,12 @@ the south, with 12 field guns on call. The 461st Infantry's 1,200 split three wa
 machine-gun teams at its edge and 12 field guns. The objective is the wood, of which only small parts were taken. It
 is drawn by `tools/maps/make_belleau_wood_field.mjs`.
 
+**Amiens, 8 August 1918** (`data/fields/amiens-1918.yaml`), in The World Wars II. The field is 200 × 180 hexes,
+about 2,190 by 1,710 yards (2,000 by 1,560 m), with north at the top: harvest fields with hedges (scrub), a gully
+(slopes) across the line of advance, the German outpost line (trench hexes), the Roman road in the north and a
+village (buildings) on the east, all drawn by hand. The weather is fog, lifting at 8.20 a.m. (the second phase and
+the end). The Australians, from the south: a first wave of 2,000 and a second of 1,500 with twelve Mark V tanks
+(armour), and 48 field guns and 16 heavies on call. The Germans: 800 thin front-line infantry, eight machine-gun
+teams, 600 in support and 8 field guns. Every number is ours. The objective is the Roman road and the support line.
+It is drawn by `tools/maps/make_amiens_field.mjs`.
+
