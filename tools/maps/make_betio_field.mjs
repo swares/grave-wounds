@@ -59,7 +59,7 @@ writeField({
     { name: "The wade", at: 11, note: "The boat waves climb out on the reef and wade 500 to 600 yards to the shore under fire (the time is our estimate).", arrive: ["Boat waves wading from the reef, Red Two", "Boat waves wading from the reef, Red Three"] },
   ],
   ends: { at: 241, why: "a beachhead held behind the seawall by afternoon, or none (the length is our estimate)" },
-  objective: { at: [PIER - 20, 92], side: 0, name: "the beachhead on Red Two", radius: 12 },
+  objective: { at: [PIER - 10, 87], side: 0, name: "the beachhead behind the seawall on Red Two", radius: 12 },
   id: "betio-1943", name: "Betio, Tarawa, 20 November 1943", sides: ["Marines", "Japanese"], table: "owens-wwii",
   travel: { map: "betio-1943", place: "Red Beach Two", within: 1, sides: ["Marines", "Japanese"] },
   weather: "{cond: fair, wind: breeze, dir: E, ground: {mud: 0, snow: 0}}",

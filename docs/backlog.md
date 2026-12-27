@@ -155,6 +155,12 @@ not this repository.
     both sides wear down in 25, the British losing 65%: the surprise of the gliders is not modelled); Iwo Jima
     (the western beach reached in only 9). Some losses look too light: the British at Arnhem lose none and the
     Australians at Amiens 0.1%. Recorded, not tuned.
+  - After the mismatch study (the project's world-wars-ii-mismatch-study doc), three fixes were chosen: V Beach
+    starts with only those who reached the shore (190 Dublins, 21 Munsters); Vimy gets deep dugouts and the
+    unscathed 90-metre strongpoint on the crest; Betio's objective is the strip behind the seawall. Pegasus Bridge
+    and Iwo Jima are left: a dark night and a sleeping guard made Pegasus worse (the platoons do not close in the
+    dark), and at Iwo the second battalion has nothing on its way to attack (it was to turn on Suribachi) while the
+    first breaks at about 30% down. The new counts are below when the benchmark is in.
   - Pictures: none yet.
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
   hattin-research, arsuf-mansourah-research and
