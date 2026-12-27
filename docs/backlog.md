@@ -125,6 +125,10 @@ not this repository.
   - Castillon: the camp is a plain rectangle after Drouyn's reading (its site is disputed); Bureau's wavy
     line, which let the guns enfilade, is not drawn, and the 300 guns' split between the faces is ours.
   - Formigny and Castillon roll on Dornach's wound tables (the nearest with guns); Poitiers on Towton's.
+  - The enemy commander's self-play (36 runs each, on GitHub): Hattin goes as fought in 29 runs, Mansourah
+    35, Poitiers 35, Formigny 26 and Castillon 36. Arsuf goes as fought in none: with no objective both
+    sides attack, Richard's knights charge from the start, and Saladin's horse archers win every run.
+    Recorded, not tuned.
   - Pictures: none of the files is in images/books/medieval_2/ yet, so the book shows captioned slots.
     Commons could not be fetched from the session; the licences were read on mirrors. Mansourah and Formigny have
     none yet. Poitiers' and Castillon's are named from the Wikipedia infoboxes; their Commons pages were
