@@ -139,6 +139,9 @@ not this repository.
   - The Roses' self-play (36 runs each, on GitHub): Barnet goes as fought in 20 runs, Tewkesbury 28 and
     Bosworth 36, though at Bosworth 31 of the 36 end at the time limit with Henry still standing rather than
     with Richard killed. Recorded, not tuned.
+  - Murten and Nancy's self-play (36 runs each, on GitHub): Nancy goes as fought in 31 runs. Murten goes as fought
+    in only 5: in 31 the Swiss, though they lose fewer men, have not taken Charles's camp when time runs out
+    (four hours of exchanges), so the Burgundians are counted as holding. Recorded, not tuned.
   - Pictures: none of the files is in images/books/medieval_2/ yet, so the book shows captioned slots.
     Commons could not be fetched from the session; the licences were read on mirrors. Mansourah and Formigny have
     none yet. Poitiers' and Castillon's are named from the Wikipedia infoboxes; their Commons pages were

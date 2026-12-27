@@ -1457,6 +1457,62 @@
    ],
    "stamp": "dcb55021ec4c"
   },
+  "murten-1476": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.93
+     },
+     "drew": 0.0,
+     "lost_share": 0.212,
+     "side": "Confederates",
+     "stance": "attack",
+     "won": 0.14
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 1.07
+     },
+     "drew": 0.0,
+     "lost_share": 0.368,
+     "side": "Burgundians",
+     "stance": "hold",
+     "won": 0.86
+    }
+   ],
+   "stamp": "828bb9063de5"
+  },
+  "nancy-1477": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 3.14
+     },
+     "drew": 0.0,
+     "lost_share": 0.043,
+     "side": "Lorraine and the Swiss",
+     "stance": "attack",
+     "won": 0.86
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.33
+     },
+     "drew": 0.0,
+     "lost_share": 0.48,
+     "side": "Burgundians",
+     "stance": "hold",
+     "won": 0.14
+    }
+   ],
+   "stamp": "db975280887e"
+  },
   "osan-1950": {
    "runs": 36,
    "sides": [
