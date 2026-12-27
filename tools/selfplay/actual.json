@@ -46,6 +46,7 @@
  "khesanh-1968": {"won": 0, "objective": "held", "losses": "NVA far heavier", "short": "NVA break into E Company's trenches; Shanley's counter-attack throws them out (7 Marines killed, 100+ NVA dead)"},
  "little-bighorn-1876": {"won": 1, "objective": "taken", "losses": "Custer's five companies destroyed, about 210 killed; perhaps 60 to 100 warriors killed in the whole battle", "short": "Custer's companies are driven onto Battle Ridge and destroyed piece by piece; the last die on Last Stand Hill"},
  "lundys-lane-1814": {"won": null, "objective": "taken", "losses": "both very heavy", "short": "Americans take the guns in the dark and hold the crest against three counter-attacks; both exhausted"},
+ "le-cateau-1914": {"won": 1, "objective": "taken", "losses": "British heavier (7,812 of 40,000, 38 guns; Germans about 2,900 on the whole field)", "short": "The guns and rifles in the open hold the Germans for hours, then the battalions on the forward slope lose heavily falling back"},
  "lutzen-1632": {"won": 0, "objective": "taken", "losses": "both heavy", "short": "Swedes storm the windmill battery late; the Imperialists withdraw in the night"},
  "mansourah-1250": {"won": 1, "objective": "held", "losses": "the knights in the town near all killed", "short": "Robert of Artois rides into the town after the fugitives and is surrounded in the streets; of about 290 Templars five escape"},
  "murten-1476": {"won": 0, "objective": "taken", "losses": "Burgundians about 10,000, Swiss under 600", "short": "The Swiss come out of the woods in the rain, storm the Grünhag and fall on the camp; the Burgundians are driven into the lake"},
@@ -67,6 +68,7 @@
  "tumbledown-1982": {"won": 0, "objective": "taken", "losses": "both moderate, defenders heavier", "short": "Left Flank held in the crags for four hours, then the bayonets; the summit taken at dawn"},
  "visby-1361": {"won": 1, "objective": null, "losses": "Gotlanders far heavier", "short": "The Danish professionals crush the Gotland levies"},
  "wagon-box-1867": {"won": 0, "objective": "held", "losses": "US 3 killed; warriors more", "short": "Breech-loaders hold the corral against mounted and foot attacks"},
+ "v-beach-1915": {"won": 1, "objective": "held", "losses": "British far heavier", "short": "The Dublins' boats and the men out of the River Clyde are shot down; the survivors shelter under the bank until dark"},
  "wanat-2008": {"won": 0, "objective": "held", "losses": "US 9 killed, 27 wounded", "short": "The post is nearly overrun; reinforcements hold it until the fighters are driven off"},
  "waterloo-1815": {"won": 0, "objective": "held", "losses": "French far heavier", "short": "Jérôme takes the wood but not the farm; the north gate is forced shut; Hougoumont burns and holds all day"},
  "xray-1965": {"won": 0, "objective": "held", "losses": "NVA far heavier (79 US killed over three days)", "short": "The landing zone holds under assault from three sides"}

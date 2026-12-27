@@ -4683,3 +4683,23 @@ with each army. `works` has `hexes`, a list of `{type, at: [hexes]}`, and `edges
 facing, mounted}`. `support` (optional) lists each side's batteries on call, `{name, side
 (0 or 1), kind (mortar, field, howitzer, tank, autocannon, fighter_bomber or gunship), tubes}`: loading the field fills the Fire support
 panel. `python3 -m gravewounds check` makes sure every unit fits where it stands.
+
+**Le Cateau, 26 August 1914** (`data/fields/le-cateau-1914.yaml`), in The World Wars II. The field is 200 × 170 hexes,
+about 2,190 by 1,610 yards (2,000 by 1,470 m), with north at the top: the spur west of the town (high ground) in
+the middle, the west edge of Le Cateau (buildings) in the north-east, the fall to the Selle (slopes) on the east,
+open downs elsewhere. The British, facing north in shallow scrapes (trench hexes, ours): the 2nd KOYLI and 2nd
+Suffolks in the line with two machine guns, the 2nd Argylls and 2nd Manchesters behind, about 900 each (ours), and
+XV Brigade RFA's 18 field guns placed in the open behind the Suffolks, firing direct (a battery on call with a
+place). The Germans: 3,000 infantry from Le Cateau, 3,000 from the north and six machine guns, with 36 field guns and
+12 howitzers on call; numbers ours. The German infantry come on at the second phase, about noon; the KOYLI, Argylls
+and Manchesters fall back at the third. The objective is the spur. It is drawn by `tools/maps/make_le_cateau_field.mjs`.
+
+**V Beach, 25 April 1915** (`data/fields/v-beach-1915.yaml`), in The World Wars II. The field is 100 × 76 hexes,
+about 1,090 by 720 yards (1,000 by 660 m), with north at the top: the sea along the bottom, the strand and the low
+sandy bank (rough ground), the amphitheatre's slopes with a wire belt and the Ottoman trench, No. 1 Fort (tall
+buildings) on the western bluff and Sedd el Bahr's castle and village on the eastern. The British: the Dublins'
+750 on the strand at the start; the River Clyde's men come on at the bow, 200 at the second phase and 400 at the
+third (the ship cannot stand on the water). The Ottomans, holding: 200 of the 10th Company in the trench, 100 in
+the castle and village, 50 at the fort and one gun team. The objective is the trench. It is drawn by
+`tools/maps/make_v_beach_field.mjs`.
+

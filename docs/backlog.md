@@ -106,6 +106,13 @@ not this repository.
 
 ## Deferred work
 
+- **The World Wars II: what its battlefields lack** (data/books.yaml `world_wars_2`; the project's
+  world-wars-ii-research doc). Gaps, as found:
+  - Le Cateau: the battalions' strengths and every German number on the field are ours; the British guns in
+    the open are a battery on call with a place, not units that can be overrun and lost (38 were).
+  - V Beach: the River Clyde cannot stand on the water, so her men come on at the bow as they got ashore;
+    the defenders' numbers and their guns (Maxims or Nordenfelts) are disputed; the navy's fire is left out.
+  - Pictures: none yet for either.
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
   hattin-research, arsuf-mansourah-research and
   hundred-years-ii-research, roses-ii-research and

@@ -1,0 +1,60 @@
+// Builds travel maps for The World Wars II at 1 km a hex. Run from this folder after editing:
+// npm ci && node make_ww2_travel.mjs
+//
+// Sources, all plain fact, and the drawing is ours (project doc "world-wars-ii-research"). Le Cateau: II Corps stood on
+// the open ground west of the town on 26 August 1914, the 5th Division on the right by Le Cateau, the 3rd and 4th to the
+// west; the Germans came from the north and north-east. Towns and villages at their modern places; the Selle and the
+// roads drawn by hand.
+import { buildCampaign } from "./campaign_lib.mjs";
+
+buildCampaign({
+  id: "le-cateau-1914", script: "make_ww2_travel.mjs", title: "Le Cateau, 26 August 1914: II Corps' stand", name: "Le Cateau, 1914 (Caudry to Le Cateau)",
+  start_date: "1914-08-26", calendar: "gregorian", latitude: 50, climate: "maritime", climate_shift: 1, hexKm: 1,
+  bounds: [3.30, 50.20, 3.66, 49.98], midLat: 50.09,
+  header: ["Towns and villages at their modern places; the Selle and the roads drawn by hand and approximate.", "",
+    "What happened, briefly: two days after Mons, Smith-Dorrien's exhausted II Corps stood to fight west of Le Cateau on",
+    "26 August 1914 rather than retreat with the Germans on its heels. It held them for hours and then fell back south,",
+    "with 7,812 casualties of 40,000 and 38 guns lost. Numbers below are round figures for play."],
+  places: { lecateau: [50.104, 3.544], caudry: [50.125, 3.411], troisvilles: [50.102, 3.470], reumont: [50.080, 3.515], inchy: [50.120, 3.465],
+    busigny: [50.035, 3.470], bertry: [50.087, 3.444], solesmes: [50.184, 3.500], german_n: [50.170, 3.540], german_ne: [50.140, 3.600] },
+  names: { lecateau: "Le Cateau", caudry: "Caudry", troisvilles: "Troisvilles", reumont: "Reumont", inchy: "Inchy", busigny: "Busigny", bertry: "Bertry", solesmes: "Solesmes" },
+  notes: { lecateau: "The town on the Selle; the 5th Division stood on the spur west of it", caudry: "Where the 3rd and 4th Divisions held the British left", reumont: "Smith-Dorrien's line of retreat ran south past here (ours)" },
+  water: [], marsh: [], hills: [], mountains: [], woods: [[[50.010, 3.520], 2]],
+  rivers: { selle: [[49.990, 3.560], [50.060, 3.550], [50.104, 3.548], [50.184, 3.505], [50.200, 3.500]] }, majorRivers: [], streams: [], bridges: [], fords: [],
+  roads: [["caudry", "inchy", [50.110, 3.500], "lecateau"], ["lecateau", "reumont", "busigny"], ["caudry", "bertry", "busigny"], ["solesmes", "german_n", "lecateau"], ["german_ne", "lecateau"], ["troisvilles", "reumont"]],
+  towns: ["lecateau", "caudry", "solesmes"], villages: ["troisvilles", "reumont", "inchy", "busigny", "bertry"],
+  kinds: { lecateau: "objective", busigny: "camp" }, depots: { busigny: ["British"], solesmes: ["Germans"] },
+  forces: [
+    { name: "The 5th Division", type: "foot", side: "British", men: 12000, tools: true, at: "troisvilles" },
+    { name: "The 3rd Division", type: "foot", side: "British", men: 12000, tools: true, at: "inchy" },
+    { name: "The 4th Division and 19th Brigade", type: "foot", side: "British", men: 16000, tools: true, at: "caudry" },
+    { name: "German IV Corps", type: "foot", side: "Germans", men: 25000, tools: true, at: "german_n" },
+    { name: "German cavalry", type: "mounted", side: "Germans", men: 6000, tools: false, at: "german_ne" },
+  ],
+});
+
+buildCampaign({
+  id: "v-beach-1915", script: "make_ww2_travel.mjs", title: "Cape Helles, 25 April 1915: the landings at the toe of Gallipoli", name: "Cape Helles, 1915 (the landing beaches)",
+  start_date: "1915-04-25", calendar: "gregorian", latitude: 40, climate: "mediterranean", climate_shift: 0, hexKm: 1,
+  bounds: [26.10, 40.12, 26.32, 40.02], midLat: 40.07, coast: "drawn",
+  header: ["The coastline is drawn by hand (the land data is too coarse here); places at their sites, the beaches approximate; the roads drawn by hand.", "",
+    "What happened, briefly: on 25 April 1915 the 29th Division landed at five beaches round Cape Helles. At V Beach,",
+    "below Sedd el Bahr, the Dublins in open boats and the men in the River Clyde were shot down by a company of the",
+    "Ottoman 26th Regiment; at W Beach the Lancashire Fusiliers fought their way off the wired beach. Numbers below",
+    "are round figures for play."],
+  places: { seddelbahr: [40.0472, 26.1836], vbeach: [40.0520, 26.1830], wbeach: [40.0580, 26.1760], krithia: [40.0950, 26.2100], achibaba: [40.0900, 26.2450],
+    xbeach: [40.0680, 26.1650], ottoman: [40.0800, 26.2000] },
+  names: { seddelbahr: "Sedd el Bahr", vbeach: "V Beach", wbeach: "W Beach", krithia: "Krithia", achibaba: "Achi Baba", xbeach: "X Beach" },
+  notes: { seddelbahr: "The village and ruined castle on the bluff above V Beach", vbeach: "Where the River Clyde was run aground", krithia: "The village the landing aimed to take on the first day, and never did" },
+  water: [[[40.02, 26.10], [40.02, 26.32], [40.085, 26.32], [40.047, 26.205], [40.043, 26.175], [40.055, 26.150], [40.120, 26.135], [40.120, 26.10]]], marsh: [], woods: [], mountains: [], hills: [[[40.0900, 26.2450], 2]],
+  rivers: {}, majorRivers: [], streams: [], bridges: [], fords: [],
+  roads: [["seddelbahr", "krithia"], ["wbeach", "krithia"], ["vbeach", "seddelbahr"], ["xbeach", "krithia"], ["krithia", "achibaba"]],
+  towns: [], villages: ["seddelbahr", "krithia"],
+  kinds: { seddelbahr: "objective", krithia: "objective" }, depots: { vbeach: ["British"], krithia: ["Ottomans"] },
+  forces: [
+    { name: "The covering force at V Beach", type: "foot", side: "British", men: 2750, tools: true, at: "vbeach" },
+    { name: "The Lancashire Fusiliers at W Beach", type: "foot", side: "British", men: 950, tools: true, at: "wbeach" },
+    { name: "3rd Battalion, 26th Regiment", type: "foot", side: "Ottomans", men: 800, tools: true, at: "ottoman" },
+  ],
+});
+

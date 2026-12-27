@@ -1,0 +1,73 @@
+// Builds data/fields/le-cateau-1914.yaml: the right of the British line at Le Cateau, 26 August 1914, on the field map at
+// 10 m a hex. Run from this folder after editing: node make_le_cateau_field.mjs (no packages needed).
+//
+// Sources, all plain fact, and the drawing is ours (project doc "world-wars-ii-research", after Wikipedia, the Long Long
+// Trail, firstworldwar.com and War History Online): Smith-Dorrien's II Corps stood on the open downs west of Le Cateau,
+// the 5th Division on the right on the spur by the town, its field guns in the open close behind the infantry. The
+// Germans came into Le Cateau early and down the road from the north; their guns shelled the line until about noon
+// before the infantry came on. The 2nd Suffolks and 2nd KOYLI took heavy losses; the Argylls and Manchesters could not
+// get through to them; the British, on a forward slope, lost heavily falling back when the order came. The downs, the
+// spur, the town's edge and the road are drawn by hand, not traced from any map.
+import { N, S, speckle, groundGrid, unit, writeField } from "./field_lib.mjs";
+
+const COLS = 200, ROWS = 170;                 // 2000 m east to west, about 1470 m north to south
+const LINE = 96;                              // the British line on the spur's forward slope
+function kind(c, r){
+  if (c > 186) return r < 120 ? "s" : ".";                                        // the fall to the Selle valley, east
+  if (c > 160 && r < 50) return "T";                                              // the west edge of Le Cateau
+  if (Math.abs(r - (60 - (c - 100) * 0.35)) < 1 && c < 170) return ".";           // the road from the north into the town
+  if (r > LINE - 4 && r < LINE + 40 && c > 70 && c < 170) return "h";             // the spur
+  return speckle(c, r, 40) ? "o" : ".";                                           // open downs, stubble and the odd stook
+}
+const grid = groundGrid(COLS, ROWS, kind);
+const trench = [];   // shallow scrapes dug in the night, along the line (ours)
+for (let c = 40; c < 176; c++) if (c % 3) trench.push([c, LINE]);
+
+const BR = { side: 0, facing: N }, GE = { side: 1, facing: S };
+const RIFLES = { quality: "veteran", weapon: "rifle_service", kit: "none", formation: "extended", mounted: false, prone: true };
+const MG = { quality: "veteran", weapon: "machine_gun", kit: "none", formation: "mg", mounted: false, prone: true };
+const ATTACK = { quality: "regular", weapon: "rifle_service", kit: "none", formation: "extended", mounted: false };
+const units = [
+  unit("2nd King's Own Yorkshire Light Infantry", BR, 900, RIFLES, [40, 40, LINE]),
+  unit("2nd Suffolks", BR, 900, RIFLES, [40, 110, LINE]),
+  unit("Suffolks' and KOYLI machine guns", BR, 20, MG, [4, 104, LINE + 1]),
+  unit("2nd Argyll and Sutherland Highlanders", BR, 900, { ...RIFLES, formation: "close" }, [30, 70, LINE + 44]),
+  unit("2nd Manchesters", BR, 900, { ...RIFLES, formation: "close" }, [30, 120, LINE + 48]),
+  unit("German infantry from Le Cateau", GE, 3000, ATTACK, [50, 140, 36]),
+  unit("German infantry from the north", GE, 3000, ATTACK, [70, 30, 24]),
+  unit("German machine guns", GE, 30, { ...MG, quality: "regular" }, [6, 110, 30]),
+];
+
+writeField({
+  phases: [   // an exchange is about a minute
+    { name: "The guns", at: 1, note: "Morning (est. 10:00): the German guns shell the British line and the batteries in the open behind it; the British guns answer over open sights." },
+    { name: "The infantry", at: 121, note: "About noon the barrage lifts and the German infantry come on from Le Cateau and from the north (firstworldwar.com)." },
+    { name: "The order to retire", at: 241, note: "In the afternoon the order to fall back reaches the line: on the forward slope the battalions lose heavily going (the time is our estimate)." },
+  ],
+  ends: { at: 301, why: "the right of the line overrun or fallen back, in the afternoon (our estimate)" },
+  objective: { at: [128, LINE], side: 1, name: "the spur", radius: 10 },
+  id: "le-cateau-1914", name: "Le Cateau, 26 August 1914 (the right of the line)", sides: ["British", "Germans"], table: "wwi-1914-18-wounds",
+  travel: { map: "le-cateau-1914", place: "Le Cateau", within: 3, sides: ["British", "Germans"] },
+  weather: "{cond: fair, wind: calm, ground: {mud: 0, snow: 0}}",
+  grid, units, hexWorks: { trench },
+  support: [
+    { name: "XV Brigade RFA's 18-pounders, in the open behind the Suffolks", side: 0, kind: "field", tubes: 18, place: [118, LINE + 20], df: true },
+    { name: "German field guns", side: 1, kind: "field", tubes: 36 },
+    { name: "German howitzers", side: 1, kind: "howitzer", tubes: 12 },
+  ],
+  header: [
+    `The right of the British line at Le Cateau, 26 August 1914, at 10 m a hex: ${COLS} x ${ROWS} hexes, about 2000 m east to west and`,
+    "1470 m north to south, north at the top: the spur by the town in the middle, Le Cateau's west edge in the north-east, the",
+    "fall to the Selle on the east, open downs elsewhere.",
+    "Generated by tools/maps/make_le_cateau_field.mjs: edit that file and re-run it rather than this one.",
+    "All of the ground is drawn by hand, not traced from any map. The battalions are at full strength, about 900 each (ours);",
+    "the German forces on this part of the field and their guns are ours; the British guns' brigade of 18 is a field brigade's.",
+    "",
+    "What happened, briefly: retreating from Mons, Smith-Dorrien's exhausted II Corps found the Germans on its heels and",
+    "stood to fight on 26 August, against Sir John French's wish. On the open ground west of Le Cateau its guns and",
+    "rifles held the Germans for hours, but the guns in the open were shelled hard, and when the order came to retire the",
+    "battalions on the forward slope lost heavily. Of 40,000 British, 7,812 were casualties and 38 guns were lost; the",
+    "German advance was delayed.",
+  ],
+});
+console.log(grid.map(r => r.join("")).join("\n"));

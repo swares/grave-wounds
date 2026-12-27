@@ -337,6 +337,19 @@ nancy-1477:
   source: "https://en.wikipedia.org/wiki/Battle_of_Nancy"
   hold:
     - "The handgunners (the reserve)"
+le-cateau-1914:
+  source: "https://en.wikipedia.org/wiki/Battle_of_Le_Cateau"
+  withdraw:
+    - {unit: "2nd King's Own Yorkshire Light Infantry", at: 241, to: S}   # the order to retire, in the afternoon (the time is ours)
+    - {unit: "2nd Argyll and Sutherland Highlanders", at: 241, to: S}
+    - {unit: "2nd Manchesters", at: 241, to: S}
+v-beach-1915:
+  source: "https://historyhub.ie/?p=6206"
+  hold:
+    - "10th Company, 3/26th Regiment, in the trenches"
+    - "Riflemen in Sedd el Bahr castle and village"
+    - "Riflemen at No. 1 Fort"
+    - "Ottoman guns above the beach (Maxims or Nordenfelts)"
 lutzen-1632:
   source: "https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632"
   hold:

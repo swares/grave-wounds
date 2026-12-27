@@ -101,6 +101,21 @@ books:
       belong to later wars. The wounded go back by motor ambulance, as the Rules' After the battle
       says. Wounds heal and fester as the Rules' Recovery says: it does not yet count the sulpha
       drugs of the Second World War or the penicillin of 1944.
+  world_wars_2:
+    title: "The World Wars II"
+    dates: "1914–1945"
+    file: book-world-wars-2.html
+    shares: world_wars   # the same eras, armies' figures and wound tables as The World Wars
+    fields: [le-cateau-1914, v-beach-1915]
+    intro: >-
+      More battles of the two world wars, from the guns in the open at Le Cateau in 1914 and the
+      River Clyde at V Beach in 1915. This book shares The World Wars' eras: the armies' figures and
+      wound tables are repeated here so that each book stands alone. Every rule is in the Rules;
+      this book holds the battlefields.
+    switched_on: >-
+      [Modern fire](rules.html#fire), in full: machine guns, barrages, trenches, digging in, and
+      more men put down. The wounded go back by motor ambulance, as the Rules' After the battle
+      says. Wounds heal and fester as the Rules' Recovery says.
   korea_vietnam:
     title: "Korea and Vietnam"
     dates: "1950–1973"

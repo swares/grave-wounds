@@ -748,6 +748,16 @@ export const UNIT_SIZES = {
     "Willcox's 3rd Division": "division",
     "Ferrero's 4th Division (US Colored Troops)": "division",
   },
+  "le-cateau-1914": {
+    "2nd King's Own Yorkshire Light Infantry": "battalion",
+    "2nd Suffolks": "battalion",
+    "Suffolks' and KOYLI machine guns": "platoon",
+    "2nd Argyll and Sutherland Highlanders": "battalion",
+    "2nd Manchesters": "battalion",
+    "German infantry from Le Cateau": "regiment",
+    "German infantry from the north": "regiment",
+    "German machine guns": "platoon",
+  },
   "little-bighorn-1876": {
     "Company L (Calhoun) on Calhoun Hill": "company",
     "Companies C and I (Keogh) on Battle Ridge": "company",
@@ -917,6 +927,15 @@ export const UNIT_SIZES = {
     "Somerset's battle": "division",
     "Rear battle (Exeter, Northumberland)": "brigade",
     "Men in Castle Hill Wood": "regiment",
+  },
+  "v-beach-1915": {
+    "1st Royal Dublin Fusiliers, from the boats": "battalion",
+    "Munsters out of the River Clyde's ports, first wave": "company",
+    "Munsters and Hampshires off the lighters, second attempt": "battalion",
+    "10th Company, 3/26th Regiment, in the trenches": "company",
+    "Riflemen in Sedd el Bahr castle and village": "company",
+    "Riflemen at No. 1 Fort": "platoon",
+    "Ottoman guns above the beach (Maxims or Nordenfelts)": "section",
   },
   "visby-1361": {
     "Gotland bowmen": "battalion",

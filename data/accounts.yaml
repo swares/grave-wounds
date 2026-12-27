@@ -277,6 +277,13 @@ nancy-1477:
         - {label: "About 3,000", source: "Military Wiki", changes: [{side: 1, scale: 0.6}]}
         - {label: "About 8,000", source: "the top of Wikipedia's range; another summary gives 8,000 to 10,000", changes: [{side: 1, scale: 1.57}]}
 
+v-beach-1915:
+    - id: defenders
+      question: "How many Ottomans held V Beach?"
+      options:
+        - {label: "About 360, the game's figure", source: "one company of the 3/26th Regiment (Great War Forum, from Ottoman sources)"}
+        - {label: "About 450, with more guns", source: "a British report: 400 to 500, with 2 pom-poms and 6 machine guns (Great War Forum)", changes: [{side: 1, scale: 1.25}]}
+
 lutzen-1632:
     - id: swedes
       question: "How many Swedes?"
