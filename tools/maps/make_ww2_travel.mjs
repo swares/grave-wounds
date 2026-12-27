@@ -82,3 +82,25 @@ buildCampaign({
   ],
 });
 
+buildCampaign({
+  id: "vimy-1917", script: "make_ww2_travel.mjs", title: "Vimy Ridge, April 1917: the Canadian Corps' attack", name: "Vimy Ridge, 1917 (Neuville to Vimy)",
+  start_date: "1917-04-09", calendar: "gregorian", latitude: 50, climate: "maritime", climate_shift: -1, hexKm: 1,
+  bounds: [2.68, 50.42, 2.90, 50.30], midLat: 50.36,
+  header: ["Places at their modern sites, the ridge and the roads drawn by hand and approximate.", "",
+    "What happened, briefly: on 9 April 1917 the four Canadian divisions attacked the seven-kilometre ridge side by side;",
+    "most of it fell by noon, Hill 145 on the 10th and the Pimple on the 12th. Numbers below are round figures for play."],
+  places: { hill145: [50.3797, 2.7739], pimple: [50.3940, 2.7580], vimy: [50.3720, 2.8100], neuville: [50.3530, 2.7660], thelus: [50.3530, 2.8000],
+    givenchy: [50.3930, 2.7810], souchez: [50.3920, 2.7420], canadian: [50.3650, 2.7450], german: [50.3800, 2.8300] },
+  names: { hill145: "Hill 145", pimple: "The Pimple", vimy: "Vimy", neuville: "Neuville-Saint-Vaast", thelus: "Thélus", givenchy: "Givenchy-en-Gohelle", souchez: "Souchez" },
+  notes: { hill145: "The highest point of the ridge; held out until the morning of 10 April; the Canadian National Vimy Memorial stands on it", pimple: "The knoll at the ridge's northern tip, taken on 12 April" },
+  water: [], marsh: [], woods: [[[50.385, 2.790], 1.5]], hills: [[[50.380, 2.775], 2], [[50.394, 2.758], 1]], mountains: [],
+  rivers: {}, majorRivers: [], streams: [[[50.400, 2.700], [50.392, 2.742], [50.385, 2.760]]], bridges: [], fords: [],
+  roads: [["neuville", "thelus", "vimy"], ["souchez", "givenchy", "vimy"], ["canadian", "hill145", "vimy"], ["vimy", "german"]],
+  towns: [], villages: ["vimy", "neuville", "thelus", "givenchy", "souchez"],
+  kinds: { hill145: "objective", pimple: "objective" }, depots: { neuville: ["Canadians"], vimy: ["Germans"] },
+  forces: [
+    { name: "The Canadian Corps' four divisions", type: "foot", side: "Canadians", men: 60000, tools: true, at: "canadian" },
+    { name: "Three divisions of the German 6th Army", type: "foot", side: "Germans", men: 30000, tools: true, at: "german" },
+  ],
+});
+

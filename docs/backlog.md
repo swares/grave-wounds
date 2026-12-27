@@ -114,6 +114,8 @@ not this repository.
     the defenders' numbers and their guns (Maxims or Nordenfelts) are disputed; the navy's fire is left out.
   - Douaumont: the recapture of 24 October is the field (the February capture had almost no fight); every
     number on both sides is ours.
+  - Vimy: the field is one division's front, below Hill 145; every number is ours; the Canadians' wider
+    success that morning is not on it.
   - Pictures: none yet.
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
   hattin-research, arsuf-mansourah-research and

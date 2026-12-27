@@ -945,6 +945,14 @@ export const UNIT_SIZES = {
     "Riflemen at No. 1 Fort": "platoon",
     "Ottoman guns above the beach (Maxims or Nordenfelts)": "section",
   },
+  "vimy-1917": {
+    "4th Canadian Division, first wave": "regiment",
+    "4th Canadian Division, second wave": "regiment",
+    "German infantry in the front trench": "battalion",
+    "German infantry in the support line": "battalion",
+    "Machine guns on Hill 145": "platoon",
+    "German reserves on the crest": "battalion",
+  },
   "visby-1361": {
     "Gotland bowmen": "battalion",
     "Gotland levy": "regiment",

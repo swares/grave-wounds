@@ -106,10 +106,11 @@ books:
     dates: "1914–1945"
     file: book-world-wars-2.html
     shares: world_wars   # the same eras, armies' figures and wound tables as The World Wars
-    fields: [le-cateau-1914, v-beach-1915, douaumont-1916]
+    fields: [le-cateau-1914, v-beach-1915, douaumont-1916, vimy-1917]
     intro: >-
       More battles of the two world wars, from the guns in the open at Le Cateau in 1914 and the
-      River Clyde at V Beach in 1915 to the French recapture of Fort Douaumont in 1916. This book shares The World Wars' eras: the armies' figures and
+      River Clyde at V Beach in 1915 to the French recapture of Fort Douaumont in 1916 and the Canadians below Hill 145 at Vimy in
+      1917. This book shares The World Wars' eras: the armies' figures and
       wound tables are repeated here so that each book stands alone. Every rule is in the Rules;
       this book holds the battlefields.
     switched_on: >-

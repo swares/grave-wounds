@@ -4713,3 +4713,11 @@ with 12 field guns on call. Every number is ours. The objective is the fort. It 
 `tools/maps/make_douaumont_field.mjs`. This is the French recapture, not the German capture of 25 February, which
 was taken almost without a fight.
 
+**Vimy Ridge, 9 April 1917** (`data/fields/vimy-1917.yaml`), in The World Wars II. The field is 140 × 150 hexes,
+about 1,530 by 1,420 yards (1,400 by 1,300 m), with EAST AT THE TOP: the Canadian jumping-off trench across the
+bottom, wire and the German front and support trenches on the cratered western slope, and the crest of Hill 145
+across the top. The weather is snow and sleet. The 4th Canadian Division's first wave (2,400) and second (2,000),
+with the creeping barrage (60 field guns) and 24 heavies on call; the Germans' 600 in the front trench, 500 in the
+support line, five machine guns on Hill 145 and 600 on the crest, with 12 field guns. Every number is ours. The
+objective is Hill 145, which held out past noon, when the field ends. It is drawn by `tools/maps/make_vimy_field.mjs`.
+
