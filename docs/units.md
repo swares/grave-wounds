@@ -4869,3 +4869,13 @@ come on from the west at the third phase. The Viet Cong: a battalion of the 275t
 flank (450 each), D445 Battalion (300) to the south-west, a machine-gun section and six mortars. The 108 and the six 155s
 are the sources'; every other number is ours, inside the accounts' 700 to 2,500, which an accounts option sets. The objective
 is D Company's position, which held. It is drawn by `tools/maps/make_longtan_field.mjs`.
+
+**Ap Bac, 2 January 1963** (`data/fields/apbac-1963.yaml`), in Korea and Vietnam II. The field is 200 × 160 hexes, about
+2,000 by 1,390 m, with north at the top: the tree line (woods and scrub, with foxholes) running north and south with the Cong
+Luong canal behind it, Ap Bac hamlet in the trees in the south, and flat paddies, dry in January, crossed by dikes (rough
+ground). The South Vietnamese: a Civil Guard task force of 400 from the south and an 11th Regiment battalion of 400 in the
+north, the reserve of 300 coming on west of Ap Bac at the second phase where the helicopters landed it, and the 4th
+Mechanised Rifle Squadron's M113s (armoured carriers) at the third, with six howitzers. The Viet Cong: 250 of the 261st
+Battalion in the tree line, 80 of the 514th at Ap Bac and a machine-gun section, with one mortar. The Viet Cong's 350 is the
+sources'; every other number is ours. The objective is the tree line, which held. It is drawn by
+`tools/maps/make_apbac_field.mjs`.

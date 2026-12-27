@@ -120,3 +120,24 @@ buildCampaign({
     { name: "The 275th Regiment and D445 Battalion", type: "foot", side: "Viet Cong", men: 2000, tools: true, at: "vc" },
   ],
 });
+
+buildCampaign({
+  id: "apbac-1963", script: "make_kv2_travel.mjs", title: "Ap Bac, January 1963: the 7th Division's operation in Dinh Tuong", name: "Ap Bac, 1963",
+  start_date: "1963-01-02", calendar: "gregorian", latitude: 10, climate: "tropical", climate_shift: 0, hexKm: 1,
+  bounds: [106.12, 10.49, 106.28, 10.39], midLat: 10.44,
+  header: ["The canals and the roads drawn by hand; places at their sites, approximate.", "",
+    "What happened, briefly: on 2 January 1963 the ARVN 7th Division moved on Tan Thoi, where an American aircraft had traced",
+    "a Viet Cong radio, and found the Viet Cong dug in along the canal at Ap Bac. Numbers below are round figures for play."],
+  places: { apbac: [10.4383, 106.1953], tanthoi: [10.4560, 106.1930], mytho: [10.40, 106.27], landing: [10.4400, 106.1800] },
+  names: { apbac: "Ap Bac", tanthoi: "Tan Thoi", mytho: "Road to My Tho", landing: "The reserve's landing zone" },
+  notes: { apbac: "Where the Viet Cong held the tree line along the canal on 2 January 1963" },
+  rivers: {}, majorRivers: [], streams: [[[10.49, 106.192], [10.456, 106.193], [10.438, 106.196], [10.39, 106.20]]], bridges: [], fords: [],
+  water: [], marsh: [[[10.44, 106.20], 4]], woods: [], hills: [], mountains: [],
+  roads: [["mytho", "apbac"]],
+  towns: [], villages: ["apbac", "tanthoi"],
+  kinds: { apbac: "objective" }, depots: { mytho: ["South Vietnamese"], tanthoi: ["Viet Cong"] },
+  forces: [
+    { name: "The 7th Division's task forces", type: "foot", side: "South Vietnamese", men: 1400, tools: true, at: "mytho" },
+    { name: "The 261st and 514th Battalions", type: "foot", side: "Viet Cong", men: 350, tools: true, at: "apbac" },
+  ],
+});

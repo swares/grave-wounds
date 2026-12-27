@@ -113,6 +113,15 @@ export const UNIT_SIZES = {
     "Right wing: the Master of Calatrava (Pedro Álvares Pereira)": "battalion",
     "Juan I's main battle (three mounted bodies)": "regiment",
   },
+  "apbac-1963": {
+    "Civil Guard task force from the south": "battalion",
+    "11th Regiment battalion in the north": "battalion",
+    "The reserve, by helicopter to the west": "battalion",
+    "4th Mechanised Rifle Squadron (M113s)": "company",
+    "261st Battalion in the tree line": "battalion",
+    "514th Battalion's men at Ap Bac": "company",
+    "Viet Cong machine guns along the canal": "section",
+  },
   "arnhem-bridge-1944": {
     "2nd Parachute Battalion (A Company by the ramp)": "battalion",
     "1st Parachute Brigade HQ and Defence Platoon": "company",
