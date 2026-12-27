@@ -4698,9 +4698,10 @@ and Manchesters fall back at the third. The objective is the spur. It is drawn b
 **V Beach, 25 April 1915** (`data/fields/v-beach-1915.yaml`), in The World Wars II. The field is 100 × 76 hexes,
 about 1,090 by 720 yards (1,000 by 660 m), with north at the top: the sea along the bottom, the strand and the low
 sandy bank (rough ground), the amphitheatre's slopes with a wire belt and the Ottoman trench, No. 1 Fort (tall
-buildings) on the western bluff and Sedd el Bahr's castle and village on the eastern. The British: the Dublins'
-750 on the strand at the start; the River Clyde's men come on at the bow, 200 at the second phase and 400 at the
-third (the ship cannot stand on the water). The Ottomans, holding: 200 of the 10th Company in the trench, 100 in
+buildings) on the western bluff and Sedd el Bahr's castle and village on the eastern. The British: only those who
+reached the shore. The Dublins lost 560 men and 21 officers in the boats (Nightingale's diary), so 190 of their 750 are
+on the strand at the start; the River Clyde's men come on at the bow, the 21 of the first 200 who got ashore at the
+second phase and 400 at the third (the ship cannot stand on the water). The Ottomans, holding: 200 of the 10th Company in the trench, 100 in
 the castle and village, 50 at the fort and one gun team. The objective is the trench. It is drawn by
 `tools/maps/make_v_beach_field.mjs`.
 
@@ -4719,7 +4720,9 @@ about 1,530 by 1,420 yards (1,400 by 1,300 m), with EAST AT THE TOP: the Canadia
 bottom, wire and the German front and support trenches on the cratered western slope, and the crest of Hill 145
 across the top. The weather is snow and sleet. The 4th Canadian Division's first wave (2,400) and second (2,000),
 with the creeping barrage (60 field guns) and 24 heavies on call; the Germans' 600 in the front trench, 500 in the
-support line, five machine guns on Hill 145 and 600 on the crest, with 12 field guns. Every number is ours. The
+support line, five machine guns on Hill 145 and 600 on the crest, with 12 field guns. Deep dugouts (cellar hexes) lie
+between the bays of the three German lines, and a 90-metre stretch of the crest line round the machine guns is bunkers,
+the stretch that came through the bombardment unscathed (their places ours). Every number is ours. The
 objective is Hill 145, which held out past noon, when the field ends. It is drawn by `tools/maps/make_vimy_field.mjs`.
 
 **Passchendaele, 30 October 1917** (`data/fields/passchendaele-1917.yaml`), in The World Wars II. The field is
@@ -4809,8 +4812,8 @@ tractor, 400 of 3/2 on Red One, 500 of 2/2 on Red Two and 600 of 2/8 on Red Thre
 men wading from the reef toward each of Red Two and Red Three from the eleventh exchange; 12 guns of naval gunfire. The
 Japanese: 300, 400 and 400 rikusentai behind the three beaches, four 75-mm guns in the Pocket, 40 at machine guns along
 the seawall, the reserve of 1,000 east of Red Three, eight mortars and guns. The 1,500 by tractor, the guns in the
-Pocket and the reserve are the sources'; every other number is ours. The objective is the beachhead on Red Two. It is
-drawn by `tools/maps/make_betio_field.mjs`.
+Pocket and the reserve are the sources'; every other number is ours. The objective is the beachhead behind the seawall on Red
+Two, the strip the Marines held that night. It is drawn by `tools/maps/make_betio_field.mjs`.
 
 **Iwo Jima, 19 February 1945 (across the neck)** (`data/fields/iwo-jima-1945.yaml`), in The World Wars II. The field
 is 140 × 96 hexes, about 1,400 m south to north by 830 m west to east, with west at the top: the sea on both sides,
