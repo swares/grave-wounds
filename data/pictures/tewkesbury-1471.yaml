@@ -1,0 +1,12 @@
+# Pictures for the Tewkesbury section of The Medieval Wars II. Each is public domain or openly licensed, checked on
+# its source page. The file goes in images/books/medieval_2/ under `file`; until it is there the book shows a
+# captioned slot with this credit and source.
+# The file description was read on mirrors of Commons (en.wikipedia.com, solarspell): the Ghent manuscript, late
+# 15th century; public domain because its copyright has expired.
+- id: tewkesbury-ghent
+  file: tewkesbury-ghent.jpg
+  caption: "The battle of Tewkesbury in the Ghent manuscript, made in the late 15th century."
+  credit: "Unknown artist, the Ghent manuscript, late 15th century, Ghent University Library"
+  licence: "Public domain"
+  source: "https://commons.wikimedia.org/wiki/File:MS_Ghent_-_Battle_of_Tewkesbury.jpg"
+  alt: "A late 15th-century manuscript illustration of the battle of Tewkesbury."

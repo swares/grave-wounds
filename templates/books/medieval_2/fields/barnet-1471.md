@@ -22,6 +22,8 @@ At about 5 a.m. on Easter Sunday Edward attacked in the low light before dawn, t
 
 Oxford rallied his men and came back behind Warwick's line. His badge, a star with streams, looked in the fog like Edward's sun with streams; Warwick's men shot at Oxford's, someone cried treason, and Oxford's men left the field. Edward committed his reserve and renewed the attack, and the Lancastrian centre broke. Montagu was killed, and Warwick soon after. The fighting had lasted about three hours; the fog lifted as the day went on. Each side lost more than a thousand men, by Sir John Paston's estimate.
 
+{{picture:barnet-ghent}}
+
 ### Where the accounts disagree
 - **The armies.** Edward about 7,000 and Warwick about 10,000 (Warkworth's Chronicle); Edward at least 10,000 with 500 Flemish gunners (historyofwar.org); Edward 10,000 and Warwick 15,000 (History of War magazine); perhaps 12,000 and 15,000 (the Barnet Battlefield Project); about 8,000 and 10,000 (britishbattles.com). The *Arrivall*'s 30,000 for Warwick is almost certainly too high.
 - **The Lancastrian centre.** Somerset in the centre with Warwick behind (britishbattles.com), or Montagu (historyofwar.org, which says Somerset had gone west to join the Queen). The game puts Montagu there.

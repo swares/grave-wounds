@@ -128,10 +128,10 @@ not this repository.
   - Formigny and Castillon roll on Dornach's wound tables (the nearest with guns); Poitiers on Towton's.
   - The Roses: no source read splits the battles between archers and bills, so the split is ours; Barnet's
     fog is one weather for the morning, lifting at the last phase. Bosworth has no guns (the Towton tables
-    have none) and leaves Lord Stanley's men off. None of the three has a picture yet.
+    have none) and leaves Lord Stanley's men off. Bosworth has no picture yet.
   - Murten and Nancy: the ground is drawn by hand (no plan was traced); the Burgundian corps' numbers at
-    Murten and every division's at Nancy are ours. Murten's picture is named from the Wikipedia infobox; Nancy
-    has none yet. Both roll on Dornach's wound tables.
+    Murten and every division's at Nancy are ours. Murten's and Nancy's pictures are
+    named from Wikipedia and museum records. Both roll on Dornach's wound tables.
   - The enemy commander's self-play (36 runs each, on GitHub): Hattin goes as fought in 29 runs, Mansourah
     35, Poitiers 35, Formigny 26 and Castillon 36. Arsuf goes as fought in none: with no objective both
     sides attack, Richard's knights charge from the start, and Saladin's horse archers win every run.
@@ -143,12 +143,9 @@ not this repository.
     in only 5: in 31 the Swiss, though they lose fewer men, have not taken Charles's camp when time runs out
     (four hours of exchanges), so the Burgundians are counted as holding. Recorded, not tuned.
   - Pictures: none of the files is in images/books/medieval_2/ yet, so the book shows captioned slots.
-    Commons could not be fetched from the session; the licences were read on mirrors. Mansourah and Formigny have
-    none yet. Poitiers' and Castillon's are named from the Wikipedia infoboxes; their Commons pages were
-    not read.
-- **The Black-Powder Wars II: what its battlefields lack** (data/books.yaml `black_powder_2`; the
-  project's breitenfeld-, guilford-, salamanca-, chippawa- and waterloo-research docs, and
-  bp2-later-research for Inkerman, Antietam, the Crater and the Little Bighorn). Gaps, as found:
+    Commons could not be fetched from the session; the licences were read on mirrors. Mansourah and Bosworth
+    have none yet (the Mansourah miniatures found are behind picture libraries' terms). Poitiers', Castillon's,
+    Murten's and Nancy's are named from Wikipedia and museum records, without their Commons pages read.
   - Breitenfeld's fronts stood some 5 km long, too wide for a 220-column field, so its lines are
     drawn closer together; the Düben road's ditches are not drawn. Salamanca, Waterloo, Antietam and
     the Little Bighorn are one sector each, as agreed. The Sunken Road is drawn as a trench, the Crater
