@@ -1,0 +1,15 @@
+# Pictures for the Little Bighorn section of The Black-Powder Wars II. Each is public domain or openly licensed,
+# checked on its source page. The file goes in images/books/black_powder_2/ under `file`; until it is there the
+# book shows a captioned slot with this credit and source.
+# Red Horse, a Miniconjou chief who fought in the battle, drew 42 pictographs of it in 1881 for the Bureau of
+# Ethnology's study of picture-writing; they are in the Smithsonian's National Anthropological Archives (MS
+# 2367-a, the finding aid read in this session). He died in 1907, so the drawings are in the public domain by
+# age; the licence the Smithsonian gives its own scans was not seen, and the World History Encyclopedia's copy
+# of one is under its own CC BY-ND, so the book's file should come from the Smithsonian.
+- id: little-bighorn-red-horse
+  file: little-bighorn-red-horse.jpg
+  caption: "The battle as Red Horse, a Miniconjou chief who fought in it, drew it in 1881."
+  credit: "Red Horse (Miniconjou Lakota, 1822-1907), pictographic account of the Battle of the Little Bighorn, 1881, graphite, coloured pencil and ink, National Anthropological Archives, Smithsonian Institution, MS 2367-a"
+  licence: "Public domain (by age: the artist died in 1907)"
+  source: "https://sirismm.si.edu/EADpdfs/NAA.MS2367A.pdf"
+  alt: "A Lakota ledger drawing of mounted warriors and soldiers in the battle of the Little Bighorn."
