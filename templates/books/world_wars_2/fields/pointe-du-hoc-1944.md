@@ -14,6 +14,8 @@ By mid-1944 the Germans manned formidable defences along the French coast. The 1
 ### The battle
 The naval bombardment, the battleship Texas among the ships, began at 5.50 a.m. Three companies of the 2nd Rangers, about 70 men each, were to land at 6.30 but were delayed. At 7.10, though two landing craft had been lost, the Rangers came ashore and started up the cliffs under rifle fire, grenades and falling rock, supported by the destroyer USS Satterlee. By 7.40 most of the rest were on top; they had suffered 15 casualties getting there. The casemates were empty. At about 9.30 a.m. Rangers found the guns where they had been moved and destroyed them, and pushed on to cut the highway south of the point. "Located Pointe du Hoc—mission accomplished—need ammunition and reinforcements—many casualties." They held against counter-attacks for two days. Of the 225 who went in, 77 were killed and only 90 could still bear arms when relieved on 8 June.
 
+{{picture:pointe-du-hoc-ladders}}
+
 ### Where the accounts disagree
 - **The defenders.** The battery's own garrison, the 2nd Battery of Army Coastal Artillery Battalion 1260, and elements of the 352nd Division's 914th Grenadier Regiment (Wikipedia); the Army's small-unit history names the 716th Division for this coast. No figure for the garrison was found: the field's numbers are the game's own.
 - **The guns' fire.** Some later research holds that a battery here fired on the beaches until 9 June (Wikipedia).

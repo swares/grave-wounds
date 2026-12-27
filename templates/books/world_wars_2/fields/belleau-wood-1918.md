@@ -16,6 +16,8 @@ In the spring of 1918 the German offensives reached the Marne. On 1 June Châtea
 ### The battle
 At 3.45 that morning the 1st Battalion, 5th Marines, attacked Hill 142 through a wheat field into withering machine-gun fire; taking it and holding it against counter-attacks took until noon and cost 410 casualties. Harbord launched the main assault at 5 p.m. The 3rd Battalion, 5th Marines, struck the centre of the wood and the 3rd Battalion, 6th Marines, its southern side, an uncoordinated attack across the open wheat. Marines fell and in many places the lines faltered; then the survivors in the wheat surged forward and overran the first line of German machine-gun nests in the woods. Their marksmanship could not silence the German guns. Both battalions suffered heavily, and only small parts of the wood were taken. The 96th Company took Bouresches but lost more than half its men. By night the 4th Marine Brigade had lost 1,087 men, more in a single day than in all the 143 years before. The wood was not cleared until 26 June.
 
+{{picture:belleau-wood-scott}}
+
 ### Where the accounts disagree
 - **The cry.** Daly is called a gunnery sergeant (War on the Rocks, PBS) or a first sergeant (the Strategy Bridge).
 - **Who took Hill 142.** The 1st Battalion, 5th Marines (the Marine Corps History Division and most accounts); War on the Rocks says the 1st Battalion, 6th Marines.

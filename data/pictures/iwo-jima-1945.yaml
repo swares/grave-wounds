@@ -1,0 +1,11 @@
+# Pictures for the Iwo Jima section of The World Wars II. Public domain, checked on its source page. The file goes in
+# images/books/world_wars_2/ under `file`; until it is there the book shows a captioned slot with this credit and source.
+# The file is on Wikimedia Commons, but its pages could not be fetched from here; `source` is the mirror page that was
+# checked (it carries the Commons description and licence). Swap in the Commons URL when someone can confirm it.
+- id: iwo-jima-beach
+  file: iwo-jima-beach.jpg
+  caption: "Marines on the beach of Iwo Jima, 19 February 1945."
+  credit: "US Government photograph, via ibiblio.org"
+  licence: "Public domain"
+  source: "https://c.enwp.org/wiki/File:Marines_on_the_beach_of_Iwo_Jima.jpg"
+  alt: "A black and white photograph of Marines on the volcanic sand of an Iwo Jima landing beach."

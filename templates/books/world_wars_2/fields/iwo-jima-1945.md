@@ -15,6 +15,8 @@ Iwo Jima, "Sulphur Island", is an ugly, barren chunk of volcanic sand and rock b
 ### The battle
 Almost exactly at H-hour, 0900, the first wave landed, the 5th Marine Division on the left. The 28th Marines came ashore on Green Beach with two battalions in column. Butterfield's 1/28, Companies B and C abreast and A guarding the left flank, led westward to clear the path; Johnson's 2/28 landed behind it at 0935. The Marines hit the volcanic sand at a run that slowed almost at once to a laborious walk, feet sinking ankle deep in the ash, and met heavy mortar and artillery fire, minefields and obstructions. At 1035 a small group of Company B reached the western beach, and Company C soon after; Suribachi was cut off. Bypassed pillboxes and blockhouses fought on into the afternoon, when the tanks came across. The regiment had nearly 400 casualties crossing the neck. Four days later, on 23 February, its men raised the flag on the summit.
 
+{{picture:iwo-jima-beach}}
+
 ### Where the accounts disagree
 - **The numbers.** The sources give the battalions and companies but not their strengths on the neck, nor the Japanese there; every number on this field is the game's own.
 - **The landing.** Initial opposition at the beaches seemed negligible (the Marine Corps' history of the flag raisings); the Navy's history counts the Green and Red beaches, under Suribachi, among the hardest hit.

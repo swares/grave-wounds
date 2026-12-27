@@ -1,0 +1,11 @@
+# Pictures for the Betio section of The World Wars II. Public domain, checked on its source page. The file goes in
+# images/books/world_wars_2/ under `file`; until it is there the book shows a captioned slot with this credit and source.
+# The file is on Wikimedia Commons, but its pages could not be fetched from here; `source` is the mirror page that was
+# checked (it carries the Commons description and licence). Swap in the Commons URL when someone can confirm it.
+- id: betio-marines-storm
+  file: betio-marines-storm.jpg
+  caption: "Marines storm Tarawa, November 1943."
+  credit: "WO Obie Newcomb, Jr., US Marine Corps, National Archives 127-N-63458"
+  licence: "Public domain (work of the US Government)"
+  source: "https://solarspell-dls.sfis.asu.edu/mea/wikipedia/images/2340/234025.jpg.htm"
+  alt: "A black and white photograph of Marines going forward on Betio in November 1943."

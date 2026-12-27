@@ -15,6 +15,10 @@ The Third Battle of Ypres began on 31 July 1917 after a fortnight's bombardment 
 ### The battle
 The first attack went in at 5.40 a.m. on 26 October behind a creeping barrage; it took two days to secure the first objectives, including the Bellevue Spur. The second began early on 30 October in a driving rainstorm, again with the 3rd and 4th Divisions. The 3rd went on along the Bellevue Spur, where the barrage did less to help and the Princess Patricia's Canadian Light Infantry lost almost all their junior officers within an hour. On the right the 4th Division attacked along the main ridge and took Crest Farm, about 400 yards from the heart of Passchendaele; German machine guns just captured there were turned on the counter-attack. By the end of the day the Canadians were on the outskirts of the village. Each of the first two attacks gained only a few hundred metres, at heavy cost. The village fell on 6 November. The Canadians lost 15,654 men, more than 4,000 of them killed.
 
+{{picture:passchendaele-pioneers}}
+
+{{picture:passchendaele-mud-road}}
+
 ### Where the accounts disagree
 - **How close.** Crest Farm was 400 yards from the heart of the village (the Associated Press, 30 October) or within 500 yards of it (the New Zealand official history).
 - **The numbers.** No figures for the troops at Crest Farm itself were found: those on the field are the game's own.
