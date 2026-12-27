@@ -195,7 +195,9 @@ not this repository.
   - Murten and Nancy's self-play (36 runs each, on GitHub): Nancy goes as fought in 31 runs. Murten went as fought
     in only 5 with the Grünhag a palisade; as a hedge and ditch it goes as fought in 1: 35 of 36 end at the
     time limit with the Swiss losing 20% to the Burgundians' 6%, short of Charles's camp. The palisade was
-    not what held them. Recorded, not tuned further.
+    not what held them. A second try, chosen after it: the camp's men-at-arms, Lombards and guard come on only at the
+    second phase, as the Swiss break the Grünhag (Charles expected no fight that day). In a local test the Swiss took
+    the camp in 1 of 2 runs; the benchmark count follows when it is in.
   - Pictures: none of the files is in images/books/medieval_2/ yet, so the book shows captioned slots.
     Commons could not be fetched from the session; the licences were read on mirrors. Mansourah and Bosworth
     have none yet (the Mansourah miniatures found are behind picture libraries' terms). Poitiers', Castillon's,
