@@ -314,6 +314,21 @@ castillon-1453:
     - "Bureau's guns on the north face"
     - "Bureau's guns on the east face"
     - "French archers and foot in the camp"
+barnet-1471:
+  source: "https://britishbattles.com/wars-of-the-roses/battle-of-barnet"
+  withdraw:
+    - {unit: "Hastings's battle (the left)", at: 41, to: S}     # broke and fled into Barnet (the time is ours)
+    - {unit: "Hastings's archers", at: 41, to: S}
+    - {unit: "Oxford's battle (the right)", at: 121, to: W}    # coming back, taken for the enemy; left the field crying treason (the time is ours)
+    - {unit: "Oxford's archers", at: 121, to: W}
+tewkesbury-1471:
+  source: "https://britishbattles.com/wars-of-the-roses/battle-of-tewkesbury"
+  hold:
+    - "Wenlock's battle (the centre), with the Prince"   # did not move to support Somerset
+bosworth-1485:
+  source: "https://www.historyhit.com/facts-about-the-battle-of-bosworth/"
+  hold:
+    - "Northumberland's rearguard"   # stood still: no blows were given or received (Skidmore)
 lutzen-1632:
   source: "https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632"
   hold:
