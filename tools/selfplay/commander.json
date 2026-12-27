@@ -85,6 +85,34 @@
    ],
    "stamp": "c7d1780da896"
   },
+  "amiens-1918": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 136.6
+     },
+     "drew": 0.0,
+     "lost_share": 0.001,
+     "side": "Australians",
+     "stance": "attack",
+     "won": 0.94
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.01
+     },
+     "drew": 0.0,
+     "lost_share": 0.395,
+     "side": "Germans",
+     "stance": "hold",
+     "won": 0.06
+    }
+   ],
+   "stamp": "9ef1fc624aae"
+  },
   "antietam-1862": {
    "runs": 36,
    "sides": [
@@ -112,6 +140,34 @@
     }
    ],
    "stamp": "cba82009cb4d"
+  },
+  "arnhem-bridge-1944": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 6.0
+     },
+     "drew": 0.0,
+     "lost_share": 0.0,
+     "side": "British",
+     "stance": "hold",
+     "won": 1.0
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.17
+     },
+     "drew": 0.0,
+     "lost_share": 0.024,
+     "side": "Germans",
+     "stance": "attack",
+     "won": 0.0
+    }
+   ],
+   "stamp": "05514911c59f"
   },
   "arsuf-1191": {
    "runs": 36,
@@ -225,6 +281,34 @@
    ],
    "stamp": "379aba80bd5e"
   },
+  "bastogne-1944": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 0.2
+     },
+     "drew": 0.0,
+     "lost_share": 0.237,
+     "side": "Americans",
+     "stance": "hold",
+     "won": 1.0
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 5.23
+     },
+     "drew": 0.0,
+     "lost_share": 0.034,
+     "side": "Germans",
+     "stance": "attack",
+     "won": 0.0
+    }
+   ],
+   "stamp": "2edd247676d2"
+  },
   "beaumont-hamel-1916": {
    "runs": 36,
    "sides": [
@@ -252,6 +336,62 @@
     }
    ],
    "stamp": "e0a531d0b7a1"
+  },
+  "belleau-wood-1918": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.74
+     },
+     "drew": 0.0,
+     "lost_share": 0.069,
+     "side": "Marines",
+     "stance": "attack",
+     "won": 0.0
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 1.42
+     },
+     "drew": 0.0,
+     "lost_share": 0.104,
+     "side": "Germans",
+     "stance": "hold",
+     "won": 1.0
+    }
+   ],
+   "stamp": "7b75043db12a"
+  },
+  "betio-1943": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.18
+     },
+     "drew": 0.0,
+     "lost_share": 0.109,
+     "side": "Marines",
+     "stance": "attack",
+     "won": 0.0
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 5.53
+     },
+     "drew": 0.0,
+     "lost_share": 0.027,
+     "side": "Japanese",
+     "stance": "hold",
+     "won": 1.0
+    }
+   ],
+   "stamp": "39f7bc91c0bf"
   },
   "bosworth-1485": {
    "runs": 36,
@@ -785,6 +925,34 @@
    ],
    "stamp": "0c0fbfe4c2e4"
   },
+  "douaumont-1916": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 3.85
+     },
+     "drew": 0.0,
+     "lost_share": 0.006,
+     "side": "French",
+     "stance": "attack",
+     "won": 0.53
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.36
+     },
+     "drew": 0.0,
+     "lost_share": 0.348,
+     "side": "Germans",
+     "stance": "hold",
+     "won": 0.47
+    }
+   ],
+   "stamp": "0e12c7a65dd2"
+  },
   "easting73-1991": {
    "runs": 36,
    "sides": [
@@ -1149,6 +1317,34 @@
    ],
    "stamp": "d2ad9b19e8a5"
   },
+  "iwo-jima-1945": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.98
+     },
+     "drew": 0.0,
+     "lost_share": 0.19,
+     "side": "Marines",
+     "stance": "attack",
+     "won": 0.25
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 1.03
+     },
+     "drew": 0.0,
+     "lost_share": 0.442,
+     "side": "Japanese",
+     "stance": "hold",
+     "won": 0.75
+    }
+   ],
+   "stamp": "b072a83b3f82"
+  },
   "jacobsford-1179": {
    "runs": 36,
    "sides": [
@@ -1260,6 +1456,34 @@
     }
    ],
    "stamp": "031762eba817"
+  },
+  "le-cateau-1914": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 1.7
+     },
+     "drew": 0.0,
+     "lost_share": 0.464,
+     "side": "British",
+     "stance": "hold",
+     "won": 0.47
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 0.78
+     },
+     "drew": 0.0,
+     "lost_share": 0.138,
+     "side": "Germans",
+     "stance": "attack",
+     "won": 0.53
+    }
+   ],
+   "stamp": "e97f1e8d55a2"
   },
   "little-bighorn-1876": {
    "runs": 36,
@@ -1541,6 +1765,118 @@
    ],
    "stamp": "1f848bd4c908"
   },
+  "passchendaele-1917": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 6.89
+     },
+     "drew": 0.0,
+     "lost_share": 0.04,
+     "side": "Canadians",
+     "stance": "attack",
+     "won": 0.92
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.15
+     },
+     "drew": 0.0,
+     "lost_share": 0.573,
+     "side": "Germans",
+     "stance": "hold",
+     "won": 0.08
+    }
+   ],
+   "stamp": "59f37dc1b5b6"
+  },
+  "pavlovs-house-1942": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 5.9
+     },
+     "drew": 0.0,
+     "lost_share": 0.183,
+     "side": "Soviets",
+     "stance": "hold",
+     "won": 1.0
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.18
+     },
+     "drew": 0.0,
+     "lost_share": 0.402,
+     "side": "Germans",
+     "stance": "attack",
+     "won": 0.0
+    }
+   ],
+   "stamp": "60cbb277e437"
+  },
+  "pegasus-bridge-1944": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.36
+     },
+     "drew": 0.0,
+     "lost_share": 0.645,
+     "side": "British",
+     "stance": "attack",
+     "won": 0.31
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 3.0
+     },
+     "drew": 0.0,
+     "lost_share": 0.478,
+     "side": "Germans",
+     "stance": "hold",
+     "won": 0.69
+    }
+   ],
+   "stamp": "e61277598a8f"
+  },
+  "pointe-du-hoc-1944": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 0.69
+     },
+     "drew": 0.0,
+     "lost_share": 0.429,
+     "side": "Rangers",
+     "stance": "attack",
+     "won": 0.78
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 1.45
+     },
+     "drew": 0.0,
+     "lost_share": 0.312,
+     "side": "Germans",
+     "stance": "hold",
+     "won": 0.22
+    }
+   ],
+   "stamp": "a1d0f7e00694"
+  },
   "poitiers-1356": {
    "runs": 36,
    "sides": [
@@ -1596,6 +1932,34 @@
     }
    ],
    "stamp": "c3fa88863738"
+  },
+  "prokhorovka-1943": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 8.39
+     },
+     "drew": 0.0,
+     "lost_share": 0.101,
+     "side": "Soviets",
+     "stance": "attack",
+     "won": 0.11
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 0.13
+     },
+     "drew": 0.0,
+     "lost_share": 0.496,
+     "side": "Germans",
+     "stance": "hold",
+     "won": 0.89
+    }
+   ],
+   "stamp": "153e4c304aa8"
   },
   "redan-1855": {
    "runs": 36,
@@ -1848,6 +2212,62 @@
     }
    ],
    "stamp": "eac93f91167f"
+  },
+  "v-beach-1915": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 0.61
+     },
+     "drew": 0.0,
+     "lost_share": 0.323,
+     "side": "British",
+     "stance": "attack",
+     "won": 0.89
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 1.66
+     },
+     "drew": 0.0,
+     "lost_share": 0.736,
+     "side": "Ottomans",
+     "stance": "hold",
+     "won": 0.11
+    }
+   ],
+   "stamp": "6537bd6d1e5f"
+  },
+  "vimy-1917": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 7.44
+     },
+     "drew": 0.0,
+     "lost_share": 0.038,
+     "side": "Canadians",
+     "stance": "attack",
+     "won": 0.97
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.14
+     },
+     "drew": 0.0,
+     "lost_share": 0.749,
+     "side": "Germans",
+     "stance": "hold",
+     "won": 0.03
+    }
+   ],
+   "stamp": "2e31587deb70"
   },
   "visby-1361": {
    "runs": 36,

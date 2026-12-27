@@ -4684,3 +4684,140 @@ with each army. `works` has `hexes`, a list of `{type, at: [hexes]}`, and `edges
 facing, mounted}`. `support` (optional) lists each side's batteries on call, `{name, side
 (0 or 1), kind (mortar, field, howitzer, tank, autocannon, fighter_bomber or gunship), tubes}`: loading the field fills the Fire support
 panel. `python3 -m gravewounds check` makes sure every unit fits where it stands.
+
+**Le Cateau, 26 August 1914** (`data/fields/le-cateau-1914.yaml`), in The World Wars II. The field is 200 × 170 hexes,
+about 2,190 by 1,610 yards (2,000 by 1,470 m), with north at the top: the spur west of the town (high ground) in
+the middle, the west edge of Le Cateau (buildings) in the north-east, the fall to the Selle (slopes) on the east,
+open downs elsewhere. The British, facing north in shallow scrapes (trench hexes, ours): the 2nd KOYLI and 2nd
+Suffolks in the line with two machine guns, the 2nd Argylls and 2nd Manchesters behind, about 900 each (ours), and
+XV Brigade RFA's 18 field guns placed in the open behind the Suffolks, firing direct (a battery on call with a
+place). The Germans: 3,000 infantry from Le Cateau, 3,000 from the north and six machine guns, with 36 field guns and
+12 howitzers on call; numbers ours. The German infantry come on at the second phase, about noon; the KOYLI, Argylls
+and Manchesters fall back at the third. The objective is the spur. It is drawn by `tools/maps/make_le_cateau_field.mjs`.
+
+**V Beach, 25 April 1915** (`data/fields/v-beach-1915.yaml`), in The World Wars II. The field is 100 × 76 hexes,
+about 1,090 by 720 yards (1,000 by 660 m), with north at the top: the sea along the bottom, the strand and the low
+sandy bank (rough ground), the amphitheatre's slopes with a wire belt and the Ottoman trench, No. 1 Fort (tall
+buildings) on the western bluff and Sedd el Bahr's castle and village on the eastern. The British: the Dublins'
+750 on the strand at the start; the River Clyde's men come on at the bow, 200 at the second phase and 400 at the
+third (the ship cannot stand on the water). The Ottomans, holding: 200 of the 10th Company in the trench, 100 in
+the castle and village, 50 at the fort and one gun team. The objective is the trench. It is drawn by
+`tools/maps/make_v_beach_field.mjs`.
+
+**Fort Douaumont, 24 October 1916** (`data/fields/douaumont-1916.yaml`), in The World Wars II. The field is 160 × 160
+hexes, about 1,750 by 1,520 yards (1,600 by 1,390 m), with north at the top: the fort (tall buildings) in the upper
+middle with its wrecked glacis, Douaumont village's ruins in the north-east, and craters everywhere (rubble and
+rough ground). The weather is fog, the ground muddy. The French, facing north: the RICM's 8th Battalion (Nicolaï,
+700) for the fort, its other two battalions (1,400) and 1,500 Zouaves and Tirailleurs, with 36 field guns and 12
+heavy howitzers on call. The Germans: 100 in the fort, 800 in the shell holes before it and four machine guns,
+with 12 field guns on call. Every number is ours. The objective is the fort. It is drawn by
+`tools/maps/make_douaumont_field.mjs`. This is the French recapture, not the German capture of 25 February, which
+was taken almost without a fight.
+
+**Vimy Ridge, 9 April 1917** (`data/fields/vimy-1917.yaml`), in The World Wars II. The field is 140 × 150 hexes,
+about 1,530 by 1,420 yards (1,400 by 1,300 m), with EAST AT THE TOP: the Canadian jumping-off trench across the
+bottom, wire and the German front and support trenches on the cratered western slope, and the crest of Hill 145
+across the top. The weather is snow and sleet. The 4th Canadian Division's first wave (2,400) and second (2,000),
+with the creeping barrage (60 field guns) and 24 heavies on call; the Germans' 600 in the front trench, 500 in the
+support line, five machine guns on Hill 145 and 600 on the crest, with 12 field guns. Every number is ours. The
+objective is Hill 145, which held out past noon, when the field ends. It is drawn by `tools/maps/make_vimy_field.mjs`.
+
+**Passchendaele, 30 October 1917** (`data/fields/passchendaele-1917.yaml`), in The World Wars II. The field is
+120 × 140 hexes, about 1,310 by 1,320 yards (1,200 by 1,210 m), with EAST AT THE TOP: valley mud and flooded shell
+holes (marsh and rubble) across the bottom and both sides, the firmer main ridge (slopes) up the middle with Crest
+Farm's ruins and five pillboxes on it (our placing), and Passchendaele's ruins along the top edge. The weather is
+driving rain. The 4th Canadian Division's attack (1,200) and support (600), with 40 field guns and 16 heavies on
+call; the Germans' 500 in the shell holes and five machine-gun teams in the pillboxes, with 16 field guns, and a
+400-strong counter-attack from the village at the second phase. Every number is ours. The objective is Crest
+Farm. It is drawn by `tools/maps/make_passchendaele_field.mjs`.
+
+**Belleau Wood, 6 June 1918** (`data/fields/belleau-wood-1918.yaml`), in The World Wars II. The field is 160 × 170
+hexes, about 1,750 by 1,610 yards (1,600 by 1,470 m), with north at the top: the wood (woods, with rocky rubble) in
+the middle, the waist-high wheat (scrub) to the west and south, and the edges of Lucy-le-Bocage and Bouresches
+(buildings) in the bottom corners. The Marines: 3/5 (Berry, 900) from the west across the wheat and 3/6 (900) from
+the south, with 12 field guns on call. The 461st Infantry's 1,200 split three ways in the wood (ours) with eight
+machine-gun teams at its edge and 12 field guns. The objective is the wood, of which only small parts were taken. It
+is drawn by `tools/maps/make_belleau_wood_field.mjs`.
+
+**Amiens, 8 August 1918** (`data/fields/amiens-1918.yaml`), in The World Wars II. The field is 200 × 180 hexes,
+about 2,190 by 1,710 yards (2,000 by 1,560 m), with north at the top: harvest fields with hedges (scrub), a gully
+(slopes) across the line of advance, the German outpost line (trench hexes), the Roman road in the north and a
+village (buildings) on the east, all drawn by hand. The weather is fog, lifting at 8.20 a.m. (the second phase and
+the end). The Australians, from the south: a first wave of 2,000 and a second of 1,500 with twelve Mark V tanks
+(armour), and 48 field guns and 16 heavies on call. The Germans: 800 thin front-line infantry, eight machine-gun
+teams, 600 in support and 8 field guns. Every number is ours. The objective is the Roman road and the support line.
+It is drawn by `tools/maps/make_amiens_field.mjs`.
+
+**Pegasus Bridge, 6 June 1944** (`data/fields/pegasus-bridge-1944.yaml`), in The World Wars II. The field is 90 × 80
+hexes, about 980 by 760 yards (900 by 690 m), with north at the top: the Caen canal (water) down the middle with the
+bridge across it, the café and houses at the west end, Bénouville's edge on the west, and on the east bank wire and
+weapon pits; a pillbox by the west end (ours). The British, landed by the wire facing west: three glider platoons of
+30 (Brotheridge's first, with Howard) and ten sappers. The Germans: 20 on each bank and a machine gun at the west
+end (ours). The darkness is not modelled. The objective is the bridge. It is drawn by `tools/maps/make_pegasus_field.mjs`.
+
+**Pointe du Hoc, 6 June 1944** (`data/fields/pointe-du-hoc-1944.yaml`), in The World Wars II. The field is 120 × 110
+hexes, about 1,310 by 1,040 yards (1,200 by 950 m), with north at the top: the Channel, the shingle at the foot
+(rough ground), the cliff (a steep slope: the ropes are taken as given), the cratered top (high ground and rubble)
+with five casemates and the observation post (our placing), and the orchard and lane inland. The Rangers, landed
+facing south: Company D (70) on the west, Companies E and F (140) on the east and Rudder's 15, with USS Satterlee's
+guns on call. The Germans: 80 of the battery's crews and guards, 120 of the 914th Grenadiers and two machine-gun
+teams (ours). The objective is the top of the point. It is drawn by `tools/maps/make_pointe_du_hoc_field.mjs`.
+
+**Arnhem bridge, 18 September 1944** (`data/fields/arnhem-bridge-1944.yaml`), in The World Wars II. The field is
+120 × 130 hexes, about 1,310 by 1,240 yards (1,200 by 1,130 m), with north at the top: the town's houses and streets,
+the raised ramp and bridge over the Nederrijn (water), and the open polder south of it. The British, in the houses
+facing south (holding, prone): the 2nd Parachute Battalion's 340, Brigade HQ's 110, the sappers' 75, 45 of the 3rd
+Battalion's C Company, and five six-pounders (anti-tank guns), after War History's estimate of the garrison. The
+Germans: Gräbner's 22 armoured cars and half-tracks (armour) and 120 panzergrenadiers following on foot (ours). The
+objective is the north end of the bridge, which the Germans did not take. It is drawn by
+`tools/maps/make_arnhem_bridge_field.mjs`.
+
+**Bastogne, 25 December 1944** (`data/fields/bastogne-1944.yaml`), in The World Wars II. The field is 240 × 180
+hexes, about 2,620 by 1,710 yards (2,400 by 1,560 m), with north at the top: Champs in the north-west, the château
+at Rolle in the north, Hemroulle in the south-east with the road from Champs, a wood on the south side and snow-
+covered fields with hedges; an airborne foxhole line (trench hexes, ours) runs down the middle. The weather is snow.
+The Americans, facing west: 300 of the 502nd in Champs and 300 in reserve by Rolle, 500 glider infantry in the line,
+four tank destroyers (the rules' tanks) and 12 pack howitzers on call. The Germans: 600 Volksgrenadiers against
+Champs, the 115th Kampfgruppe's 18 tanks and 800 panzergrenadiers, with 24 guns. The tanks are the sources'; every
+other number is ours. The objective is Hemroulle and the road into Bastogne. It is drawn by
+`tools/maps/make_bastogne_field.mjs`.
+
+**Pavlov's House, Stalingrad, autumn 1942** (`data/fields/pavlovs-house-1942.yaml`), in The World Wars II. The field
+is 100 × 80 hexes, about 1,000 by 690 m, with north at the top: German-held ruins on the west, the open 9th January
+Square, the four-storey house (tall buildings, a cellar beneath) with wire round it and a hidden mixed minefield on its
+approach, Gerhardt's Mill to the south-east with a trench to it, and the Volga on the east edge. The Soviets, facing
+west: the garrison of 25 (15 riflemen, 10 at machine guns in the windows and 5 with the anti-tank rifle on the roof,
+under Afanasyev and Pavlov), 30 Guardsmen at the mill and two mortars. The Germans: 150 infantry crossing the square,
+eight tanks, 15 machine gunners in the ruins and four mortars. The garrison's 25 and its weapons are the sources';
+every other number is ours. The objective is the house. It is drawn by `tools/maps/make_pavlov_field.mjs`.
+
+**Prokhorovka, 12 July 1943 (Hill 252.2)** (`data/fields/prokhorovka-1943.yaml`), in The World Wars II. The field is
+260 × 180 hexes, about 2,600 by 1,560 m, with north at the top: the Oktyabrsky state farm (buildings) on the west, Hill
+252.2 with long slopes in the middle, a deep anti-tank ditch across the east slope with one narrow crossing, the railway
+embankment (rough) running south-west, and the steppe toward Prokhorovka on the east. The Soviets, facing west: the 31st
+and 32nd Tank Brigades' 120 tanks, the 25th Tank Brigade's 55 south of the embankment, 400 tank riders and motor
+riflemen, 24 guns on call. The Germans: Peiper's 400 on the hill, Ribbentrop's seven Panzer IVs west of it, Wittmann's
+four Tigers, 40 at anti-tank guns, 600 of the 1st SS Panzergrenadier Regiment south of the embankment, 18 guns on call.
+The tank numbers are the sources' (Warfare History Network); every other number is ours. The objective is the hilltop.
+It is drawn by `tools/maps/make_prokhorovka_field.mjs`.
+
+**Betio, Tarawa, 20 November 1943** (`data/fields/betio-1943.yaml`), in The World Wars II. The field is 280 × 140
+hexes, about 2,800 by 1,210 m, with north at the top: the lagoon (water), the reef flat 500 m wide (marsh, for wading),
+the long central pier, the narrow beach and the coconut-log seawall (an earth bank, high side to the sea), Red One's
+cove on the west, pillboxes and bombproofs (bunker hexes, our placing) among the palms. The Marines, facing south: by
+tractor, 400 of 3/2 on Red One, 500 of 2/2 on Red Two and 600 of 2/8 on Red Three, all at the seawall; 1,000 boat-borne
+men wading from the reef toward each of Red Two and Red Three from the eleventh exchange; 12 guns of naval gunfire. The
+Japanese: 300, 400 and 400 rikusentai behind the three beaches, four 75-mm guns in the Pocket, 40 at machine guns along
+the seawall, the reserve of 1,000 east of Red Three, eight mortars and guns. The 1,500 by tractor, the guns in the
+Pocket and the reserve are the sources'; every other number is ours. The objective is the beachhead on Red Two. It is
+drawn by `tools/maps/make_betio_field.mjs`.
+
+**Iwo Jima, 19 February 1945 (across the neck)** (`data/fields/iwo-jima-1945.yaml`), in The World Wars II. The field
+is 140 × 96 hexes, about 1,400 m south to north by 830 m west to east, with west at the top: the sea on both sides,
+Green Beach's terraces of black sand (slope) at the bottom, 700 yards of loose volcanic ash (rough) and scrub across the
+neck with pillboxes and blockhouses (bunker hexes) and hidden mixed minefields, the western beach at the top and Mount
+Suribachi's slopes on the left. The Marines, facing west: 400 of 1/28's Companies B and C abreast, 180 of Company A on
+the left flank, 800 of 2/28 landing at the 36th exchange, 12 guns of naval gunfire. The Japanese: 300 defending the
+neck, 40 at machine guns in the pillboxes, 200 on Suribachi's slopes, 12 mortars and guns on the mountain. Every number
+is ours. The objective is the western beach. It is drawn by `tools/maps/make_iwo_neck_field.mjs`.
+

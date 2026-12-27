@@ -106,6 +106,56 @@ not this repository.
 
 ## Deferred work
 
+- **The World Wars II: what its battlefields lack** (data/books.yaml `world_wars_2`; the project's
+  world-wars-ii-research doc). Gaps, as found:
+  - Le Cateau: the battalions' strengths and every German number on the field are ours; the British guns in
+    the open are a battery on call with a place, not units that can be overrun and lost (38 were).
+  - V Beach: the River Clyde cannot stand on the water, so her men come on at the bow as they got ashore;
+    the defenders' numbers and their guns (Maxims or Nordenfelts) are disputed; the navy's fire is left out.
+  - Douaumont: the recapture of 24 October is the field (the February capture had almost no fight); every
+    number on both sides is ours.
+  - Vimy: the field is one division's front, below Hill 145; every number is ours; the Canadians' wider
+    success that morning is not on it.
+  - Passchendaele: Crest Farm's attack only (the 3rd Division's on Bellevue Spur is not a field); the pillboxes
+    are our placing and every number is ours.
+  - Belleau Wood: the 5 p.m. attack only (not Hill 142 in the morning); the battalions' strengths and the German
+    regiment's split are ours.
+  - Amiens: one slice of the Australian front, with every number ours; the tanks are the rules' generic tanks
+    (machine guns, heavy armour), not Mark Vs with 6-pounders.
+  - Pegasus Bridge: the darkness is not modelled; the guard's numbers and its defences are ours; the later
+    counter-attacks are not on the field.
+  - Pointe du Hoc: the climb plays as a steep slope (the ropes are taken as given); the German garrison's numbers
+    are ours; the two days of counter-attacks are not on the field.
+  - Arnhem bridge: the morning of 18 September only; Gräbner's vehicles and men are ours (the rules' armoured
+    carriers stand for armoured cars and half-tracks).
+  - Bastogne: the Champs-Hemroulle attack of Christmas morning only; the tank destroyers play as the rules' tanks;
+    every number but the 18 German tanks is ours.
+  - Pavlov's House: one attack stands for the 58 days; the square, the house and the mines' rows are drawn by
+    hand; the garrison's 25 and its weapons are the sources', the men at the mill and every German number ours;
+    the house's four storeys play as tall buildings with a cellar, so men on the roof and upper floors are not
+    told apart; the civilians in the basement are not on the field.
+  - Prokhorovka: the 29th Tank Corps' attack on Hill 252.2 only (not the 18th Tank Corps by the Psel nor Das Reich's
+    front); the ditch's line, the hill and the embankment are drawn by hand; T-34s, Panzer IVs and Tigers are all the
+    rules' generic tanks, so the Tigers' long reach and the T-34s' speed are not told apart; the 120, 55, 7 and 4
+    tanks are the sources', every other number ours; the Stukas are left out.
+  - Betio: the first day's landing on the north shore only; the tractors cannot float, so the first 1,500 start at
+    the seawall and the boat waves on the reef flat (marsh); the seawall is an earth bank; the Shermans landed that
+    day and the destroyers' fire on Shibasaki's gathering are not on the field; the split between the beaches and
+    every Japanese number but the reserve's are ours; the travel map draws the islands as boxes.
+  - Iwo Jima: the 28th Marines' crossing of the neck on D-Day only (not the other beaches, nor Suribachi itself);
+    every number is ours; the ash plays as rough ground and the terraces as a slope; the bunkers and minefields are our
+    placing; the tunnels are not modelled; the tanks that crossed at 1400 come after the field ends; the travel map's
+    coast is drawn roughly and its climate is the tropical one, a step cooler.
+  - The enemy commander's self-play (36 runs each, on GitHub): as fought in Le Cateau 19 runs, V Beach 4,
+    Douaumont 19, Vimy 1, Passchendaele 33, Belleau Wood 36, Amiens 34, Pavlov's House 36, Prokhorovka 32,
+    Betio 0, Pegasus Bridge 11, Pointe du Hoc 28, Arnhem bridge 36, Bastogne 36 and Iwo Jima 9. Mismatches:
+    V Beach (the British take the objective in 31 runs, though they lose fewer than the Ottomans' 74%); Vimy
+    (Hill 145 falls on the day in 35, the Germans losing 75% to the Canadians' 4%); Betio (no beachhead held at
+    the time limit in any run, the Marines losing 11% to the Japanese 3%); Pegasus Bridge (the guard holds or
+    both sides wear down in 25, the British losing 65%: the surprise of the gliders is not modelled); Iwo Jima
+    (the western beach reached in only 9). Some losses look too light: the British at Arnhem lose none and the
+    Australians at Amiens 0.1%. Recorded, not tuned.
+  - Pictures: none yet.
 - **The Medieval Wars II: what its battlefields lack** (data/books.yaml `medieval_2`; the project's
   hattin-research, arsuf-mansourah-research and
   hundred-years-ii-research, roses-ii-research and

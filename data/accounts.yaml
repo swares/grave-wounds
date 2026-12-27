@@ -277,6 +277,20 @@ nancy-1477:
         - {label: "About 3,000", source: "Military Wiki", changes: [{side: 1, scale: 0.6}]}
         - {label: "About 8,000", source: "the top of Wikipedia's range; another summary gives 8,000 to 10,000", changes: [{side: 1, scale: 1.57}]}
 
+v-beach-1915:
+    - id: defenders
+      question: "How many Ottomans held V Beach?"
+      options:
+        - {label: "About 360, the game's figure", source: "one company of the 3/26th Regiment (Great War Forum, from Ottoman sources)"}
+        - {label: "About 450, with more guns", source: "a British report: 400 to 500, with 2 pom-poms and 6 machine guns (Great War Forum)", changes: [{side: 1, scale: 1.25}]}
+
+vimy-1917:
+    - id: first_wave
+      question: "How strong was the first wave?"
+      options:
+        - {label: "The game's figures for the 4th Division's front", source: "ours: no figure for one division's wave was found"}
+        - {label: "A heavier wave, as the whole corps' 20,000 suggests", source: "Veterans Affairs Canada: a first wave of 20,000 across four divisions; Parks Canada: 15,000 to 20,000", changes: [{unit: "4th Canadian Division, first wave", scale: 1.25}]}
+
 lutzen-1632:
     - id: swedes
       question: "How many Swedes?"
