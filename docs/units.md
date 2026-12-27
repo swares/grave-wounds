@@ -3515,6 +3515,34 @@ Lidoire on the left, Bureau's camp in the middle:
 
 It is drawn by `tools/maps/make_castillon_field.mjs`.
 
+**Barnet, 14 April 1471** (`data/fields/barnet-1471.yaml`), in The Medieval Wars II. The field is 220 × 160 hexes,
+about 2,410 by 1,520 yards (2,200 by 1,390 m), with north at the top. Warwick's ridge on Hadley Green (high
+ground and its slope) runs across the north; the London road runs north and south through the middle, with the
+edge of Barnet (buildings) at the bottom and patches of boggy ground (wet ground) between the armies. The
+weather is fog (sight 25 m), lifting to overcast at the last phase. The lines overlap: the Lancastrians, Oxford
+(3,000), Montagu (3,500) and Exeter (2,500) with Warwick's 1,000 behind, stand further west than the Yorkists,
+Hastings (2,600), Edward with Clarence (2,800) and Gloucester (2,100) with a 500 reserve. Hastings's men fall back
+south at the second phase and Oxford's leave west at the third (data/orders.yaml). The objective is Warwick's
+ridge. The split between archers and bills and the battles' numbers are ours. It is drawn by
+`tools/maps/make_barnet_field.mjs`.
+
+**Tewkesbury, 4 May 1471** (`data/fields/tewkesbury-1471.yaml`), in The Medieval Wars II. The field is 220 × 170
+hexes, with north (the town and abbey) at the top, Tewkesbury Park (woods) in the south-west and the meadow toward
+the Severn, cut by ditches, in the north-west; hedges and lanes (scrub) cross the rest. The Yorkists, facing north:
+Gloucester's van (1,600) on the left, Edward with Clarence (1,700) and Hastings (1,500), with the 200 mounted
+spears in the park. The Lancastrians, facing south: Somerset (2,000) on the right, Wenlock with the Prince
+(2,000, holding: he did not move) and Devon (2,000). The objective is the Lancastrian line. Numbers within the
+accounts' totals are ours. It is drawn by `tools/maps/make_tewkesbury_field.mjs`.
+
+**Bosworth, 22 August 1485** (`data/fields/bosworth-1485.yaml`), in The Medieval Wars II. The field is 220 × 170
+hexes, with north at the top: Richard's slight ridge across the north, the marsh in the middle and Fenn Lane from
+the south-west, after Foard and Curry's reading. Henry's army, facing north: Oxford's 1,000 archers and 2,500 with
+the French, Henry's 1,200 and Henry with his 300 household horse at the back; Sir William Stanley's 3,000 come on
+from the east at the third phase. Richard's, facing south: Norfolk's 1,200 archers and 2,000 bills, Richard's 800
+household horse, and Northumberland's 4,000, holding (they stood still). Richard's guns are left out: the Towton
+tables have none. Lord Stanley's men, who stood aside, are left off. The objective is Henry himself. It is drawn
+by `tools/maps/make_bosworth_field.mjs`.
+
 **Lützen, 16 November 1632** (`data/fields/lutzen-1632.yaml`). The field is 220 × 120 hexes,
 about 2,410 by 1,140 yards (2,200 by 1,040 m), with north at the top:
 - The high road from Lützen to Leipzig runs east and west across the field. Its ditches were

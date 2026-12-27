@@ -354,6 +354,9 @@ maps:                          # the tongue (or tongues, main first) of the peop
   poitiers-1356: french
   formigny-1450: french
   castillon-1453: french   # Gascony spoke Gascon; the game lists French
+  barnet-1471: english
+  tewkesbury-1471: english
+  bosworth-1485: english
   iadrang-1965: montagnard
   kapyong-1951: korean
   keating-2009: nuristani

@@ -242,6 +242,26 @@ castillon-1453:
         - {label: "About 4,300, the game's figure", source: "Wikipedia: Talbot's 1,300 and Lisle's 3,000"}
         - {label: "About 6,000", source: "the infobox's range runs 5,000 to 10,000 (Wikipedia)", changes: [{side: 0, scale: 1.4}]}
 
+barnet-1471:
+    - id: armies
+      question: "How big were the armies?"
+      options:
+        - {label: "Edward about 8,000, Warwick about 10,000: the game's figures", source: "britishbattles.com"}
+        - {label: "Edward about 7,000, Warwick about 10,000", source: "Warkworth's Chronicle, via History Hit", changes: [{side: 0, scale: 0.88}]}
+        - {label: "Edward about 10,000, Warwick about 15,000", source: "History of War magazine; the Barnet Battlefield Project: perhaps 12,000 and 15,000", changes: [{side: 0, scale: 1.25}, {side: 1, scale: 1.5}]}
+bosworth-1485:
+    - id: richard
+      question: "How many with Richard?"
+      options:
+        - {label: "About 8,000, the game's figure", source: "britishbattles.com"}
+        - {label: "About 11,000", source: "EBSCO", changes: [{side: 1, scale: 1.37}]}
+        - {label: "About 15,000", source: "Chris Skidmore, via RallyPoint", changes: [{side: 1, scale: 1.87}]}
+    - id: henry
+      question: "How many with Henry Tudor?"
+      options:
+        - {label: "About 5,000, with Sir William Stanley's 3,000: the game's figures", source: "History Hit: 4,000 to 5,000; Skidmore: the Stanleys about 6,000 between them"}
+        - {label: "About 6,000, with Sir William Stanley's 3,000", source: "britishbattles.com", changes: [{unit: "Oxford's vanguard, with the French", scale: 1.2}, {unit: "Oxford's archers", scale: 1.2}, {unit: "Henry's men", scale: 1.2}]}
+
 lutzen-1632:
     - id: swedes
       question: "How many Swedes?"
