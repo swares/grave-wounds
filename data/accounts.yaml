@@ -5,6 +5,13 @@
 # the game's own and changes nothing; the enemy commander's benchmark is run on it. single: a single report.
 # Kept apart from the battlefield files, which their generators (tools/maps) write.
 
+longtan-1966:
+    - id: viet_cong
+      question: "How many Viet Cong fought D Company?"
+      options:
+        - {label: "About 1,800, the game's figure", source: "ours, inside the Australian claim of 1,500 to 2,500 (captured documents and prisoners, the Anzac Portal; Wikipedia)"}
+        - {label: "About 700", source: "Viet Cong and North Vietnamese sources, as Wikipedia gives them", changes: [{side: 1, scale: 0.4}]}
+
 wanat-2008:
     - id: fighters
       question: "How many fighters attacked?"

@@ -106,6 +106,25 @@ not this repository.
 
 ## Deferred work
 
+- **Korea and Vietnam II: what its battlefields lack** (data/books.yaml `korea_vietnam_2`; the project's
+  korea-vietnam-ii-research doc). Gaps, as found:
+  - Imjin (Gloster Hill): the last night on Hill 235 only (not the crossings of the 22nd, Castle Hill, or the breakout); the 350's split between the companies, the guns on call and every Chinese number are ours; the air strikes and the bugle calls are not on the field.
+  - Wolmi-do: the morning landing only (not Red and Blue Beaches on the evening tide); the companies' strengths and the garrison's split are ours; the air strikes are folded into the naval gunfire; the travel map draws the harbour as boxes.
+  - Naktong Bulge: the Marines' attack of 17 August on Obong-ni Ridge only (not the 9th Infantry at Cloverleaf Hill, nor the night counter-attack and the ridge's fall on the 18th); every number but the four T-34s is ours; the air strikes are not on the field, and a Corsair's kill of the last T-34 is the Pershings'.
+  - The Hook: the night of 28-29 May only (not the earlier shelling or the Black Watch's battle of November 1952); every number is ours; the ridge's shape follows its name; the fourth attack is folded into the flank battalion, and the King's who repulsed it are not on the field.
+  - Long Tan: the platoons' split, the APCs' load and every Viet Cong number are ours; the helicopters' ammunition drop is a phase note, not a resupply; the Phantoms, which could not find their target in the rain, are left out; the rubber plantation is woods with gaps.
+  - Ap Bac: the helicopters are not on the field (the reserve comes on where it landed, and the five shot down are a phase note); the 8th Airborne's drop at dusk is left out; the government forces' split is ours; the wound table is the 1965-70 one, borrowed for 1963.
+  - LZ Albany: the ambush on the march only; the companies' split, the guns and every North Vietnamese number are ours; the column is drawn as companies in line along the way, not in single file; the killing of the wounded in the grass and the night are not modelled beyond dusk.
+  - An Loc: the first assault of 13 April only (not the attacks of 15 April and 11 May, nor the siege); the M72 LAW plays as the rules' rocket launcher; the air strikes are folded into one support battery; the wound table is the 1965-70 one, borrowed for 1972; the town's plan is drawn as a grid.
+  - The enemy commander's self-play (36 runs each, on GitHub): as fought in Naktong Bulge 26 runs, Wolmi-do 36,
+    Imjin 28, the Hook 6, Ap Bac 17, LZ Albany 2, Long Tan 20 and An Loc 3. Mismatches: the Hook (the Chinese take
+    the Hook in 30, though they lose 19% to the Dukes' 33%); LZ Albany (the Americans are gone in 33, losing 78% to the
+    North Vietnamese 14%: the column is wiped out rather than holding the clearing); An Loc (the ARVN are gone in 30,
+    losing 57% to the North Vietnamese 2%: the tanks are not stopped by the LAWs); Ap Bac, Long Tan and Naktong are
+    near even. Recorded, not tuned.
+  - Korea and Vietnam II pictures: Naktong, Wolmi-do, Imjin, Long Tan and An Loc have one each, named from the
+    Naval History and Heritage Command, the Australian War Memorial and the US Air Force museum; none of the files is in
+    images/books/korea_vietnam_2/ yet, so the book shows captioned slots. The Hook, Ap Bac and LZ Albany have none yet.
 - **The World Wars II: what its battlefields lack** (data/books.yaml `world_wars_2`; the project's
   world-wars-ii-research doc). Gaps, as found:
   - Le Cateau: the battalions' strengths and every German number on the field are ours; the British guns in
