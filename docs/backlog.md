@@ -122,6 +122,15 @@ not this repository.
     North Vietnamese 14%: the column is wiped out rather than holding the clearing); An Loc (the ARVN are gone in 30,
     losing 57% to the North Vietnamese 2%: the tanks are not stopped by the LAWs); Ap Bac, Long Tan and Naktong are
     near even. Recorded, not tuned.
+  - The mismatch study (the project's korea-vietnam-ii-mismatch-study), four fixes picked from it: Long Tan's guns
+    get a defensive fire plan (they had never fired: no Viet Cong in sight in the rubber and the rain); the Hook gets
+    two parties of Dukes in the tunnels; LZ Albany gets B Company, 2/7 Cavalry flown into the clearing at dusk; An
+    Loc's houses and rubble are cellars. On the benchmark: the Hook as fought in 35 (was 6; each side loses about
+    15%), LZ Albany 18 (was 2; the Americans still lose 68% to the North Vietnamese 30%), Long Tan 23 (was 20; but
+    the Australians lose 49%, near the Viet Cong's 49%, far above history's 42 of 108), An Loc 12 (was 3; the North
+    Vietnamese still lose only 3%, because the air strikes barely land). Left: the Viet Cong mortars at Long Tan
+    still get planned fire on the platoons' starting places, the attacker's rule, in an encounter battle; An Loc's
+    air power. None of the eight fields has an entry in data/orders.yaml (hold, fight_on) yet.
   - Korea and Vietnam II pictures: every battle has one, named from the Naval History and Heritage Command, the
     Australian War Memorial, the US Air Force museum, Wikimedia Commons and US Indo-Pacific Command; none of the files is
     in images/books/korea_vietnam_2/ yet, so the book shows captioned slots. Two are not of the fight itself, and their
@@ -185,7 +194,8 @@ not this repository.
     first breaks at about 30% down. On the benchmark (36 runs each): V Beach goes as fought in 14 (was 4; the British
     still take the trenches in 22), Betio in 21 (was 0; the Marines lose 18% to the Japanese 2%), and Vimy in 2 (was 1:
     the Germans still break in 34, losing 76% to the Canadians' 4%, so the dugouts and the strongpoint do not hold
-    Hill 145). Recorded, not tuned further.
+    Hill 145). Lightening the barrage does not do it either: with 30 field guns and 12 heavies, or 15 and none, no
+    one holds Hill 145 and the Germans still lose 44-73% (one seed each, 27 December 2026). Recorded, not tuned further.
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.

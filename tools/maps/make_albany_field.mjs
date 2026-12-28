@@ -33,6 +33,7 @@ const units = [
   at("C Company in the column", US, 100, CAV, 14, [104, TRAIL(104)], 0),
   at("D Company and the mortars in the column", US, 90, CAV, 14, [80, TRAIL(80)], 0),
   at("Headquarters Company at the tail", US, 80, CAV, 14, [54, TRAIL(54)], 0),
+  at("B Company, 2nd Battalion, 7th Cavalry (flown in at dusk)", US, 90, CAV, 10, [LZ[0] + 2, LZ[1] + 6], 0),   // by dark it had landed to reinforce Albany (lzxray.com); its strength and place are ours
   at("8th Battalion, 66th Regiment, north of the column", NV, 450, PAVN, 40, [96, 30], 4),
   at("8th Battalion, 66th Regiment, south of the column", NV, 400, PAVN, 40, [96, 96], 1),
   at("8th Battalion, 66th Regiment, round the clearing", NV, 200, PAVN, 16, [168, 60], 3),
@@ -46,7 +47,7 @@ led(units, {
 writeField({
   phases: [   // an exchange is about a minute
     { name: "The ambush", at: 1, note: "1.15 pm: as the front reaches the clearing and McDade calls his company commanders forward, the North Vietnamese strike the column from all sides." },
-    { name: "Dusk", at: 301, note: "Evening: the light goes; the fighting goes on in the grass (the time is our estimate).", light: "dusk" },
+    { name: "Dusk", at: 301, note: "Evening: the light goes; B Company, 2nd Battalion, 7th Cavalry is flown into the Albany clearing; the fighting goes on in the grass (the time is our estimate).", light: "dusk", arrive: ["B Company, 2nd Battalion, 7th Cavalry (flown in at dusk)"] },
   ],
   ends: { at: 361, why: "about six hours of fighting; the two perimeters hold through the night" },
   objective: { at: LZ, side: 1, name: "the Albany clearing", radius: 10 },

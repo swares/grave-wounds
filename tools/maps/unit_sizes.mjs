@@ -85,6 +85,7 @@ export const UNIT_SIZES = {
     "C Company in the column": "company",
     "D Company and the mortars in the column": "company",
     "Headquarters Company at the tail": "company",
+    "B Company, 2nd Battalion, 7th Cavalry (flown in at dusk)": "company",
     "8th Battalion, 66th Regiment, north of the column": "battalion",
     "8th Battalion, 66th Regiment, south of the column": "battalion",
     "8th Battalion, 66th Regiment, round the clearing": "company",
@@ -583,6 +584,8 @@ export const UNIT_SIZES = {
   },
   "hook-1953": {
     "The Dukes' company on the Hook (the bend)": "company",
+    "Dukes in the tunnels (west)": "section",
+    "Dukes in the tunnels (south)": "section",
     "The Dukes' platoons down the ridge": "company",
     "Vickers machine guns": "platoon",
     "Centurions hull-down behind the ridge": "section",
