@@ -4826,3 +4826,81 @@ the left flank, 800 of 2/28 landing at the 36th exchange, 12 guns of naval gunfi
 neck, 40 at machine guns in the pillboxes, 200 on Suribachi's slopes, 12 mortars and guns on the mountain. Every number
 is ours. The objective is the western beach. It is drawn by `tools/maps/make_iwo_neck_field.mjs`.
 
+**Gloster Hill (Hill 235), Imjin River, 24-25 April 1951** (`data/fields/imjin-1951.yaml`), in Korea and Vietnam II. The
+field is 160 × 120 hexes, about 1,600 by 1,040 m, with north at the top: the hill's long, thin crest across the middle
+(high ground and rock, with weapon pits), its steep slopes, the track down into Gloster valley and the low ground round it.
+It is night until the dawn mist at the second phase. The Glosters, about 350 able to fire a rifle (the Warfare History
+Network): 70 of A and B Companies at the west end, 100 of C Company and 100 of D Company, 60 of Support Company and
+battalion headquarters, a Vickers section, with 170 Mortar Battery's 4.2-inch mortars and some 25-pounders on call. The
+Chinese: three battalions of 700, 700 and 600 from the north-west, north and east, a machine-gun section and 12 mortars.
+The 350 are the sources'; every other number is ours. The objective is the crest, which the Glosters held until they
+were let break out. It is drawn by `tools/maps/make_imjin_field.mjs`.
+
+**Wolmi-do, Inchon, 15 September 1950** (`data/fields/wolmido-1950.yaml`), in Korea and Vietnam II. The field is
+140 × 120 hexes, about 1,400 by 1,040 m, with north at the top: the island with Radio Hill (high ground, wooded slopes) in
+the middle, the harbour channel (water) round its west and north, the buildings by the causeway east to Inchon over the
+tidal mud (marsh), So-Wolmi-do on its own causeway to the south, and gun emplacements (bunker hexes, our placing). The
+Marines, facing south from Green Beach on the north-west face: G and H Companies of 3/5 Marines, 200 each, the Pershings,
+dozers and flame tank, and I Company coming ashore at the second phase, with 16 guns of naval gunfire. The North Koreans:
+150 on Radio Hill, 50 at guns in emplacements, 100 by the causeway and 100 on So-Wolmi-do. The garrison's 400 is the
+sources'; its split and the companies' strengths are ours. The objective is Radio Hill. It is drawn by
+`tools/maps/make_wolmido_field.mjs`.
+
+**Obong-ni Ridge, Naktong Bulge, 17 August 1950** (`data/fields/naktong-1950.yaml`), in Korea and Vietnam II. The field
+is 220 × 140 hexes, about 2,200 m south to north by 1,210 m east to west, with WEST AT THE TOP: rice paddies (marsh and open
+ground) across the bottom, the ridge's bare, steep slopes and its crest of knobs (high ground and rock, with foxholes on the
+forward slope, our placing), and the main supply route across its north end. The Marines, facing west: D and E Companies of
+2/5 Marines, 180 each, with 40 at machine guns and mortars, and a Pershing platoon by the road; A and B Companies of 1/5
+Marines relieve them at 1600 (the second phase); 18 howitzers on call. The North Koreans: the 18th Regiment, 450 on each
+half of the ridge, a machine-gun section, eight mortars, and four T-34s down the supply route late in the day. The four
+T-34s are the sources'; every other number is ours. The objective is Hills 102 and 109, taken just before dusk. It is drawn
+by `tools/maps/make_naktong_field.mjs`.
+
+**The Hook, 28-29 May 1953** (`data/fields/hook-1953.yaml`), in Korea and Vietnam II. The field is 140 × 120 hexes, about
+1,400 by 1,040 m, with north at the top: the Hook's ridge (high ground and rubble), running north and bending back east, its
+trench with tunnels (cellar hexes) and the wire in front, the cratered slopes and valleys round it, and the Chinese hills along
+the top. It is night. The Dukes: a company of 120 on the bend of the Hook, 80 down the ridge, a Vickers section, Centurions
+hull-down behind the ridge, and a counter-attack company of 120 at the fourth phase, with 36 guns of Commonwealth and US I
+Corps artillery on call. The Chinese: an assault battalion of 600, a second of 600 at the second phase, 500 on the right flank,
+and 30 guns and mortars. Every number is ours. The objective is the Hook, which the Dukes held. It is drawn by
+`tools/maps/make_hook_field.mjs`.
+
+**Long Tan, 18 August 1966** (`data/fields/longtan-1966.yaml`), in Korea and Vietnam II. The field is 160 × 140 hexes,
+about 1,600 by 1,210 m, with north at the top: the rubber trees in their rows (woods, with gaps), the cart tracks through
+them and the jungle edge on the east. The weather is a monsoon downpour (heavy rain) with deep mud. D Company, 6 RAR, 108
+men: 11 Platoon cut off forward, 10 and 12 Platoons, and company headquarters with the gunners' observers and the M60s, with
+18 of the 1st Field Regiment's pack howitzers and the US A Battery's six 155-mm guns on call; 3 Troop's APCs with A Company
+come on from the west at the third phase. The Viet Cong: a battalion of the 275th Regiment in front (600) and one round each
+flank (450 each), D445 Battalion (300) to the south-west, a machine-gun section and six mortars. The 108 and the six 155s
+are the sources'; every other number is ours, inside the accounts' 700 to 2,500, which an accounts option sets. The objective
+is D Company's position, which held. It is drawn by `tools/maps/make_longtan_field.mjs`.
+
+**Ap Bac, 2 January 1963** (`data/fields/apbac-1963.yaml`), in Korea and Vietnam II. The field is 200 × 160 hexes, about
+2,000 by 1,390 m, with north at the top: the tree line (woods and scrub, with foxholes) running north and south with the Cong
+Luong canal behind it, Ap Bac hamlet in the trees in the south, and flat paddies, dry in January, crossed by dikes (rough
+ground). The South Vietnamese: a Civil Guard task force of 400 from the south and an 11th Regiment battalion of 400 in the
+north, the reserve of 300 coming on west of Ap Bac at the second phase where the helicopters landed it, and the 4th
+Mechanised Rifle Squadron's M113s (armoured carriers) at the third, with six howitzers. The Viet Cong: 250 of the 261st
+Battalion in the tree line, 80 of the 514th at Ap Bac and a machine-gun section, with one mortar. The Viet Cong's 350 is the
+sources'; every other number is ours. The objective is the tree line, which held. It is drawn by
+`tools/maps/make_apbac_field.mjs`.
+
+**LZ Albany, Ia Drang, 17 November 1965** (`data/fields/albany-1965.yaml`), in Korea and Vietnam II. The field is 180 ×
+120 hexes, about 1,800 by 1,040 m, with north at the top: the Albany clearing (open, with a clump of trees) on the east, the
+column's way through tall elephant grass and anthills (scrub and rough ground), and dense growth on the column's right. The
+Americans, the 2nd Battalion, 7th Cavalry, strung out along the column: A Company (90) at the clearing, the recon platoon and
+the company commanders with McDade (40), C Company (100), D Company and the mortars (90) and Headquarters Company (80) at the
+tail, with 12 howitzers and close air support on call. The North Vietnamese: the 8th Battalion, 66th Regiment, 450 north of the
+column, 400 south and 200 round the clearing, and 200 of the understrength 1st Battalion, 33rd Regiment at the tail, with six
+mortars. The battalion's 400 is the sources'; every other number is ours. The objective is the clearing, which held. It is
+drawn by `tools/maps/make_albany_field.mjs`.
+
+**An Loc, 13 April 1972** (`data/fields/anloc-1972.yaml`), in Korea and Vietnam II. The field is 140 × 170 hexes, about
+1,400 by 1,470 m, with north at the top: the town's houses and rubble (buildings and rubble) on a grid of streets, the main
+north-south street through the middle, and the rubber plantations (woods, with gaps) round it. The South Vietnamese, facing
+north: the 8th Regiment (800) in the north of the town, the 3rd Ranger Group (500) on the north-east edge, the 7th Regiment (600)
+and the Regional and Popular Forces (400) in the south, and 60 at anti-tank teams with M72 LAWs, with air strikes (Cobras, A-37s,
+B-52s) as their support. The North Vietnamese: forty T-54s and PT-76s down the main street and two regiments of the 9th Division
+(1,500 from the north-east, 1,200 from the north), with 40 guns and rocket launchers. The forty tanks and the defenders' 3,500
+are the sources'; their split and every other number are ours. The objective is the 5th Division's headquarters in the south of
+the town, which held. It is drawn by `tools/maps/make_anloc_field.mjs`.
