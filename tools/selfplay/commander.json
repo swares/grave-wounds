@@ -146,28 +146,28 @@
    "sides": [
     {
      "bar": {
-      "outcome": "loss",
-      "ratio": 0.09
+      "outcome": "win",
+      "ratio": 0.25
      },
      "drew": 0.0,
-     "lost_share": 0.44,
+     "lost_share": 0.38,
      "side": "South Vietnamese",
      "stance": "hold",
-     "won": 0.33
+     "won": 0.92
     },
     {
      "bar": {
-      "outcome": "win",
-      "ratio": 10.76
+      "outcome": "loss",
+      "ratio": 4.42
      },
      "drew": 0.0,
-     "lost_share": 0.031,
+     "lost_share": 0.076,
      "side": "North Vietnamese",
      "stance": "attack",
-     "won": 0.67
+     "won": 0.08
     }
    ],
-   "stamp": "e1ffa2749c08"
+   "stamp": "01858bc6e4d9"
   },
   "antietam-1862": {
    "runs": 36,

@@ -115,7 +115,7 @@ not this repository.
   - Long Tan: the platoons' split, the APCs' load and every Viet Cong number are ours; the helicopters' ammunition drop is a phase note, not a resupply; the Phantoms, which could not find their target in the rain, are left out; the rubber plantation is woods with gaps.
   - Ap Bac: the helicopters are not on the field (the reserve comes on where it landed, and the five shot down are a phase note); the 8th Airborne's drop at dusk is left out; the government forces' split is ours; the wound table is the 1965-70 one, borrowed for 1963.
   - LZ Albany: the ambush on the march only; the companies' split, the guns and every North Vietnamese number are ours; the column is drawn as companies in line along the way, not in single file; the killing of the wounded in the grass and the night are not modelled beyond dusk.
-  - An Loc: the first assault of 13 April only (not the attacks of 15 April and 11 May, nor the siege); the M72 LAW plays as the rules' rocket launcher; the air strikes are folded into one support battery; the wound table is the 1965-70 one, borrowed for 1972; the town's plan is drawn as a grid.
+  - An Loc: the first assault of 13 April only (not the attacks of 15 April and 11 May, nor the siege); the M72 LAW plays as the rules' rocket launcher; the air is two batteries (Cobras from the start, tactical air from the Air strikes phase), the B-52 strikes left out, and the advisers stand in for the controllers overhead; the wound table is the 1965-70 one, borrowed for 1972; the town's plan is drawn as a grid.
   - The enemy commander's self-play (36 runs each, on GitHub): as fought in Naktong Bulge 26 runs, Wolmi-do 36,
     Imjin 28, the Hook 6, Ap Bac 17, LZ Albany 2, Long Tan 20 and An Loc 3. Mismatches: the Hook (the Chinese take
     the Hook in 30, though they lose 19% to the Dukes' 33%); LZ Albany (the Americans are gone in 33, losing 78% to the
@@ -141,8 +141,15 @@ not this repository.
     exchanges. Fighter-bombers brought on with the Air strikes phase (a phase's `arrive` already takes a battery)
     never fire: by then every North Vietnamese unit is in contact, inside danger-close and scatter; on earlier, they
     add 1-2% to the North Vietnamese losses. The air struck attackers massing in the north and on the approaches; the
-    field closes them at once. Needs a rule for air called close among the defenders, or a field where the attack
-    stands off longer. Not changed.
+    field closes them at once. Not changed then. The rules already have the close air: aircraft may strike near friends
+    when a forward air controller (fac) sees the aim, and An Loc had none. Now (28 December) six US advisers with the
+    division are its controller (they adjusted the strikes with the USAF controllers overhead), and the air is split:
+    Cobras from the start, tactical air from the Air strikes phase: An Loc as fought in 33 of 36 (was 12), the ARVN losing 38%
+    (was 44%) and the North Vietnamese 8% (was 3%: still light against the sources' far heavier losses).
+  - Long Tan's losses, studied: the Australians' 37% (history 42 of 198, 21%, wounded included) is nearly all rout,
+    10 and 12 Platoons broken and cut down as they run. Withdraw orders at the sourced times (10 Platoon at 5.05 pm, 11
+    and 12 at 6.05 pm, battleoflongtan.com) made it no better: 10 Platoon breaks before its order comes, and the others
+    are cut down moving. Not changed.
   - Korea and Vietnam II pictures: every battle has one, named from the Naval History and Heritage Command, the
     Australian War Memorial, the US Air Force museum, Wikimedia Commons and US Indo-Pacific Command; none of the files is
     in images/books/korea_vietnam_2/ yet, so the book shows captioned slots. Two are not of the fight itself, and their

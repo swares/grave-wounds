@@ -4904,8 +4904,10 @@ drawn by `tools/maps/make_albany_field.mjs`.
 north-south street through the middle, and the rubber plantations (woods, with gaps) round it. Every house and heap of rubble
 is a cellar: the shelling drove the defenders underground, and they came up from their bunkers to fight. The South Vietnamese, facing
 north: the 8th Regiment (800) in the north of the town, the 3rd Ranger Group (500) on the north-east edge, the 7th Regiment (600)
-and the Regional and Popular Forces (400) in the south, and 60 at anti-tank teams with M72 LAWs, with air strikes (Cobras, A-37s,
-B-52s) as their support. The North Vietnamese: forty T-54s and PT-76s down the main street and two regiments of the 9th Division
+and the Regional and Popular Forces (400) in the south, 60 at anti-tank teams with M72 LAWs, and six US advisers at the
+headquarters, a forward air controller (they adjusted the strikes with the USAF controllers overhead); their support is 8 Cobra
+gunships from the start and 16 tactical aircraft (F-4s, A-7s, A-37s) from the Air strikes phase. The B-52 strikes, on the
+approaches, are left out. The North Vietnamese: forty T-54s and PT-76s down the main street and two regiments of the 9th Division
 (1,500 from the north-east, 1,200 from the north), with 40 guns and rocket launchers. The forty tanks and the defenders' 3,500
 are the sources'; their split and every other number are ours. The objective is the 5th Division's headquarters in the south of
 the town, which held. It is drawn by `tools/maps/make_anloc_field.mjs`.
