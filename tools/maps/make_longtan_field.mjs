@@ -56,7 +56,8 @@ writeField({
     // df: the New Zealand observer called the guns down round the company, on the map, through the rain (the sources): a defensive fire plan
     { name: "1st Field Regiment's 105-mm pack howitzers", side: 0, kind: "howitzer", tubes: 18, df: true },
     { name: "A Battery, US 2/35th Artillery (155-mm)", side: 0, kind: "howitzer", tubes: 6, df: true },
-    { name: "Viet Cong mortars", side: 1, kind: "mortar", tubes: 6 },
+    // unplanned: an encounter battle (DVA Anzac Portal); the mortars fired in the fight, but on what they saw, with no fix on D Company before it
+    { name: "Viet Cong mortars", side: 1, kind: "mortar", tubes: 6, unplanned: true },
   ],
   header: [
     `The Long Tan rubber plantation, 18 August 1966, at 10 m a hex: ${COLS} x ${ROWS} hexes, about 1600 m west to east and 1210 m north to`,

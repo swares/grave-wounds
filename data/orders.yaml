@@ -459,3 +459,43 @@ xray-1965:
   withdraw:
     - {unit: "B Company, 1st Battalion, 7th Cavalry (across the creek bed)", at: 246, to: [104, 66]}   # about 17:40 Moore pulls it back to the edge of the landing zone for the night
     - {unit: "A Company (along the creek bed, B's left)", at: 246, to: [104, 66]}   # pulled back with B Company to the landing zone's edge
+# Korea and Vietnam II, researched 28 December 2026 (the project's korea-vietnam-ii-mismatch-study). Naktong's North Koreans
+# were driven off the ridge and Wolmi-do's overrun: no entries. The Viet Cong and North Vietnamese of 1963 and 1972 fall
+# outside Thayer's 1965-67 counts: no fight_on.
+imjin-1951:
+  source: "https://en.wikipedia.org/wiki/Battle_of_the_Imjin_River"
+  hold:   # the Glosters held Hill 235 until ordered to break out on the morning of 25 April
+    - "A and B Companies' survivors (west end)"
+    - "C Company (the crest)"
+    - "D Company (east end)"
+    - "Support Company and battalion headquarters"
+hook-1953:
+  source: "https://en.wikipedia.org/wiki/Third_Battle_of_the_Hook; https://weaponsandwarfare.com/?p=11429"
+  hold:   # the Dukes kept the Hook; the men trapped in the tunnels held out until rescue parties broke through.
+          # The company on the bend was overrun: no entry, and neither has the counter-attack company
+    - "Dukes in the tunnels (west)"
+    - "Dukes in the tunnels (south)"
+    - "The Dukes' platoons down the ridge"
+apbac-1963:
+  source: "https://en.wikipedia.org/wiki/Battle_of_Ap_Bac"
+  hold:   # the Viet Cong held the tree line all day and slipped away after dark
+    - "261st Battalion in the tree line"
+    - "514th Battalion's men at Ap Bac"
+albany-1965:
+  fight_on: [1]   # North Vietnamese: about 20 killed for each prisoner in Vietnam's official counts, 1965-67 (Thayer) (the project's surrender notes)
+  source: "https://lzxray.com/the-fight-at-lz-albany/; https://www.thehistoryreader.com/?p=1234"
+  hold:   # Alpha Company lost two platoons but formed a perimeter with the Recon Platoon and the command group (Gwin);
+          # by dark there was a small perimeter at Albany and one at the column's tail, A Company 1/5 Cavalry's, which
+          # the field does not draw; the companies in between were cut to pieces: no entries
+    - "A Company at the clearing (Gwin)"
+    - "Recon platoon and the company commanders with McDade"
+longtan-1966:
+  fight_on: [1]   # Viet Cong: about 20 killed for each prisoner in Vietnam's official counts, 1965-67 (Thayer) (the project's surrender notes)
+  source: "https://en.wikipedia.org/wiki/Battle_of_Long_Tan"
+  hold:   # D Company held its last position until the APCs came; 11 Platoon was cut off and 10 Platoon fell back to it: no entries
+    - "12 Platoon"
+    - "D Company headquarters, the gunners' observers and the M60s"
+anloc-1972:
+  source: "https://en.wikipedia.org/wiki/Battle_of_An_Loc"
+  hold:   # the attack broke into the north of the town, held by the 8th Regiment and the 3rd Ranger Group (no entries); the south held
+    - "7th Regiment in the south"

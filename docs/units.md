@@ -2068,8 +2068,10 @@ with shell wounds (the First World War and later):
   called on an enemy near such a place, seen or not. Holding, a battery the battlefield marks
   `df: true` (a defensive fire plan where a source gives one: the SOS and DF tasks, Pork Chop's
   "flash fire") may be called, seen or not, on an enemy within `defend` (12) hexes of a place its
-  own side held when the battle began, never nearer its own men than the burst and scatter. Only
-  Pork Chop's 105s have one for now; given to every defender it fixed Pork Chop but put Tumbledown
+  own side held when the battle began, never nearer its own men than the burst and scatter. A
+  battery marked `unplanned: true` has no planned fire when attacking: an encounter, where its side
+  had no fix on the enemy before the fight (Long Tan's Viet Cong mortars). Pork Chop's 105s had the
+  first defensive fire plan; given to every defender it fixed Pork Chop but put Tumbledown
   back to a miss. From the second Tumbledown study: the Scots
   Guards saw no Argentine unit all night and their guns never fired; with planned fire they took the
   mountain in 4 runs of 6. Tick **Keep firing each exchange** before calling to repeat the
