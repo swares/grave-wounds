@@ -1686,28 +1686,28 @@
    "sides": [
     {
      "bar": {
-      "outcome": "loss",
-      "ratio": 0.15
+      "outcome": "win",
+      "ratio": 2.22
      },
      "drew": 0.0,
-     "lost_share": 0.199,
+     "lost_share": 0.145,
      "side": "Confederates",
      "stance": "attack",
-     "won": 0.03
+     "won": 0.67
     },
     {
      "bar": {
-      "outcome": "win",
-      "ratio": 6.85
+      "outcome": "loss",
+      "ratio": 0.46
      },
      "drew": 0.0,
-     "lost_share": 0.056,
+     "lost_share": 0.6,
      "side": "Burgundians",
      "stance": "hold",
-     "won": 0.97
+     "won": 0.33
     }
    ],
-   "stamp": "d67ca9d1eadd"
+   "stamp": "13bcdb41ba6b"
   },
   "nancy-1477": {
    "runs": 36,

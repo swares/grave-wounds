@@ -3551,7 +3551,9 @@ bottom-left corner. The weather is rain, the ground muddy. The Confederates come
 5,000 with 1,500 knights, the main body's 11,000 and Hertenstein's 6,500, all as the Swiss National Museum gives
 them; Bubenberg's 1,500 sally from the town at the third phase. The Burgundians: 400 gunners and 1,200 English
 archers with 1,500 pikes at the Grünhag, 2,000 men-at-arms, 4,000 Lombard foot, Charles's 1,500 guard and
-Romont's 3,000 Savoyards, who leave south at the third phase. Those numbers are ours. The objective is the camp.
+Romont's 3,000 Savoyards, who leave south at the third phase. The men-at-arms, the Lombards and the guard are in the
+camp, not the line, until the second phase: Charles expected no fight on the feast day, and they could not form before
+the Swiss were on them. Those numbers are ours. The objective is the camp.
 It is drawn by `tools/maps/make_murten_field.mjs`.
 
 **Nancy, 5 January 1477** (`data/fields/nancy-1477.yaml`), in The Medieval Wars II. The field is 220 × 180 hexes,

@@ -67,7 +67,7 @@ led(units, {
 writeField({
   phases: [   // an exchange is about a minute
     { name: "The Grünhag", at: 1, note: "About noon (est.; the Swiss knelt to pray at noon by one tradition): the Swiss vanguard comes out of the woods in the rain and goes for the Grünhag, under the guns and the archers." },
-    { name: "The camp", at: 41, note: "The vanguard and the main body break the Grünhag and fall on the camp before the Burgundians can form; Charles is still arming (the time is our estimate)." },
+    { name: "The camp", at: 41, note: "The vanguard and the main body break the Grünhag and fall on the camp before the Burgundians can form; Charles is still arming (the time is our estimate).", arrive: ["Burgundian men-at-arms", "Lombard foot in the camps", "Charles and his guard"] },
     { name: "The sally", at: 61, note: "Bubenberg's garrison sallies from Murten; Romont's Savoyards make off round the lake (the time is our estimate).", arrive: ["Bubenberg's garrison of Murten (the sally)"] },
   ],
   ends: { at: 241, why: "the Burgundians broken and driven into the lake, by afternoon (our estimate)" },
