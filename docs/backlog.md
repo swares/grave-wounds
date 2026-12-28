@@ -137,6 +137,12 @@ not this repository.
     in 35 (was 28), Ap Bac 27 (was 17), LZ Albany 19 (was 18), the Hook 32 (was 35), Long Tan 36 (was 23; the
     Australians lose 37% to the Viet Cong's 29%, still far above history's 42 of 108), An Loc 12 (unchanged). The
     other 89 battlefields came out exactly as before, so the new flag changes nothing where it is not set.
+  - An Loc's air power, studied: its one air battery spends its rounds on the leading tanks in the first seven
+    exchanges. Fighter-bombers brought on with the Air strikes phase (a phase's `arrive` already takes a battery)
+    never fire: by then every North Vietnamese unit is in contact, inside danger-close and scatter; on earlier, they
+    add 1-2% to the North Vietnamese losses. The air struck attackers massing in the north and on the approaches; the
+    field closes them at once. Needs a rule for air called close among the defenders, or a field where the attack
+    stands off longer. Not changed.
   - Korea and Vietnam II pictures: every battle has one, named from the Naval History and Heritage Command, the
     Australian War Memorial, the US Air Force museum, Wikimedia Commons and US Indo-Pacific Command; none of the files is
     in images/books/korea_vietnam_2/ yet, so the book shows captioned slots. Two are not of the fight itself, and their
