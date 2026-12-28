@@ -499,3 +499,57 @@ anloc-1972:
   source: "https://en.wikipedia.org/wiki/Battle_of_An_Loc"
   hold:   # the attack broke into the north of the town, held by the 8th Regiment and the 3rd Ranger Group (no entries); the south held
     - "7th Regiment in the south"
+# The World Wars II, researched 28 December 2026 (the project's korea-vietnam-ii-mismatch-study, second round). Douaumont,
+# Passchendaele, Amiens, Pegasus Bridge and Pointe du Hoc: the defenders were driven off or overrun, no entries.
+vimy-1917:
+  source: "https://en.wikipedia.org/wiki/Battle_of_Vimy_Ridge"
+  hold:   # Hill 145 held out against the 4th Division until the next morning
+    - "Machine guns on Hill 145"
+    - "German reserves on the crest"
+belleau-wood-1918:
+  source: "https://www.usni.org/magazines/naval-history/2018/june/corps-day-destiny; https://warontherocks.com/the-importance-of-the-battle-of-belleau-wood/"
+  hold:   # Berry's battalion was cut down before the west edge; Sibley's got into the south of the wood (no entry there),
+          # and the north stayed German for days
+    - "461st Infantry, the west edge of the wood"
+    - "461st Infantry, reserves in the north of the wood"
+pavlovs-house-1942:
+  source: "https://en.wikipedia.org/wiki/Pavlov%27s_House"
+  hold:   # the garrison held the house for 58 days
+    - "The garrison of the house (Afanasyev, Pavlov)"
+    - "Machine guns in the windows"
+    - "Anti-tank rifle on the roof"
+    - "Guardsmen at Gerhardt's Mill"
+prokhorovka-1943:
+  source: "https://en.wikipedia.org/wiki/Battle_of_Prokhorovka"
+  hold:   # the Leibstandarte held Hill 252.2
+    - "Peiper's half-track battalion on the hill"
+    - "Ribbentrop's 6th Company (Panzer IVs)"
+    - "Wittmann's Tigers"
+    - "Anti-tank guns by the hill"
+    - "1st SS Panzergrenadier Regiment south of the embankment"
+betio-1943:
+  fight_on: [1]   # Japanese: of about 4,690 killed on Tarawa, 17 soldiers taken (and 129 Korean labourers) (Naval History and Heritage Command)
+  source: "https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1943/tarawa.html; https://www.nps.gov/parkhistory/online_books/wapa/extContent/usmc/pcn-190-003120-00/sec7.htm"
+  hold:   # the re-entrant strongpoints at the Red One/Red Two border, "the most disciplined and the deadliest on the island", held for days
+    - "Rikusentai behind Red One and the Pocket"
+    - "75-mm guns in the Pocket"
+arnhem-bridge-1944:
+  source: "https://en.wikipedia.org/wiki/Battle_of_Arnhem"
+  hold:   # Gräbner's attack on the bridge was shot to pieces on the ramp
+    - "2nd Parachute Battalion (A Company by the ramp)"
+    - "1st Parachute Brigade HQ and Defence Platoon"
+    - "1st Parachute Squadron, RE"
+    - "3rd Parachute Battalion, C Company men"
+    - "Six-pounders covering the ramp"
+bastogne-1944:
+  source: "https://en.wikipedia.org/wiki/Siege_of_Bastogne"
+  hold:   # Champs was held house to house; the tanks that broke through were destroyed by Hemroulle and Rolle
+    - "A Company and 1st Battalion, 502nd PIR, in Champs"
+    - "1st Battalion, 502nd PIR, reserve by Rolle"
+    - "401st Glider Infantry in the line to the highway"
+    - "Tank destroyers by Hemroulle and Rolle"
+iwo-jima-1945:
+  fight_on: [1]   # Japanese: about 83 killed for each prisoner on Iwo Jima (the project's surrender notes)
+  source: "https://en.wikipedia.org/wiki/Battle_of_Iwo_Jima"
+  hold:   # the neck was crossed and Suribachi cut off, but its slopes held that day
+    - "Suribachi's northern slopes"
