@@ -122,9 +122,12 @@ not this repository.
     North Vietnamese 14%: the column is wiped out rather than holding the clearing); An Loc (the ARVN are gone in 30,
     losing 57% to the North Vietnamese 2%: the tanks are not stopped by the LAWs); Ap Bac, Long Tan and Naktong are
     near even. Recorded, not tuned.
-  - Korea and Vietnam II pictures: Naktong, Wolmi-do, Imjin, Long Tan and An Loc have one each, named from the
-    Naval History and Heritage Command, the Australian War Memorial and the US Air Force museum; none of the files is in
-    images/books/korea_vietnam_2/ yet, so the book shows captioned slots. The Hook, Ap Bac and LZ Albany have none yet.
+  - Korea and Vietnam II pictures: every battle has one, named from the Naval History and Heritage Command, the
+    Australian War Memorial, the US Air Force museum, Wikimedia Commons and US Indo-Pacific Command; none of the files is
+    in images/books/korea_vietnam_2/ yet, so the book shows captioned slots. Two are not of the fight itself, and their
+    captions say so: the Hook's was taken from the air two months after the Dukes' battle, and LZ Albany's shows the
+    wounded lifted out of X-Ray, the fight the column had just left; nothing of Albany itself with a clear licence was
+    found.
 - **The World Wars II: what its battlefields lack** (data/books.yaml `world_wars_2`; the project's
   world-wars-ii-research doc). Gaps, as found:
   - Le Cateau: the battalions' strengths and every German number on the field are ours; the British guns in
