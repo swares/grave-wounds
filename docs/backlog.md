@@ -206,7 +206,11 @@ not this repository.
     first breaks at about 30% down. On the benchmark (36 runs each): V Beach goes as fought in 14 (was 4; the British
     still take the trenches in 22), Betio in 21 (was 0; the Marines lose 18% to the Japanese 2%), and Vimy in 2 (was 1:
     the Germans still break in 34, losing 76% to the Canadians' 4%, so the dugouts and the strongpoint do not hold
-    Hill 145). Lightening the barrage does not do it either: with 30 field guns and 12 heavies, or 15 and none, no
+    Hill 145). Hold and fight_on orders since (28 December 2026) for Vimy, Belleau Wood, Pavlov's House, Prokhorovka,
+    Betio, Arnhem Bridge, Bastogne and Iwo Jima (data/orders.yaml; the other five fields' defenders were driven off):
+    Vimy as fought in 3 (was 2), Belleau Wood 34 (36), Pavlov's House 36, Prokhorovka 26 (32: holding, Peiper's men
+    fight where they stand instead of falling back on the hill), Betio 22 (21), Arnhem 36, Bastogne 36, Iwo Jima 11
+    (9). Lightening the barrage does not do it either: with 30 field guns and 12 heavies, or 15 and none, no
     one holds Hill 145 and the Germans still lose 44-73% (one seed each, 27 December 2026). Recorded, not tuned further.
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
