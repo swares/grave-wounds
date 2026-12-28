@@ -856,6 +856,7 @@ export const UNIT_SIZES = {
     "7th Regiment in the south": "battalion",
     "Regional and Popular Forces": "battalion",
     "Anti-tank teams with M72 LAWs": "platoon",
+    "US advisers with the 5th Division": "section",
     "T-54s and PT-76s down the main street": "battalion",
     "9th Division regiment from the north-east": "regiment",
     "9th Division regiment from the north": "regiment",
