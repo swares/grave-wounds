@@ -14,6 +14,8 @@ At the end of 1962 a specially equipped American aircraft traced Viet Cong radio
 ### The battle
 On the morning of 2 January the Civil Guard task forces started north across the paddies while helicopters lifted the 11th Infantry Regiment into position in three uneventful trips. An hour later the Civil Guard came under heavy fire from the tree line and stopped; in the next five hours it tried three assaults. With the attacks in the north and the south bogged down, Dam committed his reserve to the west side of the canal by Ap Bac. At 10.20, as the helicopters came in for the fourth lift, the Viet Cong anti-aircraft crews along the canal opened fire: 14 of the 15 helicopters were hit, and by noon five had been shot down. The 4th Mechanised Rifle Squadron was sent to rescue the troops and aircrews trapped at the south-west end of Ap Bac, but its commander was reluctant to move his M113s across the ground. All the government forces were brought in from the south and west, leaving the Viet Cong a clear way out; despite the odds they inflicted heavy casualties and escaped in the night with light losses. Three American advisers were killed.
 
+{{picture:apbac-wreck}}
+
 ### Where the accounts disagree
 - **The Viet Cong.** 350 (Wikipedia), between three and four hundred (Moyar), or 350 to 400 (HistoryRise); the 261st Battalion with machine guns, mortars and local guerrillas (Citizendium).
 - **The helicopters.** Five shot down (the State Department's editorial note, Find a Grave's armour history); four H-21s and one armed Huey (Weapons and Warfare); 16 claimed by the Vietnamese army's newspaper.

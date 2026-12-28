@@ -1,0 +1,9 @@
+# Pictures for this section of Korea and Vietnam II. Public domain, checked on its source page. The file goes in
+# images/books/korea_vietnam_2/ under `file`; until it is there the book shows a captioned slot with this credit and source.
+- id: apbac-wreck
+  file: apbac-wreck.jpg
+  caption: "The wreck of a UH-1 gunship, one of the five helicopters shot down at Ap Bac on 2 January 1963."
+  credit: "United States Army, via the US Army Transportation Museum and Wikimedia Commons"
+  licence: "Public domain (work of the US Army)"
+  source: "https://commons.wikimedia.org/wiki/File:Chopper_wreck_at_Ap_Bac.jpg"
+  alt: "A photograph of a wrecked helicopter on the ground."
