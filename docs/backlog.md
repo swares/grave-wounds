@@ -116,6 +116,12 @@ not this repository.
   - Ap Bac: the helicopters are not on the field (the reserve comes on where it landed, and the five shot down are a phase note); the 8th Airborne's drop at dusk is left out; the government forces' split is ours; the wound table is the 1965-70 one, borrowed for 1963.
   - LZ Albany: the ambush on the march only; the companies' split, the guns and every North Vietnamese number are ours; the column is drawn as companies in line along the way, not in single file; the killing of the wounded in the grass and the night are not modelled beyond dusk.
   - An Loc: the first assault of 13 April only (not the attacks of 15 April and 11 May, nor the siege); the M72 LAW plays as the rules' rocket launcher; the air strikes are folded into one support battery; the wound table is the 1965-70 one, borrowed for 1972; the town's plan is drawn as a grid.
+  - The enemy commander's self-play (36 runs each, on GitHub): as fought in Naktong Bulge 26 runs, Wolmi-do 36,
+    Imjin 28, the Hook 6, Ap Bac 17, LZ Albany 2, Long Tan 20 and An Loc 3. Mismatches: the Hook (the Chinese take
+    the Hook in 30, though they lose 19% to the Dukes' 33%); LZ Albany (the Americans are gone in 33, losing 78% to the
+    North Vietnamese 14%: the column is wiped out rather than holding the clearing); An Loc (the ARVN are gone in 30,
+    losing 57% to the North Vietnamese 2%: the tanks are not stopped by the LAWs); Ap Bac, Long Tan and Naktong are
+    near even. Recorded, not tuned.
   - Korea and Vietnam II pictures: Naktong, Wolmi-do, Imjin, Long Tan and An Loc have one each, named from the
     Naval History and Heritage Command, the Australian War Memorial and the US Air Force museum; none of the files is in
     images/books/korea_vietnam_2/ yet, so the book shows captioned slots. The Hook, Ap Bac and LZ Albany have none yet.
