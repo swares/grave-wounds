@@ -171,8 +171,8 @@ ground: |
   .FFFF.FFFFFFFF.FFFFFFF.FFFFFFFFFFFFFFFFFFFFF.F.FFFFF.FFFFFFFFFFF...FFF.FF.FFFFF.FFFFFF.F.FFFFFFFFFFFFF.FFFF.FF.FFFFFF.FFFFF.FF.FF.FF.FFF.FFFFFoFFooooooooo.ooooo
 # Batteries on call (off the map): loading the field fills the Fire support panel.
 support:
-  - {name: "1st Field Regiment's 105-mm pack howitzers", side: 0, kind: howitzer, tubes: 18}
-  - {name: "A Battery, US 2/35th Artillery (155-mm)", side: 0, kind: howitzer, tubes: 6}
+  - {name: "1st Field Regiment's 105-mm pack howitzers", side: 0, kind: howitzer, tubes: 18, df: true}
+  - {name: "A Battery, US 2/35th Artillery (155-mm)", side: 0, kind: howitzer, tubes: 6, df: true}
   - {name: "Viet Cong mortars", side: 1, kind: mortar, tubes: 6}
 units:
   - {name: "11 Platoon (cut off forward)", side: 0, men: 28, quality: veteran, weapon: rifle_assault, kit: none, formation: extended, width: 4, pos: [96, 60], facing: 0, prone: true, size: platoon, leaders: [{name: "2Lt Gordon Sharp", rank: "Second Lieutenant"}, {name: "Sgt Bob Buick", rank: "Sergeant"}]}

@@ -31,7 +31,9 @@ const UK = { side: 0, facing: N }, CH = { side: 1, facing: S };
 const DUKES = { quality: "regular", weapon: "rifle_service", kit: "ww2_rifleman", formation: "extended", mounted: false, prone: true };
 const PVA = { quality: "veteran", weapon: "rifle_service", kit: "none", formation: "extended", mounted: false };
 const units = [
-  unit("The Dukes' company on the Hook (the bend)", UK, 120, DUKES, [20, 64, 38]),
+  unit("The Dukes' company on the Hook (the bend)", UK, 100, DUKES, [20, 64, 38]),
+  unit("Dukes in the tunnels (west)", UK, 10, DUKES, [1, 63, 37]),   // men trapped in the tunnels held out until rescue parties broke through (the sources); the two parties' split and numbers are ours, taken from the company
+  unit("Dukes in the tunnels (south)", UK, 10, DUKES, [1, 62, 42]),
   unit("The Dukes' platoons down the ridge", UK, 80, DUKES, [8, 56, 66]),
   unit("Vickers machine guns", UK, 20, { ...DUKES, weapon: "machine_gun", formation: "mg" }, [2, 58, 52]),
   unit("Centurions hull-down behind the ridge", UK, 12, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank" }, [3, 76, 92]),

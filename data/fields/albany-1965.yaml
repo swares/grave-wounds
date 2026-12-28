@@ -25,7 +25,7 @@ ends: 361
 # then come on where they are drawn, or at their side's entry edge if that is taken.
 phases:
   - {name: "The ambush", at: 1, note: "1.15 pm: as the front reaches the clearing and McDade calls his company commanders forward, the North Vietnamese strike the column from all sides."}
-  - {name: "Dusk", at: 301, note: "Evening: the light goes; the fighting goes on in the grass (the time is our estimate).", light: dusk}
+  - {name: "Dusk", at: 301, note: "Evening: the light goes; B Company, 2nd Battalion, 7th Cavalry is flown into the Albany clearing; the fighting goes on in the grass (the time is our estimate).", light: dusk, arrive: ["B Company, 2nd Battalion, 7th Cavalry (flown in at dusk)"]}
 ground: |
   ooFFoFFFFoFFFoooFoFFFFFFFoFoFFFFoFFoFooFFoFoFFFFFoFFoFFFoooFFoooooFFFFoFoFFooFoFFoFoFFoFFFFFFFFoooFFoFFFFoooFFoFooFFFFoooFFFoFooFFoFFFFoFFoFFFoFFFFFFFFFFFFFFoFooFoFFFooFFFFFFoFFoFF
   ooFFFFoFFFFFFFFFFFFFFoFoFFFFFFFFoFFoFooFoFFFFFoFFFFFoFFFFFooooFFoFFoFFooFoooFFFFFFoFFFFFooooFoFoFFFooFFoFoooFFoFFFoooFFFFoFFFFFooFoFooFFooFFooFFFFoFoFFFoFFoooFFFooFFoFoFoFFFFFFoooF
@@ -158,6 +158,7 @@ units:
   - {name: "C Company in the column", side: 0, men: 100, quality: regular, weapon: rifle_assault, kit: vietnam_army, formation: extended, width: 14, pos: [104, 63], facing: 0, size: company}
   - {name: "D Company and the mortars in the column", side: 0, men: 90, quality: regular, weapon: rifle_assault, kit: vietnam_army, formation: extended, width: 14, pos: [80, 64], facing: 0, size: company}
   - {name: "Headquarters Company at the tail", side: 0, men: 80, quality: regular, weapon: rifle_assault, kit: vietnam_army, formation: extended, width: 14, pos: [54, 65], facing: 0, size: company}
+  - {name: "B Company, 2nd Battalion, 7th Cavalry (flown in at dusk)", side: 0, men: 90, quality: regular, weapon: rifle_assault, kit: vietnam_army, formation: extended, width: 10, pos: [142, 66], facing: 0, size: company}
   - {name: "8th Battalion, 66th Regiment, north of the column", side: 1, men: 450, quality: veteran, weapon: rifle_assault, kit: none, formation: extended, width: 40, pos: [96, 30], facing: 4, size: battalion}
   - {name: "8th Battalion, 66th Regiment, south of the column", side: 1, men: 400, quality: veteran, weapon: rifle_assault, kit: none, formation: extended, width: 40, pos: [96, 96], facing: 1, size: battalion}
   - {name: "8th Battalion, 66th Regiment, round the clearing", side: 1, men: 200, quality: veteran, weapon: rifle_assault, kit: none, formation: extended, width: 16, pos: [168, 60], facing: 3, size: company}

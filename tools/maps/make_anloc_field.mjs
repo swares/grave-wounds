@@ -22,6 +22,11 @@ function kind(c, r){
   return speckle(c, r, 4) ? "." : "F";                                            // the rubber plantations round the town
 }
 const grid = groundGrid(COLS, ROWS, kind);
+// The defenders sheltered under the town: "more than 7,000 shells and rockets" in 15 hours drove them and the trapped civilians
+// underground (HistoryNet), and they came up from their bunkers and foxholes to meet the attacks (Lam Quang Thi, Hell in An Loc,
+// University of North Texas Press). Every house and heap of rubble in the town is a cellar; which ones had them is ours.
+const cellar = [];
+for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if ("Tx".includes(kind(c, r))) cellar.push([c, r]);
 
 const RV = { side: 0, facing: N }, NV = { side: 1, facing: S };
 const ARVN = { quality: "regular", weapon: "rifle_assault", kit: "vietnam_army", formation: "extended", mounted: false, prone: true };
@@ -50,7 +55,7 @@ writeField({
   id: "anloc-1972", name: "An Loc, 13 April 1972", sides: ["South Vietnamese", "North Vietnamese"], table: "vietnam-1965-70-hospitalized",
   travel: { map: "anloc-1972", place: "An Loc", within: 1, sides: ["South Vietnamese", "North Vietnamese"] },
   weather: "{cond: fair, wind: calm, ground: {mud: 0, snow: 0}}",
-  grid, units,
+  grid, units, hexWorks: { cellar },
   support: [
     { name: "Cobras, A-37s and B-52 strikes", side: 0, kind: "gunship", tubes: 8 },
     { name: "North Vietnamese artillery and rockets", side: 1, kind: "howitzer", tubes: 40 },

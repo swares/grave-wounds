@@ -4859,7 +4859,8 @@ by `tools/maps/make_naktong_field.mjs`.
 **The Hook, 28-29 May 1953** (`data/fields/hook-1953.yaml`), in Korea and Vietnam II. The field is 140 × 120 hexes, about
 1,400 by 1,040 m, with north at the top: the Hook's ridge (high ground and rubble), running north and bending back east, its
 trench with tunnels (cellar hexes) and the wire in front, the cratered slopes and valleys round it, and the Chinese hills along
-the top. It is night. The Dukes: a company of 120 on the bend of the Hook, 80 down the ridge, a Vickers section, Centurions
+the top. It is night. The Dukes: a company of 100 on the bend of the Hook, two parties of 10 in the tunnels (men trapped there held out until rescued;
+the parties are ours, taken from the company), 80 down the ridge, a Vickers section, Centurions
 hull-down behind the ridge, and a counter-attack company of 120 at the fourth phase, with 36 guns of Commonwealth and US I
 Corps artillery on call. The Chinese: an assault battalion of 600, a second of 600 at the second phase, 500 on the right flank,
 and 30 guns and mortars. Every number is ours. The objective is the Hook, which the Dukes held. It is drawn by
@@ -4869,7 +4870,8 @@ and 30 guns and mortars. Every number is ours. The objective is the Hook, which 
 about 1,600 by 1,210 m, with north at the top: the rubber trees in their rows (woods, with gaps), the cart tracks through
 them and the jungle edge on the east. The weather is a monsoon downpour (heavy rain) with deep mud. D Company, 6 RAR, 108
 men: 11 Platoon cut off forward, 10 and 12 Platoons, and company headquarters with the gunners' observers and the M60s, with
-18 of the 1st Field Regiment's pack howitzers and the US A Battery's six 155-mm guns on call; 3 Troop's APCs with A Company
+18 of the 1st Field Regiment's pack howitzers and the US A Battery's six 155-mm guns on call, both with a defensive fire plan
+(the New Zealand observer called them down round the company through the rain, so they fire on unseen enemy near it); 3 Troop's APCs with A Company
 come on from the west at the third phase. The Viet Cong: a battalion of the 275th Regiment in front (600) and one round each
 flank (450 each), D445 Battalion (300) to the south-west, a machine-gun section and six mortars. The 108 and the six 155s
 are the sources'; every other number is ours, inside the accounts' 700 to 2,500, which an accounts option sets. The objective
@@ -4890,14 +4892,15 @@ sources'; every other number is ours. The objective is the tree line, which held
 column's way through tall elephant grass and anthills (scrub and rough ground), and dense growth on the column's right. The
 Americans, the 2nd Battalion, 7th Cavalry, strung out along the column: A Company (90) at the clearing, the recon platoon and
 the company commanders with McDade (40), C Company (100), D Company and the mortars (90) and Headquarters Company (80) at the
-tail, with 12 howitzers and close air support on call. The North Vietnamese: the 8th Battalion, 66th Regiment, 450 north of the
+tail, and B Company of the battalion (90, ours) flown into the clearing at dusk (the second phase), with 12 howitzers and close air support on call. The North Vietnamese: the 8th Battalion, 66th Regiment, 450 north of the
 column, 400 south and 200 round the clearing, and 200 of the understrength 1st Battalion, 33rd Regiment at the tail, with six
 mortars. The battalion's 400 is the sources'; every other number is ours. The objective is the clearing, which held. It is
 drawn by `tools/maps/make_albany_field.mjs`.
 
 **An Loc, 13 April 1972** (`data/fields/anloc-1972.yaml`), in Korea and Vietnam II. The field is 140 × 170 hexes, about
 1,400 by 1,470 m, with north at the top: the town's houses and rubble (buildings and rubble) on a grid of streets, the main
-north-south street through the middle, and the rubber plantations (woods, with gaps) round it. The South Vietnamese, facing
+north-south street through the middle, and the rubber plantations (woods, with gaps) round it. Every house and heap of rubble
+is a cellar: the shelling drove the defenders underground, and they came up from their bunkers to fight. The South Vietnamese, facing
 north: the 8th Regiment (800) in the north of the town, the 3rd Ranger Group (500) on the north-east edge, the 7th Regiment (600)
 and the Regional and Popular Forces (400) in the south, and 60 at anti-tank teams with M72 LAWs, with air strikes (Cobras, A-37s,
 B-52s) as their support. The North Vietnamese: forty T-54s and PT-76s down the main street and two regiments of the 9th Division

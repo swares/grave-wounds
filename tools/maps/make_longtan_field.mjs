@@ -53,8 +53,9 @@ writeField({
   weather: "{cond: heavy_rain, wind: breeze, dir: S, ground: {mud: 2, snow: 0}}",
   grid, units,
   support: [
-    { name: "1st Field Regiment's 105-mm pack howitzers", side: 0, kind: "howitzer", tubes: 18 },
-    { name: "A Battery, US 2/35th Artillery (155-mm)", side: 0, kind: "howitzer", tubes: 6 },
+    // df: the New Zealand observer called the guns down round the company, on the map, through the rain (the sources): a defensive fire plan
+    { name: "1st Field Regiment's 105-mm pack howitzers", side: 0, kind: "howitzer", tubes: 18, df: true },
+    { name: "A Battery, US 2/35th Artillery (155-mm)", side: 0, kind: "howitzer", tubes: 6, df: true },
     { name: "Viet Cong mortars", side: 1, kind: "mortar", tubes: 6 },
   ],
   header: [

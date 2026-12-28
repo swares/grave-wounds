@@ -159,7 +159,9 @@ support:
   - {name: "Commonwealth and US I Corps artillery", side: 0, kind: howitzer, tubes: 36}
   - {name: "Chinese artillery and mortars", side: 1, kind: howitzer, tubes: 30}
 units:
-  - {name: "The Dukes' company on the Hook (the bend)", side: 0, men: 120, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 20, pos: [73, 38], facing: 1, prone: true, size: company, leaders: [{name: "Maj Lewis Kershaw", rank: "Major"}]}
+  - {name: "The Dukes' company on the Hook (the bend)", side: 0, men: 100, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 20, pos: [73, 38], facing: 1, prone: true, size: company, leaders: [{name: "Maj Lewis Kershaw", rank: "Major"}]}
+  - {name: "Dukes in the tunnels (west)", side: 0, men: 10, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 1, pos: [63, 37], facing: 1, prone: true, size: section}
+  - {name: "Dukes in the tunnels (south)", side: 0, men: 10, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 1, pos: [62, 42], facing: 1, prone: true, size: section}
   - {name: "The Dukes' platoons down the ridge", side: 0, men: 80, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 8, pos: [59, 66], facing: 1, prone: true, size: company}
   - {name: "Vickers machine guns", side: 0, men: 20, quality: regular, weapon: machine_gun, kit: ww2_rifleman, formation: mg, width: 2, pos: [58, 52], facing: 1, prone: true, size: platoon}
   - {name: "Centurions hull-down behind the ridge", side: 0, men: 12, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 3, pos: [77, 92], facing: 1, vehicle: tank, size: section}
