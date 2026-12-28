@@ -1124,13 +1124,14 @@ def _fire_aim(d: Data, us: list, side, field: dict | None, known: dict, bk: tupl
 
 
 def _battery_plan(planned: dict, bk: tuple, attacking: bool):
-    """The battery's planned fire: "attack" (on the defenders' start positions), "hold" (its own
-    defensive fire plan, a battery marked df), or None."""
+    """The battery's planned fire: "attack" (on the defenders' start positions, unless the battery is
+    marked unplanned: an encounter, its side had no fix on the enemy before the fight), "hold" (its
+    own defensive fire plan, a battery marked df), or None."""
     b, kind = bk
     if not _plans(planned, kind):
         return None
     if attacking:
-        return "attack"
+        return None if b.get("unplanned") else "attack"
     return "hold" if b.get("df") else None
 
 

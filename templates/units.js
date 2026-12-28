@@ -3522,7 +3522,7 @@ function fireAim(us, side, field, known, b, K, attacking = false){   // [enemy i
   us.forEach((e, j) => {
     if (e.side === side || !ours.length) return;
     const seen = String(j) in known ? marksOf(e).find(x => spotted(us, field, side, x)) : undefined;
-    const planned = !seen && plan && (attacking ? nearLocated(field, e) : !!b.df && nearOwn(field, side, e));
+    const planned = !seen && plan && (attacking ? !b.unplanned && nearLocated(field, e) : !!b.df && nearOwn(field, side, e));   // unplanned: an encounter, no fix on the enemy before it
     const h = seen || (planned ? e.pos : undefined);
     if (!h || !inReach(b, h) || tooNear(ours, h, Math.max(K.air || K.direct ? 0 : dangerClose(field), K.radius + airScatter(us, field, b, K, h) + (planned ? P.scatter : 0)))) return;
     const u = ours.reduce((a, o) => (hdist(o.pos, e.pos) < hdist(a.pos, e.pos) ? o : a), ours[0]);

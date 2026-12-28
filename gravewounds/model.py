@@ -2963,7 +2963,8 @@ def _support_df_errors(f: dict, kinds: dict, where: str) -> list[str]:
     def bad(s):
         k = kinds.get(s.get("kind")) or {}
         return s["df"] is not True or bool(k.get("air")) or bool(k.get("direct"))
-    return [f"{where}: support {s.get('name')}: df (a defensive fire plan) is true, for guns or mortars only" for s in f.get("support", []) if "df" in s and bad(s)]
+    return [f"{where}: support {s.get('name')}: df (a defensive fire plan) is true, for guns or mortars only" for s in f.get("support", []) if "df" in s and bad(s)]  \
+        + [f"{where}: support {s.get('name')}: unplanned (no planned fire, an encounter) is true" for s in f.get("support", []) if "unplanned" in s and s["unplanned"] is not True]
 
 
 def _phase_when_errors(d: Data, f: dict, where: str) -> list[str]:
