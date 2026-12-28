@@ -16,6 +16,8 @@ By September 1944 the Allies had broken out of Normandy and pursued the remnants
 ### The battle
 At about 8 p.m. on 17 September the 2nd Battalion and men of the brigade reached the north end of the bridge and took it, surprising the German guards. An attack across the bridge to take the far end was beaten back. In all, about 740 to 750 men gathered there with five six-pounders, less than half of them from the 2nd Battalion. On the morning of the 18th the British could hear tanks. Look-outs in the top rooms saw a column of vehicles forming on the south approach. Gräbner came on at speed over the bridge, counting on shock; whether he meant to attack or just dash through is not known. Nearly all his vehicles were hit and stopped in a tangle on the ramp, between the houses held by A Company and overlooked by Brigade HQ. Gräbner was killed, and the survivors went back over the bridge, leaving the road littered with burning vehicles. Frost's force held the bridge without relief until 21 September, while the Germans pounded the houses with tank guns and artillery to burn them out.
 
+{{picture:arnhem-bridge-after}}
+
 ### Where the accounts disagree
 - **The garrison.** About 740 (War History's best estimate) or about 750 (ParaData); the exact number will never be known.
 - **The drop.** Nine miles west of Arnhem (ParaData) or an 8-mile march (War History Online).

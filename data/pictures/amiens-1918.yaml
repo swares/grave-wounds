@@ -1,0 +1,16 @@
+# Pictures for the Amiens section of The World Wars II. Public domain, checked on its source page. The file goes in
+# images/books/world_wars_2/ under `file`; until it is there the book shows a captioned slot with this credit and source.
+- id: amiens-5th-brigade
+  file: amiens-5th-brigade.jpg
+  caption: "Sections of the Australian 5th Brigade with a British Mark V tank behind a slope after reaching the first objective, 8 August 1918."
+  credit: "Australian official photographer, Australian War Memorial, E04923"
+  licence: "Public domain (copyright expired)"
+  source: "https://www.awm.gov.au/collection/E04923"
+  alt: "A black and white photograph of infantrymen waiting on a field beside a tank."
+- id: amiens-longstaff
+  file: amiens-longstaff.jpg
+  caption: "8th August, 1918, painted in 1918–19 by Will Longstaff, Australian official war artist: German prisoners led back toward Amiens."
+  credit: "Will Longstaff"
+  licence: "Public domain (Australian copyright expired)"
+  source: "https://solarspell-dls.sfis.asu.edu/mea/wikipedia/images/2589/258979.jpg.htm"
+  alt: "A wide painting of German prisoners being led across open country toward Amiens."

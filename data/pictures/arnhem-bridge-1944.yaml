@@ -1,0 +1,11 @@
+# Pictures for the Arnhem bridge section of The World Wars II. Public domain, checked on its source page. The file goes
+# in images/books/world_wars_2/ under `file`; until it is there the book shows a captioned slot with this credit and
+# source. The file is on Wikimedia Commons, but its pages could not be fetched from here; `source` is the mirror page
+# that was checked (it carries the Commons description and licence). Swap in the Commons URL when someone can confirm it.
+- id: arnhem-bridge-after
+  file: arnhem-bridge-after.jpg
+  caption: "The Arnhem road bridge immediately after the battle: a German photograph."
+  credit: "Unknown German photographer, Imperial War Museums, HU 2127"
+  licence: "Public domain"
+  source: "https://id.wikipedia.com/wiki/Berkas:Operation_%27market_Garden%27_-_the_Battle_For_Arnhem,_September_1944_HU2127.jpg"
+  alt: "A black and white photograph of the steel arch road bridge at Arnhem after the fighting."

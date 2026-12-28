@@ -1,0 +1,11 @@
+# Pictures for the Prokhorovka section of The World Wars II. Openly licensed, checked on its source page. The file goes
+# in images/books/world_wars_2/ under `file`; until it is there the book shows a captioned slot with this credit and
+# source. The file is on Wikimedia Commons, but its pages could not be fetched from here; `source` is the mirror page
+# that was checked (it carries the Commons description and licence). Swap in the Commons URL when someone can confirm it.
+- id: prokhorovka-t34
+  file: prokhorovka-t34.jpg
+  caption: "A Soviet T-34 near Pokrovka, on the southern face of the Kursk salient, 1943: a German war photograph."
+  credit: "Bundesarchiv, Bild 101I-219-0553A-36 / Koch"
+  licence: "CC BY-SA 3.0 DE"
+  source: "https://solarspell-dls.sfis.asu.edu/mea/wikipedia/images/2352/235224.jpg.htm"
+  alt: "A black and white photograph of a Soviet T-34 tank on the open steppe."

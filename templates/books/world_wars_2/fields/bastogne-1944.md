@@ -14,6 +14,8 @@ On 16 December 1944 the Germans launched their winter offensive through the Arde
 ### The battle
 About 3 a.m. German planes bombed around Rolle; about 3.30 the attack began. In Champs German grenadiers and American riflemen fought house to house. North of Champs, between the village and the highway, the panzergrenadiers and the eighteen tanks broke through the glider infantry's line and moved on Hemroulle, inside the perimeter; their crews reported they had reached the outskirts of Bastogne. Just outside Hemroulle about half the tanks, panzergrenadiers aboard, wheeled west along a cart path toward the rear of the American lines and the 502nd's command post. A pair of tank destroyers knocked out three Mark IVs in quick succession; bazooka teams came up behind the tanks and destroyed two more. By the end of Christmas Day all 18 tanks were wrecks inside the American perimeter.
 
+{{picture:bastogne-resupply}}
+
 ### Where the accounts disagree
 - **Which line the tanks broke.** The 327th Glider Infantry's (manywords.press) or the 401st Glider Infantry's with the 463rd's guns behind (World War II magazine).
 - **The survivors.** All 18 tanks destroyed (the Warfare History Network) or all but one (Traces of War).
