@@ -75,7 +75,7 @@ writeField({
   ends: { at: 601, why: "first light: Full Back is in 3 Para's hands; the battle lasted about twelve hours (the length is our estimate)" },
   objective: { at: [FULLBACK[0], FULLBACK[1]], side: 0, name: "Full Back, the eastern end of Mount Longdon", radius: 10 },
   id: "longdon-1982", name: "Mount Longdon, 11-12 June 1982", sides: ["British", "Argentines"], table: "falklands-1982-wounds",
-  travel: { map: "longdon-1982", place: "Mount Longdon", within: 1, sides: ["British", "Argentines"] },
+  travel: { map: "tumbledown-1982", place: "Mount Longdon", within: 1, sides: ["British", "Argentines"] },
   weather: "{cond: fair, wind: breeze, dir: W, light: night, ground: {mud: 1, snow: 0}}",
   grid, units,
   hexWorks: { trench: TRENCH.filter(h => !isBunker(h)), bunker: BUNKERS },

@@ -68,7 +68,7 @@ writeField({
   ends: { at: 391, why: "before dawn the whole of Two Sisters is taken" },
   objective: { at: [NORTH[0], NORTH[1]], side: 0, name: "Summer Days, the northern peak of Two Sisters", radius: 10 },
   id: "twosisters-1982", name: "Two Sisters, 11-12 June 1982", sides: ["British", "Argentines"], table: "falklands-1982-wounds",
-  travel: { map: "twosisters-1982", place: "Two Sisters", within: 1, sides: ["British", "Argentines"] },
+  travel: { map: "tumbledown-1982", place: "Two Sisters", within: 1, sides: ["British", "Argentines"] },
   weather: "{cond: fair, wind: breeze, dir: W, light: night, ground: {mud: 1, snow: 0}}",
   grid, units,
   hexWorks: { trench: TRENCH },

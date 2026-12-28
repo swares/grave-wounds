@@ -50,7 +50,7 @@ writeField({
   ends: { at: 121, why: "the attack is beaten off; Easy Company holds the district centre (the length is our estimate)" },
   objective: { at: [DC[0], DC[1]], side: 1, name: "the district centre", radius: 8 },
   id: "musaqala-2006", name: "Musa Qala, 26 August 2006", sides: ["British", "Taliban"], table: "oif-oef-2001-wounds",
-  travel: { map: "musaqala-2006", place: "Musa Qala", within: 1, sides: ["British", "Taliban"] },
+  travel: { map: "musaqala-2006", place: "Musa Qala district centre", within: 1, sides: ["British", "Taliban"] },
   weather: "{cond: fair, wind: calm, ground: {mud: 0, snow: 0}}",
   grid, units,
   hexWorks: { trench: WALLRING },

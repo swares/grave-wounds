@@ -106,6 +106,19 @@ not this repository.
 
 ## Deferred work
 
+- **The Late Wars II: what its battlefields lack** (data/books.yaml `late_wars_2`; the project's late-wars-ii-research
+  doc). Gaps, as found:
+  - Ganjgal: the Taliban's split and the helicopters' arrival are ours; the artillery refused is left off (no American guns on the field); the gun trucks' five trips are not scripted.
+  - Grozny 1996: the first morning only, at the government offices (not the airfields, the relief columns or the counter-offensive); drawn as a grid; every number is ours; the travel map is Grozny 1995's.
+  - Mount Longdon: the ridge is drawn by hand; the platoons' strengths, the guns and every time but the 02:00 counter-attack are ours; C Company in reserve is left out; the travel map is Tumbledown's.
+  - Medina Ridge: one task force's slice of the front; every number is ours; the counter-battery fire that destroyed two Iraqi artillery battalions is folded into the American guns.
+  - Musa Qala: one attack of the 40 days (26 August); the town is drawn by hand and the wall as works round the yard; the split of garrison and attackers is ours; the Danes' and the Pathfinders' weeks are left out.
+  - Najaf: the evening assault of 5 August only (not the police station, the downed Huey or the weeks after); the companies' strengths and every militia number are ours; the restrictions on fire into the cemetery are a note, not a rule.
+  - Nasiriyah: the fight at the Saddam Canal bridge only (not the 507th's ambush or Ambush Alley); Company C's split, its AAVs and every Iraqi number are ours; the A-10s' friendly fire is a phase note, not modelled.
+  - Takur Ghar: from Razor 01's crash only (not the SEALs' two landings); the al-Qaeda split and the second chalk's arrival time are ours; the AC-130 and the Predator are left out; the climb is not played.
+  - Two Sisters: the peaks are drawn by hand; the companies' and platoons' strengths and the guns are ours; HMS Glamorgan's Exocet hit is a note, not on the field; the travel map is Tumbledown's.
+  - Wireless Ridge: the ridge is drawn by hand; the companies' strengths and every time but the 21:45 start are ours; C (Patrols) Company is left out; the travel map is Tumbledown's.
+  - Late Wars II pictures: none yet.
 - **Korea and Vietnam II: what its battlefields lack** (data/books.yaml `korea_vietnam_2`; the project's
   korea-vietnam-ii-research doc). Gaps, as found:
   - Imjin (Gloster Hill): the last night on Hill 235 only (not the crossings of the 22nd, Castle Hill, or the breakout); the 350's split between the companies, the guns on call and every Chinese number are ours; the air strikes and the bugle calls are not on the field.

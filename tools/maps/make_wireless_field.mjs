@@ -60,7 +60,7 @@ writeField({
   ends: { at: 541, why: "by the morning of 14 June Wireless Ridge is in 2 Para's hands, and the Argentines fall back on Stanley" },
   objective: { at: [175, RIDGE(175)], side: 0, name: "the eastern half of Wireless Ridge", radius: 12 },
   id: "wireless-1982", name: "Wireless Ridge, 13-14 June 1982", sides: ["British", "Argentines"], table: "falklands-1982-wounds",
-  travel: { map: "wireless-1982", place: "Wireless Ridge", within: 1, sides: ["British", "Argentines"] },
+  travel: { map: "tumbledown-1982", place: "Wireless Ridge", within: 1, sides: ["British", "Argentines"] },
   weather: "{cond: snow, wind: breeze, dir: W, light: night, ground: {mud: 1, snow: 1}}",
   grid, units,
   hexWorks: { trench: TRENCH },

@@ -182,4 +182,23 @@ books:
       a helicopter are left, as the Rules' After the battle says. Wounds heal and fester as the
       Rules' Recovery says: it does not yet count the antibiotics, the tourniquets or the surgical
       teams of these wars.
+  late_wars_2:
+    title: "The Late Wars II"
+    dates: "1982–2009"
+    file: book-late-wars-2.html
+    shares: late_wars   # the same era, armies' figures and wound tables as The Late Wars
+    fields: [longdon-1982, twosisters-1982, wireless-1982, medina-1991, grozny-1996, takurghar-2002, nasiriyah-2003, najaf-2004, musaqala-2006, ganjgal-2009]
+    intro: >-
+      More battles of the late wars: 3 Para on Mount Longdon, 45 Commando on Two Sisters and 2 Para on Wireless Ridge in
+      the Falklands in 1982; the 1st Armored Division at Medina Ridge in 1991; the Chechens' return to Grozny in 1996;
+      the Rangers on Takur Ghar in 2002; Company C at the Saddam Canal bridge in An Nasiriyah in 2003 and the Marines in
+      the Wadi al-Salam cemetery at Najaf in 2004; Easy Company in the district centre at Musa Qala in 2006 and the
+      ambush in the Ganjgal valley in 2009. This book shares The Late Wars' era: the armies' figures and wound tables are
+      repeated here so that each book stands alone. Every rule is in the Rules; this book holds the battlefields.
+    switched_on: >-
+      All three modern modules: [Modern fire](rules.html#fire), [Armour and
+      mines](rules.html#vehicles) and [Air and night devices](rules.html#air), with helicopters,
+      landing by air and thermal sights. The wounded go out by helicopter where a landing zone and
+      a helicopter are left, as the Rules' After the battle says. Wounds heal and fester as the
+      Rules' Recovery says.
 

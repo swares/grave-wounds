@@ -15,7 +15,7 @@ sides: ["British", "Argentines"]
 table: falklands-1982-wounds
 # On the travel map: a fight within `within` hexes of this place offers this field. `sides` are
 # the travel-map sides that stand where each army stands here (British first).
-travel: {map: wireless-1982, place: "Wireless Ridge", within: 1, sides: ["British", "Argentines"]}
+travel: {map: tumbledown-1982, place: "Wireless Ridge", within: 1, sides: ["British", "Argentines"]}
 size: [230, 120]
 weather: {cond: snow, wind: breeze, dir: W, light: night, ground: {mud: 1, snow: 1}}
 # The place the battle was fought for (side: the army that attacked it; radius: the hexes round it that count): the enemy commander's objective.

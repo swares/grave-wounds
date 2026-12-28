@@ -40,7 +40,7 @@ writeField({
   ends: { at: 181, why: "after about three hours the garrisons are cut off and surrounded; the battle goes on until 20 August" },
   objective: { at: [GOV[0], GOV[1]], side: 1, name: "the government offices", radius: 10 },
   id: "grozny-1996", name: "Grozny, 6 August 1996", sides: ["Russians", "Chechens"], table: "chechnya-wounds",
-  travel: { map: "grozny-1996", place: "Grozny", within: 1, sides: ["Russians", "Chechens"] },
+  travel: { map: "grozny-1995", place: "The government offices (1996)", within: 1, sides: ["Russians", "Chechens"] },
   weather: "{cond: fair, wind: calm, ground: {mud: 0, snow: 0}}",
   grid, units,
   support: [

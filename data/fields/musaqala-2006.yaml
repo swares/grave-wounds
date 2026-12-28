@@ -14,7 +14,7 @@ sides: ["British", "Taliban"]
 table: oif-oef-2001-wounds
 # On the travel map: a fight within `within` hexes of this place offers this field. `sides` are
 # the travel-map sides that stand where each army stands here (British first).
-travel: {map: musaqala-2006, place: "Musa Qala", within: 1, sides: ["British", "Taliban"]}
+travel: {map: musaqala-2006, place: "Musa Qala district centre", within: 1, sides: ["British", "Taliban"]}
 size: [140, 110]
 weather: {cond: fair, wind: calm, ground: {mud: 0, snow: 0}}
 # The place the battle was fought for (side: the army that attacked it; radius: the hexes round it that count): the enemy commander's objective.

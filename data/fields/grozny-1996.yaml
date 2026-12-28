@@ -15,7 +15,7 @@ sides: ["Russians", "Chechens"]
 table: chechnya-wounds
 # On the travel map: a fight within `within` hexes of this place offers this field. `sides` are
 # the travel-map sides that stand where each army stands here (Russians first).
-travel: {map: grozny-1996, place: "Grozny", within: 1, sides: ["Russians", "Chechens"]}
+travel: {map: grozny-1995, place: "The government offices (1996)", within: 1, sides: ["Russians", "Chechens"]}
 size: [160, 120]
 weather: {cond: fair, wind: calm, ground: {mud: 0, snow: 0}}
 # The place the battle was fought for (side: the army that attacked it; radius: the hexes round it that count): the enemy commander's objective.

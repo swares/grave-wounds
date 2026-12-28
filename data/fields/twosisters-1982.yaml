@@ -14,7 +14,7 @@ sides: ["British", "Argentines"]
 table: falklands-1982-wounds
 # On the travel map: a fight within `within` hexes of this place offers this field. `sides` are
 # the travel-map sides that stand where each army stands here (British first).
-travel: {map: twosisters-1982, place: "Two Sisters", within: 1, sides: ["British", "Argentines"]}
+travel: {map: tumbledown-1982, place: "Two Sisters", within: 1, sides: ["British", "Argentines"]}
 size: [220, 130]
 weather: {cond: fair, wind: breeze, dir: W, light: night, ground: {mud: 1, snow: 0}}
 # The place the battle was fought for (side: the army that attacked it; radius: the hexes round it that count): the enemy commander's objective.

@@ -45,7 +45,7 @@ writeField({
   ends: { at: 121, why: "the Marines are back at the cemetery's edge at dark" },
   objective: { at: [90, 72], side: 1, name: "the tombs north of the south wall", radius: 14 },
   id: "najaf-2004", name: "Najaf, 5 August 2004", sides: ["Marines", "Mahdi Militia"], table: "oif-oef-2001-wounds",
-  travel: { map: "najaf-2004", place: "Najaf", within: 1, sides: ["Marines", "Mahdi Militia"] },
+  travel: { map: "najaf-2004", place: "The Wadi al-Salam cemetery", within: 1, sides: ["Marines", "Mahdi Militia"] },
   weather: "{cond: fair, wind: calm, ground: {mud: 0, snow: 0}}",
   grid, units,
   support: [
