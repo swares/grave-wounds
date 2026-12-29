@@ -276,6 +276,10 @@ not this repository.
     from an Australian post kept them off). The Snipe split traced: B Company's guns knock out more of the
     southern groups once they are two units, and the Axis breaks before the 17:00 counter-stroke more often.
     Left: An Loc's PT-76s and Snipe's Crusader IIIs (no counts found).
+    On the benchmark (run 52585938380; 2,903 of 3,744 runs as fought, was 2,892): Takur Ghar 17 (6), Snipe 32 (23),
+    Debecka 36 (28), 73 Easting 34 (32), An Loc 35 (33); Prokhorovka 25 (28) though the Germans now lose 16% to the
+    Soviets' 29% (20% and 27%); Betio 17 (22), Naktong 23 (28), Hue 13 (17), Nasiriyah 21 (25), the Hook 30 (32).
+    The drops are recorded, not tuned.
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.
