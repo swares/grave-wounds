@@ -149,5 +149,5 @@ units:
   - {name: "Border police platoon", side: 0, men: 30, quality: green, weapon: rifle_assault, kit: none, formation: extended, width: 6, pos: [112, 60], facing: 0, prone: true, size: platoon}
   - {name: "Meyer and Rodriguez-Chavez's gun trucks (the rally point)", side: 0, men: 8, quality: veteran, weapon: machine_gun, kit: none, formation: armour, width: 2, pos: [12, 58], facing: 0, vehicle: apc, size: section, leaders: [{name: "Dakota Meyer", rank: "Corporal"}, {name: "Juan Rodriguez-Chavez", rank: "Staff Sergeant"}]}
   - {name: "Taliban on the northern hillside", side: 1, men: 50, quality: regular, weapon: rifle_assault, kit: none, formation: extended, width: 10, pos: [120, 29], facing: 4, prone: true, size: platoon}
-  - {name: "Taliban on the southern hillside", side: 1, men: 50, quality: regular, weapon: machine_gun, kit: none, formation: mg, width: 10, pos: [140, 85], facing: 1, prone: true, size: platoon}
+  - {name: "Taliban on the southern hillside", side: 1, men: 50, quality: regular, weapon: rifle_assault, kit: none, formation: extended, width: 10, pos: [140, 85], facing: 1, prone: true, size: platoon}
   - {name: "Taliban in the village", side: 1, men: 50, quality: regular, weapon: rpg, kit: none, formation: extended, width: 10, pos: [184, 56], facing: 3, prone: true, size: platoon}

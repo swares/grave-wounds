@@ -553,3 +553,15 @@ iwo-jima-1945:
   source: "https://en.wikipedia.org/wiki/Battle_of_Iwo_Jima"
   hold:   # the neck was crossed and Suribachi cut off, but its slopes held that day
     - "Suribachi's northern slopes"
+najaf-2004:
+  source: "https://www.mca-marines.org/leatherneck/the-battle-for-najaf-part-1-assaulting-the-valley-of-peace/"
+  withdraw:   # before dark Lt Col Mayer halted the assault and pulled back to the cemetery's edge (Leatherneck); the time is ours
+    - {unit: "Company A, BLT 1/4", at: 91, to: S}
+    - {unit: "The 81 mm mortar platoon, fighting on foot", at: 91, to: S}
+    - {unit: "Company C, BLT 1/4", at: 91, to: S}
+    - {unit: "Four tanks along the south wall", at: 91, to: S}
+    - {unit: "LAVs along the wall", at: 91, to: S}
+
+fetterman-1866:
+  source: "https://en.wikipedia.org/wiki/Fetterman_Fight"
+  fight_on: [0]   # all 81 of Fetterman's command were killed; none was taken
