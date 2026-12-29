@@ -11,6 +11,9 @@ In the invasion of Iraq in March 2003, Task Force Tarawa, the 2nd Marine Expedit
 ### The battle
 On 23 March 5,800 Marines and sailors of Task Force Tarawa began the battle. After a delay, the 1st Battalion, 2nd Marines attacked from the south with AAVs and Cobra gunships. Three tanks led over the Euphrates bridge unopposed; the lead companies, turning east, were stopped by ground made marsh by a rainstorm. The trail company, Company C, crossed the Euphrates bridge, bypassed them and went straight to the Saddam Canal bridge, four kilometres under heavy fire from buildings on both sides of the road. Nearing the bridge it was hit by small arms and an RPG barrage, and two AAVs took direct hits. It went on to the north side and kept taking fire from the north and east: RPGs, mortars, artillery, and four Iraqi tanks hidden behind a building. Company C called for air support, and A-10s overhead mistook it for an Iraqi mechanised unit and strafed its AAVs. The second objective was seized at about 1130Z (2.30 p.m. local). Eighteen men of Company C were killed that day and eight AAVs disabled, the Marines' bloodiest day of the invasion.
 
+
+{{picture:nasiriyah-aav}}
+
 ### Where the accounts disagree
 - **The A-10s.** At least one Marine killed (Wikipedia, in one version), eight (Task and Purpose, after the *Chicago Tribune*), or possibly as many as 17.
 - **The Iraqis.** Fedayeen and the 11th Infantry Division; no count of those at the canal bridge was found.

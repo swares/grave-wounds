@@ -1,0 +1,9 @@
+# Pictures for this section of The Late Wars II. Public domain, checked on its source page. The file goes in
+# images/books/late_wars_2/ under `file`; until it is there the book shows a captioned slot with this credit and source.
+- id: takurghar-razor01
+  file: takurghar-razor01.jpg
+  caption: "Razor 01, the MH-47E Chinook shot down on the top, on Takur Ghar after the battle."
+  credit: "Department of Defense, via DVIDS, 070424-D-D0439-3255"
+  licence: "Public domain (work of the US Department of Defense)"
+  source: "https://www.dvidshub.net/image/9159269/chinook-helicopter-atop-takur-ghar-after-fierce-battle-during-operation-anaconda"
+  alt: "A photograph of a wrecked twin-rotor helicopter on a mountaintop."

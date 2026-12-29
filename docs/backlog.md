@@ -124,7 +124,10 @@ not this repository.
     seven Rangers at the wreck break before the second chalk comes); Nasiriyah (Company C is driven off the bridge,
     losing 37%); Najaf (the Marines clear the tombs, where they pulled back at dark, losing 7% to the militia's 36%);
     Ganjgal (as fought, but the Americans and Afghans lose 94%, against 13 killed in about 106). Recorded, not tuned.
-  - Late Wars II pictures: none yet.
+  - Late Wars II pictures: Medina Ridge (Abrams in Desert Storm, not at the ridge itself), Takur Ghar (Razor 01's wreck)
+    and Nasiriyah (a destroyed AAV) have one each from US government sources; none of the files is in images/books/late_wars_2/
+    yet. The Falklands photographs are still Crown copyright; nothing with a clear licence was found for Grozny, Najaf, Musa
+    Qala or Ganjgal.
 - **Korea and Vietnam II: what its battlefields lack** (data/books.yaml `korea_vietnam_2`; the project's
   korea-vietnam-ii-research doc). Gaps, as found:
   - Imjin (Gloster Hill): the last night on Hill 235 only (not the crossings of the 22nd, Castle Hill, or the breakout); the 350's split between the companies, the guns on call and every Chinese number are ours; the air strikes and the bugle calls are not on the field.
