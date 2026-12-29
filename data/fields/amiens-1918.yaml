@@ -219,7 +219,7 @@ support:
 units:
   - {name: "Australian infantry, first wave", side: 0, men: 2000, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 140, pos: [99, 160], facing: 1, size: regiment}
   - {name: "Australian infantry, second wave", side: 0, men: 1500, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 140, pos: [99, 172], facing: 1, size: regiment}
-  - {name: "Mark V tanks with the infantry", side: 0, men: 48, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 12, pos: [95, 140], facing: 1, vehicle: tank, size: platoon}
+  - {name: "Mark V tanks with the infantry", side: 0, men: 48, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 12, pos: [95, 140], facing: 1, vehicle: tank, model: mark5, size: platoon}
   - {name: "German front-line infantry", side: 1, men: 800, quality: green, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 180, pos: [100, 60], facing: 4, prone: true, size: battalion}
   - {name: "German machine guns", side: 1, men: 40, quality: regular, weapon: machine_gun, kit: none, formation: mg, width: 8, pos: [100, 62], facing: 4, prone: true, size: platoon}
   - {name: "German support companies", side: 1, men: 600, quality: green, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 120, pos: [100, 24], facing: 4, prone: true, size: battalion}

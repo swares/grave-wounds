@@ -164,7 +164,7 @@ units:
   - {name: "Dukes in the tunnels (south)", side: 0, men: 10, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 1, pos: [62, 42], facing: 1, prone: true, size: section}
   - {name: "The Dukes' platoons down the ridge", side: 0, men: 80, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 8, pos: [59, 66], facing: 1, prone: true, size: company}
   - {name: "Vickers machine guns", side: 0, men: 20, quality: regular, weapon: machine_gun, kit: ww2_rifleman, formation: mg, width: 2, pos: [58, 52], facing: 1, prone: true, size: platoon}
-  - {name: "Centurions hull-down behind the ridge", side: 0, men: 12, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 3, pos: [77, 92], facing: 1, vehicle: tank, size: section}
+  - {name: "Centurions hull-down behind the ridge", side: 0, men: 12, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 3, pos: [77, 92], facing: 1, vehicle: tank, model: centurion3, size: section}
   - {name: "The Dukes' counter-attack company", side: 0, men: 120, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 16, pos: [59, 108], facing: 1, size: company, leaders: [{name: "Lt Col F. R. St P. Bunbury", rank: "Lieutenant-Colonel"}]}
   - {name: "Chinese assault battalion (first attack)", side: 1, men: 600, quality: veteran, weapon: rifle_service, kit: none, formation: extended, width: 40, pos: [70, 12], facing: 4, size: battalion}
   - {name: "Chinese assault battalion (second attack)", side: 1, men: 600, quality: veteran, weapon: rifle_service, kit: none, formation: extended, width: 40, pos: [70, 4], facing: 4, size: battalion}

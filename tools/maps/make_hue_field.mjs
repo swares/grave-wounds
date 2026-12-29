@@ -49,8 +49,8 @@ const grid = groundGrid(COLS, ROWS, kind);
 const US = { side: 0, facing: 0 }, NV = { side: 1, facing: 3 };
 const MARINE = { quality: "regular", weapon: "rifle_assault", kit: "vietnam_usmc", formation: "extended", mounted: false, masks: true };   // every man of 2/5 carried a gas mask (2/5's chronology)
 const MG = { quality: "regular", weapon: "machine_gun", kit: "vietnam_usmc", formation: "mg", mounted: false };
-const TANK = { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank" };
-const ONTOS = { ...TANK, vehicle: "ontos" };
+const TANK = { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "m48a3" };
+const ONTOS = { ...TANK, vehicle: "ontos", model: undefined };
 const PAVN = { quality: "veteran", weapon: "rifle_assault", kit: "none", formation: "extended", mounted: false, prone: true };
 // Leaders from the accounts (heroes.field_leaders), commissioned officers with the unit they led,
 //   ranks as the sources give them. Sources: https://historynet.com/?p=13737864

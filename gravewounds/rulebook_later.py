@@ -254,7 +254,7 @@ def _tank_models(d: Data) -> str:
     M, rows = d.units["vehicles"].get("models") or {}, []
     for m in M.values():
         plate = lambda p: f"{p[0]} mm" + (f" at {p[1]}°" if p[1] else "")
-        pen = ", ".join(f"{x:g} mm at {_field(d, r)}" for r, x in m["pen"]) + (f" (plate at {m['at']}°)" if m.get("at") else "")
+        pen = ", ".join(f"{x:g} mm at {_field(d, r)}" for r, x in m.get("pen", [])) + (f" (plate at {m['at']}°)" if m.get("at") else "") or "—"
         rows.append([m["name"], plate(m["front"]) if "front" in m else "—", plate(m["side"]) if "side" in m else "—", pen])
     return _md(["Model", "Front", "Side", "Gun's penetration"], rows)
 

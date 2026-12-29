@@ -427,6 +427,7 @@ legend{padding:0}
         </div>
         <div class="toolbar">
           <span id="vehicle-box" hidden><label for="sel-vehicle" class="sr">Vehicles</label><select id="sel-vehicle" title="Tanks, armoured carriers or gun tractors: Men is then how many vehicles" style="width:auto"></select></span>
+          <span id="model-box" hidden><label for="sel-model" class="sr">Model</label><select id="sel-model" title="A tank's or anti-tank gun's model: a main gun's hit between two models goes by penetration against armour (the rules' Tank models)" style="width:auto"></select></span>
           <label class="check"><input type="checkbox" id="chk-mounted"> Mounted</label>
           <span id="air-box" hidden><label class="check"><input type="checkbox" id="chk-air"> By air at</label> <label for="sel-lz" class="sr">Landing zone</label><select id="sel-lz" style="width:auto"></select></span>
           <span id="guns-box" hidden><label for="sel-guns" class="sr">Guns</label><select id="sel-guns" title="Smoothbores fire round shot; rifled guns reach further with percussion shell; howitzers fire shell over anything between" style="width:auto">
@@ -3092,7 +3093,8 @@ function vehicleInfo(u, K){                       // the selected vehicle unit: 
   let room = K.carry ? `; carries ${K.carry} men a vehicle (room for ${carries(u)})` + aboard : "";
   if (K.rides) room = `; ${K.rides} men can ride on each hull, exposed to small arms (room for ${carries(u)})` + aboard;
   if (K.tows) room = `; tows ${nOf(K.tows, "anti-tank gun")} a vehicle (${nOf(tows(u), "gun")}), its crew riding` + (u.riders ? `; towing ${esc(u.riders.name)}` : "");
-  return `${vehiclesLeft(u)} of ${Math.ceil(u.start / K.crew)} ${K.name.toLowerCase()} (${K.crew} crew each); ${gun}; ${armourWords(u, K)}; a hit in the flank or rear is worse${room}${dmg}`;
+  const mdl = u.model && FD.units.vehicles.models?.[u.model];
+  return `${vehiclesLeft(u)} of ${Math.ceil(u.start / K.crew)} ${K.name.toLowerCase()}${mdl ? ` (${esc(mdl.name)})` : ""} (${K.crew} crew each); ${gun}; ${armourWords(u, K)}; a hit in the flank or rear is worse${room}${dmg}`;
 }
 function gunsInfo(u){                             // the Guns line of the selected battery
   const lost = u.guns_lost ? `, ${u.guns_lost} knocked out` : "", left = ammoLeft(u);
@@ -4219,6 +4221,7 @@ function fillChoices(){
   $("#sel-form").innerHTML = Object.entries(FD.units.formations).filter(([k]) => k !== "armour").map(([k, f]) => `<option value="${k}">${f.name}</option>`).join("");
   $("#sel-field").innerHTML = `<option value="">Open ground (${DEFAULT_SIZE.join(" × ")})</option>` + fieldOptions();
   $("#sel-field").value = S.fieldId || "";
+  modelChoices();
 }
 function reshape(dw){                            // set-up: a wider or narrower front, if it fits
   const u = selUnit(); if (!u) return;
@@ -4234,6 +4237,14 @@ function pickedSide(){                            // {f: the force picked or nul
   const side = f ? forceSide(f) : S.sides[+pick.slice(2)] || S.sides[0];
   return { f, side, k: S.sides.indexOf(side) };
 }
+function modelChoices(){                          // the Model list for the form: tank models for a vehicle with a main gun, gun-only ones for an anti-tank gun; hidden otherwise
+  const vk = vehiclesHere() ? $("#sel-vehicle").value : "", M = FD.units.vehicles?.models || {}, was = $("#sel-model").value;
+  const tank = vk && FD.units.vehicles.kinds[vk].gun, gun = !vk && isAtGun({ weapon: $("#sel-weapon").value });
+  const fits = Object.entries(M).filter(([, m]) => tank ? m.front : gun ? !m.front && m.pen : false);
+  $("#model-box").hidden = !fits.length;
+  $("#sel-model").innerHTML = `<option value="">No model (by its armour)</option>` + fits.map(([k, m]) => `<option value="${k}">${esc(m.name)}</option>`).join("");
+  $("#sel-model").value = fits.some(([k]) => k === was) ? was : "";
+}
 function unitKit(vk){                             // weapon, kit, formation and mounted from the form, or a vehicle unit's fixed ones
   if (vk) return { weapon: "machine_gun", kit: "none", formation: "armour", mounted: false };
   const weapon = $("#sel-weapon").value;
@@ -4246,7 +4257,7 @@ function addUnit(){
   const vk = vehiclesHere() ? $("#sel-vehicle").value : "", crew = vk ? FD.units.vehicles.kinds[vk].crew : 1;
   const asked = Math.max(1, Number.parseInt($("#in-men").value, 10) || 1) * crew, men = f ? Math.min(asked, reserve(f)) : asked;
   const u = newUnit({ name: $("#in-name").value.trim() || `Unit ${S.seq}`, side, banner: f && f.side !== side ? f.side : null, force: f ? f.id : null, men, quality: $("#sel-quality").value,
-    ...unitKit(vk), guns: $("#sel-guns").value, vehicle: vk || undefined, pos: [k ? SIZE[0] - 8 : 7, 2], facing: k ? 3 : 0 });
+    ...unitKit(vk), guns: $("#sel-guns").value, vehicle: vk || undefined, model: (!$("#model-box").hidden && $("#sel-model").value) || undefined, pos: [k ? SIZE[0] - 8 : 7, 2], facing: k ? 3 : 0 });
   if (FD.units.heliborne && $("#chk-air").checked) return byAir(u, f);
   return mid ? bringOn(u, k) : setUp(u, k);
 }
@@ -4548,7 +4559,9 @@ function init(){
     else if (isMg(e.target.value)) $("#sel-form").value = "mg";
     else if (isAtGun({ weapon: e.target.value })) $("#sel-form").value = "at_gun";
     $("#guns-box").hidden = !gun;
+    modelChoices();
   };
+  $("#sel-vehicle").onchange = modelChoices;
   $("#guns-box").hidden = !isGun($("#sel-weapon").value);
   $("#btn-field").onclick = () => { loadBattlefield($("#sel-field").value, $("#chk-armies").checked); fillChoices(); render() };
   $("#btn-add-hero").onclick = addHero;

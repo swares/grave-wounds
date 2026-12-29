@@ -6,8 +6,8 @@
 # company sectors are ours. The Axis attacks the accounts number are drawn at those numbers; the
 # rest, and where each came from, are ours, with round numbers. A tank unit is four men to a tank.
 # Panzers play as heavy armour, the Italian M13s, M14s and Semoventi as light. Tanks and guns fire by model (units.yaml
-# vehicles.models): the Panzers as short-gunned Panzer IIIs but the long-gunned group (Panzer IV F2s), the Italians as M14/41s,
-# the British as 75 mm Shermans (the Crusaders not drawn apart), the six-pounders with AP shot. The British artillery
+# vehicles.models): the Panzers as short-gunned Panzer IIIs but the long-gunned group (Panzer IV F2s), the Italians as M14/41s
+# and Semoventi, the British as 75 mm Shermans and Crusader IIs (their Crusader IIIs not drawn apart), the six-pounders with AP shot. The British artillery
 # is not on call (the observer was lost at 04:00), and the friendly fire is not played. Clock: GMT+3.
 # The camelthorn is not drawn: the rules' scrub would keep tanks out of it, and it stopped none here.
 # The hollow's low middle, where the carriers and sappers stand, is drawn inside a narrow ring of slope:
@@ -43,7 +43,7 @@ phases:
   - {name: "First light", at: 1, note: "06:15: the German and Italian tank groups leave their leaguers and pass across the front; the guns engage them broadside at about 800 yards."}
   - {name: "Civil dawn", at: 36, note: "06:50: light enough to lay a gun at 800 yards (the rules' dusk allows no aimed fire beyond 20 hexes; the guns were firing at the passing columns by then).", light: day}
   - {name: "Sunrise", at: 61, note: "07:15."}
-  - {name: "24th Armoured Brigade", at: 76, note: "07:30: 47th and 41st RTR come over the ridge to the east (and fire on Snipe by mistake); long-gunned Panzers come up from the south to meet them.", arrive: ["47th RTR (Shermans and Crusaders)", "41st RTR", "Long-gunned Panzers from the south"]}
+  - {name: "24th Armoured Brigade", at: 76, note: "07:30: 47th and 41st RTR come over the ridge to the east (and fire on Snipe by mistake); long-gunned Panzers come up from the south to meet them.", arrive: ["47th RTR's Shermans", "47th RTR's Crusaders", "41st RTR's Shermans", "41st RTR's Crusaders", "Long-gunned Panzers from the south"]}
   - {name: "The brigade pulls back", at: 166, note: "09:00: 47th RTR, down to five Shermans and six Crusaders, and 41st RTR go back behind the ridge."}
   - {name: "Italian infantry", at: 226, note: "About 10:00: Bersaglieri mass to the west; the carriers go out at them.", arrive: ["Bersaglieri of the Littorio"]}
   - {name: "A dozen Italian tanks", at: 256, note: "About 10:30: Italian tanks from the west, with Germans on their right.", arrive: ["A dozen Italian tanks from the west", "German tanks on the Italians' right"]}
@@ -229,10 +229,13 @@ units:
   - {name: "B Company's riflemen", side: 0, men: 30, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 10, pos: [114, 94], facing: 5, prone: true, holds_fire: true, size: platoon}
   - {name: "The carriers (scout and carrier platoons)", side: 0, men: 66, quality: veteran, weapon: machine_gun, kit: none, formation: armour, width: 11, pos: [100, 78], facing: 1, vehicle: apc, size: platoon, leaders: [{name: "Dick Flower", rank: "Lieutenant"}]}
   - {name: "7th Field Squadron's sappers", side: 0, men: 16, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 4, pos: [101, 86], facing: 1, prone: true, size: platoon}
-  - {name: "47th RTR (Shermans and Crusaders)", side: 0, men: 96, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 12, pos: [187, 52], facing: 2, vehicle: tank, model: sherman75, size: battalion}
-  - {name: "41st RTR", side: 0, men: 96, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 12, pos: [187, 104], facing: 3, vehicle: tank, model: sherman75, size: battalion}
+  - {name: "47th RTR's Shermans", side: 0, men: 64, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 8, pos: [185, 48], facing: 2, vehicle: tank, model: sherman75, size: company}
+  - {name: "47th RTR's Crusaders", side: 0, men: 32, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 4, pos: [183, 58], facing: 2, vehicle: tank, model: crusader2, size: company}
+  - {name: "41st RTR's Shermans", side: 0, men: 64, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 8, pos: [185, 100], facing: 3, vehicle: tank, model: sherman75, size: company}
+  - {name: "41st RTR's Crusaders", side: 0, men: 32, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 4, pos: [183, 110], facing: 3, vehicle: tank, model: crusader2, size: company}
   - {name: "15th Panzer's tanks, passing north at dawn", side: 1, men: 60, quality: veteran, weapon: machine_gun, kit: none, formation: armour, width: 15, pos: [135, 10], facing: 3, vehicle: tank, model: pz3_l42, size: company}
-  - {name: "Littorio's tanks and Semoventi, passing south at dawn (Stiffelmayer)", side: 1, men: 68, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 17, pos: [128, 150], facing: 2, vehicle: tank, armour: light, model: m14_41, size: company}
+  - {name: "Littorio's tanks, passing south at dawn (Stiffelmayer)", side: 1, men: 52, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 12, pos: [126, 148], facing: 2, vehicle: tank, armour: light, model: m14_41, size: company}
+  - {name: "Littorio's Semoventi, with Stiffelmayer's tanks", side: 1, men: 16, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 5, pos: [122, 158], facing: 2, vehicle: tank, armour: light, model: semovente, size: platoon}
   - {name: "Long-gunned Panzers from the south", side: 1, men: 100, quality: veteran, weapon: machine_gun, kit: none, formation: armour, width: 25, pos: [52, 154], facing: 1, vehicle: tank, model: pz4_f2, size: company}
   - {name: "Bersaglieri of the Littorio", side: 1, men: 200, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 24, pos: [16, 92], facing: 4, size: company}
   - {name: "A dozen Italian tanks from the west", side: 1, men: 48, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 12, pos: [12, 70], facing: 0, vehicle: tank, armour: light, model: m14_41, size: company}

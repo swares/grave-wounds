@@ -4116,10 +4116,12 @@ hollow of Snipe, west of the Kidney feature at El Alamein.
   the rules): 239 Battery's six to the north and north-east, A Company's four to the north-west,
   C Company's four to the south-west, B Company's five to the south-east; 30 riflemen of each of
   A, B and C Companies behind their guns, the 22 carriers (armoured carriers) and the 16 sappers
-  in the middle. 47th and 41st RTR (24 tanks each, ours) come over the eastern ridge at 07:30
-  and go back at 09:00 (data/orders.yaml); the rest hold.
+  in the middle. 47th and 41st RTR (24 tanks each, ours: 16 Shermans and 8 Crusaders each, the
+  brigade's third of Crusaders) come over the eastern ridge at 07:30 and go back at 09:00
+  (data/orders.yaml); the rest hold.
 - Axis, in waves (tanks four men to a tank; the Panzers heavy armour, the Italian M13s, M14s and
-  Semoventi light): 15 German tanks passing north and 17 Italian passing south at dawn; 25
+  Semoventi light; by model, units.yaml vehicles.models): 15 German tanks passing north and 13 Italian
+  tanks and 4 Semoventi (the split ours) passing south at dawn; 25
   long-gunned Panzers from the south at 07:30; 200 Bersaglieri at 10:00; a dozen Italian tanks
   and eight German at 10:30; nine Italian over the western ridge at 13:00; and at 17:00 Rommel's
   counter-stroke, 15 Panzer IIIs on the north-west with 30 German and 10 Italian tanks from the
@@ -4801,11 +4803,12 @@ every other number is ours. The objective is the house. It is drawn by `tools/ma
 **Prokhorovka, 12 July 1943 (Hill 252.2)** (`data/fields/prokhorovka-1943.yaml`), in The World Wars II. The field is
 260 × 180 hexes, about 2,600 by 1,560 m, with north at the top: the Oktyabrsky state farm (buildings) on the west, Hill
 252.2 with long slopes in the middle, a deep anti-tank ditch across the east slope with one narrow crossing, the railway
-embankment (rough) running south-west, and the steppe toward Prokhorovka on the east. The Soviets, facing west: the 31st
-and 32nd Tank Brigades' 120 tanks, the 25th Tank Brigade's 55 south of the embankment, 400 tank riders and motor
+embankment (rough) running south-west, and the steppe toward Prokhorovka on the east. The Soviets, facing west: the 32nd
+Tank Brigade's 60 T-34s in front, the 31st's 29 T-34s and 38 T-70s behind, the 25th Tank Brigade's 31 T-34s and 25
+T-70s south of the embankment (the 29th Tank Corps' report of 11 July, Dupuy Institute), 400 tank riders and motor
 riflemen, 24 guns on call. The Germans: Peiper's 400 on the hill, Ribbentrop's seven Panzer IVs west of it, Wittmann's
 four Tigers, 40 at anti-tank guns, 600 of the 1st SS Panzergrenadier Regiment south of the embankment, 18 guns on call.
-The tank numbers are the sources' (Warfare History Network); every other number is ours. The objective is the hilltop.
+The tank numbers are the sources' (Warfare History Network, the Dupuy Institute); every other number is ours. The objective is the hilltop.
 It is drawn by `tools/maps/make_prokhorovka_field.mjs`.
 
 **Betio, Tarawa, 20 November 1943** (`data/fields/betio-1943.yaml`), in The World Wars II. The field is 280 × 140

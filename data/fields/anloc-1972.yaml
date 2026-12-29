@@ -214,6 +214,6 @@ units:
   - {name: "Regional and Popular Forces", side: 0, men: 400, quality: green, weapon: rifle_assault, kit: vietnam_army, formation: extended, width: 30, pos: [64, 132], facing: 1, prone: true, size: battalion}
   - {name: "Anti-tank teams with M72 LAWs", side: 0, men: 60, quality: regular, weapon: rpg, kit: vietnam_army, formation: extended, width: 6, pos: [73, 70], facing: 1, prone: true, size: platoon}
   - {name: "US advisers with the 5th Division", side: 0, men: 6, quality: veteran, weapon: rifle_assault, kit: vietnam_army, formation: extended, width: 1, pos: [66, 118], facing: 1, prone: true, fac: true, size: section}
-  - {name: "T-54s and PT-76s down the main street", side: 1, men: 160, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 3, pos: [70, 18], facing: 4, vehicle: tank, size: battalion}
+  - {name: "T-54s and PT-76s down the main street", side: 1, men: 160, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 3, pos: [70, 18], facing: 4, vehicle: tank, model: t54, size: battalion}
   - {name: "9th Division regiment from the north-east", side: 1, men: 1500, quality: veteran, weapon: rifle_assault, kit: none, formation: extended, width: 50, pos: [106, 14], facing: 4, size: regiment}
   - {name: "9th Division regiment from the north", side: 1, men: 1200, quality: veteran, weapon: rifle_assault, kit: none, formation: extended, width: 44, pos: [40, 10], facing: 4, size: regiment}

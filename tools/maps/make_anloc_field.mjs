@@ -40,7 +40,7 @@ const units = [
   // the advisers worked with the USAF forward air controllers overhead, finding the targets and adjusting the strikes
   // (HistoryNet, "An Loc heroes"); their number and place, with the division's headquarters, are ours
   at("US advisers with the 5th Division", RV, 6, { ...ARVN, quality: "veteran", fac: true }, 1, [66, 118], N),
-  at("T-54s and PT-76s down the main street", NV, 160, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank" }, 3, [STREET, 18], S),
+  at("T-54s and PT-76s down the main street", NV, 160, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "t54" }, 3, [STREET, 18], S),   // the PT-76s among them not drawn apart
   at("9th Division regiment from the north-east", NV, 1500, PAVN, 50, [106, 14], S),
   at("9th Division regiment from the north", NV, 1200, PAVN, 44, [40, 10], S),
 ];

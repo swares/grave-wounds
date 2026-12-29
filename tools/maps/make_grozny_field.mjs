@@ -34,7 +34,7 @@ const grid = groundGrid(COLS, ROWS, kind);
 const RU = { side: 0, facing: N }, CH = { side: 1, facing: S };
 const SOLDIER = { quality: "green", weapon: "rifle_assault", kit: "ww2_rifleman", formation: "extended", mounted: false };
 const BMP = { quality: "green", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "ifv" };
-const TANK = { ...BMP, vehicle: "tank" };
+const TANK = { ...BMP, vehicle: "tank", model: "t72a" };   // Grozny saw T-72s, T-72As and T-72Bs (globalsecurity.org); the 131st's as T-72As is ours
 const FIGHTER = { quality: "veteran", weapon: "rifle_assault", kit: "none", formation: "extended", mounted: false, prone: true };
 const RPG = { ...FIGHTER, weapon: "rpg" };
 const MG = { quality: "veteran", weapon: "machine_gun", kit: "none", formation: "mg", mounted: false, prone: true };
