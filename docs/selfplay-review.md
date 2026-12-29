@@ -159,7 +159,9 @@ men each, before the limit). Albuera ran before the changes that matter to it an
   as 100-300-hex blocks on a narrow ridge. This is the battlefields' data. *Tried, 16 October: see
   "Followed up" below; the Poles now come on as companies, February stays as battalions.*
 - **Tank kinds by era** (an M1A1 is not a T-34 or a T-72): fire control and armour by generation,
-  and vehicle units' morale (a tank troop does not break on losing a few crewmen).
+  and vehicle units' morale (a tank troop does not break on losing a few crewmen). *Fire control by war since; tank and anti-tank gun models
+  (penetration against armour, units.yaml vehicles.models) on the nine battlefields where guns
+  meet tanks, 29 December 2026. Vehicle morale stays as it is.*
 - **Archery against armour and horses** at Agincourt: the arrow-storm's effect on horses and on
   men struggling in mud is missing.
 - **Men in rubble and cellars** (Cassino town): harder to find and to hit, or more of them.

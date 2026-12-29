@@ -218,7 +218,7 @@ units:
   - {name: "A Company and 1st Battalion, 502nd PIR, in Champs", side: 0, men: 300, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 12, pos: [51, 60], facing: 3, prone: true, size: battalion}
   - {name: "1st Battalion, 502nd PIR, reserve by Rolle", side: 0, men: 300, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 16, pos: [123, 34], facing: 3, size: battalion}
   - {name: "401st Glider Infantry in the line to the highway", side: 0, men: 500, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 40, pos: [109, 110], facing: 3, prone: true, size: battalion}
-  - {name: "Tank destroyers by Hemroulle and Rolle", side: 0, men: 16, quality: veteran, weapon: machine_gun, kit: none, formation: armour, width: 4, pos: [161, 90], facing: 3, vehicle: tank, size: platoon}
+  - {name: "Tank destroyers by Hemroulle and Rolle", side: 0, men: 16, quality: veteran, weapon: machine_gun, kit: none, formation: armour, width: 4, pos: [161, 90], facing: 3, vehicle: tank, model: m18, size: platoon}
   - {name: "77th Volksgrenadiers against Champs", side: 1, men: 600, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 30, pos: [26, 64], facing: 0, size: battalion}
-  - {name: "115th Kampfgruppe's tanks", side: 1, men: 72, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 18, pos: [38, 110], facing: 0, vehicle: tank, size: company}
+  - {name: "115th Kampfgruppe's tanks", side: 1, men: 72, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 18, pos: [38, 110], facing: 0, vehicle: tank, model: pz4_h, size: company}
   - {name: "115th Panzergrenadiers with the tanks", side: 1, men: 800, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 40, pos: [29, 120], facing: 0, size: battalion}

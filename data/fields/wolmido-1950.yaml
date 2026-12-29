@@ -156,9 +156,9 @@ support:
 units:
   - {name: "G Company, 3/5 Marines (first wave)", side: 0, men: 200, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 16, pos: [44, 37], facing: 4, size: company}
   - {name: "H Company, 3/5 Marines (first wave)", side: 0, men: 200, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 16, pos: [62, 35], facing: 4, size: company, leaders: [{name: "Lt Col Robert Taplett", rank: "Lieutenant-Colonel"}]}
-  - {name: "Pershing tanks, dozers and flame tank", side: 0, men: 10, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 3, pos: [47, 42], facing: 4, vehicle: tank, size: section}
+  - {name: "Pershing tanks, dozers and flame tank", side: 0, men: 10, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 3, pos: [47, 42], facing: 4, vehicle: tank, model: m26, size: section}
   - {name: "I Company, 3/5 Marines", side: 0, men: 200, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 16, pos: [46, 46], facing: 4, size: company}
   - {name: "North Koreans on Radio Hill", side: 1, men: 150, quality: regular, weapon: rifle_service, kit: none, formation: extended, width: 12, pos: [63, 46], facing: 1, prone: true, size: company}
-  - {name: "North Korean guns in emplacements", side: 1, men: 50, quality: regular, weapon: at_gun, kit: none, formation: at_gun, width: 4, pos: [73, 50], facing: 1, prone: true, size: platoon}
+  - {name: "North Korean guns in emplacements", side: 1, men: 50, quality: regular, weapon: at_gun, kit: none, formation: at_gun, width: 4, pos: [73, 50], facing: 1, prone: true, model: zis3, size: platoon}
   - {name: "North Koreans by the causeway", side: 1, men: 100, quality: regular, weapon: rifle_service, kit: none, formation: extended, width: 12, pos: [79, 64], facing: 1, prone: true, size: company}
   - {name: "North Koreans on So-Wolmi-do", side: 1, men: 100, quality: regular, weapon: rifle_service, kit: none, formation: extended, width: 12, pos: [59, 102], facing: 1, prone: true, size: company}

@@ -29,11 +29,11 @@ function kind(c, r){
 const grid = groundGrid(COLS, ROWS, kind);
 
 const US = { side: 0, facing: E }, IQ = { side: 1, facing: W };
-const M1A1 = { quality: "veteran", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", nv: "thermal", fc: "thermal", armour: "composite" };   // modern thermal fire control (the T-72s take the war's: a laser rangefinder)
-const M3 = { ...M1A1, vehicle: "ifv", fc: undefined, armour: undefined };                                   // the cavalry's M3 Bradleys (their TOW missiles not drawn apart from the gun)
-const T72 = { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", nv: "none" };
-const BMP = { ...T72, vehicle: "ifv" };
-const LORRY = { ...T72, vehicle: "lorry" };
+const M1A1 = { quality: "veteran", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", nv: "thermal", fc: "thermal", armour: "composite", model: "m1a1" };   // modern thermal fire control (the T-72s take the war's: a laser rangefinder)
+const M3 = { ...M1A1, vehicle: "ifv", fc: undefined, armour: undefined, model: undefined };                                   // the cavalry's M3 Bradleys (their TOW missiles not drawn apart from the gun)
+const T72 = { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", nv: "none", model: "t72_iraq" };
+const BMP = { ...T72, vehicle: "ifv", model: undefined };
+const LORRY = { ...T72, vehicle: "lorry", model: undefined };
 const GUARD = { quality: "regular", weapon: "rifle_assault", kit: "ww2_rifleman", formation: "extended", mounted: false, prone: true };
 // Leaders from the accounts (heroes.field_leaders), commissioned officers with the unit they led,
 //   ranks as the sources give them; placed by us: Michael Petschek. Sources:

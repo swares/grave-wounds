@@ -48,16 +48,16 @@ const grid = groundGrid(COLS, ROWS, kind);
 
 // ---------- the armies (pos is the middle of the front row) ----------
 const RB = { side: 0, facing: N }, AX = { side: 1, facing: S };
-const SIX_PDR = { quality: "veteran", weapon: "at_gun", kit: "ww2_rifleman", formation: "at_gun", mounted: false, prone: true, he: false };   // dug in by 03:45; armour-piercing only (no HE round for the 6-pounder until 1943: project doc "snipe-research", F2)
+const SIX_PDR = { quality: "veteran", weapon: "at_gun", kit: "ww2_rifleman", formation: "at_gun", mounted: false, prone: true, he: false, model: "six_pdr_ap" };   // dug in by 03:45; armour-piercing only (no HE round for the 6-pounder until 1943: project doc "snipe-research", F2)
 const RIFLES = { quality: "veteran", weapon: "rifle_service", kit: "ww2_rifleman", formation: "extended", mounted: false, prone: true, holds_fire: true };
 // holds_fire (ammunition.hold_hidden): the riflemen hold their fire at men lying in the scrub beyond
 // short range. The account has A Company's last guns holding fire to 200 yd; the riflemen's is our
 // reading of the same discipline. Without it they shot themselves dry at Bersaglieri 420-600 m off
 // (40 volleys, 6 hit) and had no rounds when they closed (4 November 2026).
 const CARRIERS = { quality: "veteran", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "apc" };   // Universal Carriers with their Brens
-const SHERMANS = { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank" };
-const PANZERS = { quality: "veteran", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank" };        // Panzer III and IV: heavy armour (50 mm fronts)
-const M14 = { ...PANZERS, quality: "regular", armour: "light" };                                                                        // M13/40, M14/41, Semovente 75/18: 30 mm fronts
+const SHERMANS = { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "sherman75" };   // the Crusaders among them not drawn apart
+const PANZERS = { quality: "veteran", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "pz3_l42" };        // Panzer III and IV: heavy armour (50 mm fronts); the short-gunned Panzer III unless named
+const M14 = { ...PANZERS, quality: "regular", armour: "light", model: "m14_41" };   // M13/40, M14/41, Semovente 75/18: 30 mm fronts (the Semoventi not drawn apart)
 const BERSAGLIERI = { quality: "regular", weapon: "rifle_service", kit: "ww2_rifleman", formation: "extended", mounted: false };
 const at = (u, facing) => ({ ...u, facing });
 // Leaders from the accounts (heroes.field_leaders), commissioned officers with the unit they led,
@@ -77,7 +77,7 @@ const units = [
   at(unit("41st RTR", RB, 96, SHERMANS, [12, 182, 104]), SW),
   at(unit("15th Panzer's tanks, passing north at dawn", AX, 60, PANZERS, [15, 128, 10]), SW),
   at(unit("Littorio's tanks and Semoventi, passing south at dawn (Stiffelmayer)", AX, 68, M14, [17, 120, 150]), NW),
-  at(unit("Long-gunned Panzers from the south", AX, 100, PANZERS, [25, 40, 154]), N),
+  at(unit("Long-gunned Panzers from the south", AX, 100, { ...PANZERS, model: "pz4_f2" }, [25, 40, 154]), N),
   unit("Bersaglieri of the Littorio", AX, 200, BERSAGLIERI, [24, 4, 92]),
   at(unit("A dozen Italian tanks from the west", AX, 48, M14, [12, 6, 70]), NE),
   at(unit("German tanks on the Italians' right", AX, 32, PANZERS, [8, 6, 120]), NE),
@@ -134,7 +134,9 @@ writeField({
     "The hollow is drawn to the accounts' size; its depth, the ridges and the guns' places inside their",
     "company sectors are ours. The Axis attacks the accounts number are drawn at those numbers; the",
     "rest, and where each came from, are ours, with round numbers. A tank unit is four men to a tank.",
-    "Panzers play as heavy armour, the Italian M13s, M14s and Semoventi as light. The British artillery",
+    "Panzers play as heavy armour, the Italian M13s, M14s and Semoventi as light. Tanks and guns fire by model (units.yaml",
+    "vehicles.models): the Panzers as short-gunned Panzer IIIs but the long-gunned group (Panzer IV F2s), the Italians as M14/41s,",
+    "the British as 75 mm Shermans (the Crusaders not drawn apart), the six-pounders with AP shot. The British artillery",
     "is not on call (the observer was lost at 04:00), and the friendly fire is not played. Clock: GMT+3.",
     "The camelthorn is not drawn: the rules' scrub would keep tanks out of it, and it stopped none here.",
     "The hollow's low middle, where the carriers and sappers stand, is drawn inside a narrow ring of slope:",

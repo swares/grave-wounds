@@ -3213,8 +3213,12 @@ def _fc_errors(d: Data, f: dict, where: str) -> list[str]:
     armours = set(V.get("armour") or {})
     errors = [f"{where}: unit {u.get('name')}: fc (fire control) must be one of {sorted(fcs)}, on a tank" for u in f.get("units", [])
               if "fc" in u and (u["fc"] not in fcs or not (kinds.get(u.get("vehicle") or "") or {}).get("fc"))]
+    models = V.get("models") or {}
+    gunned = lambda u: (kinds.get(u.get("vehicle") or "") or {}).get("gun") or u.get("weapon") in (d.units.get("anti_tank_guns") or {}).get("weapons", [])
     return errors + [f"{where}: unit {u.get('name')}: armour must be one of {sorted(armours)}, on a vehicle" for u in f.get("units", [])
-                     if "armour" in u and (u["armour"] not in armours or not u.get("vehicle"))]
+                     if "armour" in u and (u["armour"] not in armours or not u.get("vehicle"))] \
+        + [f"{where}: unit {u.get('name')}: model must be one of {sorted(models)}, on a vehicle with a main gun or an anti-tank gun (a gun-only model on the gun)" for u in f.get("units", [])
+           if "model" in u and (u["model"] not in models or not gunned(u) or (u.get("vehicle") and "front" not in models[u["model"]]))]
 
 
 def _via_errors(f: dict, where: str) -> list[str]:

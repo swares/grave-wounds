@@ -28,7 +28,7 @@ const units = [
   unit("1st Parachute Brigade HQ and Defence Platoon", BR, 110, PARAS, [12, 30, 52]),
   unit("1st Parachute Squadron, RE", BR, 75, PARAS, [10, 68, 54]),
   unit("3rd Parachute Battalion, C Company men", BR, 45, PARAS, [6, 80, 60]),
-  unit("Six-pounders covering the ramp", BR, 25, { quality: "veteran", weapon: "at_gun", kit: "none", formation: "at_gun", mounted: false, prone: true }, [5, 50, 64]),
+  unit("Six-pounders covering the ramp", BR, 25, { quality: "veteran", weapon: "at_gun", kit: "none", formation: "at_gun", mounted: false, prone: true, model: "six_pdr" }, [5, 50, 64]),
   unit("Gräbner's armoured cars and half-tracks", GE, 88, { quality: "veteran", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "apc" }, [4, 58, 100]),
   unit("Panzergrenadiers following on foot", GE, 120, { quality: "veteran", weapon: "rifle_service", kit: "ww2_rifleman", formation: "extended", mounted: false }, [20, 50, 112]),
 ];

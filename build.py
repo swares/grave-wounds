@@ -366,9 +366,17 @@ def _vehicle_rules(d) -> list[str]:
             f"A hit that does not knock it out strikes the turret at {dm['turret']}% (gun out {dm['turret_hit']['gun']}%, immobilised {dm['turret_hit']['immobilised']}%), "
             f"else the hull (immobilised {dm['hull_hit']['immobilised']}%, gun out {dm['hull_hit']['gun']}%); a unit cannot move until it abandons "
             "its immobilised vehicles (their crews leave unhurt). "
-            f"A main gun hits a vehicle by range, or bursts on men as a tank's round on call; a shell or bomb in a vehicle's hex knocks it out at the kind's knock % times shell. "
+            "A main gun hits a vehicle by range and knocks it out by its armour" + _model_rule(V) + ", or bursts on men as a tank's round on call; a shell or bomb in a vehicle's hex knocks it out at the kind's knock % times shell. "
             f"A knocked-out vehicle's crew are out of the fight, each struck at {V['crew_struck']}%. Carriers take a foot unit aboard from beside them and set it down beside them; "
             f"riders in a knocked-out carrier are each struck at {V['riders_struck']}%; a small-arms hit on a soft-skinned carrier (lorries) that does not knock it out strikes a rider, and small arms shoot at men riding on a tank's hull (rides), each hit striking one; shells near the tanks strike them as men in the open. Riders shoot from IFVs' firing ports ({V['rider_fire']['ports']:.0%} of them) and from tank hulls ({V['rider_fire']['hull']:.0%}); not from carriers or lorries. Going a hex: {going}; nothing else."] + _at_mine_rules(d)
+
+
+def _model_rule(V) -> str:
+    P = V.get("penetration")
+    if not P or not V.get("models"):
+        return ""
+    return (f" (between a gun and a tank that both have a model, by penetration against the plate it meets as line-of-sight thickness: short of {P['bounce']:.0%} of it nothing, "
+            f"short of {P['through']:.0%} knocked out at {P['marginal']}%, beyond at {P['kill']}%)")
 
 
 def _at_mine_rules(d) -> list[str]:

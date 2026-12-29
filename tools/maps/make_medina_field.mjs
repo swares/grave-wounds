@@ -20,10 +20,10 @@ function kind(c, r){
 const grid = groundGrid(COLS, ROWS, kind);
 
 const US = { side: 0, facing: E }, IQ = { side: 1, facing: W };
-const M1A1 = { quality: "veteran", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", nv: "thermal", fc: "thermal", armour: "composite" };
-const M2 = { ...M1A1, vehicle: "ifv", fc: undefined, armour: undefined };
-const T72 = { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", nv: "none" };
-const BMP = { ...T72, vehicle: "ifv" };
+const M1A1 = { quality: "veteran", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", nv: "thermal", fc: "thermal", armour: "composite", model: "m1a1" };
+const M2 = { ...M1A1, vehicle: "ifv", fc: undefined, armour: undefined, model: undefined };
+const T72 = { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", nv: "none", model: "t72_iraq" };
+const BMP = { ...T72, vehicle: "ifv", model: undefined };
 const GUARD = { quality: "regular", weapon: "rifle_assault", kit: "ww2_rifleman", formation: "extended", mounted: false, prone: true };
 const units = [
   at("TF 2-70 Armor, Bravo Company ('Bandit', the north)", US, 56, M1A1, 14, [60, 30], E),

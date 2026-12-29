@@ -28,9 +28,9 @@ const units = [
   unit("A Company and 1st Battalion, 502nd PIR, in Champs", US, 300, PARAS, [12, 46, 60]),
   unit("1st Battalion, 502nd PIR, reserve by Rolle", US, 300, { ...PARAS, prone: false }, [16, 116, 34]),
   unit("401st Glider Infantry in the line to the highway", US, 500, PARAS, [40, 90, 110]),
-  unit("Tank destroyers by Hemroulle and Rolle", US, 16, { quality: "veteran", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank" }, [4, 160, 90]),
+  unit("Tank destroyers by Hemroulle and Rolle", US, 16, { quality: "veteran", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "m18" }, [4, 160, 90]),
   unit("77th Volksgrenadiers against Champs", DE, 600, { quality: "regular", weapon: "rifle_service", kit: "ww2_rifleman", formation: "extended", mounted: false }, [30, 12, 64]),
-  unit("115th Kampfgruppe's tanks", DE, 72, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank" }, [18, 30, 110]),
+  unit("115th Kampfgruppe's tanks", DE, 72, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "pz4_h" }, [18, 30, 110]),
   unit("115th Panzergrenadiers with the tanks", DE, 800, { quality: "regular", weapon: "rifle_service", kit: "ww2_rifleman", formation: "extended", mounted: false }, [40, 10, 120]),
 ];
 
