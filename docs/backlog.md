@@ -268,6 +268,8 @@ not this repository.
     Left: Najaf's and Nasiriyah's tanks (their type is not in the fields' sources), An Loc's PT-76s among the T-54s,
     Chipyong-ni's M46s among the Shermans, Snipe's Crusader IIIs. Snipe's British losses, traced over 32 paired seeds:
     24.6% with the models against 22.3% without, the same 19 wins; the benchmark's 18% before came from an older entry.
+    On the benchmark (run 52550623235; no other battlefield changed): Prokhorovka as fought in 28 (28), the Soviets
+    losing 27% to the Germans' 20%; Snipe 23 (24), the British losing 17% (32%) to the Axis 30%.
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.
