@@ -37,6 +37,15 @@ rocket bursts in the room and strikes each man there at half. A hit knocks the v
   ×{{v_rear}}, to 100% at most. Which it is depends on where the shooter stands.
 - **Composite armour** (a battlefield gives it to the M1A1): as heavy armour, but a main
   gun's round from its front does not knock it out.
+- **Tank models.** A battlefield may name its tanks' and anti-tank guns' models. A main
+  gun's hit from a gun with a model on a tank with one goes by penetration against armour in
+  place of the table: the plate it meets (the front, else the side for a flank or rear shot)
+  as line-of-sight thickness, against the gun's penetration at that range. Short of
+  {{v_bounce}} of the armour it does nothing; short of {{v_through}} it knocks the tank out at
+  {{v_marginal}}%; beyond, at {{v_kill}}%. So a Sherman's 75 mm bounces off a Panzer IV's
+  front at 1,000 m, and a Tiger's 88 goes through a T-34's.
+
+{{table:tank_models}}
 - **Short of that**, a hit may put the gun out or immobilise the vehicle; **shells and bombs**
   bursting in its hex knock it out at their own chance; a vehicle knocked out puts its crew out
   of the fight. The damage, shell and crew figures are in [Knocking out in full](#knocking-out-full).

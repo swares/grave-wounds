@@ -250,6 +250,15 @@ not this repository.
     fight where they stand instead of falling back on the hill), Betio 22 (21), Arnhem 36, Bastogne 36, Iwo Jima 11
     (9). Lightening the barrage does not do it either: with 30 field guns and 12 heavies, or 15 and none, no
     one holds Hill 145 and the Germans still lose 44-73% (one seed each, 27 December 2026). Recorded, not tuned further.
+  - Tank and anti-tank gun models (29 December 2026; units.yaml vehicles.models): a main gun's hit between two models
+    goes by penetration against the plate it meets, as line-of-sight thickness (the bands and percentages ours), on the
+    nine battlefields where guns meet tanks. On the benchmark (run 52455567810; no other battlefield changed): Prokhorovka
+    as fought in 28 (26), the Soviets now losing 28% to the Germans' 25% (was 10% to 45%); Naktong 28 (26); Snipe 24 (25),
+    the British losing 32% (18%); 73 Easting 32 (34). Not drawn apart: Prokhorovka's T-70s among the T-34s, Snipe's
+    Crusaders among the Shermans and the Semoventi among the M14s. Models for the fields where tanks meet no guns
+    (Amiens, Cassino, Kapyong, Chipyong-ni, Heartbreak, the Hook, Hue, An Loc, Grozny, Fallujah, Najaf, Nasiriyah's
+    Iraqi tanks, Debecka), and a model picker on the field page's unit editor, are not built. Tank high explosive at
+    men still reaches 1 km at full effect.
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.

@@ -37,11 +37,11 @@ const units = [
   unit("2/5 Marines' machine guns and mortars", US, 40, { ...MAR, weapon: "machine_gun", formation: "mg", prone: true }, [4, 90, 124]),
   unit("A Company, 1/5 Marines", US, 180, MAR, [24, 100, 128]),
   unit("B Company, 1/5 Marines", US, 180, MAR, [24, 60, 128]),
-  unit("Pershings and recoilless rifles by the road", US, 10, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank" }, [3, 194, 100]),
+  unit("Pershings and recoilless rifles by the road", US, 10, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "m26" }, [3, 194, 100]),
   unit("18th Regiment on the ridge, south (Hills 102, 109)", NK, 450, KPA, [60, 40, RIDGE(70) + 1]),
   unit("18th Regiment on the ridge, north (Hills 117, 143)", NK, 450, KPA, [60, 110, RIDGE(140) + 1]),
   unit("North Korean machine guns", NK, 30, { ...KPA, weapon: "machine_gun", formation: "mg" }, [4, 102, RIDGE(104) + 1]),
-  unit("T-34s down the supply route", NK, 16, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank" }, [2, 199, 10]),
+  unit("T-34s down the supply route", NK, 16, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "t34_85" }, [2, 199, 10]),
 ];
 led(units, {
   "E Company, 2/5 Marines": [["Lt Col Harold Roise", "Lieutenant-Colonel"]],

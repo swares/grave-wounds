@@ -121,8 +121,8 @@ support:
 units:
   - {name: "The garrison of the house (Afanasyev, Pavlov)", side: 0, men: 15, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 4, pos: [69, 38], facing: 3, prone: true, size: platoon, leaders: [{name: "Lt Ivan Afanasyev", rank: "Lieutenant"}, {name: "Sgt Yakov Pavlov", rank: "Sergeant"}]}
   - {name: "Machine guns in the windows", side: 0, men: 10, quality: veteran, weapon: machine_gun, kit: none, formation: mg, width: 2, pos: [66, 42], facing: 3, prone: true, size: section}
-  - {name: "Anti-tank rifle on the roof", side: 0, men: 5, quality: veteran, weapon: at_gun, kit: none, formation: at_gun, width: 1, pos: [67, 32], facing: 3, prone: true, size: section}
+  - {name: "Anti-tank rifle on the roof", side: 0, men: 5, quality: veteran, weapon: at_gun, kit: none, formation: at_gun, width: 1, pos: [67, 32], facing: 3, prone: true, model: ptrd, size: section}
   - {name: "Guardsmen at Gerhardt's Mill", side: 0, men: 30, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 6, pos: [74, 64], facing: 3, prone: true, size: platoon}
   - {name: "German infantry crossing the square", side: 1, men: 150, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 20, pos: [43, 40], facing: 0, size: company}
-  - {name: "German tanks", side: 1, men: 8, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 2, pos: [36, 22], facing: 0, vehicle: tank, size: section}
+  - {name: "German tanks", side: 1, men: 8, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 2, pos: [36, 22], facing: 0, vehicle: tank, model: pz3_l42, size: section}
   - {name: "German machine guns in the ruins", side: 1, men: 15, quality: regular, weapon: machine_gun, kit: none, formation: mg, width: 3, pos: [25, 52], facing: 0, prone: true, size: platoon}

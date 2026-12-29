@@ -750,7 +750,26 @@ function killChance(u, row, h, t){                 // % a hit from h on vehicle 
   if (side === "front" && A.front?.[row] !== undefined) return A.front[row];   // composite armour: proof from the front
   return Math.min(100, Math.trunc(A[row] * (UD.vehicles.aspect?.[side] ?? 1)));
 }
-function harm(u, n, lost, rng){                    // hits that did not knock a vehicle out: on the turret (damage.turret %) or the hull, each may immobilise one or put its gun out -> {immobilised, gun, turret}
+function penAt(G, dist){                          // a model's gun penetration (mm) at dist hexes: between its figures, beyond the last along the last two (to none) (as units.pen_at)
+  const P = G.pen;
+  if (P.length === 1 || dist <= P[0][0]) return P[0][1];
+  for (let k = 1; k < P.length; k++){
+    const [a, x] = P[k - 1], [b, y] = P[k];
+    if (dist <= b) return x + (y - x) * (dist - a) / (b - a);
+  }
+  const [a, x] = P[P.length - 2], [b, y] = P[P.length - 1];
+  return Math.max(0, y + (y - x) * (dist - b) / (b - a));
+}
+const rad = deg => deg * (Math.PI / 180);   // as Python's math.radians
+function modelKill(att, u, [h, t, dist]){          // % a main-gun hit from att knocks vehicle unit u out by penetration against armour; null unless both have a model (as units.model_kill)
+  const M = UD.vehicles.models || {}, G = M[att.model || ""], A = M[u.model || ""];
+  if (!G || !A || !G.pen || !A.front) return null;
+  const side = h && t && (h[0] !== t[0] || h[1] !== t[1]) ? arc(u.facing, bearing(t, h)) : "front";
+  const [mm, slope] = side === "front" ? A.front : A.side, K = UD.vehicles.penetration;
+  const r = (penAt(G, dist) / Math.cos(rad(G.at || 0))) / (mm / Math.cos(rad(slope)));
+  return r < K.bounce ? 0 : r < K.through ? K.marginal : K.kill;
+}
+function harm(u, n, lost, rng){                   // hits that did not knock a vehicle out: on the turret (damage.turret %) or the hull, each may immobilise one or put its gun out -> {immobilised, gun, turret}
   const D = UD.vehicles.damage, left = vehiclesLeft(u, lost), out = { immobilised: 0, gun: 0, turret: 0 };
   for (let s = 0; s < n; s++){
     const turret = rng.randint(1, 100) <= D.turret, P = turret ? D.turret_hit : D.hull_hit;
@@ -2109,7 +2128,7 @@ function gunAtVehicle(us, shot, G, ctx){          // a main gun's rounds at a ve
   const [i, j, dist, rounds, h, t] = shot, { table, rng, acc, log } = ctx;
   let hits = 0, kills = 0;
   for (let s = 0; s < rounds; s++) if (rng.randint(1, 100) <= chanceAt(G.hit, dist)) hits++;
-  const p = killChance(us[j], "gun", h, t);
+  const m = modelKill(us[i], us[j], [h, t, dist]), p = m ?? killChance(us[j], "gun", h, t);
   for (let s = 0; s < hits; s++) if (rng.randint(1, 100) <= p) kills++;
   const k = knockOut(us, j, kills, table, rng, acc), hm = harm(us[j], p === 0 ? 0 : hits - k.knocked, acc.lost[j], rng);   // proof armour (kill 0: composite from the front) takes no harm either
   acc.dealt[i] += k.crew;
@@ -4745,7 +4764,7 @@ function fieldLeaders(o, id){                       // a battlefield unit's lead
     old_pain: 0, old_bleed: 0, old: [], rank: L.rank, rank_bonus: H.rank_cap ?? 12, officer: true, from_field: true }));
 }
 function unitMarks(o){                             // a drawn unit's optional marks, copied as given
-  return { ...(o.prone ? { prone: true } : {}), ...(o.emplaced ? { emplaced: true } : {}), ...(o.vehicle ? { vehicle: o.vehicle } : {}), ...(o.fixed ? { fixed: o.fixed.slice() } : {}), ...(o.armour ? { armour: o.armour } : {}),
+  return { ...(o.prone ? { prone: true } : {}), ...(o.emplaced ? { emplaced: true } : {}), ...(o.vehicle ? { vehicle: o.vehicle } : {}), ...(o.fixed ? { fixed: o.fixed.slice() } : {}), ...(o.armour ? { armour: o.armour } : {}), ...(o.model ? { model: o.model } : {}),
     ...(o.via?.length ? { via: o.via.map(h => [...h]) } : {}), ...unitOrders(o), ...(o.fac ? { fac: true } : {}), ...(o.ladders ? { ladders: o.ladders === "short" ? "short" : true } : {}), ...(o.type ? { type: o.type } : {}), ...(o.size ? { size: o.size } : {}),
     ...(o.medics ? { medics: o.medics, medic_quality: o.medic_quality || o.quality } : {}), ...(o.fights_on ? { fights_on: true } : {}), ...(o.straight ? { straight: true } : {}), ...(o.throws ? { throws: true } : {}), ...(o.masks ? { masks: true } : {}), ...(o.holds_fire ? { holds_fire: true } : {}), ...(o.spare_muskets ? { spare_muskets: o.spare_muskets } : {}), ...(o.sidearm ? { sidearm: o.sidearm } : {}), ...(o.unfit != null ? { unfit: o.unfit } : {}), ...(o.he === false ? { he: false } : {}), ...(o.asFought ? { asFought: true } : {}) };
 }

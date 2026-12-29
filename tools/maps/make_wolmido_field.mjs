@@ -34,10 +34,10 @@ const KPA = { quality: "regular", weapon: "rifle_service", kit: "none", formatio
 const units = [
   unit("G Company, 3/5 Marines (first wave)", US, 200, MAR, [16, 36, 37]),
   unit("H Company, 3/5 Marines (first wave)", US, 200, MAR, [16, 54, 35]),
-  unit("Pershing tanks, dozers and flame tank", US, 10, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank" }, [3, 46, 42]),
+  unit("Pershing tanks, dozers and flame tank", US, 10, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "m26" }, [3, 46, 42]),
   unit("I Company, 3/5 Marines", US, 200, MAR, [16, 38, 46]),
   unit("North Koreans on Radio Hill", NK, 150, KPA, [12, 58, 46]),
-  unit("North Korean guns in emplacements", NK, 50, { ...KPA, weapon: "at_gun", formation: "at_gun" }, [4, 72, 50]),
+  unit("North Korean guns in emplacements", NK, 50, { ...KPA, weapon: "at_gun", formation: "at_gun", model: "zis3" }, [4, 72, 50]),
   unit("North Koreans by the causeway", NK, 100, KPA, [12, 74, 64]),
   unit("North Koreans on So-Wolmi-do", NK, 100, KPA, [12, 54, 102]),
 ];

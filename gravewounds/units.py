@@ -1408,6 +1408,36 @@ def kill_chance(d: Data, u: dict, row: str, h, t) -> int:
     return min(100, int(A[row] * (d.units["vehicles"].get("aspect") or {}).get(side, 1)))
 
 
+def pen_at(G: dict, dist: int) -> float:
+    """A model's gun penetration (mm) at dist field hexes: its figures, between them along a line,
+    beyond the last along the last two (to none); one figure holds at every range."""
+    P = G["pen"]
+    if len(P) == 1 or dist <= P[0][0]:
+        return P[0][1]
+    for (a, x), (b, y) in zip(P, P[1:]):
+        if dist <= b:
+            return x + (y - x) * (dist - a) / (b - a)
+    (a, x), (b, y) = P[-2], P[-1]
+    return max(0.0, y + (y - x) * (dist - b) / (b - a))
+
+
+def model_kill(d: Data, att: dict, u: dict, shot: tuple) -> int | None:
+    """% a main-gun hit from unit att on vehicle unit u knocks one out by penetration against armour
+    (vehicles.models, vehicles.penetration), shot (gun hex, target hex, distance); None unless both
+    have a model (the gun's with a pen, the target's with plates)."""
+    V = d.units["vehicles"]
+    M = V.get("models") or {}
+    G, A = M.get(att.get("model") or ""), M.get(u.get("model") or "")
+    if not G or not A or "pen" not in G or "front" not in A:
+        return None
+    h, t, dist = shot
+    side = arc(u["facing"], bearing(t, h)) if h is not None and t is not None and list(h) != list(t) else "front"
+    mm, slope = A["front"] if side == "front" else A["side"]
+    r = (pen_at(G, dist) / math.cos(math.radians(G.get("at", 0)))) / (mm / math.cos(math.radians(slope)))
+    K = V["penetration"]
+    return 0 if r < K["bounce"] else K["marginal"] if r < K["through"] else K["kill"]
+
+
 def _harm(d: Data, u: dict, n: int, lost: int, rng) -> dict:
     """n hits on vehicle unit u that did not knock one out: each is on the turret at
     vehicles.damage.turret %, else the hull, and may immobilise a vehicle or put its main gun out
@@ -3865,7 +3895,9 @@ def _gun_at_vehicle(d: Data, us: list, shot: tuple, gun: dict, ctx: tuple) -> li
     i, j, dist, rounds, h, t = shot
     table, rng, acc = ctx
     hits = sum(1 for _ in range(rounds) if rng.randint(1, 100) <= _chance_at(gun["hit"], dist))
-    p = kill_chance(d, us[j], "gun", h, t)
+    p = model_kill(d, us[i], us[j], (h, t, dist))
+    if p is None:
+        p = kill_chance(d, us[j], "gun", h, t)
     kills = sum(1 for _ in range(hits) if rng.randint(1, 100) <= p)
     k = knock_out(d, us, j, kills, (table, rng), acc)
     harm = _harm(d, us[j], 0 if p == 0 else hits - k["knocked"], acc[0][j], rng)   # proof armour (composite from the front) takes no harm either

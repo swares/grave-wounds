@@ -638,6 +638,64 @@ vehicles:
   # immobilise one or put its gun out (a round that cannot get through does no harm):
   # the GAO found no T-72 round reported through an M1A1's front, even from 2,000 m, and no
   # Abrams destroyed by enemy fire in the Gulf War (NSIAD-92-94). Flank and rear as heavy.
+  # Models: a battlefield may name a tank's model (`model`), and an anti-tank gun's. A main gun's
+  # round from a unit with a model (its gun's `pen`) at a vehicle unit with one (its `front` and
+  # `side` plates) knocks one out by penetration against armour, in place of the armour's `gun` %:
+  # both are taken as line-of-sight thickness, the plate's mm over the cosine of its slope from the
+  # vertical ([mm, degrees]), and the gun's mm (at the range in field hexes, between its figures,
+  # and beyond the last along the last two, to none; one figure holds at every range) over the
+  # cosine of the angle its figures were measured at (`at`, degrees from the vertical); nearer than
+  # its first figure, the first. A round
+  # into the flank or rear meets the side plate (no `aspect`). Penetration short of `bounce` times
+  # the armour knocks nothing out and does no harm (a round that cannot get through); short of
+  # `through` it knocks one out at `marginal` %; beyond, at `kill` %. The bands, the percentages and
+  # the line-of-sight reckoning (which leaves out how a round turns on a sloped plate) are ours;
+  # a unit without a model, or firing at one without, goes by the armour's `gun` % as before.
+  # Figures, mm at field hexes (500 m = 50 hexes):
+  #   Tiger I: hull front 100 mm at about 10 degrees, sides 80; the 8.8 cm KwK 36 with PzGr 39,
+  #     at 30 degrees, from JH.Dv. 481/60 (Wikipedia, "8.8 cm KwK 36").
+  #   Panzer IV (late G and H, the 7.5 cm KwK 40 L/48) and F2/early G (L/43): fronts 80 and 50 mm,
+  #     sides 30; PzGr 39 at 30 degrees (Wikipedia, "7.5 cm KwK 40" and "7.5 cm StuK 40").
+  #   Panzer III (5 cm KwK 38 L/42): front 50 mm, sides 30; PzGr 39 at 30 degrees (Wikipedia, "5 cm KwK 38").
+  #   T-34/76 (1943): glacis 45 mm at 60 degrees, sides 45 at 40; the F-34 with BR-350A, 69 mm at
+  #     500 m and 61 at 1,000 (Wikipedia, "76 mm tank gun M1940 F-34"; the angle is not given: taken as vertical).
+  #   M14/41: front 30 mm at 12 degrees, sides 25 (Wikipedia, "M14/41"); the 47/32, 58 mm at 100 m and
+  #     43 at 500 (Wikipedia, "Cannone da 47/32"; angle not given: taken as vertical).
+  #   M4A1 Sherman (1942): glacis 51 mm at 56 degrees, sides 38; the 75 mm M3 with M61 APC, at 30
+  #     degrees, at 500 to 2,000 yards (Wikipedia, "75 mm gun M2-M6").
+  #   M18 Hellcat: 25 mm at the turret front, 13 at the sides; the 76 mm M1 with M62 APC, 93 mm at
+  #     500 and 88 at 1,000 (Hunnicutt, Sherman, 1978, quoted on Wikipedia's "76 mm gun M1" talk page; taken at 30 degrees).
+  #   M26 Pershing: glacis 102 mm at 46 degrees, sides 76; the 90 mm M3 with M82 APC, calculated at
+  #     the vertical (Wikipedia, "90 mm gun M1/M2/M3").
+  #   T-34/85: hull as the T-34/76; the 85 mm AP of the D-5T (the ZiS-S-53 fired the same round;
+  #     no figure found for it), calculated at the vertical (Wikipedia, "85 mm air defense gun M1939 (52-K)").
+  #   M1A1 Abrams: the M829's 540 mm at 2,000 m (Jane's, quoted on Wikipedia's "M829"); its front ours,
+  #     proof against the 3BM9 (the GAO found no T-72 round through an M1A1's front, NSIAD-92-94); sides ours.
+  #   Iraqi T-72 (T-72M1, Asad Babil): the 3BM9, 245 mm out to 2,500 m (Wikipedia, "T-72 tanks in Iraqi
+  #     service"); its front ours (the same article: proof against the 105 mm rounds of the 1980s), sides ours.
+  #   Anti-tank guns: the 6-pounder's AP shot (1942) 74 mm and APCBC (1943 on) 88 mm at 1,000 m, at 30
+  #     degrees (canadiansoldiers.com); the 7.5 cm Pak 40 with PzGr 39 at 30 degrees (Heereswaffenamt,
+  #     via tanks-encyclopedia.com); the North Koreans' 76 mm (ZiS-3) firing the F-34's BR-350A; the
+  #     PTRD anti-tank rifle, 40 mm at 100 m and 30 at 500 (Wikipedia, "PTRD-41").
+  penetration: {bounce: 0.9, through: 1.1, marginal: 20, kill: 60}
+  models:
+    tiger1:     {name: "Tiger I", front: [100, 10], side: [80, 0], pen: [[10, 132], [50, 110], [100, 99], [150, 91], [200, 83]], at: 30}
+    pz4_h:      {name: "Panzer IV (L/48 gun)", front: [80, 10], side: [30, 0], pen: [[10, 110], [50, 97], [100, 86], [150, 75], [200, 64]], at: 30}
+    pz4_f2:     {name: "Panzer IV (L/43 gun)", front: [50, 10], side: [30, 0], pen: [[10, 99], [50, 91], [100, 82], [150, 72], [200, 63]], at: 30}
+    pz3_l42:    {name: "Panzer III (5 cm L/42 gun)", front: [50, 10], side: [30, 0], pen: [[10, 55], [50, 47], [100, 37], [150, 28]], at: 30}
+    t34_76:     {name: "T-34/76", front: [45, 60], side: [45, 40], pen: [[50, 69], [100, 61]], at: 0}
+    m14_41:     {name: "M14/41", front: [30, 12], side: [25, 0], pen: [[10, 58], [50, 43]], at: 0}
+    sherman75:  {name: "M4A1 Sherman (75 mm)", front: [51, 56], side: [38, 0], pen: [[46, 66], [91, 60], [137, 55], [183, 50]], at: 30}
+    m18:        {name: "M18 Hellcat", front: [25, 0], side: [13, 0], pen: [[50, 93], [100, 88]], at: 30}
+    m26:        {name: "M26 Pershing", front: [102, 46], side: [76, 0], pen: [[50, 150], [100, 137]], at: 0}
+    t34_85:     {name: "T-34/85", front: [45, 60], side: [45, 40], pen: [[50, 125], [100, 107]], at: 0}
+    m1a1:       {name: "M1A1 Abrams", front: [600, 0], side: [70, 0], pen: [[200, 540]], at: 0}
+    t72_iraq:   {name: "T-72 (Iraqi)", front: [400, 0], side: [80, 0], pen: [[250, 245]], at: 0}
+    six_pdr_ap: {name: "6-pounder (AP shot)", pen: [[100, 74]], at: 30}
+    six_pdr:    {name: "6-pounder (APCBC)", pen: [[100, 88]], at: 30}
+    pak40:      {name: "7.5 cm Pak 40", pen: [[10, 99], [50, 91], [100, 81]], at: 30}
+    zis3:       {name: "76 mm ZiS-3", pen: [[50, 69], [100, 61]], at: 0}
+    ptrd:       {name: "PTRD anti-tank rifle", pen: [[10, 40], [50, 30]], at: 0}
   armour:
     composite: {rpg: 15, atgm: 60, gun: 35, shell: 1, mine: 25, front: {gun: 0}}
     heavy: {rpg: 15, atgm: 60, gun: 35, shell: 1, mine: 25}

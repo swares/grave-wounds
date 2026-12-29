@@ -34,10 +34,10 @@ const GUARDS = { quality: "veteran", weapon: "rifle_service", kit: "ww2_rifleman
 const units = [
   unit("The garrison of the house (Afanasyev, Pavlov)", SU, 15, GUARDS, [4, 68, 38]),
   unit("Machine guns in the windows", SU, 10, { ...GUARDS, weapon: "machine_gun", kit: "none", formation: "mg" }, [2, 66, 42]),
-  unit("Anti-tank rifle on the roof", SU, 5, { ...GUARDS, weapon: "at_gun", kit: "none", formation: "at_gun" }, [1, 67, 32]),
+  unit("Anti-tank rifle on the roof", SU, 5, { ...GUARDS, weapon: "at_gun", kit: "none", formation: "at_gun", model: "ptrd" }, [1, 67, 32]),
   unit("Guardsmen at Gerhardt's Mill", SU, 30, GUARDS, [6, 72, 64]),
   unit("German infantry crossing the square", DE, 150, { quality: "regular", weapon: "rifle_service", kit: "ww2_rifleman", formation: "extended", mounted: false }, [20, 34, 40]),
-  unit("German tanks", DE, 8, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank" }, [2, 36, 22]),
+  unit("German tanks", DE, 8, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "pz3_l42" }, [2, 36, 22]),
   unit("German machine guns in the ruins", DE, 15, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "mg", mounted: false, prone: true }, [3, 24, 52]),
 ];
 led(units, { "The garrison of the house (Afanasyev, Pavlov)": [["Lt Ivan Afanasyev", "Lieutenant"], ["Sgt Yakov Pavlov", "Sergeant"]] });

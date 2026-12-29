@@ -100,7 +100,8 @@ def _gas_values(I: dict) -> dict:
 def _vehicle_values(d: Data) -> dict:
     V = d.units["vehicles"]
     A = V["anti_armour"]
-    return {"v_flank": f"{V['aspect']['flank']:g}", "v_rear": f"{V['aspect']['rear']:g}", "v_rocket_per": round(1 / A["rpg"]["rate"]),
+    P = V.get("penetration") or {"bounce": 0, "through": 0, "marginal": 0, "kill": 0}
+    return {"v_bounce": f"{P['bounce']:.0%}", "v_through": f"{P['through']:.0%}", "v_marginal": P["marginal"], "v_kill": P["kill"], "v_flank": f"{V['aspect']['flank']:g}", "v_rear": f"{V['aspect']['rear']:g}", "v_rocket_per": round(1 / A["rpg"]["rate"]),
             "v_atgm_per": round(1 / A["atgm"]["rate"]), "v_atgm_hit": A["atgm"]["hit"], "v_turret": V["damage"]["turret"],
             "v_t_imm": V["damage"]["turret_hit"]["immobilised"], "v_t_gun": V["damage"]["turret_hit"]["gun"],
             "v_h_imm": V["damage"]["hull_hit"]["immobilised"], "v_h_gun": V["damage"]["hull_hit"]["gun"],
@@ -149,7 +150,7 @@ def _air_values(d: Data) -> dict:
 def tables(d: Data, only: set | None = None) -> dict:
     """The tables chapters 9-13 show, as Markdown, by name."""
     return {"eras": _eras(d), "women": _women(d, only), "indirect": _indirect(d), "smoke": _smoke(d), "gas": _smoke(d, "gas"), "assault": _assault(d),
-            "vehicles": _vehicles(d), "fire_control": _fire_control(d), "armour": _armour(d), "dark": _dark(d), "nvd": _nvd(d), "air": _air(d), "mines": _mines(d)}
+            "vehicles": _vehicles(d), "fire_control": _fire_control(d), "tank_models": _tank_models(d), "armour": _armour(d), "dark": _dark(d), "nvd": _nvd(d), "air": _air(d), "mines": _mines(d)}
 
 
 def _mines(d: Data) -> str:
@@ -247,6 +248,15 @@ def _fire_control(d: Data) -> str:
     rows = [[v["name"], _field(d, v["range"]), ", ".join(f"{h[1]}% to {_field(d, h[0])}" for h in v["hit"]),
              ", ".join(w for w, k2 in wars.items() if k2 == k) or "—"] for k, v in F.items()]
     return _md(["Fire control", "Reach", "Hits a vehicle (first round, at a standing target)", "Its wars"], rows)
+
+
+def _tank_models(d: Data) -> str:
+    M, rows = d.units["vehicles"].get("models") or {}, []
+    for m in M.values():
+        plate = lambda p: f"{p[0]} mm" + (f" at {p[1]}°" if p[1] else "")
+        pen = ", ".join(f"{x:g} mm at {_field(d, r)}" for r, x in m["pen"]) + (f" (plate at {m['at']}°)" if m.get("at") else "")
+        rows.append([m["name"], plate(m["front"]) if "front" in m else "—", plate(m["side"]) if "side" in m else "—", pen])
+    return _md(["Model", "Front", "Side", "Gun's penetration"], rows)
 
 
 def _armour(d: Data) -> str:

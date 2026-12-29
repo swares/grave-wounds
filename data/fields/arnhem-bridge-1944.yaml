@@ -162,6 +162,6 @@ units:
   - {name: "1st Parachute Brigade HQ and Defence Platoon", side: 0, men: 110, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 12, pos: [36, 52], facing: 4, prone: true, size: company}
   - {name: "1st Parachute Squadron, RE", side: 0, men: 75, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 10, pos: [73, 54], facing: 4, prone: true, size: company}
   - {name: "3rd Parachute Battalion, C Company men", side: 0, men: 45, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 6, pos: [83, 60], facing: 4, prone: true, size: platoon}
-  - {name: "Six-pounders covering the ramp", side: 0, men: 25, quality: veteran, weapon: at_gun, kit: none, formation: at_gun, width: 5, pos: [52, 64], facing: 4, prone: true, size: platoon}
+  - {name: "Six-pounders covering the ramp", side: 0, men: 25, quality: veteran, weapon: at_gun, kit: none, formation: at_gun, width: 5, pos: [52, 64], facing: 4, prone: true, model: six_pdr, size: platoon}
   - {name: "Gräbner's armoured cars and half-tracks", side: 1, men: 88, quality: veteran, weapon: machine_gun, kit: none, formation: armour, width: 4, pos: [59, 100], facing: 1, vehicle: apc, size: company, leaders: [{name: "SS-Hauptsturmführer Viktor Gräbner", rank: "Hauptsturmführer"}]}
   - {name: "Panzergrenadiers following on foot", side: 1, men: 120, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 20, pos: [59, 112], facing: 1, size: company}
