@@ -118,6 +118,12 @@ not this repository.
   - Takur Ghar: from Razor 01's crash only (not the SEALs' two landings); the al-Qaeda split and the second chalk's arrival time are ours; the AC-130 and the Predator are left out; the climb is not played.
   - Two Sisters: the peaks are drawn by hand; the companies' and platoons' strengths and the guns are ours; HMS Glamorgan's Exocet hit is a note, not on the field; the travel map is Tumbledown's.
   - Wireless Ridge: the ridge is drawn by hand; the companies' strengths and every time but the 21:45 start are ours; C (Patrols) Company is left out; the travel map is Tumbledown's.
+  - The enemy commander's self-play (36 runs each, on GitHub, run 52410074926): as fought in Mount Longdon 7 runs, Two
+    Sisters 24, Wireless Ridge 29, Medina Ridge 36, Grozny 36 (35), Takur Ghar 11, Nasiriyah 2, Najaf 0, Musa Qala 36 and
+    Ganjgal 36. Mismatches: Longdon (3 Para loses 42% to the Argentines' 49%); Takur Ghar (the Americans lose 90%: the
+    seven Rangers at the wreck break before the second chalk comes); Nasiriyah (Company C is driven off the bridge,
+    losing 37%); Najaf (the Marines clear the tombs, where they pulled back at dark, losing 7% to the militia's 36%);
+    Ganjgal (as fought, but the Americans and Afghans lose 94%, against 13 killed in about 106). Recorded, not tuned.
   - Late Wars II pictures: none yet.
 - **Korea and Vietnam II: what its battlefields lack** (data/books.yaml `korea_vietnam_2`; the project's
   korea-vietnam-ii-research doc). Gaps, as found:
