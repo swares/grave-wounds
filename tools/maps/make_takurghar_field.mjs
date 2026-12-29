@@ -43,7 +43,7 @@ writeField({
     { name: "Razor 01", at: 1, note: "About 05:45: Razor 01 is hit on final approach and crash-lands below the peak; four men are killed at once." },
     { name: "Air strikes", at: 31, note: "The combat controllers bring in 500-lb bombs within 50 metres; by 07:00 the Rangers are no longer in danger of being overrun." },
     { name: "Razor 02's chalk", at: 121, note: "Razor 02's ten Rangers, put down about 800 m east, reach the wreck after a climb of about two hours (the time is our estimate).", arrive: ["Razor 02's chalk (climbing from the east)"] },
-    { name: "The bunkers", at: 286, note: "About 10:30: seven Rangers assault the bunkers and take the hill in minutes." },
+    { name: "The bunkers", at: 286, note: "About 10:30: a last air strike on the bunkers, and with two machine guns suppressing, seven Rangers assault them and take the hill in minutes (DoD report).", arrive: ["The last air strike on the bunkers"] },
   ],
   ends: { at: 391, why: "the hill is held under fire from the ridgeline until dark, when four helicopters lift everyone off at about 20:15" },
   objective: { at: [PEAK[0], PEAK[1]], side: 1, name: "the bunkers on the top of Takur Ghar", radius: 6 },
@@ -53,6 +53,7 @@ writeField({
   grid, units,
   support: [
     { name: "F-15Es and F-16s", side: 0, kind: "fighter_bomber", tubes: 4 },
+    { name: "The last air strike on the bunkers", side: 0, kind: "fighter_bomber", tubes: 2 },   // the combat controller's last strike before the assault (DoD report); two aircraft ours
     { name: "Al-Qaeda mortar", side: 1, kind: "mortar", tubes: 1 },
   ],
   header: [

@@ -201,8 +201,14 @@ takurghar-2002:
     The al-Qaeda reinforcements coming up the ridgeline were kept at bay by air strikes called from an
     Australian SAS observation post; after the Rangers took the peak, al-Qaeda on another ridgeline about
     400 m away fired on them. So the reinforcements stay on their ridgeline and fight from there. The
-    hex is where the field puts them.
+    hex is where the field puts them. Razor 02 joins Razor 01 by the wreck and waits for the 10:30 assault
+    (the field's account; the hex by the wreck is ours).
   sides:
+    0:
+      - units: ["Razor 02's chalk (climbing from the east)"]
+        do: advance_to
+        to: [88, 57]
+        until: {phase: "The bunkers"}
     1:
       - units: ["Al-Qaeda fighters coming up (the ridgeline behind)"]
         do: advance_to
