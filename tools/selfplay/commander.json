@@ -2632,6 +2632,286 @@
     }
    ],
    "stamp": "449dae09ea0b"
+  },
+  "longdon-1982": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.95
+     },
+     "drew": 0.0,
+     "lost_share": 0.421,
+     "side": "British",
+     "stance": "attack",
+     "won": 0.19
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 1.05
+     },
+     "drew": 0.0,
+     "lost_share": 0.485,
+     "side": "Argentines",
+     "stance": "hold",
+     "won": 0.81
+    }
+   ],
+   "stamp": "d07204e1f2df"
+  },
+  "twosisters-1982": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 1.12
+     },
+     "drew": 0.0,
+     "lost_share": 0.169,
+     "side": "British",
+     "stance": "attack",
+     "won": 0.67
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.9
+     },
+     "drew": 0.0,
+     "lost_share": 0.458,
+     "side": "Argentines",
+     "stance": "hold",
+     "won": 0.33
+    }
+   ],
+   "stamp": "948922e1504c"
+  },
+  "wireless-1982": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 2.38
+     },
+     "drew": 0.0,
+     "lost_share": 0.153,
+     "side": "British",
+     "stance": "attack",
+     "won": 0.81
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.43
+     },
+     "drew": 0.0,
+     "lost_share": 0.408,
+     "side": "Argentines",
+     "stance": "hold",
+     "won": 0.19
+    }
+   ],
+   "stamp": "9897e20d180b"
+  },
+  "medina-1991": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 29.8
+     },
+     "drew": 0.0,
+     "lost_share": 0.011,
+     "side": "Americans",
+     "stance": "attack",
+     "won": 1.0
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.03
+     },
+     "drew": 0.0,
+     "lost_share": 0.441,
+     "side": "Iraqis",
+     "stance": "hold",
+     "won": 0.0
+    }
+   ],
+   "stamp": "b35d98b3c4e7"
+  },
+  "grozny-1996": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.26
+     },
+     "drew": 0.0,
+     "lost_share": 0.317,
+     "side": "Russians",
+     "stance": "hold",
+     "won": 0.03
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 4.33
+     },
+     "drew": 0.0,
+     "lost_share": 0.068,
+     "side": "Chechens",
+     "stance": "attack",
+     "won": 0.97
+    }
+   ],
+   "stamp": "a20c43d824b8"
+  },
+  "takurghar-2002": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.41
+     },
+     "drew": 0.0,
+     "lost_share": 0.905,
+     "side": "Americans",
+     "stance": "hold",
+     "won": 0.31
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 2.83
+     },
+     "drew": 0.0,
+     "lost_share": 0.186,
+     "side": "Al-Qaeda",
+     "stance": "attack",
+     "won": 0.69
+    }
+   ],
+   "stamp": "9037dcb16263"
+  },
+  "nasiriyah-2003": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 1.26
+     },
+     "drew": 0.0,
+     "lost_share": 0.371,
+     "side": "Marines",
+     "stance": "hold",
+     "won": 0.06
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 0.8
+     },
+     "drew": 0.0,
+     "lost_share": 0.252,
+     "side": "Iraqis",
+     "stance": "attack",
+     "won": 0.94
+    }
+   ],
+   "stamp": "7c19c2cce89a"
+  },
+  "najaf-2004": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 5.11
+     },
+     "drew": 0.0,
+     "lost_share": 0.069,
+     "side": "Marines",
+     "stance": "hold",
+     "won": 1.0
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.2
+     },
+     "drew": 0.0,
+     "lost_share": 0.361,
+     "side": "Mahdi Militia",
+     "stance": "attack",
+     "won": 0.0
+    }
+   ],
+   "stamp": "d033a2220869"
+  },
+  "musaqala-2006": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 4.13
+     },
+     "drew": 0.0,
+     "lost_share": 0.127,
+     "side": "British",
+     "stance": "hold",
+     "won": 1.0
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.28
+     },
+     "drew": 0.0,
+     "lost_share": 0.577,
+     "side": "Taliban",
+     "stance": "attack",
+     "won": 0.0
+    }
+   ],
+   "stamp": "5efad1320f53"
+  },
+  "ganjgal-2009": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.09
+     },
+     "drew": 0.0,
+     "lost_share": 0.942,
+     "side": "Americans and Afghans",
+     "stance": "hold",
+     "won": 0.0
+    },
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 11.0
+     },
+     "drew": 0.0,
+     "lost_share": 0.053,
+     "side": "Taliban",
+     "stance": "attack",
+     "won": 1.0
+    }
+   ],
+   "stamp": "669e16ae785a"
   }
  },
  "updated": "2026-12-28"

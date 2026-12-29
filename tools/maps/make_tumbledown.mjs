@@ -18,6 +18,7 @@ const P = {
   stanley: [-51.695, -57.851], moodybrook: [-51.686, -57.924], sapper: [-51.707, -57.870], tumbledown: [-51.692, -57.962],
   tumbledownwest: [-51.693, -57.980], william: [-51.703, -57.935], goatridge: [-51.694, -58.000], harriet: [-51.698, -58.025],
   twosisters: [-51.683, -58.045], wireless: [-51.672, -57.920], ponyspass: [-51.712, -57.950],
+  longdon: [-51.666, -57.990],
   west: [-51.715, -58.080], east: [-51.700, -57.820],
 };
 const WATER = [
@@ -26,12 +27,12 @@ const WATER = [
 ];
 const MARSH = [[[-51.715, -58.000], 1.0], [[-51.675, -57.970], 0.8], [[-51.720, -57.900], 0.8]];
 const HILLS = [[P.tumbledown, 0.6], [P.tumbledownwest, 0.4], [P.william, 0.5], [P.sapper, 0.4], [P.goatridge, 0.4], [P.harriet, 0.5],
-  [P.twosisters, 0.6], [P.wireless, 0.5]];
+  [P.twosisters, 0.6], [P.wireless, 0.5], [P.longdon, 0.5]];
 const ROADS = [["west", [-51.712, -58.000], "ponyspass", [-51.710, -57.900], "sapper", "stanley", "east"], ["moodybrook", "stanley"]];
 const NAMES = {
   stanley: "Stanley (Puerto Argentino)", moodybrook: "Moody Brook", sapper: "Sapper Hill", tumbledown: "Mount Tumbledown",
   tumbledownwest: "Tumbledown, the western end", william: "Mount William", goatridge: "Goat Ridge", harriet: "Mount Harriet",
-  twosisters: "Two Sisters", wireless: "Wireless Ridge", ponyspass: "Pony's Pass",
+  twosisters: "Two Sisters", wireless: "Wireless Ridge", ponyspass: "Pony's Pass", longdon: "Mount Longdon",
 };
 const notes = {
   goatridge: "The Scots Guards' assembly area, flown in on 13 June 1982 (approximate)",

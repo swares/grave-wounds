@@ -65,6 +65,7 @@ terrain: |
     ...........................hhhhh........
 places:
   - {name: "The Presidential Palace", kind: objective, hex: [18, 21], depot: ["Chechens"], note: "Dudayev's headquarters; the 81st Motor Rifle Regiment's objective on 31 December 1994; taken on 19 January 1995 (approximate)"}
+  - {name: "The government offices (1996)", kind: town, hex: [18, 22]}
   - {name: "Grozny railway station", kind: objective, hex: [21, 24], note: "The 131st Brigade reached it on 31 December 1994 and was cut off and largely destroyed there (approximate)"}
   - {name: "Minutka square", kind: town, hex: [22, 26], note: "A Chechen stronghold in the south-east of the city, held into February (approximate)"}
   - {name: "Severny airport", kind: camp, hex: [19, 3], depot: ["Russians"]}

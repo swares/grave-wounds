@@ -1805,3 +1805,9 @@ sites, approximate; the forces' men are round figures for play.
 tidal mud flats not told apart from the sea. Rivers, canals and roads are drawn by hand; places are at their modern sites,
 approximate; the forces' men are round figures for play.
 
+**The Late Wars II's maps** (`medina-1991`, `takurghar-2002`, `nasiriyah-2003`, `najaf-2004`, `musaqala-2006`,
+`ganjgal-2009`) are made by `tools/maps/make_lw2_travel.mjs`, each a small map round its battlefield on 0.3-mile (0.5 km)
+hexes. Mount Longdon, Two Sisters and Wireless Ridge are places on Tumbledown's map, and Grozny's government offices of
+1996 a place on Grozny's. Rivers, canals and roads are drawn by hand; places are at their modern sites, approximate; tanks
+march as the wagons type; the forces' men are round figures for play.
+

@@ -16,7 +16,7 @@
 import { buildCampaign } from "./campaign_lib.mjs";
 
 const P = {
-  palace: [43.318, 45.692], station: [43.307, 45.708], minutka: [43.297, 45.716], severny: [43.388, 45.698], khankala: [43.297, 45.772],
+  palace: [43.318, 45.692], govt: [43.314, 45.694], station: [43.307, 45.708], minutka: [43.297, 45.716], severny: [43.388, 45.698], khankala: [43.297, 45.772],
   north: [43.398, 45.700], northwest: [43.375, 45.615], west: [43.315, 45.585], east: [43.292, 45.815], south: [43.255, 45.700],
 };
 const RIVERS = {
@@ -43,7 +43,7 @@ const ROADS = [
   ["northwest", [43.350, 45.640], "palace"], ["west", [43.315, 45.640], "palace"], ["station", "khankala", "east"],
 ];
 const NAMES = {
-  palace: "The Presidential Palace", station: "Grozny railway station", minutka: "Minutka square", severny: "Severny airport", khankala: "Khankala airbase",
+  palace: "The Presidential Palace", govt: "The government offices (1996)", station: "Grozny railway station", minutka: "Minutka square", severny: "Severny airport", khankala: "Khankala airbase",
 };
 const notes = {
   palace: "Dudayev's headquarters; the 81st Motor Rifle Regiment's objective on 31 December 1994; taken on 19 January 1995 (approximate)",
@@ -71,7 +71,7 @@ const map = buildCampaign({
   ],
   places: P, names: NAMES, notes, rivers: RIVERS, majorRivers: [], streams: [], bridges: [], fords: [],
   farms: FARMS, woods: [], hills: HILLS, mountains: [], roads: ROADS,
-  towns: ["palace", "station", "minutka", ...Object.keys(CITY)], villages: [],
+  towns: ["palace", "govt", "station", "minutka", ...Object.keys(CITY)], villages: [],
   kinds: { palace: "objective", station: "objective", severny: "camp" },
   depots: { severny: ["Russians"], palace: ["Chechens"] },   // where each side resupplies (project doc "depots-research")
   forces: [
