@@ -312,7 +312,7 @@ units:
   - {name: "2nd Battalion, 23rd Infantry (along the crest from 894)", side: 0, men: 600, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 12, pos: [97, 180], facing: 1, size: battalion}
   - {name: "French Battalion (from the north)", side: 0, men: 600, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 20, pos: [99, 20], facing: 4, size: battalion}
   - {name: "3rd Battalion, 23rd Infantry (behind the 2nd)", side: 0, men: 500, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 20, pos: [94, 210], facing: 1, size: battalion}
-  - {name: "72nd Tank Battalion company (the Mundung-ni valley)", side: 0, men: 40, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 4, pos: [27, 200], facing: 1, vehicle: tank, size: company}
+  - {name: "72nd Tank Battalion company (the Mundung-ni valley)", side: 0, men: 40, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 4, pos: [27, 200], facing: 1, vehicle: tank, model: m4a3e8, size: company}
   - {name: "North Koreans on Hill 931", side: 1, men: 300, quality: veteran, weapon: rifle_service, kit: none, formation: extended, width: 14, pos: [97, 72], facing: 4, prone: true, size: battalion}
   - {name: "North Koreans on the crest south of 931", side: 1, men: 200, quality: veteran, weapon: rifle_service, kit: none, formation: extended, width: 6, pos: [98, 100], facing: 4, prone: true, size: company}
   - {name: "North Koreans on the crest north of 931", side: 1, men: 200, quality: veteran, weapon: rifle_service, kit: none, formation: extended, width: 8, pos: [98, 40], facing: 4, prone: true, size: company}

@@ -37,7 +37,8 @@ rocket bursts in the room and strikes each man there at half. A hit knocks the v
   ×{{v_rear}}, to 100% at most. Which it is depends on where the shooter stands.
 - **Composite armour** (a battlefield gives it to the M1A1): as heavy armour, but a main
   gun's round from its front does not knock it out.
-- **Tank models.** A battlefield may name its tanks' and anti-tank guns' models. A main
+- **Tank models.** A battlefield may name its tanks' and anti-tank guns' models, and the
+  field page's Model list sets one for a unit you add. A main
   gun's hit from a gun with a model on a tank with one goes by penetration against armour in
   place of the table: the plate it meets (the front, else the side for a flank or rear shot)
   as line-of-sight thickness, against the gun's penetration at that range. Short of

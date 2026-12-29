@@ -20,7 +20,7 @@ const trench = [];
 for (let c = 0; c < COLS; c++) if (c % 2) trench.push([Math.min(COLS - 1, c), 60]);   // the German outpost line, scrapes and shell holes (ours)
 
 const DIGGERS = { quality: "veteran", weapon: "rifle_service", kit: "ww2_rifleman", formation: "extended", mounted: false };
-const TANKS = { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank" };
+const TANKS = { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "mark5" };
 const HOLD = { quality: "green", weapon: "rifle_service", kit: "ww2_rifleman", formation: "extended", mounted: false, prone: true };
 const MG = { quality: "regular", weapon: "machine_gun", kit: "none", formation: "mg", mounted: false, prone: true };
 const units = [

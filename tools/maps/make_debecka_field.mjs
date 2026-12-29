@@ -54,7 +54,7 @@ const units = [
   at("Peshmerga with the teams", US, 80, PESH, 14, [ROAD + 30, ALAMO(ROAD + 30)], 4),
   at("Peshmerga and the command vehicles at Press Hill", US, 60, { ...PESH, prone: false }, 10, [PRESS[0], PRESS[1] + 2], 4),
   at("Iraqi MT-LBs (ahead, under smoke)", IQ, 12, MTLB, 4, [ROAD, 282], 1),
-  at("Iraqi T-55s", IQ, 20, { ...T55, fc: "stadia" }, 5, [ROAD + 4, 288], 1),
+  at("Iraqi T-55s", IQ, 20, { ...T55, fc: "stadia", model: "t54" }, 5, [ROAD + 4, 288], 1),
   at("Iraqi motorised infantry", IQ, 100, IRAQI, 14, [ROAD - 20, 280], 1),
   at("Iraqi troop trucks and command vehicles", IQ, 8, TRUCK, 4, [ROAD - 4, 288], 1),
 ];

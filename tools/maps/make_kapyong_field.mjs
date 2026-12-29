@@ -41,7 +41,7 @@ const UN = { side: 0, facing: N }, CH = { side: 1, facing: S };
 const DIGGER = { quality: "veteran", weapon: "rifle_service", kit: "ww2_rifleman", formation: "extended", mounted: false, prone: true };
 const MG = { quality: "veteran", weapon: "machine_gun", kit: "ww2_rifleman", formation: "mg", mounted: false, prone: true };
 const PVA = { quality: "veteran", weapon: "rifle_service", kit: "none", formation: "extended", mounted: false };
-const TANK = { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank" };
+const TANK = { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "m4a3e8" };
 // Leaders from the accounts (heroes.field_leaders), commissioned officers with the unit they led,
 //   ranks as the sources give them; placed by us: Kenneth W. Koch. Sources:
 //   https://military-history.fandom.com/wiki/Battle_of_Kapyong

@@ -673,6 +673,24 @@ vehicles:
   #     proof against the 3BM9 (the GAO found no T-72 round through an M1A1's front, NSIAD-92-94); sides ours.
   #   Iraqi T-72 (T-72M1, Asad Babil): the 3BM9, 245 mm out to 2,500 m (Wikipedia, "T-72 tanks in Iraqi
   #     service"); its front ours (the same article: proof against the 105 mm rounds of the 1980s), sides ours.
+  #   T-70: glacis 35 mm at 60 degrees, sides 15 (a Soviet report, tankarchives.com, "Uparmouring T-70"); the
+  #     45 mm 20-K at 30 degrees, 43 mm at 500 m and 35 at 1,000 (valka.cz).
+  #   Crusader (Mk II): 49 mm at most, the turret front (Wikipedia, "Crusader tank"), taken for the front; the
+  #     sides ours; the 2-pounder's APHV shot, 62 mm at 100 yards and 38 at 1,000 (gunmart.net; angle not given:
+  #     taken as vertical). The Mk IIIs (6-pounder) among them not drawn apart.
+  #   Semovente 75/18: 50 mm at the casemate front, sides 25; its HEAT shell, 80 mm at 500 m (Wikipedia,
+  #     "Semovente da 75/18"; a shaped charge, so one figure at every range).
+  #   Mark V: 16 mm at most in front, 12 at the sides (Wikipedia, "Mark V tank"); no gun figure (nothing it
+  #     meets has armour).
+  #   M4A3E8 Sherman: glacis 63.5 mm at 47 degrees, sides 38 (the figures War Thunder's wiki gives, a
+  #     game's); the 76 mm M1 as the M18's.
+  #   Centurion Mk 3: a 118 mm glacis, sides 51 (Wikipedia, "Centurion (tank)", for the Mk II hull the Mk 3 kept).
+  #   M48A3: glacis 110 mm at 60 degrees (Wikipedia, "M48 Patton"), sides 76 (inetres.com).
+  #   T-54/T-55: hull front 100 mm at 60 degrees, upper sides 79 (Wikipedia, "T-54/T-55").
+  #   T-72A: a 200 mm laminate glacis (armyrecognition.com), at 68 degrees (ours: the 500-600 mm the same
+  #     page gives as its protection); sides 80 ours.
+  #   The Mark V, Centurion, M48A3, T-54/T-55 and T-72A have no gun figure: on their battlefields none of
+  #     them meets a tank with a model.
   #   Anti-tank guns: the 6-pounder's AP shot (1942) 74 mm and APCBC (1943 on) 88 mm at 1,000 m, at 30
   #     degrees (canadiansoldiers.com); the 7.5 cm Pak 40 with PzGr 39 at 30 degrees (Heereswaffenamt,
   #     via tanks-encyclopedia.com); the North Koreans' 76 mm (ZiS-3) firing the F-34's BR-350A; the
@@ -691,6 +709,15 @@ vehicles:
     t34_85:     {name: "T-34/85", front: [45, 60], side: [45, 40], pen: [[50, 125], [100, 107]], at: 0}
     m1a1:       {name: "M1A1 Abrams", front: [600, 0], side: [70, 0], pen: [[200, 540]], at: 0}
     t72_iraq:   {name: "T-72 (Iraqi)", front: [400, 0], side: [80, 0], pen: [[250, 245]], at: 0}
+    t70:        {name: "T-70", front: [35, 60], side: [15, 0], pen: [[50, 43], [100, 35]], at: 30}
+    crusader2:  {name: "Crusader II", front: [49, 0], side: [28, 0], pen: [[9, 62], [91, 38]], at: 0}
+    semovente:  {name: "Semovente 75/18", front: [50, 0], side: [25, 0], pen: [[50, 80]], at: 0}
+    mark5:      {name: "Mark V", front: [16, 0], side: [12, 0]}
+    m4a3e8:     {name: "M4A3E8 Sherman", front: [63.5, 47], side: [38, 0], pen: [[50, 93], [100, 88]], at: 30}
+    centurion3: {name: "Centurion Mk 3", front: [118, 0], side: [51, 0]}
+    m48a3:      {name: "M48A3", front: [110, 60], side: [76, 0]}
+    t54:        {name: "T-54/T-55", front: [100, 60], side: [79, 0]}
+    t72a:       {name: "T-72A", front: [200, 68], side: [80, 0]}
     six_pdr_ap: {name: "6-pounder (AP shot)", pen: [[100, 74]], at: 30}
     six_pdr:    {name: "6-pounder (APCBC)", pen: [[100, 88]], at: 30}
     pak40:      {name: "7.5 cm Pak 40", pen: [[10, 99], [50, 91], [100, 81]], at: 30}

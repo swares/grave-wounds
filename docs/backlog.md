@@ -260,11 +260,14 @@ not this repository.
     goes by penetration against the plate it meets, as line-of-sight thickness (the bands and percentages ours), on the
     nine battlefields where guns meet tanks. On the benchmark (run 52455567810; no other battlefield changed): Prokhorovka
     as fought in 28 (26), the Soviets now losing 28% to the Germans' 25% (was 10% to 45%); Naktong 28 (26); Snipe 24 (25),
-    the British losing 32% (18%); 73 Easting 32 (34). Not drawn apart: Prokhorovka's T-70s among the T-34s, Snipe's
-    Crusaders among the Shermans and the Semoventi among the M14s. Models for the fields where tanks meet no guns
-    (Amiens, Cassino, Kapyong, Chipyong-ni, Heartbreak, the Hook, Hue, An Loc, Grozny, Fallujah, Najaf, Nasiriyah's
-    Iraqi tanks, Debecka), and a model picker on the field page's unit editor, are not built. Tank high explosive at
-    men still reaches 1 km at full effect.
+    the British losing 32% (18%); 73 Easting 32 (34). Tank high explosive at men still reaches 1 km at full effect.
+  - Since (29 December 2026): Prokhorovka's T-70s drawn apart from the T-34s by brigade (the 29th Tank Corps' report of
+    11 July, Dupuy Institute), Snipe's Crusaders from the Shermans (a third, ours) and four Semoventi from Stiffelmayer's
+    M14s (ours); models on every other tank battlefield (Amiens, Cassino, Kapyong, Chipyong-ni, Heartbreak, the Hook,
+    Hue, An Loc, Grozny, Fallujah, Debecka), with plates only where no gun meets them; a Model list on the field page.
+    Left: Najaf's and Nasiriyah's tanks (their type is not in the fields' sources), An Loc's PT-76s among the T-54s,
+    Chipyong-ni's M46s among the Shermans, Snipe's Crusader IIIs. Snipe's British losses, traced over 32 paired seeds:
+    24.6% with the models against 22.3% without, the same 19 wins; the benchmark's 18% before came from an older entry.
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.

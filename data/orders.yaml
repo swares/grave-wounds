@@ -419,8 +419,10 @@ snipe-1942:
     - "The carriers (scout and carrier platoons)"
     - "7th Field Squadron's sappers"
   withdraw:
-    - {unit: "47th RTR (Shermans and Crusaders)", at: 166, to: E}   # 09:00: 47th and 41st RTR pull back behind the ridge (Wikipedia; NZ official history)
-    - {unit: "41st RTR", at: 166, to: E}   # 09:00: 47th and 41st RTR pull back behind the ridge (Wikipedia; NZ official history)
+    - {unit: "47th RTR's Shermans", at: 166, to: E}   # 09:00: 47th and 41st RTR pull back behind the ridge (Wikipedia; NZ official history)
+    - {unit: "47th RTR's Crusaders", at: 166, to: E}   # the same
+    - {unit: "41st RTR's Shermans", at: 166, to: E}   # the same
+    - {unit: "41st RTR's Crusaders", at: 166, to: E}   # the same
 wagon-box-1867:
   source: "https://www.wyohistory.org/encyclopedia/wagon-box-fight-1867"
   hold:

@@ -55,9 +55,11 @@ const RIFLES = { quality: "veteran", weapon: "rifle_service", kit: "ww2_rifleman
 // reading of the same discipline. Without it they shot themselves dry at Bersaglieri 420-600 m off
 // (40 volleys, 6 hit) and had no rounds when they closed (4 November 2026).
 const CARRIERS = { quality: "veteran", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "apc" };   // Universal Carriers with their Brens
-const SHERMANS = { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "sherman75" };   // the Crusaders among them not drawn apart
+const SHERMANS = { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "sherman75" };
+const CRUSADERS = { ...SHERMANS, model: "crusader2" };   // 24th Armoured Brigade had 93 Shermans and 45 Crusaders (and 2 Grants) for the battle (Wikipedia); the same third in each regiment is ours
 const PANZERS = { quality: "veteran", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "pz3_l42" };        // Panzer III and IV: heavy armour (50 mm fronts); the short-gunned Panzer III unless named
-const M14 = { ...PANZERS, quality: "regular", armour: "light", model: "m14_41" };   // M13/40, M14/41, Semovente 75/18: 30 mm fronts (the Semoventi not drawn apart)
+const M14 = { ...PANZERS, quality: "regular", armour: "light", model: "m14_41" };   // M13/40, M14/41: 30 mm fronts
+const SEMOVENTI = { ...M14, model: "semovente" };   // no more than 30 on the whole field at Alamein (Wikipedia); Stiffelmayer's share is ours
 const BERSAGLIERI = { quality: "regular", weapon: "rifle_service", kit: "ww2_rifleman", formation: "extended", mounted: false };
 const at = (u, facing) => ({ ...u, facing });
 // Leaders from the accounts (heroes.field_leaders), commissioned officers with the unit they led,
@@ -73,10 +75,13 @@ const units = [
   at(unit("B Company's riflemen", RB, 30, RIFLES, [10, 110, 94]), SE),
   unit("The carriers (scout and carrier platoons)", RB, 66, CARRIERS, [11, 95, 78]),
   unit("7th Field Squadron's sappers", RB, 16, { ...RIFLES, weapon: "rifle_service", holds_fire: false }, [4, 100, 86]),
-  at(unit("47th RTR (Shermans and Crusaders)", RB, 96, SHERMANS, [12, 182, 52]), NW),
-  at(unit("41st RTR", RB, 96, SHERMANS, [12, 182, 104]), SW),
+  at(unit("47th RTR's Shermans", RB, 64, SHERMANS, [8, 182, 48]), NW),
+  at(unit("47th RTR's Crusaders", RB, 32, CRUSADERS, [4, 182, 58]), NW),
+  at(unit("41st RTR's Shermans", RB, 64, SHERMANS, [8, 182, 100]), SW),
+  at(unit("41st RTR's Crusaders", RB, 32, CRUSADERS, [4, 182, 110]), SW),
   at(unit("15th Panzer's tanks, passing north at dawn", AX, 60, PANZERS, [15, 128, 10]), SW),
-  at(unit("Littorio's tanks and Semoventi, passing south at dawn (Stiffelmayer)", AX, 68, M14, [17, 120, 150]), NW),
+  at(unit("Littorio's tanks, passing south at dawn (Stiffelmayer)", AX, 52, M14, [12, 120, 148]), NW),
+  at(unit("Littorio's Semoventi, with Stiffelmayer's tanks", AX, 16, SEMOVENTI, [5, 120, 158]), NW),
   at(unit("Long-gunned Panzers from the south", AX, 100, { ...PANZERS, model: "pz4_f2" }, [25, 40, 154]), N),
   unit("Bersaglieri of the Littorio", AX, 200, BERSAGLIERI, [24, 4, 92]),
   at(unit("A dozen Italian tanks from the west", AX, 48, M14, [12, 6, 70]), NE),
@@ -91,7 +96,7 @@ led(units, {
   "The carriers (scout and carrier platoons)": [["Dick Flower", "Lieutenant"]],
   "Italian tanks over the western ridge (Capitano Preve)": [["Preve", "Captain"], ["Camplani", "Second Lieutenant"]],
 });
-const waves = { 76: ["47th RTR (Shermans and Crusaders)", "41st RTR", "Long-gunned Panzers from the south"],
+const waves = { 76: ["47th RTR's Shermans", "47th RTR's Crusaders", "41st RTR's Shermans", "41st RTR's Crusaders", "Long-gunned Panzers from the south"],
   226: ["Bersaglieri of the Littorio"], 256: ["A dozen Italian tanks from the west", "German tanks on the Italians' right"],
   406: ["Italian tanks over the western ridge (Capitano Preve)"],
   646: ["Panzer IIIs against the north-west", "German tanks of the evening attack, from the south-west", "Italian tanks of the evening attack", "Stukas (the attack before Rommel's counter-stroke)"] };
@@ -135,8 +140,8 @@ writeField({
     "company sectors are ours. The Axis attacks the accounts number are drawn at those numbers; the",
     "rest, and where each came from, are ours, with round numbers. A tank unit is four men to a tank.",
     "Panzers play as heavy armour, the Italian M13s, M14s and Semoventi as light. Tanks and guns fire by model (units.yaml",
-    "vehicles.models): the Panzers as short-gunned Panzer IIIs but the long-gunned group (Panzer IV F2s), the Italians as M14/41s,",
-    "the British as 75 mm Shermans (the Crusaders not drawn apart), the six-pounders with AP shot. The British artillery",
+    "vehicles.models): the Panzers as short-gunned Panzer IIIs but the long-gunned group (Panzer IV F2s), the Italians as M14/41s",
+    "and Semoventi, the British as 75 mm Shermans and Crusader IIs (their Crusader IIIs not drawn apart), the six-pounders with AP shot. The British artillery",
     "is not on call (the observer was lost at 04:00), and the friendly fire is not played. Clock: GMT+3.",
     "The camelthorn is not drawn: the rules' scrub would keep tanks out of it, and it stopped none here.",
     "The hollow's low middle, where the carriers and sappers stand, is drawn inside a narrow ring of slope:",

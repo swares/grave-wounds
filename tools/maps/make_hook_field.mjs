@@ -36,7 +36,7 @@ const units = [
   unit("Dukes in the tunnels (south)", UK, 10, DUKES, [1, 62, 42]),
   unit("The Dukes' platoons down the ridge", UK, 80, DUKES, [8, 56, 66]),
   unit("Vickers machine guns", UK, 20, { ...DUKES, weapon: "machine_gun", formation: "mg" }, [2, 58, 52]),
-  unit("Centurions hull-down behind the ridge", UK, 12, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank" }, [3, 76, 92]),
+  unit("Centurions hull-down behind the ridge", UK, 12, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "centurion3" }, [3, 76, 92]),
   unit("The Dukes' counter-attack company", UK, 120, { ...DUKES, prone: false }, [16, 52, 108]),
   unit("Chinese assault battalion (first attack)", CH, 600, PVA, [40, 50, 12]),
   unit("Chinese assault battalion (second attack)", CH, 600, PVA, [40, 50, 4]),
