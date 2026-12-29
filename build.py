@@ -2136,6 +2136,11 @@ def map_svg(m, height: int = 48, title: str = "", width: int = 0) -> str:
 REPO_URL = "https://github.com/swares/grave-wounds"
 
 
+def _place(f: dict) -> str:
+    """A battlefield's place, before any comma or colon in its name (Grozny, the Great Redan): two fields at one place show their full names."""
+    return f["name"].split(",")[0].split(":")[0].strip()
+
+
 def index_page(d) -> str:
     esc = htmllib.escape
     groups = {}
@@ -2143,6 +2148,9 @@ def index_page(d) -> str:
         groups.setdefault(t.get("battle", "Other"), []).append(t)
     refs = {b: ts for b, ts in groups.items() if b == "Reference"}   # a reference table (body surface area), not a war or a fight
     groups = {b: ts for b, ts in groups.items() if b not in refs}
+    played = {}                                       # the battlefields the period books play, by war: the field's own period if it names one, else its wound table's war
+    for f in sorted(d.fields.values(), key=lambda f: f["id"]):
+        played.setdefault(f.get("period") or d.tables.get(f.get("table"), {}).get("battle"), []).append(f)
     items = []
     for battle, ts in groups.items():
         period = (d.conflicts.get(battle) or {}).get("period", "")
@@ -2152,7 +2160,11 @@ def index_page(d) -> str:
         items.append(
             f'      <li><span class="map">{map_svg(mp, title=battle, width=56) if mp else ""}</span><span class="name">{esc(battle)}</span>'
             f'<span class="period">{esc(str(period))}</span>'
-            f'<span class="tables">{n} table{"s" if n != 1 else ""}: {labels}</span></li>')
+            f'<span class="tables">{n} table{"s" if n != 1 else ""}: {labels}</span>'
+            + (f'<span class="fields">{len(fs)} battlefield{"s" if len(fs) != 1 else ""}: '
+               + " · ".join(esc(f["name"] if sum(_place(g) == _place(f) for g in fs) > 1 else f["name"].split(",")[0]) for f in fs)
+               + '</span>' if (fs := played.get(battle)) else "")
+            + '</li>')
     kits = [k for k in d.armor["kits"] if k != "none"]
     from gravewounds.books import load_books
     ref_note = "".join(f'Also {len(ts)} reference table{"s" if len(ts) != 1 else ""}: ' + "; ".join(esc(t.get("label", t["name"])) for t in ts) + "." for ts in refs.values())
