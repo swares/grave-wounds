@@ -1,0 +1,9 @@
+# Pictures for this section of The Late Wars II. Public domain, checked on its source page. The file goes in
+# images/books/late_wars_2/ under `file`; until it is there the book shows a captioned slot with this credit and source.
+- id: medina-abrams
+  file: medina-abrams.jpg
+  caption: "M1A1 Abrams tanks in formation across the desert in Desert Storm, a Bradley behind them; the 1st Armored Division's brigades came up onto Medina Ridge in the same way."
+  credit: "US Army, via Wikimedia Commons"
+  licence: "Public domain (work of the US Army)"
+  source: "https://Www.Wikipedia.org/wiki/File:Abrams_in_formation.jpg"
+  alt: "A photograph of a line of tanks crossing flat desert."

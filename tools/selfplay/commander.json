@@ -1119,7 +1119,7 @@
      "won": 1.0
     }
    ],
-   "stamp": "0cbf07053f8b"
+   "stamp": "6551eea3fc3a"
   },
   "formigny-1450": {
    "runs": 36,
@@ -2779,13 +2779,13 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.41
+      "ratio": 0.36
      },
      "drew": 0.0,
-     "lost_share": 0.905,
+     "lost_share": 0.714,
      "side": "Americans",
      "stance": "hold",
-     "won": 0.31
+     "won": 0.0
     },
     {
      "bar": {
@@ -2793,13 +2793,13 @@
       "ratio": 2.83
      },
      "drew": 0.0,
-     "lost_share": 0.186,
+     "lost_share": 0.143,
      "side": "Al-Qaeda",
      "stance": "attack",
-     "won": 0.69
+     "won": 1.0
     }
    ],
-   "stamp": "9037dcb16263"
+   "stamp": "0dda9e34491d"
   },
   "nasiriyah-2003": {
    "runs": 36,
@@ -2834,28 +2834,28 @@
    "sides": [
     {
      "bar": {
-      "outcome": "win",
-      "ratio": 5.11
+      "outcome": "loss",
+      "ratio": 24.0
      },
      "drew": 0.0,
-     "lost_share": 0.069,
+     "lost_share": 0.011,
      "side": "Marines",
      "stance": "hold",
-     "won": 1.0
+     "won": 0.11
     },
     {
      "bar": {
-      "outcome": "loss",
-      "ratio": 0.2
+      "outcome": "win",
+      "ratio": 0.04
      },
      "drew": 0.0,
-     "lost_share": 0.361,
+     "lost_share": 0.247,
      "side": "Mahdi Militia",
      "stance": "attack",
-     "won": 0.0
+     "won": 0.89
     }
    ],
-   "stamp": "d033a2220869"
+   "stamp": "068609e5100d"
   },
   "musaqala-2006": {
    "runs": 36,
@@ -2863,27 +2863,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 4.13
+      "ratio": 4.46
      },
      "drew": 0.0,
-     "lost_share": 0.127,
+     "lost_share": 0.123,
      "side": "British",
      "stance": "hold",
-     "won": 1.0
+     "won": 0.92
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.28
+      "ratio": 0.23
      },
      "drew": 0.0,
-     "lost_share": 0.577,
+     "lost_share": 0.583,
      "side": "Taliban",
      "stance": "attack",
-     "won": 0.0
+     "won": 0.08
     }
    ],
-   "stamp": "5efad1320f53"
+   "stamp": "94f3bb44ff68"
   },
   "ganjgal-2009": {
    "runs": 36,
@@ -2891,27 +2891,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.09
+      "ratio": 0.28
      },
      "drew": 0.0,
-     "lost_share": 0.942,
+     "lost_share": 0.529,
      "side": "Americans and Afghans",
      "stance": "hold",
-     "won": 0.0
+     "won": 0.11
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 11.0
+      "ratio": 3.92
      },
      "drew": 0.0,
-     "lost_share": 0.053,
+     "lost_share": 0.11,
      "side": "Taliban",
      "stance": "attack",
-     "won": 1.0
+     "won": 0.89
     }
    ],
-   "stamp": "669e16ae785a"
+   "stamp": "a87bc1d50c8d"
   }
  },
  "updated": "2026-12-28"

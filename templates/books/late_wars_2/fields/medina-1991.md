@@ -11,6 +11,9 @@ On 24 February 1991 the coalition's ground offensive into Kuwait and Iraq began.
 ### The battle
 To block the American drive and let Iraqi forces withdraw from Kuwait, the 2nd Brigade of the Republican Guard's Medina Division had dug in behind the ridge, a reverse-slope position that would expose tanks to its fire as they crested it. The 1st Armored Division's 2nd Brigade (Task Forces 4-70 Armor, 2-70 Armor and 1-35 Armor) came up onto the ridge at about midday. Its M1A1s outmatched the Iraqi T-72s and T-62s at virtually every range, and the reverse-slope position, sound in concept, was poorly executed. The 75th Field Artillery Brigade and the division's target-acquisition battery fired counter-battery missions and destroyed two of the Medina Division's artillery battalions. The 2nd Brigade needed some forty minutes to destroy the Iraqi brigade. The division destroyed 186 Iraqi tanks and 127 armoured vehicles in the battle and took 839 prisoners. In April Meigs paid his respects to the Medina Division: "These guys stayed and fought."
 
+
+{{picture:medina-abrams}}
+
 ### Where the accounts disagree
 - **How long.** Forty minutes (Stars and Stripes) or two hours (We Are The Mighty).
 - **How many tanks.** About 350 M1A1s (War History Online), or about 348 Abrams and Bradleys (Tactically Acquired).

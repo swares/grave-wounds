@@ -1,0 +1,9 @@
+# Pictures for this section of The Late Wars II. Public domain, checked on its source page. The file goes in
+# images/books/late_wars_2/ under `file`; until it is there the book shows a captioned slot with this credit and source.
+- id: nasiriyah-aav
+  file: nasiriyah-aav.jpg
+  caption: "A Marine amphibious assault vehicle destroyed at An Nasiriyah, March 2003."
+  credit: "US Marine Corps, via Wikipedia"
+  licence: "Public domain (work of the US Marine Corps)"
+  source: "https://wikipedia.com/wiki/File:AAV-Nsry.jpg"
+  alt: "A photograph of a burnt-out tracked armoured vehicle."
