@@ -2779,55 +2779,55 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.36
+      "ratio": 0.58
      },
      "drew": 0.0,
-     "lost_share": 0.714,
+     "lost_share": 0.524,
      "side": "Americans",
      "stance": "hold",
-     "won": 0.0
+     "won": 0.17
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 2.83
+      "ratio": 1.75
      },
      "drew": 0.0,
      "lost_share": 0.143,
      "side": "Al-Qaeda",
      "stance": "attack",
-     "won": 1.0
+     "won": 0.83
     }
    ],
-   "stamp": "af5e23fca343"
+   "stamp": "3525e6df1926"
   },
   "nasiriyah-2003": {
    "runs": 36,
    "sides": [
     {
      "bar": {
-      "outcome": "loss",
-      "ratio": 1.26
+      "outcome": "win",
+      "ratio": 1.89
      },
      "drew": 0.0,
-     "lost_share": 0.371,
+     "lost_share": 0.357,
      "side": "Marines",
      "stance": "hold",
-     "won": 0.06
+     "won": 0.69
     },
     {
      "bar": {
-      "outcome": "win",
-      "ratio": 0.8
+      "outcome": "loss",
+      "ratio": 0.56
      },
      "drew": 0.0,
-     "lost_share": 0.252,
+     "lost_share": 0.312,
      "side": "Iraqis",
      "stance": "attack",
-     "won": 0.94
+     "won": 0.31
     }
    ],
-   "stamp": "71f6761da104"
+   "stamp": "01e0b71aacf1"
   },
   "najaf-2004": {
    "runs": 36,

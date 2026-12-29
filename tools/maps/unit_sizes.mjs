@@ -1230,6 +1230,7 @@ export const UNIT_SIZES = {
     "Fedayeen and soldiers in the buildings to the north": "company",
     "Iraqi soldiers in the houses to the east": "company",
     "RPG teams": "platoon",
+    "Marine tanks (three M1A1s, refuelled)": "section",
     "Four tanks behind a building": "platoon",
   },
   "najaf-2004": {

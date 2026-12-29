@@ -133,6 +133,12 @@ not this repository.
     benchmark (run 52431429935): Najaf as fought in 32 (was 0); Ganjgal 32 (36), its force now losing 53% (was 94%);
     Musa Qala 33 (36); Takur Ghar 0 (was 11; the Americans lose 71%: with the bunker as riflemen the Rangers live
     longer but never take the top). Fetterman unchanged.
+  - The second study (29 December 2026; the project's small-units-nasiriyah-study.md): Nasiriyah's four Iraqi tanks
+    knocked out every AAV and shelled Company C, and nothing of the Marines' could hurt them; the three Marine tanks that
+    joined the company at the bridge (USMC History Division; the time ours) now arrive, and it goes as fought in 25
+    (was 2). Takur Ghar's Rangers broke on one man down (a tenth of seven) and two (a quarter); a minimum count for the
+    checks changed little, as the commander then sent them up at the PKM. Razor 01 and the controllers now hold by the
+    wreck (orders): as fought in 6 (0), the Americans losing 52% (71%); Razor 02 still fails on the bunkers (run 52458764222).
   - Late Wars II pictures: Medina Ridge (Abrams in Desert Storm, not at the ridge itself), Takur Ghar (Razor 01's wreck)
     and Nasiriyah (a destroyed AAV) have one each from US government sources; none of the files is in images/books/late_wars_2/
     yet. The Falklands photographs are still Crown copyright; nothing with a clear licence was found for Grozny, Najaf, Musa

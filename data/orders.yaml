@@ -565,3 +565,8 @@ najaf-2004:
 fetterman-1866:
   source: "https://en.wikipedia.org/wiki/Fetterman_Fight"
   fight_on: [0]   # all 81 of Fetterman's command were killed; none was taken
+takurghar-2002:
+  source: "https://en.wikipedia.org/wiki/Battle_of_Takur_Ghar"
+  hold:   # Razor 01's survivors held by the wreck under air cover until Razor 02 climbed up (the field's account); the assault on the bunkers is left to Razor 02
+    - "Razor 01's chalk at the wreck (Rangers)"
+    - "The combat controllers with Razor 01"
