@@ -2141,6 +2141,8 @@ def index_page(d) -> str:
     groups = {}
     for t in d.tables.values():                       # tables are already in display order
         groups.setdefault(t.get("battle", "Other"), []).append(t)
+    refs = {b: ts for b, ts in groups.items() if b == "Reference"}   # a reference table (body surface area), not a war or a fight
+    groups = {b: ts for b, ts in groups.items() if b not in refs}
     items = []
     for battle, ts in groups.items():
         period = (d.conflicts.get(battle) or {}).get("period", "")
@@ -2152,9 +2154,11 @@ def index_page(d) -> str:
             f'<span class="period">{esc(str(period))}</span>'
             f'<span class="tables">{n} table{"s" if n != 1 else ""}: {labels}</span></li>')
     kits = [k for k in d.armor["kits"] if k != "none"]
+    from gravewounds.books import load_books
+    ref_note = "".join(f'Also {len(ts)} reference table{"s" if len(ts) != 1 else ""}: ' + "; ".join(esc(t.get("label", t["name"])) for t in ts) + "." for ts in refs.values())
     fill = {
         "TABLES": len(d.tables), "WARS": len(groups), "WEAPONS": len(d.weapons), "KITS": len(kits),
-        "LOCS": len(d.locations), "WAR_LIST": "\n".join(items),
+        "LOCS": len(d.locations), "FIELDS": len(d.fields), "BOOKS": len(load_books(d, ROOT)), "WAR_LIST": "\n".join(items), "REF_NOTE": ref_note,
         "GENERATED": date.today().isoformat(), "REPO": REPO_URL,
     }
     out = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
