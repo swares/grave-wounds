@@ -270,6 +270,12 @@ not this repository.
     24.6% with the models against 22.3% without, the same 19 wins; the benchmark's 18% before came from an older entry.
     On the benchmark (run 52550623235; no other battlefield changed): Prokhorovka as fought in 28 (28), the Soviets
     losing 27% to the Germans' 20%; Snipe 23 (24), the British losing 17% (32%) to the Axis 30%.
+  - Since (29 December 2026; the project's tank-he-snipe-takurghar-study.md): a tank's high explosive at men lands at
+    the gun's hit % for the range, as at a vehicle (a miss does nothing); Chipyong-ni's M46s drawn apart from the
+    M4A3s (half each, ours); Takur Ghar's al-Qaeda reinforcements keep to their ridgeline (data/plans.yaml: air
+    from an Australian post kept them off). The Snipe split traced: B Company's guns knock out more of the
+    southern groups once they are two units, and the Axis breaks before the 17:00 counter-stroke more often.
+    Left: An Loc's PT-76s and Snipe's Crusader IIIs (no counts found).
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.

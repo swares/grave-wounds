@@ -17,6 +17,10 @@ stop him.
 
 {{table:fire_control}}
 
+  At men, each round lands only at the gun's chance to hit for the range, as it would at a
+  vehicle, and bursts there as shellfire; a miss does nothing. So a tank's high explosive
+  tells at a few hundred metres and seldom at a kilometre.
+
 - **Armour.** Small arms cannot hurt an armoured vehicle, and men armed only with them do
   not shoot at one. Trucks and gun tractors are **soft-skinned**: rifles and machine guns
   shoot at them too, every shot aimed, and each hit knocks one out at the chance below. No

@@ -351,7 +351,8 @@ export const UNIT_SIZES = {
     "German machine guns (below the abbey)": "section",
   },
   "chipyong-1951": {
-    "Task Force Crombez (tanks, up Route 24A)": "company",
+    "Task Force Crombez's M46s (leading, up Route 24A)": "company",
+    "Task Force Crombez's M4A3s (following)": "company",
     "A Company, 23rd Infantry": "company",
     "C Company, 23rd Infantry (astride the road north)": "company",
     "I Company, 23rd Infantry": "company",

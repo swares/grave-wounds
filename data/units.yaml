@@ -553,8 +553,9 @@ indirect:
 # Army's gunnery training: "he can kill you, he has seen you, and he is preparing to engage you",
 # ARI Research Product 83-01E, 1983; for the earlier wars our reading), then enemy vehicles, then
 # the rest: at a vehicle each round hits at the `hit` % for its range
-# in field hexes and then knocks it out at its armour's `gun` %; at men it bursts on the nearest
-# of their hexes as the indirect-fire kind `he` does (no scatter).
+# in field hexes and then knocks it out at its armour's `gun` %; at men each round lands at the same
+# `hit` % for its range (a miss does nothing; at 1 km a quarter land, as at a vehicle) and bursts on
+# the nearest of their hexes as the indirect-fire kind `he` does (no scatter).
 # Armour: small arms cannot hurt a vehicle (men with them do not shoot at one), and no one
 # strikes it, or is struck by it, hand to hand. Men with an `anti_armour` weapon fire its `rate`
 # rounds a man at a vehicle (every one aimed); each that hits (as at men: range, cover, the
@@ -684,6 +685,8 @@ vehicles:
   #     meets has armour).
   #   M4A3E8 Sherman: glacis 63.5 mm at 47 degrees, sides 38 (the figures War Thunder's wiki gives, a
   #     game's); the 76 mm M1 as the M18's.
+  #   M46 Patton: an M26 rebuilt with a new engine and transmission and the 90 mm M3A1 (Wikipedia, "M26
+  #     Pershing"): the M26's figures.
   #   Centurion Mk 3: a 118 mm glacis, sides 51 (Wikipedia, "Centurion (tank)", for the Mk II hull the Mk 3 kept).
   #   M48A3: glacis 110 mm at 60 degrees (Wikipedia, "M48 Patton"), sides 76 (inetres.com).
   #   T-54/T-55: hull front 100 mm at 60 degrees, upper sides 79 (Wikipedia, "T-54/T-55").
@@ -716,6 +719,7 @@ vehicles:
     m4a3e8:     {name: "M4A3E8 Sherman", front: [63.5, 47], side: [38, 0], pen: [[50, 93], [100, 88]], at: 30}
     centurion3: {name: "Centurion Mk 3", front: [118, 0], side: [51, 0]}
     m48a3:      {name: "M48A3", front: [110, 60], side: [76, 0]}
+    m46:        {name: "M46 Patton", front: [102, 46], side: [76, 0], pen: [[50, 150], [100, 137]], at: 0}
     t54:        {name: "T-54/T-55", front: [100, 60], side: [79, 0]}
     t72a:       {name: "T-72A", front: [200, 68], side: [80, 0]}
     six_pdr_ap: {name: "6-pounder (AP shot)", pen: [[100, 74]], at: 30}
