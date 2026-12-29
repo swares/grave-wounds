@@ -1289,7 +1289,7 @@ function armourText(l, nm){                       // rockets at vehicles, a tank
   if (l.kind === "knocked_out") return `${l.name || "Shells"} burst on ${nm(l.dfd)}:${out}`;
   const firer = l.riders ? S.units[l.att]?.riders : S.units[l.att], shots = hurtsArmour(firer?.weapon) ? nOf(l.shots, "round") : nOf(l.shots, "aimed shot");
   if (l.kind === "antiarmour") return `${riderWho(l, nm)} fire ${shots} at ${nm(l.dfd)}, ${fmtM(l.dist * FD.units.hex_m)}: ${l.hit} hit.${out}`;
-  if (l.at) return `${nm(l.att)} fire ${nOf(l.rounds, "round")} of high explosive at ${nm(l.dfd)}, ${fmtM(l.dist * FD.units.hex_m)}.`;
+  if (l.at) return `${nm(l.att)} fire ${nOf(l.rounds, "round")} of high explosive at ${nm(l.dfd)}, ${fmtM(l.dist * FD.units.hex_m)}` + (l.landed === undefined ? "." : `: ${l.landed} on target.`);
   return `${nm(l.att)} fire ${nOf(l.rounds, "round")} at ${nm(l.dfd)}, ${fmtM(l.dist * FD.units.hex_m)}: ${l.hit} hit.${out}`;
 }
 function bunkerText(l, nm){                       // a bunker stormed (it falls or holds), or knocked out by shellfire

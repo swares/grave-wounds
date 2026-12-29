@@ -195,3 +195,15 @@ lundys-lane-1814:
         target: "British guns on the crest"
         charge: true
         when: {phase: "Ripley and Hercules Scott come up"}
+takurghar-2002:
+  source: "the DoD report on Takur Ghar (via armyranger.com); Takur Ghar (Osprey), publisher's summary"
+  note: >-
+    The al-Qaeda reinforcements coming up the ridgeline were kept at bay by air strikes called from an
+    Australian SAS observation post; after the Rangers took the peak, al-Qaeda on another ridgeline about
+    400 m away fired on them. So the reinforcements stay on their ridgeline and fight from there. The
+    hex is where the field puts them.
+  sides:
+    1:
+      - units: ["Al-Qaeda fighters coming up (the ridgeline behind)"]
+        do: advance_to
+        to: [30, 60]

@@ -3882,10 +3882,11 @@ def _main_gun(d: Data, us: list, i: int, gun: dict, env: tuple) -> list:
         return []
     if us[j].get("vehicle"):
         return _gun_at_vehicle(d, us, (i, j, dist, rounds, h, t), gun, ctx)
-    log = [{"kind": "tankfire", "att": i, "dfd": j, "dist": dist, "rounds": rounds, "at": t}]
+    landed = sum(1 for _ in range(rounds) if rng.randint(1, 100) <= _chance_at(gun["hit"], dist))   # at men a round lands at the gun's hit % for the range, as at a vehicle; a miss does nothing
+    log = [{"kind": "tankfire", "att": i, "dfd": j, "dist": dist, "rounds": rounds, "landed": landed, "at": t}]
     weapon = shell_weapon(d, table)
-    if weapon and field:
-        log += _shell_units(d, us, (table, weapon), rng, acc, field, under or [False] * len(us), None, {"kind": gun["he"], "name": u.get("name")}, [list(t)] * rounds)
+    if landed and weapon and field:
+        log += _shell_units(d, us, (table, weapon), rng, acc, field, under or [False] * len(us), None, {"kind": gun["he"], "name": u.get("name")}, [list(t)] * landed)
     return log
 
 

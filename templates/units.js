@@ -2111,9 +2111,11 @@ function vehicleGuns(us, table, rng, acc, log, field, under){   // each vehicle 
     if (isAtGun(u)){ rounds = Math.min(rounds, atRounds(u)); u.spent = (u.spent || 0) + rounds }
     if (rounds <= 0) return;
     if (us[j].vehicle){ gunAtVehicle(us, [i, j, dist, rounds, h, t], G, { table, rng, acc, log }); return }
-    log.push({ kind: "tankfire", att: i, dfd: j, dist, rounds, at: t });
+    let landed = 0;
+    for (let s = 0; s < rounds; s++) if (rng.randint(1, 100) <= chanceAt(G.hit, dist)) landed++;   // at men a round lands at the gun's hit % for the range, as at a vehicle; a miss does nothing (as units._main_gun)
+    log.push({ kind: "tankfire", att: i, dfd: j, dist, rounds, landed, at: t });
     const weapon = shellWeapon(table);
-    if (weapon && field) shellUnits({ us, table, weapon, rng, acc, log, field, under: under || us.map(() => false) }, null, { kind: G.he, name: u.name ?? null }, Array.from({ length: rounds }, () => [...t]));
+    if (landed && weapon && field) shellUnits({ us, table, weapon, rng, acc, log, field, under: under || us.map(() => false) }, null, { kind: G.he, name: u.name ?? null }, Array.from({ length: landed }, () => [...t]));
   });
 }
 function gunOf(u){                                // a unit's main gun: a vehicle kind's, or an anti-tank gun unit's (none while it resupplies)

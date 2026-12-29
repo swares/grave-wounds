@@ -4228,7 +4228,8 @@ field is 200 × 170 hexes, about 2,190 by 1,610 yards (2,000 by 1,470 m), north 
   French Battalion's three companies on the west (veteran). The AAA's quad .50s and the
   battalion machine guns are on the line, and B Company and the 1st Ranger Company are in
   reserve. Task Force Crombez's tanks come up Route 24A from the south in the last phase
-  (about 17:15 on the 15th).
+  (about 17:15 on the 15th): the M46s leading, the M4A3s behind (Combat Actions in Korea; the
+  even split ours).
 - Chinese (veteran, extended order): a regiment from Hill 397 against G Company, and
   battalions against E, C and K Companies and the French, with machine guns.
 - Fire support: 105 mm and 155 mm howitzers, 4.2-inch mortars and the regimental tanks inside

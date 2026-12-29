@@ -71,7 +71,8 @@ const units = [
   at("Chinese battalion (against C Company)", CH, 1100, PVA, 72, [edge(-80, 26)[0], 6], S),
   at("Chinese battalion (against K Company)", CH, 900, PVA, 40, [181, edge(0)[1]], 3),   // a little nearer the line than its 500 stood, to fit on the map
   at("Chinese battalion (against the French)", CH, 900, PVA, 34, [16, edge(190)[1]], 0),
-  at("Task Force Crombez (tanks, up Route 24A)", { side: 0, facing: N }, 80, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "m4a3e8" }, 4, [CX - 1, ROWS - 5], N),   // any M46s among them not drawn apart
+  at("Task Force Crombez's M46s (leading, up Route 24A)", { side: 0, facing: N }, 40, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "m46" }, 2, [CX - 1, ROWS - 10], N),   // Company D, 6th Tank Battalion's M46s led, Company A, 70th Tank Battalion's M4A3s followed (Combat Actions in Korea); the even split is ours
+  at("Task Force Crombez's M4A3s (following)", { side: 0, facing: N }, 40, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "m4a3e8" }, 2, [CX - 1, ROWS - 5], N),
   at("Chinese machine guns (south)", CH, 15, { ...MG, kit: "none", quality: "veteran", prone: false }, 3, [edge(110)[0], 160], N),
 ];
 led(units, {
@@ -86,7 +87,7 @@ writeField({
     { name: "The dawn counter-attack fails", at: 496, note: "06:15: the counter-attack by the Rangers, F Company's platoon and G Company's survivors is driven back." },
     { name: "B Company counter-attacks", at: 721, note: "10:00: behind a mortar barrage and tank fire, B Company attacks G Company's hill; it is kept off the crest for hours (Mossman).", arrive: ["B Company, 23rd Infantry (reserve)"] },
     { name: "The hill retaken; the Chinese run", at: 1111, note: "About 16:30 B Company regains the rest of the hill as tanks appear on Route 24A; the Chinese on Hill 397 begin to run." },
-    { name: "Task Force Crombez", at: 1156, note: "About 17:15: Crombez leads his tanks inside the perimeter (Mossman).", arrive: ["Task Force Crombez (tanks, up Route 24A)"] },
+    { name: "Task Force Crombez", at: 1156, note: "About 17:15: Crombez leads his tanks inside the perimeter (Mossman).", arrive: ["Task Force Crombez's M46s (leading, up Route 24A)", "Task Force Crombez's M4A3s (following)"] },
   ],
   objective: { at: edge(95), side: 1, name: "G Company's hill on the southern perimeter", radius: 3 },
   id: "chipyong-1951", name: "The perimeter at Chipyong-ni, 14-15 February 1951", sides: ["United Nations", "Chinese"], table: "korea-1950-53-hospitalized",
