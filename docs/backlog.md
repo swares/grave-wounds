@@ -124,6 +124,15 @@ not this repository.
     seven Rangers at the wreck break before the second chalk comes); Nasiriyah (Company C is driven off the bridge,
     losing 37%); Najaf (the Marines clear the tombs, where they pulled back at dark, losing 7% to the militia's 36%);
     Ganjgal (as fought, but the Americans and Afghans lose 94%, against 13 killed in about 106). Recorded, not tuned.
+  - The mismatch study (28 December 2026): Ganjgal's 94% was our error, a 50-man machine-gun unit on the southern
+    hillside, now riflemen (and Musa Qala's 50-man RPG group riflemen with an RPG team of 6); Takur Ghar's bunker was
+    a 10-man machine-gun unit, now 6 fighters and a 4-man PKM team; Najaf's Marines pull back at dark (orders) and the
+    tombs are cellars (the catacombs). Left: Takur Ghar's tiny Ranger units break once both chalks are up (a question of
+    small-unit morale); Nasiriyah's Company C breaks (hold orders and fewer Iraqis changed little); Longdon's losses
+    (RI 7's mortars, ours, but they were there). Fetterman gets fight_on for the US side (all 81 killed). On the
+    benchmark (run 52431429935): Najaf as fought in 32 (was 0); Ganjgal 32 (36), its force now losing 53% (was 94%);
+    Musa Qala 33 (36); Takur Ghar 0 (was 11; the Americans lose 71%: with the bunker as riflemen the Rangers live
+    longer but never take the top). Fetterman unchanged.
   - Late Wars II pictures: Medina Ridge (Abrams in Desert Storm, not at the ridge itself), Takur Ghar (Razor 01's wreck)
     and Nasiriyah (a destroyed AAV) have one each from US government sources; none of the files is in images/books/late_wars_2/
     yet. The Falklands photographs are still Crown copyright; nothing with a clear licence was found for Grozny, Najaf, Musa

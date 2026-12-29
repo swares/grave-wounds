@@ -138,5 +138,6 @@ units:
   - {name: "Razor 01's chalk at the wreck (Rangers)", side: 0, men: 7, quality: veteran, weapon: rifle_assault, kit: interceptor, formation: extended, width: 2, pos: [84, 54], facing: 3, prone: true, size: section, leaders: [{name: "Nate Self", rank: "Captain"}]}
   - {name: "The combat controllers with Razor 01", side: 0, men: 3, quality: veteran, weapon: rifle_assault, kit: interceptor, formation: extended, width: 1, pos: [86, 55], facing: 3, prone: true, fac: true, size: section}
   - {name: "Razor 02's chalk (climbing from the east)", side: 0, men: 11, quality: veteran, weapon: rifle_assault, kit: interceptor, formation: extended, width: 2, pos: [140, 60], facing: 3, size: section}
-  - {name: "Al-Qaeda in the bunkers on the peak", side: 1, men: 10, quality: veteran, weapon: machine_gun, kit: none, formation: mg, width: 2, pos: [60, 48], facing: 0, prone: true, size: section}
+  - {name: "Al-Qaeda in the bunkers on the peak", side: 1, men: 6, quality: veteran, weapon: rifle_assault, kit: none, formation: extended, width: 2, pos: [60, 48], facing: 0, prone: true, size: section}
+  - {name: "Al-Qaeda PKM machine gun (the peak)", side: 1, men: 4, quality: veteran, weapon: machine_gun, kit: none, formation: mg, width: 1, pos: [58, 49], facing: 0, prone: true, size: section}
   - {name: "Al-Qaeda fighters coming up (the ridgeline behind)", side: 1, men: 25, quality: veteran, weapon: rifle_assault, kit: none, formation: extended, width: 5, pos: [30, 60], facing: 0, prone: true, size: platoon}

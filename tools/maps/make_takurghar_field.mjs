@@ -30,7 +30,8 @@ const units = [
   at("Razor 01's chalk at the wreck (Rangers)", US, 7, RANGER, 2, [WRECK[0], WRECK[1]], W),
   at("The combat controllers with Razor 01", US, 3, { ...RANGER, fac: true }, 1, [WRECK[0] + 2, WRECK[1] + 1], W),
   at("Razor 02's chalk (climbing from the east)", US, 11, { ...RANGER, prone: false }, 2, [140, 60], W),
-  at("Al-Qaeda in the bunkers on the peak", AQ, 10, { ...FIGHTER, weapon: "machine_gun", formation: "mg" }, 2, [PEAK[0], PEAK[1]], E),
+  at("Al-Qaeda in the bunkers on the peak", AQ, 6, FIGHTER, 2, [PEAK[0], PEAK[1]], E),
+  at("Al-Qaeda PKM machine gun (the peak)", AQ, 4, { ...FIGHTER, weapon: "machine_gun", formation: "mg" }, 1, [PEAK[0] - 2, PEAK[1] + 1], E),   // the SEALs were suppressed by fighters with a PKM (Wikipedia); the gun team's strength is ours
   at("Al-Qaeda fighters coming up (the ridgeline behind)", AQ, 25, FIGHTER, 5, [RIDGE[0], RIDGE[1]], E),
 ];
 led(units, {

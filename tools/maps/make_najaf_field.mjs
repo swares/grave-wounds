@@ -21,6 +21,10 @@ function kind(c, r){
   return speckle(c, r, 2) ? "x" : (speckle(c, r, 5) ? "T" : ".");         // the tombs and mausoleums, close-packed
 }
 const grid = groundGrid(COLS, ROWS, kind);
+// The catacombs: some of the tombs' doors hid stairs down to them (Leatherneck); every heap of tombs is a cellar here,
+// which ones had them is ours.
+const cellar = [];
+for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] === "x") cellar.push([c, r]);
 
 const US = { side: 0, facing: N }, MM = { side: 1, facing: S };
 const MARINE = { quality: "regular", weapon: "rifle_assault", kit: "interceptor", formation: "extended", mounted: false };
@@ -47,7 +51,7 @@ writeField({
   id: "najaf-2004", name: "Najaf, 5 August 2004", sides: ["Marines", "Mahdi Militia"], table: "oif-oef-2001-wounds",
   travel: { map: "najaf-2004", place: "The Wadi al-Salam cemetery", within: 1, sides: ["Marines", "Mahdi Militia"] },
   weather: "{cond: fair, wind: calm, ground: {mud: 0, snow: 0}}",
-  grid, units,
+  grid, units, hexWorks: { cellar },
   support: [
     { name: "Militia mortars", side: 1, kind: "mortar", tubes: 4 },
   ],

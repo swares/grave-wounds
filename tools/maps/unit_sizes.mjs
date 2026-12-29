@@ -1247,6 +1247,7 @@ export const UNIT_SIZES = {
     "The combat controllers with Razor 01": "section",
     "Razor 02's chalk (climbing from the east)": "section",
     "Al-Qaeda in the bunkers on the peak": "section",
+    "Al-Qaeda PKM machine gun (the peak)": "section",
     "Al-Qaeda fighters coming up (the ridgeline behind)": "platoon",
   },
   "musaqala-2006": {
@@ -1256,6 +1257,7 @@ export const UNIT_SIZES = {
     "Taliban from the market (east)": "platoon",
     "Taliban from the north": "platoon",
     "Taliban from the west": "platoon",
+    "Taliban RPG team (west)": "section",
   },
   "ganjgal-2009": {
     "Johnson's team (three Marines and a corpsman, leading)": "section",

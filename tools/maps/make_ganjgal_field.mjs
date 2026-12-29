@@ -37,7 +37,7 @@ const units = [
   at("Border police platoon", US, 30, ANA, 6, [112, WASH(112) + 4], E),
   at("Meyer and Rodriguez-Chavez's gun trucks (the rally point)", US, 8, { quality: "veteran", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "apc" }, 2, [12, WASH(12)], E),
   at("Taliban on the northern hillside", TB, 50, TALIB, 10, [120, WASH(120) - half(120) - 6], S),
-  at("Taliban on the southern hillside", TB, 50, { ...TALIB, weapon: "machine_gun", formation: "mg" }, 10, [140, WASH(140) + half(140) + 6], N),
+  at("Taliban on the southern hillside", TB, 50, TALIB, 10, [140, WASH(140) + half(140) + 6], N),
   at("Taliban in the village", TB, 50, { ...TALIB, weapon: "rpg" }, 10, [184, WASH(184)], W),
 ];
 led(units, {

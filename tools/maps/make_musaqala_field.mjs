@@ -32,7 +32,8 @@ const units = [
   at("Afghan police from outside the district", UK, 70, { ...EASY, quality: "green", kit: "none" }, 10, [DC[0], DC[1] - 1], N),
   at("Taliban from the market (east)", TB, 50, TALIB, 10, [DC[0] + 34, DC[1]], W),
   at("Taliban from the north", TB, 50, TALIB, 10, [DC[0], DC[1] - 34], S),
-  at("Taliban from the west", TB, 50, { ...TALIB, weapon: "rpg" }, 10, [DC[0] - 36, DC[1] + 4], E),
+  at("Taliban from the west", TB, 44, TALIB, 8, [DC[0] - 36, DC[1] + 4], E),
+  at("Taliban RPG team (west)", TB, 6, { ...TALIB, weapon: "rpg" }, 2, [DC[0] - 36, DC[1] + 10], E),
 ];
 led(units, {
   "Easy Company in the district centre (Royal Irish and 3 Para)": [["Adam Jowett", "Major"]],
