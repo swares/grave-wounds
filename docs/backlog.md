@@ -292,6 +292,10 @@ not this repository.
     battlefields whose fight runs past dawn or dusk without a change: Keating, Wanat, Goose Green, Kapyong, Pork Chop,
     Mogadishu, the Monastery and the Hook, with sunrise and sunset calculated for each place (NOAA method). The
     small-unit morale minimum was measured (small effects) and left recorded.
+    On the benchmark (run 52660505347): Takur Ghar 30 (28), al-Qaeda now losing 69% to the Americans' 26% (17% and
+    43%); the Hook 35 (30), the Chinese losing 27% to the Dukes' 1%; Pork Chop 35 (34); Kapyong, Keating and the
+    Monastery unchanged; Wanat 30 (31) and Mogadishu 29 (30), with the Americans losing more by day (55%, 42%); Goose
+    Green 8 (14), the Argentines losing 31% (49%) in daylight. Goose Green's drop recorded, not tuned.
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.

@@ -623,10 +623,10 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.92
+      "ratio": 0.79
      },
      "drew": 0.0,
-     "lost_share": 0.169,
+     "lost_share": 0.176,
      "side": "Allies",
      "stance": "attack",
      "won": 0.39
@@ -634,16 +634,16 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.19
+      "ratio": 1.29
      },
      "drew": 0.0,
-     "lost_share": 0.439,
+     "lost_share": 0.465,
      "side": "Germans",
      "stance": "hold",
      "won": 0.61
     }
    ],
-   "stamp": "c5e462e93e10"
+   "stamp": "aaec84731300"
   },
   "cassino-poles-1944": {
    "runs": 36,
@@ -1183,27 +1183,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.25
+      "ratio": 0.65
      },
      "drew": 0.0,
-     "lost_share": 0.267,
+     "lost_share": 0.301,
      "side": "British",
      "stance": "attack",
-     "won": 0.39
+     "won": 0.22
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.84
+      "ratio": 1.66
      },
      "drew": 0.0,
-     "lost_share": 0.493,
+     "lost_share": 0.308,
      "side": "Argentines",
      "stance": "hold",
-     "won": 0.61
+     "won": 0.78
     }
    ],
-   "stamp": "d7cff1485596"
+   "stamp": "110e0d2ece22"
   },
   "grozny-1995": {
    "runs": 36,
@@ -1351,27 +1351,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 2.88
+      "ratio": 72.57
      },
      "drew": 0.0,
-     "lost_share": 0.155,
+     "lost_share": 0.01,
      "side": "Commonwealth",
      "stance": "hold",
-     "won": 0.83
+     "won": 0.97
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.4
+      "ratio": 0.02
      },
      "drew": 0.0,
-     "lost_share": 0.149,
+     "lost_share": 0.271,
      "side": "Chinese",
      "stance": "attack",
-     "won": 0.17
+     "won": 0.03
     }
    ],
-   "stamp": "6806a39a5927"
+   "stamp": "d771dfdc03e9"
   },
   "hue-1968": {
    "runs": 36,
@@ -1519,10 +1519,10 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 3.44
+      "ratio": 6.62
      },
      "drew": 0.0,
-     "lost_share": 0.195,
+     "lost_share": 0.212,
      "side": "United Nations",
      "stance": "hold",
      "won": 1.0
@@ -1530,16 +1530,16 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.31
+      "ratio": 0.15
      },
      "drew": 0.0,
-     "lost_share": 0.272,
+     "lost_share": 0.503,
      "side": "Chinese",
      "stance": "attack",
      "won": 0.0
     }
    ],
-   "stamp": "5385528a2623"
+   "stamp": "3b4ab91216b1"
   },
   "keating-2009": {
    "runs": 36,
@@ -1547,10 +1547,10 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 3.93
+      "ratio": 3.52
      },
      "drew": 0.0,
-     "lost_share": 0.514,
+     "lost_share": 0.562,
      "side": "Coalition",
      "stance": "hold",
      "won": 0.89
@@ -1558,16 +1558,16 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.26
+      "ratio": 0.29
      },
      "drew": 0.0,
-     "lost_share": 0.447,
+     "lost_share": 0.45,
      "side": "Insurgents",
      "stance": "attack",
      "won": 0.11
     }
    ],
-   "stamp": "8bad328cff5c"
+   "stamp": "aeb6b4cf4c02"
   },
   "khesanh-1968": {
    "runs": 36,
@@ -1771,27 +1771,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 3.55
+      "ratio": 3.36
      },
      "drew": 0.0,
-     "lost_share": 0.2,
+     "lost_share": 0.421,
      "side": "United States",
      "stance": "hold",
-     "won": 0.83
+     "won": 0.81
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.33
+      "ratio": 0.31
      },
      "drew": 0.0,
-     "lost_share": 0.216,
+     "lost_share": 0.194,
      "side": "Somali National Alliance",
      "stance": "attack",
-     "won": 0.17
+     "won": 0.19
     }
    ],
-   "stamp": "c421fc0facbd"
+   "stamp": "1e29bc0a6e46"
   },
   "mojkovac-1916": {
    "runs": 36,
@@ -2107,27 +2107,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 5.12
+      "ratio": 5.45
      },
      "drew": 0.0,
-     "lost_share": 0.085,
+     "lost_share": 0.071,
      "side": "United Nations",
      "stance": "hold",
-     "won": 0.94
+     "won": 0.97
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.2
+      "ratio": 0.19
      },
      "drew": 0.0,
-     "lost_share": 0.566,
+     "lost_share": 0.542,
      "side": "Chinese",
      "stance": "attack",
-     "won": 0.06
+     "won": 0.03
     }
    ],
-   "stamp": "c58731d2c842"
+   "stamp": "be9960a72661"
   },
   "prokhorovka-1943": {
    "runs": 36,
@@ -2527,13 +2527,13 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.76
+      "ratio": 1.8
      },
      "drew": 0.0,
-     "lost_share": 0.417,
+     "lost_share": 0.55,
      "side": "United States",
      "stance": "hold",
-     "won": 0.86
+     "won": 0.83
     },
     {
      "bar": {
@@ -2541,13 +2541,13 @@
       "ratio": 0.58
      },
      "drew": 0.0,
-     "lost_share": 0.367,
+     "lost_share": 0.398,
      "side": "Insurgents",
      "stance": "attack",
-     "won": 0.14
+     "won": 0.17
     }
    ],
-   "stamp": "545caa9f45b9"
+   "stamp": "c0e67d67816e"
   },
   "waterloo-1815": {
    "runs": 36,
@@ -2779,27 +2779,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.62
+      "ratio": 3.83
      },
      "drew": 0.0,
-     "lost_share": 0.429,
+     "lost_share": 0.262,
      "side": "Americans",
      "stance": "hold",
-     "won": 0.78
+     "won": 0.83
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.67
+      "ratio": 0.29
      },
      "drew": 0.0,
-     "lost_share": 0.171,
+     "lost_share": 0.686,
      "side": "Al-Qaeda",
      "stance": "attack",
-     "won": 0.22
+     "won": 0.17
     }
    ],
-   "stamp": "d03173b12809"
+   "stamp": "3030c9346ed7"
   },
   "nasiriyah-2003": {
    "runs": 36,
