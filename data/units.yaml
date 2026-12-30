@@ -1479,7 +1479,7 @@ commander:
   # militia lines with the bayonet. Self-play had the British stand 5-8 hexes off the Virginia
   # militia for 75 minutes trading volleys (claude/ten-mismatches-study). Design choice (asked
   # and answered, 29 December 2026).
-  bayonet: {weapons: [musket_smoothbore, rifle_musket], hurt: 10}
+  bayonet: {weapons: [], hurt: 10}
   # night: in one of these lights, attacking, foot armed for storming (storm) close and charge an
   #   enemy they know of but cannot see, rather than stand: no one can fire at what he cannot
   #   see, and night attacks went in with the bayonet. At Pegasus Bridge, in the dark, every
