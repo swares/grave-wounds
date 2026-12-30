@@ -27,7 +27,7 @@
      "won": 0.61
     }
    ],
-   "stamp": "be9e09abd440"
+   "stamp": "a3359367b151"
   },
   "albany-1965": {
    "runs": 36,
@@ -35,27 +35,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.09
+      "ratio": 1.21
      },
      "drew": 0.0,
-     "lost_share": 0.661,
+     "lost_share": 0.656,
      "side": "Americans",
      "stance": "hold",
-     "won": 0.53
+     "won": 0.61
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.13
+      "ratio": 0.83
      },
      "drew": 0.0,
-     "lost_share": 0.289,
+     "lost_share": 0.302,
      "side": "North Vietnamese",
      "stance": "attack",
-     "won": 0.47
+     "won": 0.39
     }
    ],
-   "stamp": "90f30b89cb8e"
+   "stamp": "3ac885bf7f3d"
   },
   "albuera-1811": {
    "runs": 36,
@@ -63,27 +63,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.82
+      "ratio": 1.52
      },
      "drew": 0.0,
-     "lost_share": 0.224,
+     "lost_share": 0.297,
      "side": "Allies",
      "stance": "hold",
-     "won": 1.0
+     "won": 0.97
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.56
+      "ratio": 0.68
      },
      "drew": 0.0,
-     "lost_share": 0.491,
+     "lost_share": 0.453,
      "side": "French",
      "stance": "attack",
-     "won": 0.0
+     "won": 0.03
     }
    ],
-   "stamp": "b8f8a0f73232"
+   "stamp": "fc1a19b549d6"
   },
   "aljubarrota-1385": {
    "runs": 36,
@@ -111,7 +111,7 @@
      "won": 0.17
     }
    ],
-   "stamp": "a140c030c847"
+   "stamp": "f7d4541ad3b7"
   },
   "amiens-1918": {
    "runs": 36,
@@ -139,7 +139,7 @@
      "won": 0.06
     }
    ],
-   "stamp": "45226ec0d419"
+   "stamp": "9c60fb8dd12e"
   },
   "anloc-1972": {
    "runs": 36,
@@ -147,27 +147,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.27
+      "ratio": 0.48
      },
      "drew": 0.0,
-     "lost_share": 0.391,
+     "lost_share": 0.206,
      "side": "South Vietnamese",
      "stance": "hold",
-     "won": 0.97
+     "won": 1.0
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 3.73
+      "ratio": 2.16
      },
      "drew": 0.0,
-     "lost_share": 0.091,
+     "lost_share": 0.083,
      "side": "North Vietnamese",
      "stance": "attack",
-     "won": 0.03
+     "won": 0.0
     }
    ],
-   "stamp": "0d4c4cd6685b"
+   "stamp": "79f407ff49a5"
   },
   "antietam-1862": {
    "runs": 36,
@@ -175,27 +175,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.44
+      "ratio": 0.56
      },
      "drew": 0.0,
      "lost_share": 0.277,
      "side": "Union",
      "stance": "attack",
-     "won": 0.58
+     "won": 0.78
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 3.21
+      "ratio": 1.83
      },
      "drew": 0.0,
      "lost_share": 0.296,
      "side": "Confederates",
      "stance": "hold",
-     "won": 0.42
+     "won": 0.22
     }
    ],
-   "stamp": "e5fa3e44f673"
+   "stamp": "38645b40b45d"
   },
   "apbac-1963": {
    "runs": 36,
@@ -203,27 +203,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.24
+      "ratio": 0.23
      },
      "drew": 0.0,
-     "lost_share": 0.276,
+     "lost_share": 0.271,
      "side": "South Vietnamese",
      "stance": "attack",
-     "won": 0.25
+     "won": 0.22
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 4.2
+      "ratio": 4.45
      },
      "drew": 0.0,
-     "lost_share": 0.221,
+     "lost_share": 0.204,
      "side": "Viet Cong",
      "stance": "hold",
-     "won": 0.75
+     "won": 0.78
     }
    ],
-   "stamp": "17459a58fe56"
+   "stamp": "a16c44b57e1f"
   },
   "arnhem-bridge-1944": {
    "runs": 36,
@@ -251,7 +251,7 @@
      "won": 0.0
     }
    ],
-   "stamp": "b5549bdc362f"
+   "stamp": "cb7910b67511"
   },
   "arsuf-1191": {
    "runs": 36,
@@ -279,7 +279,7 @@
      "won": 0.61
     }
    ],
-   "stamp": "9d267199af5b"
+   "stamp": "7def05b93da1"
   },
   "babuna-1915": {
    "runs": 36,
@@ -287,27 +287,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 2.07
+      "ratio": 1.91
      },
      "drew": 0.0,
-     "lost_share": 0.303,
+     "lost_share": 0.265,
      "side": "Serbians",
      "stance": "hold",
-     "won": 0.97
+     "won": 1.0
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.52
+      "ratio": 0.53
      },
      "drew": 0.0,
-     "lost_share": 0.178,
+     "lost_share": 0.152,
      "side": "Bulgarians",
      "stance": "attack",
-     "won": 0.03
+     "won": 0.0
     }
    ],
-   "stamp": "abd0801352ce"
+   "stamp": "ad075d4310db"
   },
   "badajoz-1812": {
    "runs": 36,
@@ -335,7 +335,7 @@
      "won": 0.44
     }
    ],
-   "stamp": "01144516f23e"
+   "stamp": "e50e77a46b44"
   },
   "barnet-1471": {
    "runs": 36,
@@ -363,7 +363,7 @@
      "won": 0.44
     }
    ],
-   "stamp": "e0fea0e150ec"
+   "stamp": "0e975af9a8eb"
   },
   "bastogne-1944": {
    "runs": 36,
@@ -371,10 +371,10 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.32
+      "ratio": 0.16
      },
      "drew": 0.0,
-     "lost_share": 0.277,
+     "lost_share": 0.253,
      "side": "Americans",
      "stance": "hold",
      "won": 1.0
@@ -382,16 +382,16 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 3.26
+      "ratio": 7.03
      },
      "drew": 0.0,
-     "lost_share": 0.056,
+     "lost_share": 0.019,
      "side": "Germans",
      "stance": "attack",
      "won": 0.0
     }
    ],
-   "stamp": "3c15a0c9f720"
+   "stamp": "4161330fe927"
   },
   "beaumont-hamel-1916": {
    "runs": 36,
@@ -419,7 +419,7 @@
      "won": 1.0
     }
    ],
-   "stamp": "1afcee4d4c68"
+   "stamp": "f4a35ee3d376"
   },
   "belleau-wood-1918": {
    "runs": 36,
@@ -427,27 +427,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.58
+      "ratio": 1.12
      },
      "drew": 0.0,
-     "lost_share": 0.069,
+     "lost_share": 0.044,
      "side": "Marines",
      "stance": "attack",
-     "won": 0.06
+     "won": 0.03
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.42
+      "ratio": 1.01
      },
      "drew": 0.0,
-     "lost_share": 0.104,
+     "lost_share": 0.072,
      "side": "Germans",
      "stance": "hold",
-     "won": 0.94
+     "won": 0.97
     }
    ],
-   "stamp": "15b9f96aa1c5"
+   "stamp": "a2c783747941"
   },
   "betio-1943": {
    "runs": 36,
@@ -455,27 +455,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.37
+      "ratio": 0.65
      },
      "drew": 0.0,
-     "lost_share": 0.185,
+     "lost_share": 0.179,
      "side": "Marines",
      "stance": "attack",
-     "won": 0.47
+     "won": 0.44
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 3.15
+      "ratio": 2.39
      },
      "drew": 0.0,
-     "lost_share": 0.032,
+     "lost_share": 0.028,
      "side": "Japanese",
      "stance": "hold",
-     "won": 0.53
+     "won": 0.56
     }
    ],
-   "stamp": "5b8ac2b0ac01"
+   "stamp": "540043e36718"
   },
   "bosworth-1485": {
    "runs": 36,
@@ -503,7 +503,7 @@
      "won": 0.0
     }
    ],
-   "stamp": "f614011bc78f"
+   "stamp": "e9230d8cfd07"
   },
   "bougainville-1944": {
    "runs": 36,
@@ -511,7 +511,7 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 9.94
+      "ratio": 9.82
      },
      "drew": 0.0,
      "lost_share": 0.076,
@@ -525,13 +525,13 @@
       "ratio": 0.1
      },
      "drew": 0.0,
-     "lost_share": 0.378,
+     "lost_share": 0.379,
      "side": "Japanese",
      "stance": "attack",
      "won": 0.0
     }
    ],
-   "stamp": "c12ccd571d62"
+   "stamp": "7d4ef39ac7b6"
   },
   "breitenfeld-1631": {
    "runs": 36,
@@ -559,7 +559,7 @@
      "won": 0.31
     }
    ],
-   "stamp": "2ff119023644"
+   "stamp": "9ea44431c747"
   },
   "bull-run-1861": {
    "runs": 36,
@@ -567,27 +567,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.94
+      "ratio": 0.97
      },
      "drew": 0.0,
-     "lost_share": 0.272,
+     "lost_share": 0.309,
      "side": "Confederates",
      "stance": "hold",
-     "won": 0.72
+     "won": 0.58
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.11
+      "ratio": 1.33
      },
      "drew": 0.0,
-     "lost_share": 0.19,
+     "lost_share": 0.228,
      "side": "Union",
      "stance": "attack",
-     "won": 0.28
+     "won": 0.42
     }
    ],
-   "stamp": "56d4729d907d"
+   "stamp": "c9a8c9c91a03"
   },
   "burgos-1812": {
    "runs": 36,
@@ -615,7 +615,7 @@
      "won": 0.08
     }
    ],
-   "stamp": "341d13491080"
+   "stamp": "a705c4eddea5"
   },
   "cassino-monastery-1944": {
    "runs": 36,
@@ -623,27 +623,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.79
+      "ratio": 0.55
      },
      "drew": 0.0,
-     "lost_share": 0.176,
+     "lost_share": 0.183,
      "side": "Allies",
      "stance": "attack",
-     "won": 0.39
+     "won": 0.28
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.29
+      "ratio": 1.84
      },
      "drew": 0.0,
-     "lost_share": 0.465,
+     "lost_share": 0.336,
      "side": "Germans",
      "stance": "hold",
-     "won": 0.61
+     "won": 0.72
     }
    ],
-   "stamp": "aaec84731300"
+   "stamp": "0325cd9ca663"
   },
   "cassino-poles-1944": {
    "runs": 36,
@@ -651,27 +651,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.52
+      "ratio": 0.51
      },
      "drew": 0.0,
-     "lost_share": 0.182,
+     "lost_share": 0.166,
      "side": "Allies",
      "stance": "attack",
-     "won": 0.58
+     "won": 0.72
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 2.08
+      "ratio": 1.98
      },
      "drew": 0.0,
-     "lost_share": 0.48,
+     "lost_share": 0.379,
      "side": "Germans",
      "stance": "hold",
-     "won": 0.42
+     "won": 0.28
     }
    ],
-   "stamp": "b7358054ea08"
+   "stamp": "99084e2de229"
   },
   "cassino-town-1944": {
    "runs": 36,
@@ -679,10 +679,10 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.81
+      "ratio": 0.82
      },
      "drew": 0.0,
-     "lost_share": 0.169,
+     "lost_share": 0.161,
      "side": "Allies",
      "stance": "attack",
      "won": 1.0
@@ -690,16 +690,16 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.25
+      "ratio": 1.24
      },
      "drew": 0.0,
-     "lost_share": 0.453,
+     "lost_share": 0.46,
      "side": "Germans",
      "stance": "hold",
      "won": 0.0
     }
    ],
-   "stamp": "83415ebd2ec6"
+   "stamp": "cd17085b5a77"
   },
   "castillon-1453": {
    "runs": 36,
@@ -727,7 +727,7 @@
      "won": 1.0
     }
    ],
-   "stamp": "b8879283135a"
+   "stamp": "4b2d6f755424"
   },
   "chippawa-1814": {
    "runs": 36,
@@ -735,10 +735,10 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.96
+      "ratio": 0.97
      },
      "drew": 0.0,
-     "lost_share": 0.538,
+     "lost_share": 0.596,
      "side": "Americans",
      "stance": "hold",
      "won": 1.0
@@ -749,13 +749,13 @@
       "ratio": 1.05
      },
      "drew": 0.0,
-     "lost_share": 0.593,
+     "lost_share": 0.652,
      "side": "British",
      "stance": "attack",
      "won": 0.0
     }
    ],
-   "stamp": "439c3848890b"
+   "stamp": "881e5ce40555"
   },
   "chipyong-1951": {
    "runs": 36,
@@ -763,27 +763,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 2.81
+      "ratio": 2.72
      },
      "drew": 0.0,
-     "lost_share": 0.279,
+     "lost_share": 0.257,
      "side": "United Nations",
      "stance": "hold",
-     "won": 0.94
+     "won": 0.97
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.36
+      "ratio": 0.38
      },
      "drew": 0.0,
-     "lost_share": 0.262,
+     "lost_share": 0.203,
      "side": "Chinese",
      "stance": "attack",
-     "won": 0.06
+     "won": 0.03
     }
    ],
-   "stamp": "852f7b6fd84b"
+   "stamp": "a6736e54b20e"
   },
   "cisterna-1944": {
    "runs": 36,
@@ -791,10 +791,10 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.53
+      "ratio": 0.54
      },
      "drew": 0.0,
-     "lost_share": 0.398,
+     "lost_share": 0.383,
      "side": "Americans",
      "stance": "attack",
      "won": 0.0
@@ -802,7 +802,7 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.94
+      "ratio": 1.87
      },
      "drew": 0.0,
      "lost_share": 0.184,
@@ -811,7 +811,7 @@
      "won": 1.0
     }
    ],
-   "stamp": "906c2a712ccc"
+   "stamp": "73d945f76b2b"
   },
   "ciudad-rodrigo-1812": {
    "runs": 36,
@@ -839,7 +839,7 @@
      "won": 0.17
     }
    ],
-   "stamp": "bbddc85664c4"
+   "stamp": "fd25260665f6"
   },
   "cowpens-1781": {
    "runs": 36,
@@ -847,10 +847,10 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.64
+      "ratio": 1.91
      },
      "drew": 0.0,
-     "lost_share": 0.22,
+     "lost_share": 0.215,
      "side": "Americans",
      "stance": "hold",
      "won": 1.0
@@ -858,16 +858,16 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.62
+      "ratio": 0.53
      },
      "drew": 0.0,
-     "lost_share": 0.475,
+     "lost_share": 0.558,
      "side": "British",
      "stance": "attack",
      "won": 0.0
     }
    ],
-   "stamp": "6565a87574b1"
+   "stamp": "126ba2348dd7"
   },
   "crater-1864": {
    "runs": 36,
@@ -878,7 +878,7 @@
       "ratio": 0.12
      },
      "drew": 0.0,
-     "lost_share": 0.457,
+     "lost_share": 0.463,
      "side": "Union",
      "stance": "attack",
      "won": 0.0
@@ -895,7 +895,7 @@
      "won": 1.0
     }
    ],
-   "stamp": "6c3b323b50d7"
+   "stamp": "aebb6ecf0224"
   },
   "crecy-1346": {
    "runs": 36,
@@ -923,7 +923,7 @@
      "won": 0.0
     }
    ],
-   "stamp": "9e22dfda9dca"
+   "stamp": "0dcd4f3318d4"
   },
   "dakto-1967": {
    "runs": 36,
@@ -931,10 +931,10 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.55
+      "ratio": 0.59
      },
      "drew": 0.0,
-     "lost_share": 0.738,
+     "lost_share": 0.643,
      "side": "United States and ARVN",
      "stance": "attack",
      "won": 0.0
@@ -942,16 +942,16 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.95
+      "ratio": 1.71
      },
      "drew": 0.0,
-     "lost_share": 0.296,
+     "lost_share": 0.291,
      "side": "North Vietnamese",
      "stance": "hold",
      "won": 1.0
     }
    ],
-   "stamp": "0250e8fee2ef"
+   "stamp": "9e0e21173728"
   },
   "debecka-2003": {
    "runs": 36,
@@ -979,7 +979,7 @@
      "won": 0.0
     }
    ],
-   "stamp": "22145c0ead5d"
+   "stamp": "a9c01ec5e713"
   },
   "dornach-1499": {
    "runs": 36,
@@ -1007,7 +1007,7 @@
      "won": 0.22
     }
    ],
-   "stamp": "503f7dccc258"
+   "stamp": "7c92bfd649e4"
   },
   "douaumont-1916": {
    "runs": 36,
@@ -1015,7 +1015,7 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 3.85
+      "ratio": 1.95
      },
      "drew": 0.0,
      "lost_share": 0.006,
@@ -1026,16 +1026,16 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.36
+      "ratio": 0.55
      },
      "drew": 0.0,
-     "lost_share": 0.348,
+     "lost_share": 0.073,
      "side": "Germans",
      "stance": "hold",
      "won": 0.47
     }
    ],
-   "stamp": "945ae7922eeb"
+   "stamp": "21e4a23ca9aa"
   },
   "easting73-1991": {
    "runs": 36,
@@ -1063,7 +1063,7 @@
      "won": 0.06
     }
    ],
-   "stamp": "699df5c9b918"
+   "stamp": "fb05d5f6ccc5"
   },
   "fallujah-2004": {
    "runs": 36,
@@ -1071,10 +1071,10 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 5.69
+      "ratio": 4.53
      },
      "drew": 0.0,
-     "lost_share": 0.098,
+     "lost_share": 0.106,
      "side": "Coalition",
      "stance": "attack",
      "won": 1.0
@@ -1082,16 +1082,16 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.18
+      "ratio": 0.23
      },
      "drew": 0.0,
-     "lost_share": 0.621,
+     "lost_share": 0.512,
      "side": "Insurgents",
      "stance": "hold",
      "won": 0.0
     }
    ],
-   "stamp": "17a88bc5efb1"
+   "stamp": "ae8974fde428"
   },
   "fetterman-1866": {
    "runs": 36,
@@ -1099,7 +1099,7 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.63
+      "ratio": 1.88
      },
      "drew": 0.0,
      "lost_share": 1.0,
@@ -1110,16 +1110,16 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.62
+      "ratio": 0.54
      },
      "drew": 0.0,
-     "lost_share": 0.131,
+     "lost_share": 0.15,
      "side": "Lakota, Cheyenne and Arapaho",
      "stance": "attack",
      "won": 1.0
     }
    ],
-   "stamp": "3abd332e0fe2"
+   "stamp": "159b5c07c352"
   },
   "formigny-1450": {
    "runs": 36,
@@ -1147,7 +1147,7 @@
      "won": 0.72
     }
    ],
-   "stamp": "e8613fe1c109"
+   "stamp": "3b4c52d0888d"
   },
   "foxhill-1950": {
    "runs": 36,
@@ -1155,10 +1155,10 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 3.48
+      "ratio": 3.49
      },
      "drew": 0.0,
-     "lost_share": 0.158,
+     "lost_share": 0.18,
      "side": "United Nations",
      "stance": "hold",
      "won": 1.0
@@ -1166,16 +1166,16 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.29
+      "ratio": 0.3
      },
      "drew": 0.0,
-     "lost_share": 0.229,
+     "lost_share": 0.301,
      "side": "Chinese",
      "stance": "attack",
      "won": 0.0
     }
    ],
-   "stamp": "1a79ab323ebb"
+   "stamp": "e0f2d27a4985"
   },
   "goosegreen-1982": {
    "runs": 36,
@@ -1183,27 +1183,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.65
+      "ratio": 0.42
      },
      "drew": 0.0,
-     "lost_share": 0.301,
+     "lost_share": 0.282,
      "side": "British",
      "stance": "attack",
-     "won": 0.22
+     "won": 0.31
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.66
+      "ratio": 2.42
      },
      "drew": 0.0,
-     "lost_share": 0.308,
+     "lost_share": 0.18,
      "side": "Argentines",
      "stance": "hold",
-     "won": 0.78
+     "won": 0.69
     }
    ],
-   "stamp": "110e0d2ece22"
+   "stamp": "89626f926b6d"
   },
   "grozny-1995": {
    "runs": 36,
@@ -1211,10 +1211,10 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.86
+      "ratio": 2.29
      },
      "drew": 0.0,
-     "lost_share": 0.298,
+     "lost_share": 0.236,
      "side": "Russians",
      "stance": "hold",
      "won": 0.39
@@ -1222,16 +1222,16 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.56
+      "ratio": 0.45
      },
      "drew": 0.0,
-     "lost_share": 0.429,
+     "lost_share": 0.401,
      "side": "Chechens",
      "stance": "attack",
      "won": 0.61
     }
    ],
-   "stamp": "afbe66c94f6b"
+   "stamp": "c25dee1e4ac3"
   },
   "guilford-1781": {
    "runs": 36,
@@ -1239,13 +1239,13 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.4
+      "ratio": 1.45
      },
      "drew": 0.0,
-     "lost_share": 0.248,
+     "lost_share": 0.218,
      "side": "Americans",
      "stance": "hold",
-     "won": 1.0
+     "won": 0.89
     },
     {
      "bar": {
@@ -1253,13 +1253,13 @@
       "ratio": 0.72
      },
      "drew": 0.0,
-     "lost_share": 0.753,
+     "lost_share": 0.704,
      "side": "British",
      "stance": "attack",
-     "won": 0.0
+     "won": 0.11
     }
    ],
-   "stamp": "803837b6049c"
+   "stamp": "75d522aa3360"
   },
   "hamburger-1969": {
    "runs": 36,
@@ -1270,24 +1270,24 @@
       "ratio": 1.13
      },
      "drew": 0.0,
-     "lost_share": 0.228,
+     "lost_share": 0.231,
      "side": "United States and ARVN",
      "stance": "attack",
-     "won": 0.94
+     "won": 0.89
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.91
+      "ratio": 0.89
      },
      "drew": 0.0,
-     "lost_share": 0.846,
+     "lost_share": 0.806,
      "side": "North Vietnamese",
      "stance": "hold",
-     "won": 0.06
+     "won": 0.11
     }
    ],
-   "stamp": "5064f879ef1d"
+   "stamp": "23e5ac16be37"
   },
   "hattin-1187": {
    "runs": 36,
@@ -1315,7 +1315,7 @@
      "won": 0.81
     }
    ],
-   "stamp": "f2ad3a00fcf9"
+   "stamp": "a24e20ae11b5"
   },
   "heartbreak-1951": {
    "runs": 36,
@@ -1343,7 +1343,7 @@
      "won": 0.0
     }
    ],
-   "stamp": "c1293b869bab"
+   "stamp": "727eecf5098f"
   },
   "hook-1953": {
    "runs": 36,
@@ -1351,13 +1351,13 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 72.57
+      "ratio": 62.38
      },
      "drew": 0.0,
-     "lost_share": 0.01,
+     "lost_share": 0.013,
      "side": "Commonwealth",
      "stance": "hold",
-     "won": 0.97
+     "won": 0.86
     },
     {
      "bar": {
@@ -1365,13 +1365,13 @@
       "ratio": 0.02
      },
      "drew": 0.0,
-     "lost_share": 0.271,
+     "lost_share": 0.268,
      "side": "Chinese",
      "stance": "attack",
-     "won": 0.03
+     "won": 0.14
     }
    ],
-   "stamp": "d771dfdc03e9"
+   "stamp": "e14f3d9b10c4"
   },
   "hue-1968": {
    "runs": 36,
@@ -1379,27 +1379,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.13
+      "ratio": 1.14
      },
      "drew": 0.0,
-     "lost_share": 0.292,
+     "lost_share": 0.307,
      "side": "United States and ARVN",
      "stance": "attack",
-     "won": 0.36
+     "won": 0.42
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.9
+      "ratio": 0.91
      },
      "drew": 0.0,
-     "lost_share": 0.71,
+     "lost_share": 0.669,
      "side": "North Vietnamese",
      "stance": "hold",
-     "won": 0.64
+     "won": 0.58
     }
    ],
-   "stamp": "5928c542ceb8"
+   "stamp": "9d7367b3f0a5"
   },
   "imjin-1951": {
    "runs": 36,
@@ -1407,27 +1407,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 2.58
+      "ratio": 3.58
      },
      "drew": 0.0,
-     "lost_share": 0.407,
+     "lost_share": 0.341,
      "side": "Glosters",
      "stance": "hold",
-     "won": 0.97
+     "won": 0.83
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.4
+      "ratio": 0.29
      },
      "drew": 0.0,
-     "lost_share": 0.182,
+     "lost_share": 0.211,
      "side": "Chinese",
      "stance": "attack",
-     "won": 0.03
+     "won": 0.17
     }
    ],
-   "stamp": "7254d6ca41f9"
+   "stamp": "46cbff1ec55d"
   },
   "inkerman-1854": {
    "runs": 36,
@@ -1435,10 +1435,10 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 7.11
+      "ratio": 13.18
      },
      "drew": 0.0,
-     "lost_share": 0.033,
+     "lost_share": 0.016,
      "side": "British and French",
      "stance": "hold",
      "won": 1.0
@@ -1446,16 +1446,16 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.14
+      "ratio": 0.08
      },
      "drew": 0.0,
-     "lost_share": 0.095,
+     "lost_share": 0.087,
      "side": "Russians",
      "stance": "attack",
      "won": 0.0
     }
    ],
-   "stamp": "8c6526ffdcab"
+   "stamp": "72f6bb3b9a24"
   },
   "iwo-jima-1945": {
    "runs": 36,
@@ -1463,27 +1463,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.09
+      "ratio": 1.29
      },
      "drew": 0.0,
-     "lost_share": 0.175,
+     "lost_share": 0.148,
      "side": "Marines",
      "stance": "attack",
-     "won": 0.31
+     "won": 0.42
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.94
+      "ratio": 0.8
      },
      "drew": 0.0,
-     "lost_share": 0.386,
+     "lost_share": 0.365,
      "side": "Japanese",
      "stance": "hold",
-     "won": 0.69
+     "won": 0.58
     }
    ],
-   "stamp": "6766bd28a395"
+   "stamp": "b6845cb8c078"
   },
   "jacobsford-1179": {
    "runs": 36,
@@ -1511,7 +1511,7 @@
      "won": 0.75
     }
    ],
-   "stamp": "fbfa2c430c5c"
+   "stamp": "4698ea73806c"
   },
   "kapyong-1951": {
    "runs": 36,
@@ -1519,10 +1519,10 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 6.62
+      "ratio": 6.04
      },
      "drew": 0.0,
-     "lost_share": 0.212,
+     "lost_share": 0.219,
      "side": "United Nations",
      "stance": "hold",
      "won": 1.0
@@ -1530,16 +1530,16 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.15
+      "ratio": 0.17
      },
      "drew": 0.0,
-     "lost_share": 0.503,
+     "lost_share": 0.484,
      "side": "Chinese",
      "stance": "attack",
      "won": 0.0
     }
    ],
-   "stamp": "3b4ab91216b1"
+   "stamp": "edb2140a2daf"
   },
   "keating-2009": {
    "runs": 36,
@@ -1547,27 +1547,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 3.52
+      "ratio": 3.45
      },
      "drew": 0.0,
-     "lost_share": 0.562,
+     "lost_share": 0.507,
      "side": "Coalition",
      "stance": "hold",
-     "won": 0.89
+     "won": 0.78
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.29
+      "ratio": 0.3
      },
      "drew": 0.0,
-     "lost_share": 0.45,
+     "lost_share": 0.431,
      "side": "Insurgents",
      "stance": "attack",
-     "won": 0.11
+     "won": 0.22
     }
    ],
-   "stamp": "aeb6b4cf4c02"
+   "stamp": "471aebca8f84"
   },
   "khesanh-1968": {
    "runs": 36,
@@ -1575,27 +1575,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.77
+      "ratio": 0.88
      },
      "drew": 0.0,
-     "lost_share": 0.166,
+     "lost_share": 0.148,
      "side": "United States and ARVN",
      "stance": "hold",
-     "won": 0.94
+     "won": 0.97
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.31
+      "ratio": 1.19
      },
      "drew": 0.0,
-     "lost_share": 0.165,
+     "lost_share": 0.157,
      "side": "North Vietnamese",
      "stance": "attack",
-     "won": 0.06
+     "won": 0.03
     }
    ],
-   "stamp": "cefec58dccdb"
+   "stamp": "d6b4666980e4"
   },
   "le-cateau-1914": {
    "runs": 36,
@@ -1603,10 +1603,10 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.7
+      "ratio": 0.48
      },
      "drew": 0.0,
-     "lost_share": 0.464,
+     "lost_share": 0.43,
      "side": "British",
      "stance": "hold",
      "won": 0.47
@@ -1614,16 +1614,16 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.78
+      "ratio": 2.15
      },
      "drew": 0.0,
-     "lost_share": 0.138,
+     "lost_share": 0.115,
      "side": "Germans",
      "stance": "attack",
      "won": 0.53
     }
    ],
-   "stamp": "9607f1a720e9"
+   "stamp": "3b9ea92924a0"
   },
   "little-bighorn-1876": {
    "runs": 36,
@@ -1651,7 +1651,7 @@
      "won": 0.39
     }
    ],
-   "stamp": "149d41de5a07"
+   "stamp": "225f4e433113"
   },
   "longtan-1966": {
    "runs": 36,
@@ -1659,7 +1659,7 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 8.04
+      "ratio": 6.36
      },
      "drew": 0.0,
      "lost_share": 0.369,
@@ -1670,16 +1670,16 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.13
+      "ratio": 0.17
      },
      "drew": 0.0,
-     "lost_share": 0.291,
+     "lost_share": 0.247,
      "side": "Viet Cong",
      "stance": "attack",
      "won": 0.0
     }
    ],
-   "stamp": "76506d4e4d03"
+   "stamp": "810e08975ae5"
   },
   "lundys-lane-1814": {
    "runs": 36,
@@ -1687,27 +1687,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.52
+      "ratio": 0.93
      },
      "drew": 0.0,
-     "lost_share": 0.717,
+     "lost_share": 0.651,
      "side": "Americans",
      "stance": "attack",
-     "won": 0.14
+     "won": 0.42
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.95
+      "ratio": 1.11
      },
      "drew": 0.0,
-     "lost_share": 0.331,
+     "lost_share": 0.505,
      "side": "British",
      "stance": "hold",
-     "won": 0.86
+     "won": 0.58
     }
    ],
-   "stamp": "3ba3dc3e3063"
+   "stamp": "1a036dc9e358"
   },
   "lutzen-1632": {
    "runs": 36,
@@ -1735,7 +1735,7 @@
      "won": 0.03
     }
    ],
-   "stamp": "c6bc91c971ca"
+   "stamp": "16d9b9bbfee9"
   },
   "mansourah-1250": {
    "runs": 36,
@@ -1763,7 +1763,7 @@
      "won": 0.97
     }
    ],
-   "stamp": "b943857681a0"
+   "stamp": "704c49621398"
   },
   "mogadishu-1993": {
    "runs": 36,
@@ -1771,27 +1771,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 3.36
+      "ratio": 2.96
      },
      "drew": 0.0,
-     "lost_share": 0.421,
+     "lost_share": 0.395,
      "side": "United States",
      "stance": "hold",
-     "won": 0.81
+     "won": 0.89
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.31
+      "ratio": 0.35
      },
      "drew": 0.0,
-     "lost_share": 0.194,
+     "lost_share": 0.181,
      "side": "Somali National Alliance",
      "stance": "attack",
-     "won": 0.19
+     "won": 0.11
     }
    ],
-   "stamp": "1e29bc0a6e46"
+   "stamp": "0fb61973df8c"
   },
   "mojkovac-1916": {
    "runs": 36,
@@ -1799,27 +1799,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 2.38
+      "ratio": 2.23
      },
      "drew": 0.0,
-     "lost_share": 0.182,
+     "lost_share": 0.152,
      "side": "Montenegrins",
      "stance": "hold",
-     "won": 0.97
+     "won": 1.0
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.42
+      "ratio": 0.45
      },
      "drew": 0.0,
-     "lost_share": 0.153,
+     "lost_share": 0.117,
      "side": "Austro-Hungarians",
      "stance": "attack",
-     "won": 0.03
+     "won": 0.0
     }
    ],
-   "stamp": "d22bfd92f769"
+   "stamp": "d3323e368bd3"
   },
   "mons-1914": {
    "runs": 36,
@@ -1847,7 +1847,7 @@
      "won": 0.69
     }
    ],
-   "stamp": "87b3ebd9cf54"
+   "stamp": "aa3cc21d866e"
   },
   "murten-1476": {
    "runs": 36,
@@ -1875,7 +1875,7 @@
      "won": 0.33
     }
    ],
-   "stamp": "e43076e75d00"
+   "stamp": "bf9ead43cd79"
   },
   "naktong-1950": {
    "runs": 36,
@@ -1883,27 +1883,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.47
+      "ratio": 1.4
      },
      "drew": 0.0,
      "lost_share": 0.471,
      "side": "Marines",
      "stance": "attack",
-     "won": 0.78
+     "won": 0.81
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.71
+      "ratio": 0.73
      },
      "drew": 0.0,
-     "lost_share": 0.496,
+     "lost_share": 0.493,
      "side": "North Koreans",
      "stance": "hold",
-     "won": 0.22
+     "won": 0.19
     }
    ],
-   "stamp": "23b615027a51"
+   "stamp": "c6848c69338e"
   },
   "nancy-1477": {
    "runs": 36,
@@ -1931,7 +1931,7 @@
      "won": 0.14
     }
    ],
-   "stamp": "a7483bd8c964"
+   "stamp": "febe3218b922"
   },
   "osan-1950": {
    "runs": 36,
@@ -1959,7 +1959,7 @@
      "won": 1.0
     }
    ],
-   "stamp": "c00f83835d8b"
+   "stamp": "c7dabb6e609c"
   },
   "passchendaele-1917": {
    "runs": 36,
@@ -1967,13 +1967,13 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 6.89
+      "ratio": 6.62
      },
      "drew": 0.0,
-     "lost_share": 0.04,
+     "lost_share": 0.039,
      "side": "Canadians",
      "stance": "attack",
-     "won": 0.92
+     "won": 0.94
     },
     {
      "bar": {
@@ -1981,13 +1981,13 @@
       "ratio": 0.15
      },
      "drew": 0.0,
-     "lost_share": 0.573,
+     "lost_share": 0.552,
      "side": "Germans",
      "stance": "hold",
-     "won": 0.08
+     "won": 0.06
     }
    ],
-   "stamp": "dbe562a37830"
+   "stamp": "a72edb964935"
   },
   "pavlovs-house-1942": {
    "runs": 36,
@@ -2015,35 +2015,35 @@
      "won": 0.0
     }
    ],
-   "stamp": "19fd4a78ddd0"
+   "stamp": "fe975efce6b2"
   },
   "pegasus-bridge-1944": {
    "runs": 36,
    "sides": [
     {
      "bar": {
-      "outcome": "loss",
-      "ratio": 0.36
+      "outcome": "win",
+      "ratio": 1.5
      },
      "drew": 0.0,
-     "lost_share": 0.645,
+     "lost_share": 0.15,
      "side": "British",
      "stance": "attack",
-     "won": 0.31
+     "won": 0.61
     },
     {
      "bar": {
-      "outcome": "win",
-      "ratio": 3.0
+      "outcome": "loss",
+      "ratio": 0.69
      },
      "drew": 0.0,
-     "lost_share": 0.478,
+     "lost_share": 0.622,
      "side": "Germans",
      "stance": "hold",
-     "won": 0.69
+     "won": 0.39
     }
    ],
-   "stamp": "f1b19cd16b36"
+   "stamp": "fd111d19c789"
   },
   "pointe-du-hoc-1944": {
    "runs": 36,
@@ -2051,27 +2051,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.69
+      "ratio": 0.59
      },
      "drew": 0.0,
-     "lost_share": 0.429,
+     "lost_share": 0.416,
      "side": "Rangers",
      "stance": "attack",
-     "won": 0.78
+     "won": 0.72
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.45
+      "ratio": 1.73
      },
      "drew": 0.0,
-     "lost_share": 0.312,
+     "lost_share": 0.252,
      "side": "Germans",
      "stance": "hold",
-     "won": 0.22
+     "won": 0.28
     }
    ],
-   "stamp": "797c5d6f0f1f"
+   "stamp": "ecf9cceda60d"
   },
   "poitiers-1356": {
    "runs": 36,
@@ -2099,7 +2099,7 @@
      "won": 0.03
     }
    ],
-   "stamp": "b3ea255aee53"
+   "stamp": "f392221304cd"
   },
   "porkchop-1953": {
    "runs": 36,
@@ -2121,13 +2121,13 @@
       "ratio": 0.19
      },
      "drew": 0.0,
-     "lost_share": 0.542,
+     "lost_share": 0.551,
      "side": "Chinese",
      "stance": "attack",
      "won": 0.03
     }
    ],
-   "stamp": "be9960a72661"
+   "stamp": "e4c49ddebadd"
   },
   "prokhorovka-1943": {
    "runs": 36,
@@ -2155,7 +2155,7 @@
      "won": 0.69
     }
    ],
-   "stamp": "45d5dcd7c69e"
+   "stamp": "da58a45bdc64"
   },
   "redan-1855": {
    "runs": 36,
@@ -2169,7 +2169,7 @@
      "lost_share": 0.488,
      "side": "British",
      "stance": "attack",
-     "won": 0.08
+     "won": 0.11
     },
     {
      "bar": {
@@ -2180,10 +2180,10 @@
      "lost_share": 0.175,
      "side": "Russians",
      "stance": "hold",
-     "won": 0.92
+     "won": 0.89
     }
    ],
-   "stamp": "42e7a8003052"
+   "stamp": "7047dcddc96e"
   },
   "redan-1855-june": {
    "runs": 36,
@@ -2211,35 +2211,35 @@
      "won": 1.0
     }
    ],
-   "stamp": "567d4ae9553f"
+   "stamp": "9b32cf61aa3a"
   },
   "salamanca-1812": {
    "runs": 36,
    "sides": [
     {
      "bar": {
-      "outcome": "loss",
-      "ratio": 1.39
+      "outcome": "win",
+      "ratio": 3.97
      },
      "drew": 0.0,
-     "lost_share": 0.251,
+     "lost_share": 0.169,
      "side": "Allies",
      "stance": "attack",
-     "won": 0.0
+     "won": 0.92
     },
     {
      "bar": {
-      "outcome": "win",
-      "ratio": 0.72
+      "outcome": "loss",
+      "ratio": 0.25
      },
      "drew": 0.0,
-     "lost_share": 0.344,
+     "lost_share": 0.657,
      "side": "French",
      "stance": "hold",
-     "won": 1.0
+     "won": 0.08
     }
    ],
-   "stamp": "8347191e769b"
+   "stamp": "32242202ebf1"
   },
   "sidon-1253": {
    "runs": 36,
@@ -2267,7 +2267,7 @@
      "won": 1.0
     }
    ],
-   "stamp": "cf318a643f53"
+   "stamp": "8b21d58a6371"
   },
   "snipe-1942": {
    "runs": 36,
@@ -2295,7 +2295,7 @@
      "won": 0.11
     }
    ],
-   "stamp": "c364b92871e1"
+   "stamp": "93137d5ea061"
   },
   "tewkesbury-1471": {
    "runs": 36,
@@ -2323,7 +2323,7 @@
      "won": 0.22
     }
    ],
-   "stamp": "a61ffcb6adae"
+   "stamp": "a99ec1b772dc"
   },
   "topolcani-1915": {
    "runs": 36,
@@ -2331,27 +2331,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.41
+      "ratio": 1.18
      },
      "drew": 0.0,
-     "lost_share": 0.336,
+     "lost_share": 0.338,
      "side": "Serbians",
      "stance": "hold",
-     "won": 0.14
+     "won": 0.08
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.72
+      "ratio": 0.85
      },
      "drew": 0.0,
-     "lost_share": 0.106,
+     "lost_share": 0.09,
      "side": "Bulgarians",
      "stance": "attack",
-     "won": 0.86
+     "won": 0.92
     }
    ],
-   "stamp": "8fbd829aab9d"
+   "stamp": "4dec837c10c6"
   },
   "towton-1461": {
    "runs": 36,
@@ -2379,7 +2379,7 @@
      "won": 0.06
     }
    ],
-   "stamp": "25b4d4b88b9a"
+   "stamp": "c0b0941d2046"
   },
   "tumbledown-1982": {
    "runs": 36,
@@ -2387,10 +2387,10 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.75
+      "ratio": 0.59
      },
      "drew": 0.0,
-     "lost_share": 0.25,
+     "lost_share": 0.292,
      "side": "British",
      "stance": "attack",
      "won": 0.56
@@ -2398,16 +2398,16 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.49
+      "ratio": 1.84
      },
      "drew": 0.0,
-     "lost_share": 0.364,
+     "lost_share": 0.357,
      "side": "Argentines",
      "stance": "hold",
      "won": 0.44
     }
    ],
-   "stamp": "8eebc5654cf3"
+   "stamp": "9862a970b814"
   },
   "v-beach-1915": {
    "runs": 36,
@@ -2415,27 +2415,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.28
+      "ratio": 0.16
      },
      "drew": 0.0,
-     "lost_share": 0.314,
+     "lost_share": 0.306,
      "side": "British",
      "stance": "attack",
-     "won": 0.61
+     "won": 0.53
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 4.03
+      "ratio": 6.75
      },
      "drew": 0.0,
-     "lost_share": 0.196,
+     "lost_share": 0.139,
      "side": "Ottomans",
      "stance": "hold",
-     "won": 0.39
+     "won": 0.47
     }
    ],
-   "stamp": "7e9ca965c902"
+   "stamp": "c6978a94d272"
   },
   "vimy-1917": {
    "runs": 36,
@@ -2443,27 +2443,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 7.27
+      "ratio": 3.62
      },
      "drew": 0.0,
-     "lost_share": 0.037,
+     "lost_share": 0.038,
      "side": "Canadians",
      "stance": "attack",
-     "won": 0.92
+     "won": 0.89
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.14
+      "ratio": 0.28
      },
      "drew": 0.0,
-     "lost_share": 0.756,
+     "lost_share": 0.428,
      "side": "Germans",
      "stance": "hold",
-     "won": 0.08
+     "won": 0.11
     }
    ],
-   "stamp": "d495e7cd8053"
+   "stamp": "3f117c5dcd1e"
   },
   "visby-1361": {
    "runs": 36,
@@ -2491,7 +2491,7 @@
      "won": 1.0
     }
    ],
-   "stamp": "10b08313cb18"
+   "stamp": "0bf1d20889c4"
   },
   "wagon-box-1867": {
    "runs": 36,
@@ -2519,7 +2519,7 @@
      "won": 0.0
     }
    ],
-   "stamp": "1fa81806a4a2"
+   "stamp": "d16373526313"
   },
   "wanat-2008": {
    "runs": 36,
@@ -2527,27 +2527,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.8
+      "ratio": 1.45
      },
      "drew": 0.0,
-     "lost_share": 0.55,
+     "lost_share": 0.587,
      "side": "United States",
      "stance": "hold",
-     "won": 0.83
+     "won": 0.75
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.58
+      "ratio": 0.72
      },
      "drew": 0.0,
-     "lost_share": 0.398,
+     "lost_share": 0.378,
      "side": "Insurgents",
      "stance": "attack",
-     "won": 0.17
+     "won": 0.25
     }
    ],
-   "stamp": "c0e67d67816e"
+   "stamp": "505a2ee4f18f"
   },
   "waterloo-1815": {
    "runs": 36,
@@ -2555,10 +2555,10 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.15
+      "ratio": 0.5
      },
      "drew": 0.0,
-     "lost_share": 0.42,
+     "lost_share": 0.49,
      "side": "Allies",
      "stance": "hold",
      "won": 1.0
@@ -2566,16 +2566,16 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.87
+      "ratio": 2.01
      },
      "drew": 0.0,
-     "lost_share": 0.135,
+     "lost_share": 0.066,
      "side": "French",
      "stance": "attack",
      "won": 0.0
     }
    ],
-   "stamp": "f1d8a9e5790a"
+   "stamp": "4fb9e81716b7"
   },
   "wolmido-1950": {
    "runs": 36,
@@ -2583,7 +2583,7 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 5.22
+      "ratio": 4.8
      },
      "drew": 0.0,
      "lost_share": 0.064,
@@ -2594,16 +2594,16 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.2
+      "ratio": 0.21
      },
      "drew": 0.0,
-     "lost_share": 0.497,
+     "lost_share": 0.463,
      "side": "North Koreans",
      "stance": "hold",
      "won": 0.0
     }
    ],
-   "stamp": "46cd8353bf0a"
+   "stamp": "da97abde8f38"
   },
   "xray-1965": {
    "runs": 36,
@@ -2611,27 +2611,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 3.2
+      "ratio": 3.49
      },
      "drew": 0.0,
-     "lost_share": 0.427,
+     "lost_share": 0.391,
      "side": "United States",
      "stance": "hold",
-     "won": 1.0
+     "won": 0.94
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.32
+      "ratio": 0.31
      },
      "drew": 0.0,
      "lost_share": 0.46,
      "side": "North Vietnamese",
      "stance": "attack",
-     "won": 0.0
+     "won": 0.06
     }
    ],
-   "stamp": "813abf520697"
+   "stamp": "7e1ecb174927"
   },
   "longdon-1982": {
    "runs": 36,
@@ -2639,27 +2639,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.95
+      "ratio": 0.91
      },
      "drew": 0.0,
-     "lost_share": 0.421,
+     "lost_share": 0.417,
      "side": "British",
      "stance": "attack",
-     "won": 0.19
+     "won": 0.28
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.05
+      "ratio": 1.11
      },
      "drew": 0.0,
-     "lost_share": 0.485,
+     "lost_share": 0.471,
      "side": "Argentines",
      "stance": "hold",
-     "won": 0.81
+     "won": 0.72
     }
    ],
-   "stamp": "8ed1cdacb1af"
+   "stamp": "7d55844e39ac"
   },
   "twosisters-1982": {
    "runs": 36,
@@ -2667,38 +2667,10 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.12
+      "ratio": 2.02
      },
      "drew": 0.0,
-     "lost_share": 0.169,
-     "side": "British",
-     "stance": "attack",
-     "won": 0.67
-    },
-    {
-     "bar": {
-      "outcome": "loss",
-      "ratio": 0.9
-     },
-     "drew": 0.0,
-     "lost_share": 0.458,
-     "side": "Argentines",
-     "stance": "hold",
-     "won": 0.33
-    }
-   ],
-   "stamp": "c1ca1103b264"
-  },
-  "wireless-1982": {
-   "runs": 36,
-   "sides": [
-    {
-     "bar": {
-      "outcome": "win",
-      "ratio": 2.38
-     },
-     "drew": 0.0,
-     "lost_share": 0.153,
+     "lost_share": 0.14,
      "side": "British",
      "stance": "attack",
      "won": 0.81
@@ -2706,16 +2678,44 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.43
+      "ratio": 0.57
      },
      "drew": 0.0,
-     "lost_share": 0.411,
+     "lost_share": 0.387,
      "side": "Argentines",
      "stance": "hold",
      "won": 0.19
     }
    ],
-   "stamp": "f4953f1b76a1"
+   "stamp": "8c1cc39780b6"
+  },
+  "wireless-1982": {
+   "runs": 36,
+   "sides": [
+    {
+     "bar": {
+      "outcome": "win",
+      "ratio": 2.25
+     },
+     "drew": 0.0,
+     "lost_share": 0.169,
+     "side": "British",
+     "stance": "attack",
+     "won": 0.83
+    },
+    {
+     "bar": {
+      "outcome": "loss",
+      "ratio": 0.46
+     },
+     "drew": 0.0,
+     "lost_share": 0.408,
+     "side": "Argentines",
+     "stance": "hold",
+     "won": 0.17
+    }
+   ],
+   "stamp": "d284fb1300f8"
   },
   "medina-1991": {
    "runs": 36,
@@ -2743,7 +2743,7 @@
      "won": 0.0
     }
    ],
-   "stamp": "790457671974"
+   "stamp": "ad1f61433cb8"
   },
   "grozny-1996": {
    "runs": 36,
@@ -2751,27 +2751,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.17
+      "ratio": 0.3
      },
      "drew": 0.0,
-     "lost_share": 0.341,
+     "lost_share": 0.216,
      "side": "Russians",
      "stance": "hold",
-     "won": 0.03
+     "won": 0.0
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 6.06
+      "ratio": 3.35
      },
      "drew": 0.0,
      "lost_share": 0.05,
      "side": "Chechens",
      "stance": "attack",
-     "won": 0.97
+     "won": 1.0
     }
    ],
-   "stamp": "403c17e86e59"
+   "stamp": "0091817e0b75"
   },
   "takurghar-2002": {
    "runs": 36,
@@ -2799,7 +2799,7 @@
      "won": 0.17
     }
    ],
-   "stamp": "3030c9346ed7"
+   "stamp": "17162f5067d7"
   },
   "nasiriyah-2003": {
    "runs": 36,
@@ -2807,10 +2807,10 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.5
+      "ratio": 1.66
      },
      "drew": 0.0,
-     "lost_share": 0.373,
+     "lost_share": 0.344,
      "side": "Marines",
      "stance": "hold",
      "won": 0.58
@@ -2821,13 +2821,13 @@
       "ratio": 0.74
      },
      "drew": 0.0,
-     "lost_share": 0.306,
+     "lost_share": 0.3,
      "side": "Iraqis",
      "stance": "attack",
      "won": 0.42
     }
    ],
-   "stamp": "efe2d4681ab0"
+   "stamp": "ff2949bf4bc1"
   },
   "najaf-2004": {
    "runs": 36,
@@ -2835,7 +2835,7 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 22.5
+      "ratio": 20.0
      },
      "drew": 0.0,
      "lost_share": 0.01,
@@ -2849,13 +2849,13 @@
       "ratio": 0.05
      },
      "drew": 0.0,
-     "lost_share": 0.181,
+     "lost_share": 0.157,
      "side": "Mahdi Militia",
      "stance": "attack",
      "won": 0.92
     }
    ],
-   "stamp": "2274a0c2865b"
+   "stamp": "814bc495fd37"
   },
   "musaqala-2006": {
    "runs": 36,
@@ -2863,27 +2863,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 4.46
+      "ratio": 3.59
      },
      "drew": 0.0,
-     "lost_share": 0.123,
+     "lost_share": 0.127,
      "side": "British",
      "stance": "hold",
-     "won": 0.92
+     "won": 0.94
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.23
+      "ratio": 0.28
      },
      "drew": 0.0,
-     "lost_share": 0.583,
+     "lost_share": 0.493,
      "side": "Taliban",
      "stance": "attack",
-     "won": 0.08
+     "won": 0.06
     }
    ],
-   "stamp": "d5857304063b"
+   "stamp": "9bac9181de2e"
   },
   "ganjgal-2009": {
    "runs": 36,
@@ -2894,7 +2894,7 @@
       "ratio": 0.28
      },
      "drew": 0.0,
-     "lost_share": 0.529,
+     "lost_share": 0.538,
      "side": "Americans and Afghans",
      "stance": "hold",
      "won": 0.11
@@ -2905,13 +2905,13 @@
       "ratio": 3.92
      },
      "drew": 0.0,
-     "lost_share": 0.11,
+     "lost_share": 0.127,
      "side": "Taliban",
      "stance": "attack",
      "won": 0.89
     }
    ],
-   "stamp": "4d3ce942aa9f"
+   "stamp": "e3e9da9bf8f1"
   }
  },
  "updated": "2026-12-28"

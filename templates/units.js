@@ -106,7 +106,7 @@ function melee(att, dfd, men, rng, opts = {}){
   if (situation === "flank" || situation === "rear"){ atk += M[situation].attack; dfn += M[situation].defence }
   if (opts.charge){ atk += M.charge.attack; tempo *= M.charge.tempo }
   if (opts.shaken) atk += M.shaken.attack;
-  if (opts.rout){ atk += UD.rout.attack; tempo *= UD.rout.tempo; dfn = 0 }
+  if (opts.rout){ if (opts.rout !== "plain"){ atk += UD.rout.attack; tempo *= UD.rout.tempo } dfn = 0 }   // plain: the modern rout (rout.modern)
   const shift = dfn > 0 ? dfn - base : -1000;      // a hero's defence moves with his unit's; none if it has none
   return blows(att, dfd, countBlows(men * tempo, rng), atk, dfn, rng, { exposed: opts.exposed || [], shift });
 }
@@ -904,13 +904,15 @@ function strikeGroups(units, occ, field){
   return groups;
 }
 const cmpKey = (a, b) => { const x = a.split("|"), y = b.split("|"); return (+x[0] - +y[0]) || (+x[1] - +y[1]) || x[2].localeCompare(y[2]) || (+x[3] - +y[3]) || (+x[4] - +y[4]) };
+const modernRout = field => !!UD.rout.modern && (field?.year || 0) >= UD.rout.modern;   // the battlefield's year is rout.modern's or later (as units._modern_rout)
+const routMen = (a, field) => (modernRout(field) ? { men: frontMen(a), rout: "plain" } : { men: a.men, rout: true });   // who strikes a broken unit: every man, or (rout.modern) the front rank at the melee's own rate (as units._rout_men)
 function strikes(units, field = null){            // [{att, dfd, men, situation, rout, penalty, stakes}]
   const occ = occupancy(units), groups = strikeGroups(units, occ, field);
   const out = [...groups.keys()].sort(cmpKey).map(k => { const [i, j, sit, pen, stk] = k.split("|"); return { att: +i, dfd: +j, men: groups.get(k), situation: sit, rout: false, penalty: +pen, stakes: stk === "1" } })
     .filter(s => !units[s.att].vehicle && !units[s.dfd].vehicle);   // no one fights a vehicle hand to hand
   units.forEach((b, j) => {
     if (b.state !== "broken" || b.men <= 0 || b.vehicle) return;
-    for (const i of adjacentUnits(units, occ, j)) if (units[i].side !== b.side && units[i].state !== "broken" && units[i].state !== "fled" && !units[i].vehicle) out.push({ att: i, dfd: j, men: units[i].men, situation: "rear", rout: true });
+    for (const i of adjacentUnits(units, occ, j)) if (units[i].side !== b.side && units[i].state !== "broken" && units[i].state !== "fled" && !units[i].vehicle) out.push({ att: i, dfd: j, ...routMen(units[i], field), situation: "rear" });
   });
   return out;
 }
@@ -2226,7 +2228,14 @@ function objectiveHeld(us, field){                 // with an objective marked: 
 function heldAt(us, field){                        // {kind objective, hex, sides, held} for the field's objective (as units._held_at)
   const obj = field.objective, r = objectiveRadii(field)[0];
   const sides = [...new Set(us.filter(u => !ROUTED.has(u.state) && u.men > 0 && offObjective(u, obj) <= r).map(u => u.side))];
-  return { kind: "objective", hex: [...obj], sides, held: sides.length === 1 ? sides[0] : null };
+  return { kind: "objective", hex: [...obj], sides, held: sides.length === 1 ? sides[0] : (sides.length ? null : leftTo(us, field, obj)) };
+}
+function leftTo(us, field, obj){                   // no one on it: the attackers if one of theirs stands nearer it than any defender and no defender is within guard (commander.objective.left), else null (as units._left_to)
+  const a = field.attackers;
+  if (!UD.commander.objective.left || a === undefined || a === null) return null;
+  const near = side => Math.min(1e6, ...us.filter(u => u.side === side && !ROUTED.has(u.state) && u.men > 0 && u.pos).map(u => offObjective(u, obj)));
+  const mine = near(a), theirs = Math.min(1e6, ...us.filter(u => u.side !== a).map(u => u.side).filter((x, k, l) => l.indexOf(x) === k).map(near));
+  return mine < 1e6 && mine < theirs && theirs > objectiveRadii(field)[2] ? a : null;   // and no defender within guard of it
 }
 const FIRE = new Set(["volley", "beaten", "shelled", "tankfire", "antiarmour", "rocketfire", "cannon", "ricochet"]);
 function threatsOf(log, us){                     // Map vehicle unit index -> Set of ids of the units whose main gun or anti-armour weapon fired at it with a chance to knock it out (as units._threats)
@@ -2617,18 +2626,18 @@ function moraleAll(us, occ, before, acc, rng, table, field = null){
     if (unit.climbing) u.on_ladders = (u.on_ladders || 0) + 1;   // exchanges running on its ladders without a footing (morale.ladders_give_up)
     else delete u.on_ladders;
   });
-  for (const j of broke) log.push(...routStrike(us, occ, j, table, rng));
+  for (const j of broke) log.push(...routStrike(us, occ, j, table, rng, field));
   return log;
 }
-function routStrike(us, occ, j, table, rng){     // a unit that has just broken is struck by every man touching it
+function routStrike(us, occ, j, table, rng, field = null){   // a unit that has just broken is struck by every man touching it (rout.modern: the front ranks)
   const log = [];
   for (const i of adjacentUnits(us, occ, j)){
     const a = us[i], b = us[j];
     if (a.side === b.side || out_(a) || b.men <= 0) continue;
-    const t = takeHurt(b, melee(meleeSide(a, table), meleeSide(b, table), a.men, rng, { rout: true, exposed: exposure(b, true) }));
+    const r = routMen(a, field), t = takeHurt(b, melee(meleeSide(a, table), meleeSide(b, table), r.men, rng, { rout: r.rout, exposed: exposure(b, true) }));
     const cut = Math.min(t.down, b.men);
     Object.assign(b, { men: b.men - cut, down: b.down + cut, dead: b.dead + Math.min(t.dead, cut) });
-    log.push(...logged({ kind: "rout", att: i, dfd: j, men: a.men, situation: "rear", rout: true }, t));
+    log.push(...logged({ kind: "rout", att: i, dfd: j, men: r.men, situation: "rear", rout: r.rout }, t));
   }
   return log;
 }
@@ -4314,9 +4323,17 @@ function bounding(us, i, t){                     // storming in bounds (commande
   if (!C.bounds || u.vehicle || !C.ground_with.includes(u.weapon) || (C.cover[u.quality] ?? 0) <= 0) return false;
   return !!(u.hit || u.pinned || u.fired_on) && (t === null || !us[t].pinned);   // fired on, even if no one fell: a bound drew fire
 }
-function storming(u, t, field, stance){           // attacking, armed for storming (black powder with the bayonet), its target holding works: it closes and charges; so does one so armed gone round on a plan with the target's flank or rear, whatever the stance (as commander.storming)
+const hurt = t => t.state === "shaken" || 100 * (t.down || 0) >= UD.commander.bayonet.hurt * Math.max(1, t.start || t.men);   // shaken, or bayonet.hurt % of its men down (as commander._hurt)
+const inTheNight = field => (UD.commander.night || []).includes(field?.weather?.light || "day");   // the light is one commander.night names (as commander._in_the_night)
+function unseen(field, u, t){                      // t stands beyond what u can see in this light (as commander._unseen)
+  const s = sightHexes(field, t.pos, u);
+  return s !== null && hdist(u.pos, t.pos) > s;
+}
+function storming(u, t, field, stance){           // attacking, armed for storming (black powder with the bayonet), its target holding works (or, a musket, its target shaken): it closes and charges; so does one so armed gone round on a plan with the target's flank or rear, whatever the stance (as commander.storming)
   if (!UD.commander.storm.includes(u.weapon)) return false;
   if (enveloping(u) && (charging(u, t) || arc(t.facing, bearing(t.pos, u.pos)) !== "front")) return true;   // in with the bayonet
+  if (stance === "attack" && UD.commander.bayonet.weapons.includes(u.weapon) && hurt(t)) return true;   // its volleys have told: in with the bayonet (commander.bayonet)
+  if (stance === "attack" && inTheNight(field) && unseen(field, u, t)) return true;   // at night, an enemy it knows of but cannot see: it closes (commander.night)
   return stance === "attack" && (holdsWorks(field, u.pos, t) || atWorks(field, t));
 }
 function support(us, i){                          // men times attack % of the steady friendly units (not guns or vehicles) touching unit i: they go in with it (as commander.support)

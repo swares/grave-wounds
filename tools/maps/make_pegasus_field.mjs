@@ -45,7 +45,7 @@ writeField({
   objective: { at: [44, BRIDGE_ROW], side: 0, name: "the bridge", radius: 6 },
   id: "pegasus-bridge-1944", name: "Pegasus Bridge, 6 June 1944", sides: ["British", "Germans"], table: "owens-wwii",
   travel: { map: "pegasus-bridge-1944", place: "Pegasus Bridge", within: 2, sides: ["British", "Germans"] },
-  weather: "{cond: overcast, wind: breeze, dir: W, ground: {mud: 0, snow: 0}}",
+  weather: "{cond: overcast, wind: breeze, dir: W, light: night, ground: {mud: 0, snow: 0}}",   // the first glider down at 00:16; a nearly full moon in scudding cloud (Ambrose), "how dark it really was on the ground" (Priday, sofo.org.uk)
   grid, units, hexWorks: { wire, trench, bunker },
   header: [
     `The Caen canal bridge (Pegasus Bridge), 6 June 1944, at 10 m a hex: ${COLS} x ${ROWS} hexes, about 900 m west to east and 690 m north to south,`,

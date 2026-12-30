@@ -87,7 +87,7 @@ def _attack(d: Data, side: dict) -> int:
 
 
 def melee(d: Data, att: dict, dfd: dict, men: int, rng: random.Random, situation: str = "front",
-          charge: bool = False, shaken: bool = False, rout: bool = False, exposed: tuple = (), penalty: int = 0) -> dict:
+          charge: bool = False, shaken: bool = False, rout: bool | str = False, exposed: tuple = (), penalty: int = 0) -> dict:
     """One exchange of `men` striking at a unit. situation: front, flank or rear. rout: the
     defender is broken and fleeing: then `men` should be all the pursuers, who strike in open
     order. exposed: (hero, chance) for heroes in the struck unit whom a blow may fall on.
@@ -104,8 +104,9 @@ def melee(d: Data, att: dict, dfd: dict, men: int, rng: random.Random, situation
     if shaken:
         atk += M["shaken"]["attack"]
     if rout:
-        atk += U["rout"]["attack"]
-        tempo *= U["rout"]["tempo"]
+        if rout != "plain":   # plain: the modern rout (rout.modern)
+            atk += U["rout"]["attack"]
+            tempo *= U["rout"]["tempo"]
         dfn = 0
     shift = dfn - base if dfn > 0 else -1000      # a hero's defence moves with his unit's; none if it has none
     return _blows(d, att, dfd, _count(men * tempo, rng), atk, dfn, rng, exposed, shift)
@@ -1657,7 +1658,7 @@ def strikes(d: Data, units: list, field: dict | None = None) -> list:
            for (i, j, sit, pen, stk), n in sorted(groups.items()) if not units[i].get("vehicle") and not units[j].get("vehicle")]
     for j, b in enumerate(units):
         if b["state"] == "broken" and b["men"] > 0 and not b.get("vehicle"):
-            out += [{"att": i, "dfd": j, "men": units[i]["men"], "situation": "rear", "rout": True}
+            out += [{"att": i, "dfd": j, **_rout_men(d, units[i], field), "situation": "rear"}
                     for i in _adjacent_units(d, units, occ, j)
                     if units[i]["side"] != b["side"] and units[i]["state"] not in ("broken", "fled") and not units[i].get("vehicle")]
     return out
@@ -2950,7 +2951,21 @@ def _held_at(d: Data, us: list, field: dict) -> dict:
     """{kind objective, hex, sides, held} for the field's objective (see objective_held)."""
     obj, r = field["objective"], objective_radii(d, field)[0]
     sides = list(dict.fromkeys(u["side"] for u in us if u["state"] not in ("broken", "fled") and u["men"] > 0 and off_objective(d, u, obj) <= r))
-    return {"kind": "objective", "hex": list(obj), "sides": sides, "held": sides[0] if len(sides) == 1 else None}
+    held = sides[0] if len(sides) == 1 else (None if sides else _left_to(d, us, field, obj))
+    return {"kind": "objective", "hex": list(obj), "sides": sides, "held": held}
+
+
+def _left_to(d: Data, us: list, field: dict, obj) -> str | None:
+    """No one on the objective: the attackers if one of their units standing is nearer it than
+    any defender's and no defender stands within guard of it (commander.objective.left), else None."""
+    a = field.get("attackers")
+    if not d.units["commander"]["objective"].get("left") or a is None:
+        return None
+    def near(side):
+        return min([off_objective(d, u, obj) for u in us if u["side"] == side and u["state"] not in ("broken", "fled") and u["men"] > 0 and u.get("pos")] or [10**6])
+    mine = near(a)
+    theirs = min([near(s) for s in dict.fromkeys(u["side"] for u in us if u["side"] != a)] or [10**6])
+    return a if mine < 10**6 and mine < theirs and theirs > objective_radii(d, field)[2] else None
 
 
 def _mark_was(us: list, field: dict | None) -> None:
@@ -4898,7 +4913,7 @@ def _morale_all(d: Data, us: list, occ: dict, before: list, acc: tuple, rng, tab
         else:
             u.pop("on_ladders", None)
     for j in broke:
-        log += _rout_strike(d, us, occ, j, table, rng)
+        log += _rout_strike(d, us, occ, j, table, rng, field)
     return log
 
 
@@ -4931,17 +4946,31 @@ def _reform_all(d: Data, us: list, lost: list, rng, field: dict | None = None) -
     return log
 
 
-def _rout_strike(d: Data, us: list, occ: dict, j: int, table: str, rng) -> list:
-    """A unit that has just broken is struck by every man of each enemy unit touching it."""
+def _modern_rout(d: Data, field: dict | None) -> bool:
+    """The battlefield's year is rout.modern's or later."""
+    m = d.units["rout"].get("modern")
+    return bool(m) and ((field or {}).get("year") or 0) >= m
+
+
+def _rout_men(d: Data, a: dict, field: dict | None) -> dict:
+    """Who strikes a broken unit: every man of enemy unit a, or (rout.modern) its front rank at
+    the melee's own rate."""
+    return {"men": front_men(d, a), "rout": "plain"} if _modern_rout(d, field) else {"men": a["men"], "rout": True}
+
+
+def _rout_strike(d: Data, us: list, occ: dict, j: int, table: str, rng, field: dict | None = None) -> list:
+    """A unit that has just broken is struck by every man of each enemy unit touching it (rout.modern:
+    the front ranks)."""
     log = []
     for i in _adjacent_units(d, us, occ, j):
         a, b = us[i], us[j]
         if a["side"] == b["side"] or a["state"] in ("broken", "fled") or a["men"] <= 0 or b["men"] <= 0:
             continue
-        t = _take_hurt(b, melee(d, _side(a, table, d), _side(b, table, d), a["men"], rng, rout=True, exposed=_exposure(d, b, True)))
+        r = _rout_men(d, a, field)
+        t = _take_hurt(b, melee(d, _side(a, table, d), _side(b, table, d), r["men"], rng, rout=r["rout"], exposed=_exposure(d, b, True)))
         cut = min(t["down"], b["men"])
         b.update(men=b["men"] - cut, down=b["down"] + cut, dead=b["dead"] + min(t["dead"], cut))
-        log += _logged({"kind": "rout", "att": i, "dfd": j, "men": a["men"], "situation": "rear", "rout": True}, t)
+        log += _logged({"kind": "rout", "att": i, "dfd": j, "men": r["men"], "situation": "rear", "rout": r["rout"]}, t)
     return log
 
 

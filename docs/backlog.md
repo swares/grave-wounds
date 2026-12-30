@@ -296,6 +296,17 @@ not this repository.
     43%); the Hook 35 (30), the Chinese losing 27% to the Dukes' 1%; Pork Chop 35 (34); Kapyong, Keating and the
     Monastery unchanged; Wanat 30 (31) and Mogadishu 29 (30), with the Americans losing more by day (55%, 42%); Goose
     Green 8 (14), the Argentines losing 31% (49%) in daylight. Goose Green's drop recorded, not tuned.
+  - Ten mismatches traced (claude/ten-mismatches-study, 30 December 2026): musket foot now charge a target that is
+    shaken or 10% down (commander.bayonet); at night, foot armed for storming close on an enemy they cannot see
+    (commander.night); from 1914 the rout is struck by the front rank at the melee's own rate (rout.modern); Pegasus
+    Bridge is fought at night. An objective its defenders have left going to the attacker (commander.objective.left)
+    was built and measured, and waits off: it cost Bosworth, V Beach and the Redan. Goose Green (daylight, no flanking
+    move or anti-tank fire on the trenches) and Iwo Jima (the Marines brittle under the Suribachi mortars) recorded.
+    On the benchmark (run 52775580003): 2,984 of 3,744 as fought (2,919). Salamanca 33 (0), the French losing 66% to
+    the Allies' 17%; Pegasus Bridge 22 (11), British losses 15% (65%); Antietam 28 (21); Two Sisters 29 (24); Guilford
+    4 (0); Iwo Jima 15 (11); the Monastery 26 (22). Down: Bull Run 21 (26), Cassino (the Poles) 10 (15), the Imjin 30
+    (35), the Hook 31 (35), Keating 28 (32). The defenders' losses: An Loc 21% (39%), Chipyong-ni 26% (28%), Long Tan
+    37% (unchanged): the modern rout helps only part of the loss-shape gap.
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.
