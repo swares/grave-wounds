@@ -113,7 +113,8 @@ goosegreen-1982:
     temporarily halted Neame's D Company as they advanced between A and B companies": Wikipedia;
     the Coronation Ridge platoon is not on this map), rather than crossing the open grass to the
     Darwin Hill trenches at first light. 2 Para's machine guns keep the Argentine machine guns under fire from the start (the accounts have the
-    trenches suppressed by machine guns, Milan and 66 mm rockets before the break-in).
+    trenches suppressed by machine guns, Milan and 66 mm rockets before the break-in). The Milan teams, which supported B Company
+    at Boca Hill (Military Wiki), wait with B Company and from the noon advance keep the western trenches under fire.
   sides:
     0:
       - units: ["A Company, 2 Para (in the gorse gully)"]
@@ -131,6 +132,14 @@ goosegreen-1982:
       - units: ["2 Para's machine guns"]
         do: pin
         target: "Argentine machine guns"
+      - units: ["2 Para's Milan teams"]
+        do: advance_to
+        to: [50, 24]
+        until: {phase: "Shortly before noon"}
+      - units: ["2 Para's Milan teams"]
+        do: pin
+        target: "Argentine platoons in the ridge trenches (west)"
+        when: {phase: "Shortly before noon"}
 
 mons-1914:
   source: "https://visitmons.co.uk/see-do/top-sights/mons-the-first-the-last/battlefields-guide/3-the-rail-bridge"

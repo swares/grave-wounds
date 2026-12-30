@@ -692,7 +692,7 @@ function moraleMods(mods, u){
   return m;
 }
 function failedState(mo, u, by, rallying = false){   // a failed check; a failed rally (rallying) leaves it shaken
-  if (u.state === "shaken") return rallying ? "shaken" : "broken";
+  if (u.state === "shaken") return rallying || (u.stand && !u.flanked && u.down < u.start / 2) ? "shaken" : "broken";   // morale.stand: a modern defender in its position holds on shaken
   const hard = u.flanked || u.down >= u.start / 2;
   return hard && by > mo.shaken_by ? "broken" : "shaken";
 }
@@ -2619,6 +2619,7 @@ function moraleAll(us, occ, before, acc, rng, table, field = null){
       leader: leaderState(u), flanked: acc.flanked[i], contact: near.some(j => us[j].side !== u.side), friends: near.some(j => us[j].side === u.side && us[j].state === "steady"), dug: low(u) || inBunker(field, u), no_ammo: ammoState(u) === "out", hungry: !!u.hungry, beaten: !!u.beaten,
       holds: !!M.posture && !!u.holding && holdsPosition(us, i, field), hand_lost: acc.hand.lost[i], hand_dealt: acc.hand.dealt[i], braced: !!UD.melee.pikes.holds && acc.braced[i] === true,
       climbing: onLadders(us, near, i, field) };
+    unit.stand = !!M.stand && unit.holds && (field?.year || 0) >= M.stand;   // a modern defender holding its position (morale.stand)
     const m = morale(unit, rng.randint(1, 100));
     if (m.check) log.push({ kind: "morale", unit: i, target: m.target, from: u.state, state: m.state });
     if (m.state === "broken") broke.push(i);

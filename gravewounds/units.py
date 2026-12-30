@@ -1172,10 +1172,11 @@ def _attrition(mo: dict, unit: dict) -> bool:
 
 def _failed(mo: dict, unit: dict, by: int, rallying: bool = False) -> str:
     """A failed check: a steady unit is shaken, unless it fails badly while flanked or with
-    half its men down; a shaken unit breaks, unless it was only trying to rally (rallying):
-    then it stays shaken."""
-    if unit["state"] == "shaken":
-        return "shaken" if rallying else "broken"
+    half its men down; a shaken unit breaks, unless it was only trying to rally (rallying), or it
+    is a modern defender holding its position (stand), not flanked, under half down: then it
+    stays shaken."""
+    if unit["state"] == "shaken":   # morale.stand: a modern defender in its position holds on shaken
+        return "shaken" if rallying or (unit.get("stand") and not unit.get("flanked") and unit["down"] < unit["start"] / 2) else "broken"
     hard = unit.get("flanked") or unit["down"] >= unit["start"] / 2
     return "broken" if hard and by > mo["shaken_by"] else "shaken"
 
@@ -4902,6 +4903,7 @@ def _morale_all(d: Data, us: list, occ: dict, before: list, acc: tuple, rng, tab
                 "hand_lost": hand[0][i], "hand_dealt": hand[1][i],
                 "braced": bool(d.units["melee"]["pikes"].get("holds")) and braced[i] is True,
                 "climbing": _on_ladders(d, us, near, i, field)}
+        unit["stand"] = bool(M.get("stand")) and unit["holds"] and ((field or {}).get("year") or 0) >= M["stand"]   # morale.stand
         m = morale(d, unit, rng.randint(1, 100))
         if m["check"]:
             log.append({"kind": "morale", "unit": i, "target": m["target"], "from": u["state"], "state": m["state"]})

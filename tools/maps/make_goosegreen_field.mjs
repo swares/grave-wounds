@@ -35,6 +35,7 @@ const UK = { side: 0, facing: S }, AR = { side: 1, facing: N };
 const PARA = { quality: "veteran", weapon: "rifle_assault", kit: "ww2_rifleman", formation: "extended", mounted: false };
 const GPMG = { quality: "veteran", weapon: "machine_gun", kit: "ww2_rifleman", formation: "mg", mounted: false };
 const CONSCRIPT = { quality: "green", weapon: "rifle_assault", kit: "ww2_rifleman", formation: "extended", mounted: false, prone: true };
+const MILAN = { quality: "veteran", weapon: "atgm", kit: "ww2_rifleman", formation: "mg", mounted: false };   // the Milan firing posts
 const MAG = { quality: "regular", weapon: "machine_gun", kit: "ww2_rifleman", formation: "mg", mounted: false, prone: true };
 // Leaders from the accounts (heroes.field_leaders), commissioned officers with the unit they led,
 //   ranks as the sources give them; placed by us: Ernesto Peluffo, Guillermo Ricardo Aliaga, Roberto
@@ -45,6 +46,7 @@ const units = [
   at("2 Para's headquarters (H. Jones)", UK, 20, PARA, 4, [GULLY[0] - 6, 26], S),
   at("D Company, 2 Para (coming up)", UK, 90, PARA, 14, [70, 12], S),
   at("2 Para's machine guns", UK, 10, GPMG, 2, [GULLY[0] + 8, 30], S),
+  at("2 Para's Milan teams", UK, 8, MILAN, 2, [50, 24], S),   // the Milan anti-tank platoon supported B Company at Boca Hill (Military Wiki, "Battle of Goose Green"); its strength and place here are ours
   at("Argentine platoons in the ridge trenches (west)", AR, 70, CONSCRIPT, 14, [70, RIDGE(70) - 1], N),
   at("Argentine platoons in the ridge trenches (Darwin Hill)", AR, 70, CONSCRIPT, 14, [98, RIDGE(98) - 1], N),
   at("Argentine machine guns", AR, 10, MAG, 2, [86, RIDGE(86)], N),
