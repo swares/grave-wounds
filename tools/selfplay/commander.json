@@ -1883,27 +1883,27 @@
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.4
+      "ratio": 1.47
      },
      "drew": 0.0,
-     "lost_share": 0.487,
+     "lost_share": 0.471,
      "side": "Marines",
      "stance": "attack",
-     "won": 0.64
+     "won": 0.78
     },
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.72
+      "ratio": 0.71
      },
      "drew": 0.0,
-     "lost_share": 0.517,
+     "lost_share": 0.496,
      "side": "North Koreans",
      "stance": "hold",
-     "won": 0.36
+     "won": 0.22
     }
    ],
-   "stamp": "682d9a311496"
+   "stamp": "23b615027a51"
   },
   "nancy-1477": {
    "runs": 36,
@@ -2778,28 +2778,28 @@
    "sides": [
     {
      "bar": {
-      "outcome": "loss",
-      "ratio": 1.0
+      "outcome": "win",
+      "ratio": 0.62
      },
      "drew": 0.0,
-     "lost_share": 0.381,
+     "lost_share": 0.429,
      "side": "Americans",
      "stance": "hold",
-     "won": 0.47
+     "won": 0.78
     },
     {
      "bar": {
-      "outcome": "win",
-      "ratio": 1.17
+      "outcome": "loss",
+      "ratio": 1.67
      },
      "drew": 0.0,
-     "lost_share": 0.143,
+     "lost_share": 0.171,
      "side": "Al-Qaeda",
      "stance": "attack",
-     "won": 0.53
+     "won": 0.22
     }
    ],
-   "stamp": "23779e94c296"
+   "stamp": "d03173b12809"
   },
   "nasiriyah-2003": {
    "runs": 36,

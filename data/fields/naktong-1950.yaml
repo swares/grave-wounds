@@ -175,11 +175,12 @@ works:
 # Batteries on call (off the map): loading the field fills the Fire support panel.
 support:
   - {name: "Marine artillery (105-mm howitzers)", side: 0, kind: howitzer, tubes: 18}
+  - {name: "Corsairs of VMF-214 and VMF-323", side: 0, kind: fighter_bomber, tubes: 4}
   - {name: "North Korean mortars", side: 1, kind: mortar, tubes: 8}
 units:
   - {name: "D Company, 2/5 Marines", side: 0, men: 180, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 24, pos: [71, 112], facing: 1, size: company}
   - {name: "E Company, 2/5 Marines", side: 0, men: 180, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 24, pos: [111, 112], facing: 1, size: company, leaders: [{name: "Lt Col Harold Roise", rank: "Lieutenant-Colonel"}]}
-  - {name: "2/5 Marines' machine guns and mortars", side: 0, men: 40, quality: veteran, weapon: machine_gun, kit: ww2_rifleman, formation: mg, width: 4, pos: [91, 124], facing: 1, prone: true, size: platoon}
+  - {name: "2/5 Marines' machine guns and mortars", side: 0, men: 40, quality: veteran, weapon: machine_gun, kit: ww2_rifleman, formation: mg, width: 4, pos: [91, 124], facing: 1, prone: true, fac: true, size: platoon}
   - {name: "A Company, 1/5 Marines", side: 0, men: 180, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 24, pos: [111, 128], facing: 1, size: company, leaders: [{name: "Capt John Stevens", rank: "Captain"}]}
   - {name: "B Company, 1/5 Marines", side: 0, men: 180, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 24, pos: [71, 128], facing: 1, size: company, leaders: [{name: "Lt Col George Newton", rank: "Lieutenant-Colonel"}, {name: "Capt John Tobin", rank: "Captain"}, {name: "Capt Francis Fenton", rank: "Captain"}]}
   - {name: "Pershings and recoilless rifles by the road", side: 0, men: 10, quality: regular, weapon: machine_gun, kit: none, formation: armour, width: 3, pos: [195, 100], facing: 1, vehicle: tank, model: m26, size: section}

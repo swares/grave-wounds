@@ -34,7 +34,7 @@ const KPA = { quality: "veteran", weapon: "rifle_service", kit: "none", formatio
 const units = [
   unit("D Company, 2/5 Marines", US, 180, MAR, [24, 60, 112]),
   unit("E Company, 2/5 Marines", US, 180, MAR, [24, 100, 112]),
-  unit("2/5 Marines' machine guns and mortars", US, 40, { ...MAR, weapon: "machine_gun", formation: "mg", prone: true }, [4, 90, 124]),
+  unit("2/5 Marines' machine guns and mortars", US, 40, { ...MAR, weapon: "machine_gun", formation: "mg", prone: true, fac: true }, [4, 90, 124]),   // with the battalion's tactical air control party, Marine doctrine (Naval History, April 2006)
   unit("A Company, 1/5 Marines", US, 180, MAR, [24, 100, 128]),
   unit("B Company, 1/5 Marines", US, 180, MAR, [24, 60, 128]),
   unit("Pershings and recoilless rifles by the road", US, 10, { quality: "regular", weapon: "machine_gun", kit: "none", formation: "armour", mounted: false, vehicle: "tank", model: "m26" }, [3, 194, 100]),
@@ -63,6 +63,7 @@ writeField({
   grid, units, hexWorks: { trench },
   support: [
     { name: "Marine artillery (105-mm howitzers)", side: 0, kind: "howitzer", tubes: 18 },
+    { name: "Corsairs of VMF-214 and VMF-323", side: 0, kind: "fighter_bomber", tubes: 4 },   // MAG-33's two Corsair squadrons, from the escort carriers (Naval History, April 2006); the four on call are ours
     { name: "North Korean mortars", side: 1, kind: "mortar", tubes: 8 },
   ],
   header: [
