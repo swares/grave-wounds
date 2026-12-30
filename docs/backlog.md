@@ -286,6 +286,16 @@ not this repository.
     a last air strike on the bunkers (two aircraft, ours). On the benchmark (run 52635608310): Naktong 28 (23),
     Takur Ghar 28 (17). Betio traced: the 75 mm guns' HE now hits the Marines less, and the runs differ only where the
     Japanese reserve happens to sit by the beachhead and denies the hold; within the spread (left).
+  - Air near friends and the light (29 December 2026; the project's air-light-small-units-study.md): the air rule was not
+    at fault at Takur Ghar; the field had dusk and falling snow all morning, so the combat controllers never saw the
+    bunkers. Now day from sunrise (06:18) and no falling snow (snow on the ground only). The light audited on the
+    battlefields whose fight runs past dawn or dusk without a change: Keating, Wanat, Goose Green, Kapyong, Pork Chop,
+    Mogadishu, the Monastery and the Hook, with sunrise and sunset calculated for each place (NOAA method). The
+    small-unit morale minimum was measured (small effects) and left recorded.
+    On the benchmark (run 52660505347): Takur Ghar 30 (28), al-Qaeda now losing 69% to the Americans' 26% (17% and
+    43%); the Hook 35 (30), the Chinese losing 27% to the Dukes' 1%; Pork Chop 35 (34); Kapyong, Keating and the
+    Monastery unchanged; Wanat 30 (31) and Mogadishu 29 (30), with the Americans losing more by day (55%, 42%); Goose
+    Green 8 (14), the Argentines losing 31% (49%) in daylight. Goose Green's drop recorded, not tuned.
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.

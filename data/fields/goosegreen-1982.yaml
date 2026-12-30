@@ -6,7 +6,7 @@
 # Light cover (scrub, key o): the gorse in the gully and the gorse hedge, seen and shot through at a cost.
 # The ridge, the gully, the gorse, the shore and the settlement are drawn by hand to the shape
 # the accounts give, not traced from any map; the deployment is the fight at dawn, in our own
-# words, with round numbers for play. Grey first light, a cold westerly, the peat wet underfoot.
+# words, with round numbers for play. Grey daylight (sunrise 07:46, calculated), a cold westerly, the peat wet underfoot.
 #
 # What happened, briefly: at first light on 28 May 1982 2 Para's A Company was stopped below the
 # Argentine trenches on Darwin Hill and pinned in the gorse gully, B Company on the bare slope to
@@ -21,7 +21,7 @@ table: falklands-1982-wounds
 # the travel-map sides that stand where each army stands here (British first).
 travel: {map: goosegreen-1982, place: "Darwin Hill", within: 1, sides: ["British", "Argentines"]}
 size: [140, 110]
-weather: {cond: overcast, wind: breeze, dir: W, light: dusk, ground: {mud: 1, snow: 0}}
+weather: {cond: overcast, wind: breeze, dir: W, light: day, ground: {mud: 1, snow: 0}}
 # The place the battle was fought for (side: the army that attacked it; radius: the hexes round it that count): the enemy commander's objective.
 objective: {at: [84, 57], side: 0, name: "the crest of Darwin Hill", radius: 7}
 # Phases: each begins at an exchange (about a minute each, the first 1); the units it lists wait off the map until then,

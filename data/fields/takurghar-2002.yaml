@@ -17,7 +17,7 @@ table: oif-oef-2001-wounds
 # the travel-map sides that stand where each army stands here (Americans first).
 travel: {map: takurghar-2002, place: "Takur Ghar", within: 1, sides: ["Americans", "Al-Qaeda"]}
 size: [150, 100]
-weather: {cond: snow, wind: breeze, dir: W, light: dusk, ground: {mud: 0, snow: 2}}
+weather: {cond: fair, wind: breeze, dir: W, light: dusk, ground: {mud: 0, snow: 2}}
 # The place the battle was fought for (side: the army that attacked it; radius: the hexes round it that count): the enemy commander's objective.
 objective: {at: [60, 48], side: 1, name: "the bunkers on the top of Takur Ghar", radius: 6}
 # How long the fight went on, in exchanges from the first, by the account (the hill is held under fire from the ridgeline until dark, when four helicopters lift everyone off at about 20:15): self-play runs at least this long (never past commander.self_play.most).
@@ -27,6 +27,7 @@ ends: 391
 phases:
   - {name: "Razor 01", at: 1, note: "About 05:45: Razor 01 is hit on final approach and crash-lands below the peak; four men are killed at once."}
   - {name: "Air strikes", at: 31, note: "The combat controllers bring in 500-lb bombs within 50 metres; by 07:00 the Rangers are no longer in danger of being overrun."}
+  - {name: "Sunrise", at: 34, note: "06:18: the sun up (calculated for the place with the NOAA method (astral); 06:16 at Gardez, trek.zone).", light: day}
   - {name: "Razor 02's chalk", at: 121, note: "Razor 02's ten Rangers, put down about 800 m east, reach the wreck after a climb of about two hours (the time is our estimate).", arrive: ["Razor 02's chalk (climbing from the east)"]}
   - {name: "The bunkers", at: 286, note: "About 10:30: a last air strike on the bunkers, and with two machine guns suppressing, seven Rangers assault them and take the hill in minutes (DoD report).", arrive: ["The last air strike on the bunkers"]}
 ground: |

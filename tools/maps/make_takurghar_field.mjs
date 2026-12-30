@@ -42,6 +42,7 @@ writeField({
   phases: [   // an exchange is about a minute, from Razor 01's crash at about 05:45 local (UTC+4:30)
     { name: "Razor 01", at: 1, note: "About 05:45: Razor 01 is hit on final approach and crash-lands below the peak; four men are killed at once." },
     { name: "Air strikes", at: 31, note: "The combat controllers bring in 500-lb bombs within 50 metres; by 07:00 the Rangers are no longer in danger of being overrun." },
+    { name: "Sunrise", at: 34, note: "06:18: the sun up (calculated for the place with the NOAA method (astral); 06:16 at Gardez, trek.zone).", light: "day" },
     { name: "Razor 02's chalk", at: 121, note: "Razor 02's ten Rangers, put down about 800 m east, reach the wreck after a climb of about two hours (the time is our estimate).", arrive: ["Razor 02's chalk (climbing from the east)"] },
     { name: "The bunkers", at: 286, note: "About 10:30: a last air strike on the bunkers, and with two machine guns suppressing, seven Rangers assault them and take the hill in minutes (DoD report).", arrive: ["The last air strike on the bunkers"] },
   ],
@@ -49,7 +50,7 @@ writeField({
   objective: { at: [PEAK[0], PEAK[1]], side: 1, name: "the bunkers on the top of Takur Ghar", radius: 6 },
   id: "takurghar-2002", name: "Takur Ghar, 4 March 2002", sides: ["Americans", "Al-Qaeda"], table: "oif-oef-2001-wounds",
   travel: { map: "takurghar-2002", place: "Takur Ghar", within: 1, sides: ["Americans", "Al-Qaeda"] },
-  weather: "{cond: snow, wind: breeze, dir: W, light: dusk, ground: {mud: 0, snow: 2}}",
+  weather: "{cond: fair, wind: breeze, dir: W, light: dusk, ground: {mud: 0, snow: 2}}",   // knee-deep snow on the ground (Washington Post, 24 May 2002); no falling snow in the accounts
   grid, units,
   support: [
     { name: "F-15Es and F-16s", side: 0, kind: "fighter_bomber", tubes: 4 },
