@@ -2563,11 +2563,28 @@ def bounding(d: Data, us: list, i: int, t: int) -> bool:
     return bool(u.get("hit") or u.get("pinned") or u.get("fired_on")) and (t is None or not us[t].get("pinned"))   # fired on, even if no one fell
 
 
+def _hurt(d: Data, t: dict) -> bool:
+    """Shaken, or commander.bayonet.hurt % of its men down."""
+    return t["state"] == "shaken" or 100 * (t.get("down") or 0) >= d.units["commander"]["bayonet"]["hurt"] * max(1, t.get("start") or t["men"])
+
+
+def _in_the_night(d: Data, field: dict | None) -> bool:
+    """The light is one commander.night names."""
+    return (((field or {}).get("weather") or {}).get("light") or "day") in (d.units["commander"].get("night") or [])
+
+
+def _unseen(d: Data, field: dict | None, u: dict, t: dict) -> bool:
+    """t stands beyond what u can see in this light."""
+    s = U._sight_hexes(d, field, t["pos"], u)
+    return s is not None and U.hdist(u["pos"], t["pos"]) > s
+
+
 def storming(d: Data, u: dict, t: dict, field: dict | None, stance: str) -> bool:
     """Attacking, a unit armed for storming (commander.storm: black powder with the bayonet)
     whose target holds works (units.holds_works) or stands at, or a hex behind, a work that
     blocks hand to hand (units.at_works: the sword blades on a breach): it closes and charges
-    rather than firing; so does a musket (commander.bayonet) whose target is shaken. So
+    rather than firing; so does a musket (commander.bayonet) whose target is shaken or hurt, and,
+    at night (commander.night), one whose target it knows of but cannot see. So
     does one so armed that has gone round on a plan (_enveloping) and has its target's flank or
     rear, whatever its side's stance: in with the bayonet (Burgos 1812, the light companies at the
     gorge of San Miguel)."""
@@ -2575,8 +2592,10 @@ def storming(d: Data, u: dict, t: dict, field: dict | None, stance: str) -> bool
         return False
     if _enveloping(u) and (_charging(u, t) or U.arc(t["facing"], U.bearing(t["pos"], u["pos"])) != "front"):
         return True
-    if stance == "attack" and t["state"] == "shaken" and u["weapon"] in d.units["commander"]["bayonet"]:
+    if stance == "attack" and u["weapon"] in d.units["commander"]["bayonet"]["weapons"] and _hurt(d, t):
         return True   # its volleys have told: in with the bayonet
+    if stance == "attack" and _in_the_night(d, field) and _unseen(d, field, u, t):
+        return True   # at night, an enemy it knows of but cannot see: it closes
     return stance == "attack" and (U.holds_works(d, field, u["pos"], t) or U.at_works(d, field, t))
 
 

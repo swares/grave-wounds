@@ -1135,6 +1135,15 @@ rout:
   #   loading" (Drummond, Lundy's Lane 1814), the KGL battery "ridden over" at Albuera, the 88th and
   #   45th taking the two guns at Ciudad Rodrigo. Design choice (asked and answered, 2 November 2026).
   overrun: true
+  # modern: from this year on (the battlefield's), a broken unit is struck only by the front rank
+  #   of each enemy unit touching it (as a blow on a front falls), at the melee's own attack and
+  #   tempo: no +attack, no x tempo; it still has no defence. The x2 and +20 are Towton's and
+  #   Agincourt's pursuit, men cut down as they ran. Measured on 64 battlefields from 1914 (2 runs
+  #   each), the winners lost 28% of their men down in the rout and the losers 14%: defending
+  #   platoons broken by one assault and cut down where the accounts have them overrun fighting or
+  #   holding (Chipyong 74%, Long Tan 73%, An Loc 53%; claude/ten-mismatches-study). Design choice
+  #   (asked and answered, 30 December 2026).
+  modern: 1914
 
 # ---------- after the battle ----------
 # Every wounded man is remembered by his wound's severity, its untreated time to death
@@ -1359,11 +1368,16 @@ commander:
   # Attacking, the side knows where every enemy unit on it (within radius) stands, seen or not.
   # Who holds it is logged each exchange. Design estimates.
   # left: with no unit standing within radius, it is the attackers' (the side the objective names)
-  # if one of their units standing is nearer it than any defender's: ground its defenders have
-  # left. At Guilford Greene withdrew from the courthouse rise and the British held the field, but
+  # if one of their units standing is nearer it than any defender's and no defender's stands within
+  # `guard` of it: ground its defenders have left (at V Beach, without the guard, attackers pinned
+  # under the heights 'took' the objective the Ottomans stood just beyond). At Guilford Greene withdrew from the courthouse rise and the British held the field, but
   # with no British unit within its radius the rise stayed American (claude/ten-mismatches-study).
-  # Design choice (asked and answered, 29 December 2026).
-  objective: {radius: 1, hold: 3, guard: 4, bonus: 30, left: true}
+  # Design choice (asked and answered, 29 December 2026). Off: measured on 36 runs of every
+  # battlefield (without the guard) it gave Guilford 5 (0) and Antietam 28 (21) but cost Bosworth 23
+  # (36), V Beach 1 (14) and the Redan 27 (33), where the defenders stand off the ground to fight
+  # forward or are broken short of it; with the guard Guilford stays 0 in 8 and Bosworth and V
+  # Beach still fall (claude/ten-mismatches-study), so it waits.
+  objective: {radius: 1, hold: 3, guard: 4, bonus: 30, left: false}
   # self_play: the commander on both sides (the GM watching). A run stops after `limit`
   # exchanges, or when one side has held the (first) objective `held` exchanges running (once all
   # the battlefield's phases have begun, the last at least `after_phases` exchanges before, so what
@@ -1454,15 +1468,25 @@ commander:
   # trading fire at range). So armed, a unit gone round on a plan (an envelopment) with its
   # target's flank or rear goes in too, at any odds (Burgos 1812). Design choice.
   storm: [musket_smoothbore, rifle_musket, breechloader, rifle_service, rifle_assault, pistol_smg]
-  # bayonet: attacking, foot armed with one of these whose target is shaken (its volleys have told)
-  # close and charge it, with the charge odds, rather than stand and trade fire with a steady line.
+  # bayonet: attacking, foot armed with one of `weapons` whose target is shaken or has `hurt` % of
+  # its men down (its volleys have told) close and charge it, with the charge odds, rather than
+  # stand and trade fire with a steady line. Shaken alone seldom fired: Arnaud at Salamanca went
+  # from steady to broken in two checks (36 runs of every battlefield: nothing moved), so the
+  # losses count too (asked and answered, 30 December 2026; the 10 % is ours).
   # British wins over columns and lines were usually a volley, then the charge (Griffith; the
   # closing_volley note); at Salamanca Leith's men "fired and charged" Maucune's battalions as they
   # tried to re-form (claude/salamanca-research), and at Guilford the British went through the
   # militia lines with the bayonet. Self-play had the British stand 5-8 hexes off the Virginia
   # militia for 75 minutes trading volleys (claude/ten-mismatches-study). Design choice (asked
   # and answered, 29 December 2026).
-  bayonet: [musket_smoothbore, rifle_musket]
+  bayonet: {weapons: [musket_smoothbore, rifle_musket], hurt: 10}
+  # night: in one of these lights, attacking, foot armed for storming (storm) close and charge an
+  #   enemy they know of but cannot see, rather than stand: no one can fire at what he cannot
+  #   see, and night attacks went in with the bayonet. At Pegasus Bridge, in the dark, every
+  #   platoon stood within six hexes of the bridge from the fifteenth minute to the end with the
+  #   west-bank guard and the pillbox in reach (claude/ten-mismatches-study); Howard's platoons
+  #   rushed it and took it in minutes. Design choice (asked and answered, 30 December 2026).
+  night: [night]
   # bounds: storming in bounds. A storming unit with a modern weapon (ground_with) that heeds cover
   # (regulars and better) and was fired on (hit or not: a unit lying under fire that lost no one
   # has still drawn fire) or pinned in the last exchange goes to ground where it is

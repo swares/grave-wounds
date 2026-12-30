@@ -347,6 +347,13 @@ with no parry, at twice the melee tempo, for as long as the pursuers keep contac
 simulation assumes three exchanges). This is where most of a battle's dead fell: the
 defeated sides at Towton and Agincourt lost far more men in flight than in the press.
 
+**The modern rout** (`rout.modern`, 30 December 2026). From 1914 on, a broken unit is struck
+only by the front rank of each enemy unit touching it, at the melee's own attack and tempo (no
++20, no x2); it still has no defence. On 64 battlefields from 1914 the winners had lost 28% of
+their men down in the rout and the losers 14%: defending platoons broken by one assault and cut
+down where the accounts have them overrun fighting or holding (Chipyong-ni, Long Tan, An Loc;
+`claude/ten-mismatches-study`).
+
 **Cornered** (`rout.surrender`). A broken unit that cannot run (no clear ground back, so it
 would stand where it is) with an enemy touching it gives up at the start of the exchange,
 rather than being struck again and again, but only when the enemy units touching it (not
@@ -802,7 +809,12 @@ general. All its numbers are in units.yaml `commander`.
   scores hexes as men without missiles do, taking no account of cover on the way, and
   charges with the same odds; it still fires as it goes. Holding units, other weapons
   (flintlock rifles, matchlocks, bows, machine guns, rocket launchers) and targets in woods or
-  scrub are not stormed. Modern infantry joined the list after self-play (see
+  scrub are not stormed. **The bayonet** (`commander.bayonet`, 30 December 2026): attacking,
+  foot with a smoothbore musket or rifle-musket also storm a target that is shaken or has 10%
+  of its men down (ours): a volley, then the charge, rather than standing to trade fire with a
+  steady line (Guilford, Salamanca). **At night** (`commander.night`), attacking foot so armed
+  storm an enemy they know of but cannot see, rather than stand (Pegasus Bridge).
+  Modern infantry joined the list after self-play (see
   `docs/selfplay-review.md`): firing from range alone almost never shifted men under cover, and
   attacks stalled. Measured and not built: black-powder units charging any target in the open
   that they have the odds against (Albuera 12 of 12 runs to 2, Bull Run 12 to 5), or only
