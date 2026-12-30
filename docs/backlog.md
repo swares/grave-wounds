@@ -302,7 +302,11 @@ not this repository.
     Bridge is fought at night. An objective its defenders have left going to the attacker (commander.objective.left)
     was built and measured, and waits off: it cost Bosworth, V Beach and the Redan. Goose Green (daylight, no flanking
     move or anti-tank fire on the trenches) and Iwo Jima (the Marines brittle under the Suribachi mortars) recorded.
-    BENCH
+    On the benchmark (run 52775580003): 2,984 of 3,744 as fought (2,919). Salamanca 33 (0), the French losing 66% to
+    the Allies' 17%; Pegasus Bridge 22 (11), British losses 15% (65%); Antietam 28 (21); Two Sisters 29 (24); Guilford
+    4 (0); Iwo Jima 15 (11); the Monastery 26 (22). Down: Bull Run 21 (26), Cassino (the Poles) 10 (15), the Imjin 30
+    (35), the Hook 31 (35), Keating 28 (32). The defenders' losses: An Loc 21% (39%), Chipyong-ni 26% (28%), Long Tan
+    37% (unchanged): the modern rout helps only part of the loss-shape gap.
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.
