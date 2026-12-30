@@ -17,7 +17,7 @@ table: owens-wwii
 # the travel-map sides that stand where each army stands here (British first).
 travel: {map: pegasus-bridge-1944, place: "Pegasus Bridge", within: 2, sides: ["British", "Germans"]}
 size: [90, 80]
-weather: {cond: overcast, wind: breeze, dir: W, ground: {mud: 0, snow: 0}}
+weather: {cond: overcast, wind: breeze, dir: W, light: night, ground: {mud: 0, snow: 0}}
 # The place the battle was fought for (side: the army that attacked it; radius: the hexes round it that count): the enemy commander's objective.
 objective: {at: [44, 40], side: 0, name: "the bridge", radius: 6}
 # How long the fight went on, in exchanges from the first, by the account (the bridge taken intact within minutes (the length is our estimate)): self-play runs at least this long (never past commander.self_play.most).

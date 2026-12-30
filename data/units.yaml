@@ -1358,7 +1358,12 @@ commander:
   # than `hold` fall back to it. Enemies within `guard` of it score `bonus` more as targets.
   # Attacking, the side knows where every enemy unit on it (within radius) stands, seen or not.
   # Who holds it is logged each exchange. Design estimates.
-  objective: {radius: 1, hold: 3, guard: 4, bonus: 30}
+  # left: with no unit standing within radius, it is the attackers' (the side the objective names)
+  # if one of their units standing is nearer it than any defender's: ground its defenders have
+  # left. At Guilford Greene withdrew from the courthouse rise and the British held the field, but
+  # with no British unit within its radius the rise stayed American (claude/ten-mismatches-study).
+  # Design choice (asked and answered, 29 December 2026).
+  objective: {radius: 1, hold: 3, guard: 4, bonus: 30, left: true}
   # self_play: the commander on both sides (the GM watching). A run stops after `limit`
   # exchanges, or when one side has held the (first) objective `held` exchanges running (once all
   # the battlefield's phases have begun, the last at least `after_phases` exchanges before, so what
@@ -1449,6 +1454,15 @@ commander:
   # trading fire at range). So armed, a unit gone round on a plan (an envelopment) with its
   # target's flank or rear goes in too, at any odds (Burgos 1812). Design choice.
   storm: [musket_smoothbore, rifle_musket, breechloader, rifle_service, rifle_assault, pistol_smg]
+  # bayonet: attacking, foot armed with one of these whose target is shaken (its volleys have told)
+  # close and charge it, with the charge odds, rather than stand and trade fire with a steady line.
+  # British wins over columns and lines were usually a volley, then the charge (Griffith; the
+  # closing_volley note); at Salamanca Leith's men "fired and charged" Maucune's battalions as they
+  # tried to re-form (claude/salamanca-research), and at Guilford the British went through the
+  # militia lines with the bayonet. Self-play had the British stand 5-8 hexes off the Virginia
+  # militia for 75 minutes trading volleys (claude/ten-mismatches-study). Design choice (asked
+  # and answered, 29 December 2026).
+  bayonet: [musket_smoothbore, rifle_musket]
   # bounds: storming in bounds. A storming unit with a modern weapon (ground_with) that heeds cover
   # (regulars and better) and was fired on (hit or not: a unit lying under fire that lost no one
   # has still drawn fire) or pinned in the last exchange goes to ground where it is

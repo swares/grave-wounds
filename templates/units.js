@@ -2226,7 +2226,14 @@ function objectiveHeld(us, field){                 // with an objective marked: 
 function heldAt(us, field){                        // {kind objective, hex, sides, held} for the field's objective (as units._held_at)
   const obj = field.objective, r = objectiveRadii(field)[0];
   const sides = [...new Set(us.filter(u => !ROUTED.has(u.state) && u.men > 0 && offObjective(u, obj) <= r).map(u => u.side))];
-  return { kind: "objective", hex: [...obj], sides, held: sides.length === 1 ? sides[0] : null };
+  return { kind: "objective", hex: [...obj], sides, held: sides.length === 1 ? sides[0] : (sides.length ? null : leftTo(us, field, obj)) };
+}
+function leftTo(us, field, obj){                   // no one on it: the attackers if one of theirs stands nearer it than any defender (commander.objective.left), else null (as units._left_to)
+  const a = field.attackers;
+  if (!UD.commander.objective.left || a === undefined || a === null) return null;
+  const near = side => Math.min(1e6, ...us.filter(u => u.side === side && !ROUTED.has(u.state) && u.men > 0 && u.pos).map(u => offObjective(u, obj)));
+  const mine = near(a), theirs = Math.min(1e6, ...us.filter(u => u.side !== a).map(u => u.side).filter((x, k, l) => l.indexOf(x) === k).map(near));
+  return mine < 1e6 && mine < theirs ? a : null;
 }
 const FIRE = new Set(["volley", "beaten", "shelled", "tankfire", "antiarmour", "rocketfire", "cannon", "ricochet"]);
 function threatsOf(log, us){                     // Map vehicle unit index -> Set of ids of the units whose main gun or anti-armour weapon fired at it with a chance to knock it out (as units._threats)
@@ -4314,9 +4321,10 @@ function bounding(us, i, t){                     // storming in bounds (commande
   if (!C.bounds || u.vehicle || !C.ground_with.includes(u.weapon) || (C.cover[u.quality] ?? 0) <= 0) return false;
   return !!(u.hit || u.pinned || u.fired_on) && (t === null || !us[t].pinned);   // fired on, even if no one fell: a bound drew fire
 }
-function storming(u, t, field, stance){           // attacking, armed for storming (black powder with the bayonet), its target holding works: it closes and charges; so does one so armed gone round on a plan with the target's flank or rear, whatever the stance (as commander.storming)
+function storming(u, t, field, stance){           // attacking, armed for storming (black powder with the bayonet), its target holding works (or, a musket, its target shaken): it closes and charges; so does one so armed gone round on a plan with the target's flank or rear, whatever the stance (as commander.storming)
   if (!UD.commander.storm.includes(u.weapon)) return false;
   if (enveloping(u) && (charging(u, t) || arc(t.facing, bearing(t.pos, u.pos)) !== "front")) return true;   // in with the bayonet
+  if (stance === "attack" && t.state === "shaken" && UD.commander.bayonet.includes(u.weapon)) return true;   // its volleys have told: in with the bayonet (commander.bayonet)
   return stance === "attack" && (holdsWorks(field, u.pos, t) || atWorks(field, t));
 }
 function support(us, i){                          // men times attack % of the steady friendly units (not guns or vehicles) touching unit i: they go in with it (as commander.support)

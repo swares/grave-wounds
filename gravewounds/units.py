@@ -2950,7 +2950,21 @@ def _held_at(d: Data, us: list, field: dict) -> dict:
     """{kind objective, hex, sides, held} for the field's objective (see objective_held)."""
     obj, r = field["objective"], objective_radii(d, field)[0]
     sides = list(dict.fromkeys(u["side"] for u in us if u["state"] not in ("broken", "fled") and u["men"] > 0 and off_objective(d, u, obj) <= r))
-    return {"kind": "objective", "hex": list(obj), "sides": sides, "held": sides[0] if len(sides) == 1 else None}
+    held = sides[0] if len(sides) == 1 else (None if sides else _left_to(d, us, field, obj))
+    return {"kind": "objective", "hex": list(obj), "sides": sides, "held": held}
+
+
+def _left_to(d: Data, us: list, field: dict, obj) -> str | None:
+    """No one on the objective: the attackers if one of their units standing is nearer it than
+    any defender's (commander.objective.left), else None."""
+    a = field.get("attackers")
+    if not d.units["commander"]["objective"].get("left") or a is None:
+        return None
+    def near(side):
+        return min([off_objective(d, u, obj) for u in us if u["side"] == side and u["state"] not in ("broken", "fled") and u["men"] > 0 and u.get("pos")] or [10**6])
+    mine = near(a)
+    theirs = min([near(s) for s in dict.fromkeys(u["side"] for u in us if u["side"] != a)] or [10**6])
+    return a if mine < 10**6 and mine < theirs else None
 
 
 def _mark_was(us: list, field: dict | None) -> None:
