@@ -1486,7 +1486,7 @@ commander:
   #   platoon stood within six hexes of the bridge from the fifteenth minute to the end with the
   #   west-bank guard and the pillbox in reach (claude/ten-mismatches-study); Howard's platoons
   #   rushed it and took it in minutes. Design choice (asked and answered, 30 December 2026).
-  night: [night]
+  night: []
   # bounds: storming in bounds. A storming unit with a modern weapon (ground_with) that heeds cover
   # (regulars and better) and was fired on (hit or not: a unit lying under fire that lost no one
   # has still drawn fire) or pinned in the last exchange goes to ground where it is
