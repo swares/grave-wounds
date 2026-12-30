@@ -307,6 +307,14 @@ not this repository.
     4 (0); Iwo Jima 15 (11); the Monastery 26 (22). Down: Bull Run 21 (26), Cassino (the Poles) 10 (15), the Imjin 30
     (35), the Hook 31 (35), Keating 28 (32). The defenders' losses: An Loc 21% (39%), Chipyong-ni 26% (28%), Long Tan
     37% (unchanged): the modern rout helps only part of the loss-shape gap.
+  - Follow-up (claude/ten-mismatches-study, follow-ups 5-8, 30 December 2026). The five drops after #753 (Bull Run,
+    Cassino the Poles, the Imjin, the Hook, Keating) were run with each new rule off and on other seeds: the same rules
+    on seeds 37-72 moved 18 battlefields by 4 or more, so drops of 4-5 are within the spread; Bull Run follows the
+    bayonet (26 without it), the Imjin partly the night rule. Dug-in defenders holding on shaken (morale.stand) was
+    built and measured: 2,901 from 2,984 (Amiens 0, Douaumont 3, Grozny 1996 23), so it waits off. Guilford's British
+    broke on a wall of militia that in the accounts had gone: the North Carolina militia now leave at their phase and the
+    Virginians at the third line (orders.yaml), Guilford 10 (4). Goose Green gets 2 Para's Milan teams on the western
+    trenches from noon, 16 (11). Benchmark (run 52844804004): 2,995 of 3,744, only those two changed.
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.
