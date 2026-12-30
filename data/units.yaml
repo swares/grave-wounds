@@ -1143,7 +1143,7 @@ rout:
   #   platoons broken by one assault and cut down where the accounts have them overrun fighting or
   #   holding (Chipyong 74%, Long Tan 73%, An Loc 53%; claude/ten-mismatches-study). Design choice
   #   (asked and answered, 30 December 2026).
-  modern: 1914
+  modern: 0
 
 # ---------- after the battle ----------
 # Every wounded man is remembered by his wound's severity, its untreated time to death
