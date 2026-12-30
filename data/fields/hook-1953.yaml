@@ -16,7 +16,7 @@ table: korea-1950-53-hospitalized
 # the travel-map sides that stand where each army stands here (Commonwealth first).
 travel: {map: hook-1953, place: "The Hook", within: 1, sides: ["United Nations", "Chinese"]}
 size: [140, 120]
-weather: {cond: fair, wind: calm, light: night, ground: {mud: 0, snow: 0}}
+weather: {cond: fair, wind: calm, light: day, ground: {mud: 0, snow: 0}}
 # The place the battle was fought for (side: the army that attacked it; radius: the hexes round it that count): the enemy commander's objective.
 objective: {at: [64, 38], side: 1, name: "the Hook", radius: 10}
 # How long the fight went on, in exchanges from the first, by the account (03:30: the Dukes secure the Hook): self-play runs at least this long (never past commander.self_play.most).
@@ -25,6 +25,8 @@ ends: 511
 # then come on where they are drawn, or at their side's entry edge if that is taken.
 phases:
   - {name: "The first assault", at: 1, note: "About 19:00 (est.), after a bombardment of over 200 heavy shells on the Hook between 17:45 and 18:45: the Chinese infantry come on as it ceases."}
+  - {name: "Sunset", at: 46, note: "19:45 (calculated for the place with the NOAA method (astral)).", light: dusk}
+  - {name: "Dark", at: 77, note: "20:16 (calculated for the place with the NOAA method (astral)).", light: night}
   - {name: "The second assault", at: 91, note: "A second attack, cut down by the guns (the time is our estimate).", arrive: ["Chinese assault battalion (second attack)"]}
   - {name: "After midnight", at: 331, note: "00:30, 29 May: another attack, beaten back; a fourth on the right flank is repulsed by the King's and the guns."}
   - {name: "The counter-attack", at: 421, note: "The Dukes go up the old trench line to clear the Chinese out; rescue parties break through to the men trapped in the tunnels (the time is our estimate).", arrive: ["The Dukes' counter-attack company"]}

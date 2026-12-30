@@ -50,6 +50,8 @@ led(units, {
 writeField({
   phases: [   // an exchange is about a minute
     { name: "The first assault", at: 1, note: "About 19:00 (est.), after a bombardment of over 200 heavy shells on the Hook between 17:45 and 18:45: the Chinese infantry come on as it ceases." },
+    { name: "Sunset", at: 46, note: "19:45 (calculated for the place with the NOAA method (astral)).", light: "dusk" },
+    { name: "Dark", at: 77, note: "20:16 (calculated for the place with the NOAA method (astral)).", light: "night" },
     { name: "The second assault", at: 91, note: "A second attack, cut down by the guns (the time is our estimate).", arrive: ["Chinese assault battalion (second attack)"] },
     { name: "After midnight", at: 331, note: "00:30, 29 May: another attack, beaten back; a fourth on the right flank is repulsed by the King's and the guns." },
     { name: "The counter-attack", at: 421, note: "The Dukes go up the old trench line to clear the Chinese out; rescue parties break through to the men trapped in the tunnels (the time is our estimate).", arrive: ["The Dukes' counter-attack company"] },
@@ -58,7 +60,7 @@ writeField({
   objective: { at: [64, 38], side: 1, name: "the Hook", radius: 10 },
   id: "hook-1953", name: "The Hook, 28-29 May 1953", sides: ["Commonwealth", "Chinese"], table: "korea-1950-53-hospitalized",
   travel: { map: "hook-1953", place: "The Hook", within: 1, sides: ["United Nations", "Chinese"] },
-  weather: "{cond: fair, wind: calm, light: night, ground: {mud: 0, snow: 0}}",
+  weather: "{cond: fair, wind: calm, light: day, ground: {mud: 0, snow: 0}}",
   grid, units, hexWorks: { trench, cellar, wire },
   support: [
     { name: "Commonwealth and US I Corps artillery", side: 0, kind: "howitzer", tubes: 36 },

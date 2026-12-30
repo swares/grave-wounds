@@ -33,6 +33,7 @@ writeField({
     { name: "The Gurkhas go in", at: 121, note: "Two hours later, as planned: the 1/2nd and 1/9th Gurkhas go down the slopes for the abbey (the plan's time).", arrive: ["1/9th Gurkha Rifles (across the slopes for Point 444)", "1/2nd Gurkha Rifles (down for the abbey's hill)"] },
     { name: "A standstill", at: 211, note: "By 03:30 the attack is at a standstill." },
     { name: "A fourth company", at: 271, note: "04:30: a fourth Rajputana company is thrown in and fails to regain the summit; before dawn a Gurkha company gets a lodgement on Point 445." },
+    { name: "First light", at: 390, note: "06:29 (calculated for the place with the NOAA method (astral)).", light: "dusk" },
   ],
   ends: { at: 418, why: "the attack had failed by dawn: sunrise about 06:57 Central European time, worked out for the place and day, from midnight" },
   objective: { at: P593, side: 0, name: "Point 593", radius: 4 },

@@ -81,7 +81,7 @@ writeField({
   objective: { at: [84, RIDGE(84)], side: 0, name: "the crest of Darwin Hill", radius: 7 },
   id: "goosegreen-1982", name: "Darwin Hill, Goose Green, 28 May 1982", sides: ["British", "Argentines"], table: "falklands-1982-wounds",
   travel: { map: "goosegreen-1982", place: "Darwin Hill", within: 1, sides: ["British", "Argentines"] },
-  weather: "{cond: overcast, wind: breeze, dir: W, light: dusk, ground: {mud: 1, snow: 0}}",
+  weather: "{cond: overcast, wind: breeze, dir: W, light: day, ground: {mud: 1, snow: 0}}",
   grid, units,
   hexWorks: { trench: TRENCH.filter(h => !BUNKERS.some(b => b[0] === h[0] && b[1] === h[1])), bunker: BUNKERS },
   support: [
@@ -99,7 +99,7 @@ writeField({
     "Light cover (scrub, key o): the gorse in the gully and the gorse hedge, seen and shot through at a cost.",
     "The ridge, the gully, the gorse, the shore and the settlement are drawn by hand to the shape",
     "the accounts give, not traced from any map; the deployment is the fight at dawn, in our own",
-    "words, with round numbers for play. Grey first light, a cold westerly, the peat wet underfoot.",
+    "words, with round numbers for play. Grey daylight (sunrise 07:46, calculated), a cold westerly, the peat wet underfoot.",
     "",
     "What happened, briefly: at first light on 28 May 1982 2 Para's A Company was stopped below the",
     "Argentine trenches on Darwin Hill and pinned in the gorse gully, B Company on the bare slope to",

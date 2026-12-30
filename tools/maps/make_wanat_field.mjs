@@ -78,6 +78,7 @@ led(units, {
 writeField({
   phases: [   // an exchange is about a minute; times and sources in the project's battle-phases research (round 2), rounded; (est.) marks an estimate
     { name: "The first volley", at: 1, note: "04:20: some 200 fighters open fire on the base and above all on Observation Post Topside." },
+    { name: "Sunrise", at: 23, note: "04:42: the sun up (calculated for the place with the NOAA method (astral)).", light: "day" },
     { name: "Running to the post", at: 26, note: "04:45: Brostrom and Hovater run from the base up to the post." },
     { name: "The Apaches arrive", at: 61, note: "About 05:20, an hour into the fight: two Apaches arrive; the first gun run is at 05:23.", arrive: ["Apaches (AH-64)"] },
     { name: "The first medevac", at: 93, note: "05:52 to 06:05: the first medevac helicopter lands under fire." },
@@ -107,7 +108,7 @@ writeField({
     "Light cover (scrub, key o): the brush in the draw, seen and shot through at a cost.",
     "The fields, terraces, houses and slopes are drawn by hand to the shape the accounts give, not",
     "traced from any map or photograph; the deployment is about 04:20, in our own words, with round",
-    "numbers for play. First light (dusk or dawn). The base's barriers were chest-high at best and",
+    "numbers for play. First light (dusk), day from sunrise at 04:42 (calculated). The base's barriers were chest-high at best and",
     "in places only loose wire: the paratroopers are dug in (gone to ground), the fighters firing",
     "from cover. The 120 mm mortar and the TOW were hit in the first minutes; the Apaches came",
     "about half an hour in, the jets later.",
