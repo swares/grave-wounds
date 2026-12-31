@@ -457,6 +457,34 @@ conflicts:
       - "US Surgeon General's Office, Circular No. 3 (1871), 'Arrow-Wounds', pp. 144-161 (archive.org: reportofsurgical00unituoft). Places, tribes, units and the note on firearms and bows are from the case reports and Dr. Muller's note there."
       - "Rawhide shields: general ethnographic description, not from the report."
 
+  "Russo-Japanese War":
+    period: "1904-1905 (Port Arthur)"
+    map: {bbox: [116, 34, 128, 43], sites: [{name: Port Arthur, lat: 38.81, lon: 121.25}, {name: 203 Metre Hill, lat: 38.83, lon: 121.19, context: true}, {name: Mukden, lat: 41.80, lon: 123.43, context: true}]}
+    summary: >
+      Japan against the Russian Empire for Korea and southern Manchuria. Nogi's Third Army
+      besieged the fortress and fleet at Port Arthur from August 1904 to the surrender on
+      1 January 1905: saps and parallels, wire, machine guns, hand grenades and 11-inch
+      howitzers, a foretaste of the Western Front. The Japanese army's surgeons recorded
+      where their men were wounded, by weapon; the table here pools those figures.
+    sides:
+      - name: "Japanese"
+        who: "Nogi's Third Army: the 1st, 9th and 11th Divisions, reserve brigades, and from November the 7th Division."
+        armour: "None. Dark blue wool uniform and peaked cap; Arisaka rifle and bayonet, officers' swords, home-made hand grenades."
+        look: {colour: "#2c3550", hat: field_cap, beard: moustache}
+      - name: "Russians"
+        who: "The East Siberian Rifle regiments of the Port Arthur garrison, with sailors from the fleet in the harbour."
+        armour: "None. Tunic and peakless cap, greatcoat in winter; Mosin rifle and bayonet, Maxim machine guns."
+        look: {colour: "#6f6a50", hat: field_cap, beard: beard}
+    examples:
+      - {name: "Japanese infantryman, 1904", side: "Japanese", kit: none, weapon: rifle_service, notes: "Arisaka rifle; storming parties carried hand grenades and wire cutters."}
+      - {name: "Japanese bomber", side: "Japanese", kit: none, weapon: hand_grenade, notes: "Grenades made in the field from tins and bamboo; thrown into the Russian breastworks."}
+      - {name: "Japanese officer", side: "Japanese", kit: none, weapon: sword, notes: "Sword and revolver; officers led the rushes."}
+      - {name: "East Siberian rifleman", side: "Russians", kit: none, weapon: rifle_service, notes: "Mosin rifle with fixed bayonet; behind sandbags and rails in the breastworks."}
+      - {name: "Russian sailor", side: "Russians", kit: none, weapon: bayonet, notes: "Sailors from the fleet charged with the bayonet to clear the hill (Norregaard)."}
+      - {name: "Russian machine gunner", side: "Russians", kit: none, weapon: machine_gun, notes: "Maxim gun; two sailors' guns on Akasaka-yama swept parallel B on 28 November."}
+    sources:
+      - "B. W. Norregaard, The Great Siege (1906), ch. XX and p. 155; N. A. Tretyakov, My Experiences at Nan Shan and Port Arthur (trans. 1911), ch. IX-XII. Uniforms and arms: general description, not from these sources."
+
   "WWI":
     period: "1914-1918"
     map: {bbox: [-3, 38, 30, 54], sites: [{name: Ypres, lat: 50.85, lon: 2.88}, {name: Somme, lat: 50.00, lon: 2.70}, {name: Verdun, lat: 49.16, lon: 5.38}, {name: Isonzo, lat: 46.00, lon: 13.60}, {name: Gallipoli, lat: 40.24, lon: 26.28}]}

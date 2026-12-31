@@ -526,6 +526,18 @@ export const UNIT_SIZES = {
     "Company headquarters, mortars and the road block": "platoon",
     "Chinese machine guns": "section",
   },
+  "hill203-1904": {
+    "7th Division, storming column from the west saps": "regiment",
+    "7th Division, storming column from the north saps": "regiment",
+    "Bombing parties with the storming columns": "company",
+    "7th Division, supports in the parallels": "regiment",
+    "Riflemen in the east keep (5th East Siberian Rifles)": "battalion",
+    "Riflemen in the west keep (5th East Siberian Rifles)": "battalion",
+    "Machine guns in the keeps": "section",
+    "Sailors' company (reserve)": "company",
+    "Companies of the 14th and 27th Regiments (reserve)": "battalion",
+    "9th Company, 5th East Siberian Rifles (coming up)": "company",
+  },
   "goosegreen-1982": {
     "A Company, 2 Para (in the gorse gully)": "company",
     "B Company, 2 Para (on the open slope)": "company",

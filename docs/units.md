@@ -817,7 +817,8 @@ general. All its numbers are in units.yaml `commander`.
   scrub are not stormed. **The bayonet** (`commander.bayonet`, 30 December 2026): attacking,
   foot with a smoothbore musket or rifle-musket also storm a target that is shaken or has 10%
   of its men down (ours): a volley, then the charge, rather than standing to trade fire with a
-  steady line (Guilford, Salamanca). **At night** (`commander.night`), attacking foot so armed
+  steady line (Guilford, Salamanca); on its own men's odds, without the friends touching it
+  (Bull Run: the 14th Brooklyn broke Jackson's 2,200 with its neighbours counted). **At night** (`commander.night`), attacking foot so armed
   storm an enemy they know of but cannot see, rather than stand (Pegasus Bridge).
   Modern infantry joined the list after self-play (see
   `docs/selfplay-review.md`): firing from range alone almost never shifted men under cover, and

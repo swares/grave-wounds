@@ -315,6 +315,12 @@ not this repository.
     broke on a wall of militia that in the accounts had gone: the North Carolina militia now leave at their phase and the
     Virginians at the third line (orders.yaml), Guilford 10 (4). Goose Green gets 2 Para's Milan teams on the western
     trenches from noon, 16 (11). Benchmark (run 52844804004): 2,995 of 3,744, only those two changed.
+  - The Russo-Japanese War (30 December 2026; claude/port-arthur-research, claude/gap-leads-research): a new war, its
+    wound table from the Japanese Third Army's figures (Norregaard 1906, p. 155: head, body, arms and legs by rifle, shell
+    and other weapons, pooled by the war's weapon mix), and 203 Metre Hill on 5 December 1904 as the prologue of The
+    World Wars II. Numbers but the 9th Company's are ours; the two keeps' places and the saps are drawn by hand. The
+    bayonet's charge (commander.bayonet) now goes on the unit's own men's odds (Bull Run). The 1870/71 Sanitäts-Bericht
+    vol. III is not online in the scans found (BSB has vols. 1, 4, 5, 6). BENCH
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.
