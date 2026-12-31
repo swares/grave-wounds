@@ -288,6 +288,14 @@ the morale targets unchanged; Keating 12 to 20, Pork Chop 10 to 16, X-Ray 7 to 9
 applied it to attackers in cover too, and at Wanat the Taliban in the draw stopped breaking (23 to
 16); a check when a unit of its own side within 2 hexes broke was measured and changed nothing.
 
+**Fighting on** (`morale.fight_on`, 0.5). A unit of a side the accounts show fighting to the end
+(`fight_on` in `data/orders.yaml`) checks for attrition only from half down, not a quarter; every
+other check (a tenth down in one exchange, flanked, losing the fight in contact, a shock) is as
+before. Chosen for 203 Metre Hill, where the 7th Division's columns broke at a quarter down in
+self-play while "of one regiment of 2,500, only six officers and 200 men were left after the fight"
+(Otago Witness, 14 December 1904); it applies to every side on the `fight_on` list. The half is
+the morale rule's own heavy line, a design choice.
+
 **Flanked, holding a position** (`morale.posture_flank`). A unit holding a position (as above)
 is not flanked: men in buildings or works face every way. Being struck in flank or rear neither
 calls a check, nor costs it 20, nor breaks it at once. Before 23 October, at Keating, the barracks
@@ -3430,6 +3438,25 @@ the top. The village across the river and Reno's fight four miles south are off 
   settled; the deployment is one reading, and all the phase times are estimates.
 
 It is drawn by `tools/maps/make_little_bighorn_field.mjs`.
+
+**Mars-la-Tour, 16 August 1870 (von Bredow's charge)** (`data/fields/mars-la-tour-1870.yaml`), in The
+Black-Powder Wars II. One sector of the battle: the field is 200 × 240 hexes, about 2,190 by 2,270 yards
+(2,000 by 2,080 m), with north at the top:
+- The north edge of Vionville (buildings) is at the bottom left, the edge of the copses toward Flavigny
+  (woods) at the bottom right. The long rise north from the valley is open; the Rezonville ridge
+  (high ground, with a slope at its lip) runs across the north third, the Roman road behind it.
+- The weather is fair and calm, an August afternoon (ours).
+- The Germans, facing north: three squadrons of the 7th Cuirassiers (355, with sabres and breastplates)
+  and three of the 16th Uhlans (395, with lances), in line in the valley about 1,200 m from the guns.
+- The French, facing south: seven batteries in five units along the crest, one pushed out in front;
+  three companies of the 9th Chasseurs à pied (300) and part of the 75th (600) on the crest; the 93rd
+  (1,500) re-forming behind it; 1,600 men of the 9th, 91st and 94th on the Roman road; Murat's dragoons
+  (900) and Forton's cuirassiers (600) to the east, Valabrègue's dragoons (900) and the 5th Chasseurs à
+  cheval (450) to the west. The infantry have the Chassepot. Their strengths and places are ours.
+- The objective is the French gun line, which the French kept: the charge went through it and came
+  back. The phase times inside the half hour are estimates.
+
+It is drawn by `tools/maps/make_mars_la_tour_field.mjs`.
 
 **Hattin, 4 July 1187** (`data/fields/hattin-1187.yaml`), in The Medieval Wars II. The field is 220 × 160
 hexes, about 2,410 by 1,520 yards (2,200 by 1,390 m), with north at the top:

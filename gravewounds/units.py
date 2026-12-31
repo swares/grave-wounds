@@ -1165,9 +1165,10 @@ def _losing(mo: dict, unit: dict) -> bool:
 
 
 def _attrition(mo: dict, unit: dict) -> bool:
-    """A quarter down (morale.trigger): every exchange in the open; holding a position, only in an
-    exchange it lost men."""
-    return unit["down"] >= mo["trigger"] * unit["start"] and (unit["lost"] > 0 or not _holding(unit))
+    """A quarter down (morale.trigger; half, morale.fight_on, for a side that fights on): every
+    exchange in the open; holding a position, only in an exchange it lost men."""
+    share = mo["fight_on"] if unit.get("fights_on") and mo.get("fight_on") else mo["trigger"]   # a side that fights on (orders.yaml fight_on)
+    return unit["down"] >= share * unit["start"] and (unit["lost"] > 0 or not _holding(unit))
 
 
 def _failed(mo: dict, unit: dict, by: int, rallying: bool = False) -> str:
@@ -4903,6 +4904,7 @@ def _morale_all(d: Data, us: list, occ: dict, before: list, acc: tuple, rng, tab
                 "hand_lost": hand[0][i], "hand_dealt": hand[1][i],
                 "braced": bool(d.units["melee"]["pikes"].get("holds")) and braced[i] is True,
                 "climbing": _on_ladders(d, us, near, i, field)}
+        unit["fights_on"] = bool(u.get("fights_on"))   # its side fights on: attrition from morale.fight_on
         unit["stand"] = bool(M.get("stand")) and unit["holds"] and ((field or {}).get("year") or 0) >= M["stand"]   # morale.stand
         m = morale(d, unit, rng.randint(1, 100))
         if m["check"]:

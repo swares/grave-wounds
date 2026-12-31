@@ -65,12 +65,13 @@ books:
     dates: "1618–1877"
     file: book-black-powder-2.html
     shares: black_powder   # the same eras, armies' figures and wound tables as The Black-Powder Wars
-    fields: [breitenfeld-1631, guilford-1781, salamanca-1812, chippawa-1814, waterloo-1815, inkerman-1854, antietam-1862, crater-1864, little-bighorn-1876]
+    fields: [breitenfeld-1631, guilford-1781, salamanca-1812, chippawa-1814, waterloo-1815, inkerman-1854, antietam-1862, crater-1864, mars-la-tour-1870, little-bighorn-1876]
     intro: >-
-      Nine more battles, from Gustavus Adolphus at Breitenfeld in 1631 to Custer's fight at the
+      Ten more battles, from Gustavus Adolphus at Breitenfeld in 1631 to Custer's fight at the
       Little Bighorn in 1876: Greene's three lines at Guilford Courthouse, Le Marchant's charge at
       Salamanca, Scott's regulars at Chippawa, Hougoumont at Waterloo, the soldiers' battle in the
-      fog at Inkerman, the Sunken Road at Antietam and the Crater at Petersburg. This book shares
+      fog at Inkerman, the Sunken Road at Antietam, the Crater at Petersburg and von Bredow's
+      charge at Mars-la-Tour. This book shares
       The Black-Powder Wars' five eras: the armies' figures and wound tables are repeated here so
       that each book stands alone. Every rule is in the Rules; this book holds the battlefields,
       and a Confederate squad followed through the morning in the Sunken Road.
@@ -78,8 +79,8 @@ books:
       The [Black-powder guns](rules.html#mod-black-powder) module: batteries, misfires in the
       wet, and storming works with the bayonet. From the [Modern fire](rules.html#fire) module,
       only the rule that [modern fire puts men down](rules.html#modern-down), and only for the
-      breech-loaders: the troopers' carbines and the warriors' rifles at the Little Bighorn.
-      Muskets and rifle-muskets fight as the core rules say. Wounds heal and fester as the Rules'
+      breech-loaders: the troopers' carbines and the warriors' rifles at the Little Bighorn, and
+      the French infantry's Chassepots at Mars-la-Tour. Muskets and rifle-muskets fight as the core rules say. Wounds heal and fester as the Rules'
       Recovery says, with no antibiotics.
   world_wars:
     title: "The World Wars"
