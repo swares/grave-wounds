@@ -4333,7 +4333,7 @@ function unseen(field, u, t){                      // t stands beyond what u can
 function storming(u, t, field, stance){           // attacking, armed for storming (black powder with the bayonet), its target holding works (or, a musket, its target shaken): it closes and charges; so does one so armed gone round on a plan with the target's flank or rear, whatever the stance (as commander.storming)
   if (!UD.commander.storm.includes(u.weapon)) return false;
   if (enveloping(u) && (charging(u, t) || arc(t.facing, bearing(t.pos, u.pos)) !== "front")) return true;   // in with the bayonet
-  if (stance === "attack" && UD.commander.bayonet.weapons.includes(u.weapon) && hurt(t)) return true;   // its volleys have told: in with the bayonet (commander.bayonet)
+  if (stance === "attack" && UD.commander.bayonet.weapons.includes(u.weapon) && hurt(t)) return "bayonet";   // its volleys have told: in with the bayonet, on its own men's odds (commander.bayonet)
   if (stance === "attack" && inTheNight(field) && unseen(field, u, t)) return true;   // at night, an enemy it knows of but cannot see: it closes (commander.night)
   return stance === "attack" && (holdsWorks(field, u.pos, t) || atWorks(field, t));
 }
@@ -4359,7 +4359,7 @@ function bestOrder(us, i, t, [size, field, stance, known]){   // the best-scorin
   const u = us[i], tu = knownAt(us, t, known), hold = stance === "hold";
   const free = u.prone ? { ...u, prone: false } : u, base = us.map((x, k) => (k === i ? free : x));
   const storm = storming(u, tu, field, stance);
-  const shooter = shoots(u) && !storm, charge = mayCharge(u, tu, stance, storm, support(us, i));
+  const shooter = shoots(u) && !storm, charge = mayCharge(u, tu, stance, !!storm, storm === "bayonet" ? 0 : support(us, i));   // the bayonet on a hurt target: its own men's odds, no friends counted (commander.bayonet)
   const best = firstMove(base, i, tu, [size, field], [charge, hold, shooter, storm]);
   if (storm && !best?.[2].charge && bounding(us, i, t)) return u.prone ? null : { act: "ground", target: t };   // storming in bounds: down and firing after a bound that drew fire
   if (best === null){

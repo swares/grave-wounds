@@ -1,0 +1,21 @@
+id: port-arthur-1904-wounds
+order: 24
+name: "Port Arthur 1904 - wounded"
+label: "Wounded, Port Arthur 1904"
+battle: "Russo-Japanese War"
+context: "Wounds of the Japanese Third Army before Port Arthur, June to October 1904, by region, rifle, shell and other weapons pooled."
+variant: evidence
+weapon_bias: pooled
+weapons: [rifle_service, machine_gun, hand_grenade, mortar_artillery, bayonet, sword]
+modifiers: [attacker_higher, attacker_lower, target_fleeing, behind_cover]
+confidence: historical
+confidence_note: "Region totals are from the source, pooled over rifle (72.16%), shell (21.2%) and other weapons (6.64%, the rest) by the share of wounds the source gives for July and August (our calculation). The split inside each region uses body exposure (design estimate)."
+armor_note: "Wounds of casualties who reached the Japanese medical service; instant kills are under-counted."
+sources:
+  - "B. W. Norregaard, The Great Siege: the Investment and Fall of Port Arthur (Methuen, 1906), p. 155: wounds by weapon, July-August: rifle or machine gun 72.16%, shell or shrapnel 21.2%, bayonet, sword and the like the rest; by region, June-October, % of each weapon's wounds: rifle head 21.16 (OCR '2 I-i 6'; the row's other three sum to 78.84), body 25.72, upper limbs 26.66, lower limbs 26.46; shell 36.79, 18.90, 23.18, 21.13; sundry 22.47, 12.83, 25.26, 39.44. Project Runeberg scan, unproofread."
+status: "Historical at region level (four regions). Pooled: head (72.16 x 21.16 + 21.2 x 36.79 + 6.64 x 22.47) / 100 = 24.56; body 23.42; upper limbs 25.83; lower limbs 26.19."
+regions:
+  - {label: "Head", zone: head, pct: 24.56}
+  - {label: "Body", zone: torso, pct: 23.42}
+  - {label: "Upper limbs", zone: arms, pct: 25.83}
+  - {label: "Lower limbs", zone: legs, pct: 26.19}
