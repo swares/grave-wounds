@@ -67,6 +67,12 @@ beaumont-hamel-1916:
     - "RIR 119 machine guns on the right (enfilade)"
     - "RIR 119, the company in Y Ravine"
     - "RIR 119, the support company (third trench)"
+hill203-1904:
+  fight_on: [0]   # Japanese: "of one regiment of 2500, only six officers and 200 men were left" (the Otago Witness, December 1904, as read in this project's 203 Metre Hill research)
+  source: "Otago Witness, December 1904 (Papers Past)"
+hill203-nov30-1904:
+  fight_on: [0]   # as 5 December
+  source: "Otago Witness, December 1904 (Papers Past)"
 bougainville-1944:
   fight_on: [1]   # Japanese: about 83 killed for each prisoner on Iwo Jima; very few surrendered in 1944-45 (the project's surrender notes)
   source: "https://ibiblio.org/hyperwar/USA/USA-P-Rabaul/USA-P-Rabaul-17.html"
@@ -513,6 +519,11 @@ vimy-1917:
   hold:   # Hill 145 held out against the 4th Division until the next morning
     - "Machine guns on Hill 145"
     - "German reserves on the crest"
+    # The forward garrisons were caught in their lines: the enemy "safely hidden in dugouts" under the barrage, the
+    # Canadians on them as it lifted (as the field's sources). In self-play they fell back up the hill out of their
+    # works and were caught on the crest (31 December 2026, the project's ten-mismatches-study; the user's choice).
+    - "German infantry in the front trench"
+    - "German infantry in the support line"
 belleau-wood-1918:
   source: "https://www.usni.org/magazines/naval-history/2018/june/corps-day-destiny; https://warontherocks.com/the-importance-of-the-battle-of-belleau-wood/"
   hold:   # Berry's battalion was cut down before the west edge; Sibley's got into the south of the wood (no entry there),

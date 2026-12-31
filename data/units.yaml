@@ -987,6 +987,16 @@ quick: {blows: false, shellfire: true, normal_from: 9}
 # rally broke it). A broken unit runs.
 morale:
   trigger: 0.25
+  # fight_on: a side the accounts show fighting to the end (orders.yaml fight_on) checks for
+  #   attrition only from this share down, not the trigger's quarter. At Port Arthur "of one
+  #   regiment of 2500, only six officers and 200 men were left" (the Otago Witness, December
+  #   1904); on 203 Metre Hill the 7th Division's columns broke at a quarter down.
+  #   The half is the morale rule's own heavy line. Design choice (asked and answered, 31 December
+  #   2026). Built and measured, and waits off (0: the trigger for every side): on the benchmark (run
+  #   53001762998) 203 Metre Hill went as fought in 7 of 36 (5) and 30 November in 36 (34), within the
+  #   spread, while Iwo Jima fell to 1 (15), X-Ray 26 (34), Hue 9 (15), Bougainville 31 (36) and Albany
+  #   18 (22): the other battlefields 3,055 of 3,816 (3,092). 0.5 to switch it on.
+  fight_on: 0
   shock: 0.10
   # reform: on a battlefield that turns it on (its file's reform: true), a broken unit (not
   #   fled) that lost no men this exchange, with no enemy unit standing

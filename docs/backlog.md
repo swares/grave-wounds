@@ -334,6 +334,20 @@ not this repository.
     benchmark (run 52895619169): 30 November goes as fought in 34 of 36 (Japanese 28%, Russians 16%); 5 December still
     5 (the Japanese now lose 18%, from 7%, the Russians 43%: the columns go in but break about a quarter down); the
     Little Bighorn 28 (14), Custer's companies now losing 91%; the existing battlefields 3,009 of 3,708 (2,995).
+  - Follow-up (31 December 2026; claude/mars-la-tour-research, claude/gap-leads-research, claude/ten-mismatches-study,
+    follow-ups 9-11): the Franco-Prussian War's battlefield, Mars-la-Tour on 16 August 1870 (von Bredow's charge), in The
+    Black-Powder Wars II, with a travel map west of Metz; the German squadrons, their losses and the French batteries and
+    regiments hit are the accounts', the French strengths and every place ours. Sides that fight on checking attrition only
+    from half down (morale.fight_on), for 203 Metre Hill, was built and measured and waits off: 5 December went to 7 of 36
+    (5), within the spread, while Iwo Jima fell to 1 (15), X-Ray 26 (34), Hue 9 (15), Bougainville 31 (36) and Albany 18
+    (22) (run 53001762998). Vimy's front and support garrisons now hold their lines and the crest strongpoint is as
+    shell-proof as the dugouts (the trace had the garrisons falling back up the hill and the barrage shelling the 30
+    gunners down to 4). The Boer War lead is dropped for now: Stevenson 1905 has no regional distribution. On the
+    benchmark (run 53021527377): Vimy as fought in 34 of 36 (4), but by the wrong shape: the Canadian waves break at the
+    wire about 9% down (the Germans lose 5.5%), where the accounts have the front lines taken quickly and Hill 145 holding
+    out; Mars-la-Tour 36 of 36, but the charge dies at the battery out in front, the Germans losing all (the field counts
+    men who ride off as lost) and the French 0.9%; the other battlefields unchanged (3,122 of 3,816 with Vimy, from
+    3,092). Recorded, not tuned. Guilford keeps #763's benchmark.
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.
