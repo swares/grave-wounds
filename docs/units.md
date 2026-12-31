@@ -4778,8 +4778,10 @@ bottom, wire and the German front and support trenches on the cratered western s
 across the top. The weather is snow and sleet. The 4th Canadian Division's first wave (2,400) and second (2,000),
 with the creeping barrage (60 field guns) and 24 heavies on call; the Germans' 600 in the front trench, 500 in the
 support line, five machine guns on Hill 145 and 600 on the crest, with 12 field guns. Deep dugouts (cellar hexes) lie
-between the bays of the three German lines, and a 90-metre stretch of the crest line round the machine guns is bunkers,
-the stretch that came through the bombardment unscathed (their places ours). Every number is ours. The
+between the bays of the three German lines, and a 90-metre stretch of the crest line round the machine guns is as
+shell-proof as the dugouts (cellar hexes; bunkers until 31 December 2026, when the barrage shelled the gunners down
+before the infantry came up), the stretch that came through the bombardment unscathed (their places ours). The front
+and support garrisons hold their lines (`data/orders.yaml`), as the accounts have the Germans caught in their dugouts. Every number is ours. The
 objective is Hill 145, which held out past noon, when the field ends. It is drawn by `tools/maps/make_vimy_field.mjs`.
 
 **Passchendaele, 30 October 1917** (`data/fields/passchendaele-1917.yaml`), in The World Wars II. The field is

@@ -701,7 +701,7 @@ function morale(u0, roll){                       // {check, target, state}; hold
   if (u.state === "broken") return { check: false, target: null, state: "broken" };
   const byHand = !!M.posture_hand && u.holds && !u.flanked;   // holding a position: lost the fight hand to hand, not men lost to fire from afar (morale.posture_hand)
   const losing = !u.braced && !u.climbing && (byHand ? (u.hand_lost || 0) > (u.hand_dealt || 0) : (u.lost || 0) > (u.dealt || 0)) && u.contact;   // a front of pikes or bayonets struck only by horse at its front does not count as losing (melee.pikes.holds), nor men on their ladders (morale.ladders)
-  const attrition = u.down >= (u.fights_on && M.fight_on ? M.fight_on : M.trigger) * u.start && (u.lost > 0 || !(u.holds && !u.flanked));   // a side that fights on (orders.yaml fight_on): from morale.fight_on down   // past a quarter down: every exchange in the open; holding a position, only when it lost men (morale.posture)
+  const attrition = u.down >= (u.fights_on && M.fight_on ? M.fight_on : M.trigger) * u.start && (u.lost > 0 || !(u.holds && !u.flanked));   // past a quarter down (half, morale.fight_on, for a side that fights on): every exchange in the open; holding a position, only when it lost men (morale.posture)
   const struck = attrition || u.lost >= M.shock * Math.max(1, u.men) || u.flanked || losing;
   const rally = u.state === "shaken" && !u.contact;
   if (!struck && !rally) return { check: false, target: null, state: u.state };
