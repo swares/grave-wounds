@@ -1,8 +1,9 @@
 """The period books' worked examples (templates/books/<book>/example.md): a team made with seeded
 dice in each book's own era, and a fight worked through with the game's rules and chosen dice
-(each die is given in the text). The Vietnam squad is rulebook_later.example; the medieval
-retinue runs through the Rules. Values: gx (the Medieval Wars), hx (the Medieval Wars II), bx (the Black-Powder Wars), ax (the Black-Powder Wars II), wx (the
-World Wars), mx (the Late Wars)."""
+(each die is given in the text). The Vietnam squad is rulebook_later.example; the Rules' own
+retinue runs through the Rules. Values: gx (the Medieval Wars), hx (the Medieval Wars II), bx (the
+Black-Powder Wars), ax (the Black-Powder Wars II), wx (the World Wars), rx (the World Wars II),
+kx (Korea and Vietnam II), mx (the Late Wars), px (the Late Wars II)."""
 from __future__ import annotations
 
 from . import combat as C
@@ -16,7 +17,7 @@ STATES = {"defend_only": "only defend", "stunned": "do nothing, stunned,", "out"
 
 
 def values(d: Data) -> dict:
-    return {"gx": medieval(d), "hx": medieval_2(d), "bx": black_powder(d), "ax": black_powder_2(d), "wx": world_wars(d), "rx": world_wars_2(d), "kx": korea_vietnam_2(d), "mx": late_wars(d)}
+    return {"gx": medieval(d), "hx": medieval_2(d), "bx": black_powder(d), "ax": black_powder_2(d), "wx": world_wars(d), "rx": world_wars_2(d), "kx": korea_vietnam_2(d), "mx": late_wars(d), "px": late_wars_2(d)}
 
 
 # ---------- shared ----------
@@ -315,6 +316,34 @@ def korea_vietnam_2(d: Data) -> dict:
     _expect("Korea and Vietnam II", v, g_sev="serious", g_passed=True, s_sev="serious", s_passed=True, m_done=True)
     if "leg" not in v["s_impair"] or "leg" not in H["lamed"]:
         raise ValueError("book example, Korea and Vietnam II: the text has the section leader lamed")
+    return v
+
+
+# ---------- the Late Wars II: a 3 Para section on Mount Longdon, 1982 ----------
+
+LONGDON = ("Hew", "Pike", "Mike", "Argue", "David", "Collett", "Ian", "McKay", "Carlos", "Carrizo-Salvadores", "Jonathan",
+           "Shaw", "Juan", "Baldini", "Enrique", "Neirotti", "Raúl", "González", "Castañeda", "Milne")
+
+
+def late_wars_2(d: Data) -> dict:
+    T, (lead, mg, rif, med) = _team(d, "modern", "uk_1982", "section", ("machine_gunner", "rifleman", "medic"), avoid=LONGDON)
+    Q, U, L = d.units["quality"], d.units, d.weather["light"]
+    dark, star = L["levels"]["night"], L["night_vision"]["devices"]["starlight"]
+    A = U["aftermath"]
+    v = {**_man(lead, "lead"), **_man(mg, "mg"), **_man(rif, "rif"), **_man(med, "med"),
+         "lead_cmd": lead["skills"]["command"], "med_skill": med["skills"]["leechcraft"],
+         "followers": sum(n for _, n in T["followers"]), "team": T["name"].lower(),
+         "kit": d.armor["kits"][lead["kit"]]["name"].split(" (")[0].lower().removesuffix(" only"),
+         "n_sight": LATER._sight(d, dark["sight"]), "n_aim": dark["aim"], "s_name": star["name"].split(" (")[0].lower(),
+         "s_sight": LATER._sight(d, star["sight"]), "s_aim": star["aim"],
+         "ev_heli": A["medevac"]["kinds"]["helicopter"]["hours"], "ev_camp": A["saved"]["hours"]["field"]}
+    # The marines' heavy machine gun, through a starlight scope, at the rifleman.
+    v.update(_hit(d, "g", Q["regular"]["attack"] - star["aim"], 17, 90, rif["defence"], "machine_gun", "chest_r", "ballistic", rif["kit"], rif, 30))
+    v["g_base"] = Q["regular"]["attack"]
+    # A conscript's bayonet in the trenches on Fly Half.
+    v.update(_hit(d, "b", Q["green"]["attack"], 12, 77, lead["defence"], "bayonet", "forearm_l", "pierce", lead["kit"], lead, 30))
+    v.update(_bind(d, "m", "chest_r", "ballistic", v["g_after"], "bind", med["skills"]["leechcraft"], 14))
+    _expect("the Late Wars II", v, g_sev="serious", g_passed=True, g_lethal=LETHAL["hours"], b_sev="serious", b_shock=False, m_done=True)
     return v
 
 
