@@ -1201,7 +1201,7 @@ aftermath:
   # the wounded as commonly cited (about 14% in the Civil War, 8% in WWI, 4.5% in WWII, 2.5% in
   # Korea and Vietnam).
   medevac:
-    battles: {"American Civil War": wagon, "American Indian Wars": wagon, "WWI": motor, "WWII": motor, "Korea": helicopter,
+    battles: {"American Civil War": wagon, "American Indian Wars": wagon, "Russo-Japanese War": wagon, "WWI": motor, "WWII": motor, "Korea": helicopter,
               "Vietnam": helicopter, "Late 20th century": helicopter, "Iraq & Afghanistan": helicopter}
     kinds:
       wagon: {name: "Ambulance wagons", hours: 50, minutes: 10}
@@ -1484,7 +1484,11 @@ commander:
   # its men down (its volleys have told) close and charge it, with the charge odds, rather than
   # stand and trade fire with a steady line. Shaken alone seldom fired: Arnaud at Salamanca went
   # from steady to broken in two checks (36 runs of every battlefield: nothing moved), so the
-  # losses count too (asked and answered, 30 December 2026; the 10 % is ours).
+  # losses count too (asked and answered, 30 December 2026; the 10 % is ours). The odds for such a
+  # charge are the unit's own men's, without the friends touching it (support): at Bull Run the
+  # 14th Brooklyn, 577 men with its neighbours counted, charged Jackson's 2,200 in the flank and
+  # broke them, where the accounts have the regiment thrown back from Henry House Hill (asked and
+  # answered, 30 December 2026).
   # British wins over columns and lines were usually a volley, then the charge (Griffith; the
   # closing_volley note); at Salamanca Leith's men "fired and charged" Maucune's battalions as they
   # tried to re-form (claude/salamanca-research), and at Guilford the British went through the
@@ -1594,7 +1598,7 @@ narrator:
     plain: {name: "Plain and neutral", style: "a plain, modern summary in the third person, with no period flavour"}
   battles: {"Crusades": chronicle, "Visby 1361": chronicle, "Wars of the Roses": chronicle, "Thirty Years' War": dispatch,
             "American Revolution": dispatch, "Napoleonic Wars": dispatch, "War of 1812": dispatch, "Crimean War": dispatch,
-            "American Civil War": dispatch, "American Indian Wars": dispatch, "WWI": war_diary, "WWII": war_diary,
+            "American Civil War": dispatch, "American Indian Wars": dispatch, "Russo-Japanese War": dispatch, "WWI": war_diary, "WWII": war_diary,
             "Korea": war_diary, "Vietnam": war_diary, "Late 20th century": sitrep, "Iraq & Afghanistan": sitrep}
   default: war_diary
   words: 70

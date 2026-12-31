@@ -103,6 +103,18 @@ easting73-1991:
         to: [81, 72]
         until: [{broken: "Tawakalna T-72s dug in behind the rise (south)"}, {exchange: 12}]
 
+hill203-1904:
+  source: "Norregaard, The Great Siege, p. 252 (project doc port-arthur-research)"
+  note: >-
+    The 7th Division's supports go forward from the parallels to the crest an hour in, as its troops were "sent forward
+    in steadily-increasing numbers until the whole division was engaged" (Norregaard); the hour is ours.
+  sides:
+    0:
+      - units: ["7th Division, supports in the parallels"]
+        do: commit
+        to: [53, 25]
+        when: {exchange: 61}
+
 goosegreen-1982:
   source: "https://en.wikipedia.org/wiki/Battle_of_Goose_Green; project doc hold-or-give-way (goosegreen-1982); docs/selfplay-review.md (Goose Green)"
   note: >-

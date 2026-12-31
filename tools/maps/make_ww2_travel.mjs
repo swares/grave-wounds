@@ -8,6 +8,30 @@
 import { buildCampaign } from "./campaign_lib.mjs";
 
 buildCampaign({
+  id: "port-arthur-1904", script: "make_ww2_travel.mjs", title: "Port Arthur, December 1904: 203 Metre Hill", name: "Port Arthur, 1904 (203 Metre Hill to the harbour)",
+  start_date: "1904-12-05", calendar: "gregorian", latitude: 39, climate: "korea", climate_shift: 0, hexKm: 1,
+  bounds: [121.10, 38.90, 121.32, 38.76], midLat: 38.83,
+  header: ["203 Metre Hill at its modern place (Wikipedia: 38.8286 N, 121.1933 E) and the old town by Baiyu Hill; the harbour,",
+    "Akasaka-yama, the lines and the roads drawn by hand and approximate.", "",
+    "What happened, briefly: after the failed assaults on the eastern forts Nogi's Third Army turned on 203 Metre Hill,",
+    "the key of the western defences, on 27 November 1904; the 7th Division took it on 5 December, and from its summit",
+    "the howitzers sank the fleet in the harbour. Port Arthur surrendered on 1 January 1905. Numbers below are round",
+    "figures for play."],
+  places: { hill203: [38.8286, 121.1933], akasaka: [38.8230, 121.2030], portarthur: [38.8101, 121.2530], japanese: [38.8650, 121.1900], russian: [38.8050, 121.2250] },
+  names: { hill203: "203 Metre Hill", akasaka: "Akasaka-yama", portarthur: "Port Arthur" },
+  notes: { hill203: "The highest point of the western defences; from it the harbour and the fleet could be seen", akasaka: "The sister hill south-east of 203, held by sailors with machine guns (its place ours)" },
+  water: [[[38.802, 121.225], [38.802, 121.262], [38.786, 121.262], [38.786, 121.225]]], marsh: [], woods: [], hills: [[[38.8286, 121.1933], 1.5], [[38.823, 121.203], 1]], mountains: [],
+  rivers: {}, majorRivers: [], streams: [], bridges: [], fords: [],
+  roads: [["japanese", "hill203", "akasaka", "russian", "portarthur"]],
+  towns: ["portarthur"], villages: [],
+  kinds: { hill203: "objective" }, depots: { japanese: ["Japanese"], portarthur: ["Russians"] },
+  forces: [
+    { name: "The 7th Division", type: "foot", side: "Japanese", men: 15000, tools: true, at: "japanese" },
+    { name: "The western section's garrison", type: "foot", side: "Russians", men: 5000, tools: true, at: "russian" },
+  ],
+});
+
+buildCampaign({
   id: "le-cateau-1914", script: "make_ww2_travel.mjs", title: "Le Cateau, 26 August 1914: II Corps' stand", name: "Le Cateau, 1914 (Caudry to Le Cateau)",
   start_date: "1914-08-26", calendar: "gregorian", latitude: 50, climate: "maritime", climate_shift: 1, hexKm: 1,
   bounds: [3.30, 50.20, 3.66, 49.98], midLat: 50.09,
