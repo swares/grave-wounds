@@ -656,8 +656,9 @@ not this repository.
   eleven core chapters and four modules, with a medieval retinue followed through. Five period
   books hold every era's figures and battlefields (`dist/book-medieval.html`,
   `dist/book-black-powder.html`, `dist/book-world-wars.html`, `dist/book-korea-vietnam.html` and
-  `dist/book-late-wars.html`). Each first book ends with a worked example (the Rules' own
-  medieval retinue is a Yorkist one, so the medieval book follows a Gotland muster at Visby), worked by
+  `dist/book-late-wars.html`), and each has a second book of more battlefields (`dist/book-*-2.html`). Each period book, first and second, ends with a worked example: a team
+  followed through one of its battles (the Rules' own medieval retinue is a Yorkist one, so the
+  medieval books follow a Gotland muster at Visby and an escort to Hattin), worked by
   `gravewounds/book_examples.py` and `rulebook_later.example`. Still to come: the pictures' files, and Sources and Methods.
   It summarises rather than repeats the docs: the travel map's battle set-up and the
   battlefields are covered in the docs and on the pages, not in the book. It ends with an index of the terms set in bold, each linked to its sections, and prints page numbers (in Chrome and Edge; other browsers may leave them off). The index has no page numbers of its own, only section names.
