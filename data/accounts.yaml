@@ -291,6 +291,13 @@ v-beach-1915:
         - {label: "About 360, the game's figure", source: "one company of the 3/26th Regiment (Great War Forum, from Ottoman sources)"}
         - {label: "About 450, with more guns", source: "a British report: 400 to 500, with 2 pom-poms and 6 machine guns (Great War Forum)", changes: [{side: 1, scale: 1.25}]}
 
+hill203-1904:
+    - id: crest
+      question: "When was the crest taken?"
+      options:
+        - {label: "About 14:00", source: "Tretyakov, who commanded the western section (ch. XII)"}
+        - {label: "10:30", source: "Wikipedia, as quoted by oldtokyo.com", changes: [{phase: "The 9th Company comes up", at: 16}, {phase: "The crest taken", at: 31}]}
+
 vimy-1917:
     - id: first_wave
       question: "How strong was the first wave?"
