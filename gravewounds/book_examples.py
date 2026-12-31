@@ -1,7 +1,7 @@
 """The period books' worked examples (templates/books/<book>/example.md): a team made with seeded
 dice in each book's own era, and a fight worked through with the game's rules and chosen dice
 (each die is given in the text). The Vietnam squad is rulebook_later.example; the medieval
-retinue runs through the Rules. Values: gx (the Medieval Wars), bx (the Black-Powder Wars), wx (the
+retinue runs through the Rules. Values: gx (the Medieval Wars), hx (the Medieval Wars II), bx (the Black-Powder Wars), wx (the
 World Wars), mx (the Late Wars)."""
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ STATES = {"defend_only": "only defend", "stunned": "do nothing, stunned,", "out"
 
 
 def values(d: Data) -> dict:
-    return {"gx": medieval(d), "bx": black_powder(d), "wx": world_wars(d), "mx": late_wars(d)}
+    return {"gx": medieval(d), "hx": medieval_2(d), "bx": black_powder(d), "wx": world_wars(d), "mx": late_wars(d)}
 
 
 # ---------- shared ----------
@@ -146,6 +146,41 @@ def medieval(d: Data) -> dict:
     v.update(_bind(d, "m", "lower_leg_r", "cut", v["s_after"], "bind", fore["skills"]["leechcraft"], 8))
     _expect("the Medieval Wars", v, c_steps=0, c_after="serious", c_shock=True, h_after="stopped", s_sev="critical",
             s_shock=True, m_done=True)
+    return v
+
+
+# ---------- the Medieval Wars II: a pilgrims' escort on the road to Hattin, 1187 ----------
+
+def medieval_2(d: Data) -> dict:
+    T, (lead, xb, sgt, bs) = _team(d, "medieval", "latin_east", "escort", ("crossbowman", "mounted_sergeant", "barber_surgeon"),
+                                   avoid=("Raymond", "Guy", "Balian", "Gerard", "Reynald", "Hugh"))
+    from . import prisoners as P
+    Q, WX, SU = d.units["quality"], d.weather, d.supplies
+    # The morning of 4 July: no water since Tur'an, a day's march in the heat, a night of fires and drums.
+    heat = max((h["add"] for h in WX["fatigue"]["heat"] if 32 >= h["high_at_or_over"]), default=0)
+    steps = SU["water"]["thirst_fatigue"] + heat + WX["fatigue"]["night"]["bad"]
+    level = WX["fatigue"]["levels"][min(steps, len(WX["fatigue"]["levels"]) - 1)]
+    pen = level["penalty"]
+    v = {**_man(lead, "lead"), **_man(xb, "xb"), **_man(sgt, "sgt"), **_man(bs, "bs"),
+         "lead_cmd": lead["skills"]["command"], "xb_skill": xb["skills"]["crossbow"], "bs_skill": bs["skills"]["leechcraft"],
+         "followers": sum(n for _, n in T["followers"]), "team": T["name"].lower(),
+         "sgt_kit": d.armor["kits"][sgt["kit"]]["name"].split(" (")[0].lower(), "xb_kit": d.armor["kits"][xb["kit"]]["name"].lower(),
+         "f_thirst": SU["water"]["thirst_fatigue"], "f_heat": heat, "f_night": WX["fatigue"]["night"]["bad"], "f_steps": steps,
+         "f_level": level["name"].lower(), "f_pen": pen, "f_march": level["march"], "water": SU["water"]["carried"]["medieval"],
+         "water_need": next(w["l"] for w in SU["water"]["need"] if 32 <= w["upto"])}
+    # A horse archer's arrow in the crossbowman's arm: he dodges tired.
+    v.update(_hit(d, "a", Q["veteran"]["attack"], 26, 14, xb["defence"] - pen, "bow", "upper_arm_r", "pierce", xb["kit"], xb, 30))
+    # Another at the sergeant's chest: the mail takes a step.
+    v.update(_hit(d, "k", Q["veteran"]["attack"], 19, 30, sgt["defence"] - pen, "bow", "chest_l", "pierce", sgt["kit"], sgt, 44))
+    v.update(_bind(d, "m", "upper_arm_r", "pierce", v["a_after"], "bind", bs["skills"]["leechcraft"], 17))
+    cap = P.capture(d, "medieval", "ayyubid", ["wounded"], 63)
+    ctx, CI = P.context(d, "medieval", "ayyubid"), d.prisoners["circumstances"]
+    v.update(c_roll=cap["roll"], c_total=cap["total"], c_result=cap["result"], c_kill=ctx["capture"][0], c_strip=ctx["capture"][1],
+             c_mod=CI["wounded"]["mod"], c_noq=CI["no_quarter"]["mod"],
+             c_text={"killed": "killed out of hand", "stripped": "stripped and robbed, but alive", "held": "held, with his things"}[cap["result"]])
+    _expect("the Medieval Wars II", v, a_after="serious", a_shock=False, k_steps=1, k_after="light", m_done=True, c_result="stripped")
+    if pen <= 0 or not (v["a_def"] < v["a_droll"] <= xb["defence"]):
+        raise ValueError("book example, the Medieval Wars II: the text has the crossbowman tired, and dodging the arrow fresh")
     return v
 
 
