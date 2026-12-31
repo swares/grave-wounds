@@ -153,7 +153,7 @@ def medieval(d: Data) -> dict:
 
 def medieval_2(d: Data) -> dict:
     T, (lead, xb, sgt, bs) = _team(d, "medieval", "latin_east", "escort", ("crossbowman", "mounted_sergeant", "barber_surgeon"),
-                                   avoid=("Raymond", "Guy", "Balian", "Gerard", "Reynald", "Hugh"))
+                                   avoid=("Raymond", "Guy", "Balian", "Gerard", "Reynald"))
     from . import prisoners as P
     Q, WX, SU = d.units["quality"], d.weather, d.supplies
     # The morning of 4 July: no water since Tur'an, a day's march in the heat, a night of fires and drums.
