@@ -16,7 +16,7 @@ STATES = {"defend_only": "only defend", "stunned": "do nothing, stunned,", "out"
 
 
 def values(d: Data) -> dict:
-    return {"gx": medieval(d), "hx": medieval_2(d), "bx": black_powder(d), "ax": black_powder_2(d), "wx": world_wars(d), "mx": late_wars(d)}
+    return {"gx": medieval(d), "hx": medieval_2(d), "bx": black_powder(d), "ax": black_powder_2(d), "wx": world_wars(d), "rx": world_wars_2(d), "mx": late_wars(d)}
 
 
 # ---------- shared ----------
@@ -231,6 +231,38 @@ def black_powder_2(d: Data) -> dict:
             e_passed=False, m_done=True)
     if v["f_margin"] >= v["band_limb"]:
         raise ValueError("book example, the Black-Powder Wars II: the text has the face ball too light to be serious in a limb")
+    return v
+
+
+# ---------- the World Wars II: an airborne stick at the Arnhem road bridge, 1944 ----------
+
+ARNHEM = ("John", "Frost", "Digby", "Freddie", "Gough", "Viktor", "Gräbner", "Gerald", "Lathbury", "Eric", "Mackay")
+
+
+def world_wars_2(d: Data) -> dict:
+    from . import prisoners as P
+    T, (lead, para, at, med) = _team(d, "wwii", "commonwealth", "airborne", ("paratrooper", "grenadier", "medic"), avoid=ARNHEM)
+    Q, U = d.units["quality"], d.units
+    A = U["aftermath"]
+    v = {**_man(lead, "lead"), **_man(para, "para"), **_man(at, "at"), **_man(med, "med"),
+         "lead_cmd": lead["skills"]["command"], "med_skill": med["skills"]["leechcraft"],
+         "followers": sum(n for _, n in T["followers"]), "team": T["name"].lower(),
+         "kit": d.armor["kits"][lead["kit"]]["name"].split(" (")[0].lower().removesuffix(" only"),
+         "ev_motor": A["medevac"]["kinds"]["motor"]["hours"]}
+    # A half-track's machine gun at the paratrooper in an upper window.
+    v.update(_hit(d, "g", Q["veteran"]["attack"], 22, 85, para["defence"], "machine_gun", "upper_arm_l", "ballistic", para["kit"], para, 40))
+    # A panzergrenadier's rifle at the lieutenant crossing the street.
+    v.update(_hit(d, "r", Q["veteran"]["attack"], 19, 63, lead["defence"], "rifle_service", "thigh_r", "ballistic", lead["kit"], lead, 40))
+    v.update(_bind(d, "m", "thigh_r", "ballistic", v["r_after"], "bind", med["skills"]["leechcraft"], 30))
+    # Three days later, the truce: the wounded go to the Germans.
+    CI = d.prisoners["circumstances"]
+    cap = P.capture(d, "wwii", "west", ["surrendered", "wounded"], 47)
+    ctx = P.context(d, "wwii", "west")
+    v.update(c_roll=cap["roll"], c_total=cap["total"], c_result=cap["result"], c_kill=ctx["capture"][0],
+             c_strip=ctx["capture"][1], c_sur=-CI["surrendered"]["mod"], c_wnd=CI["wounded"]["mod"], c_ctx=ctx["name"],
+             c_hazard=f"{ctx['hazard']:g}")
+    _expect("the World Wars II", v, g_sev="serious", g_shock=True, g_passed=True, r_sev="serious", r_shock=True,
+            r_passed=False, m_done=True, c_result="held")
     return v
 
 
