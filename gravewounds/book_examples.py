@@ -1,7 +1,7 @@
 """The period books' worked examples (templates/books/<book>/example.md): a team made with seeded
 dice in each book's own era, and a fight worked through with the game's rules and chosen dice
 (each die is given in the text). The Vietnam squad is rulebook_later.example; the medieval
-retinue runs through the Rules. Values: gx (the Medieval Wars), hx (the Medieval Wars II), bx (the Black-Powder Wars), wx (the
+retinue runs through the Rules. Values: gx (the Medieval Wars), hx (the Medieval Wars II), bx (the Black-Powder Wars), ax (the Black-Powder Wars II), wx (the
 World Wars), mx (the Late Wars)."""
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ STATES = {"defend_only": "only defend", "stunned": "do nothing, stunned,", "out"
 
 
 def values(d: Data) -> dict:
-    return {"gx": medieval(d), "hx": medieval_2(d), "bx": black_powder(d), "wx": world_wars(d), "mx": late_wars(d)}
+    return {"gx": medieval(d), "hx": medieval_2(d), "bx": black_powder(d), "ax": black_powder_2(d), "wx": world_wars(d), "mx": late_wars(d)}
 
 
 # ---------- shared ----------
@@ -32,7 +32,7 @@ def _team(d: Data, era: str, region: str, template: str, careers: tuple, avoid: 
         men = [team[0]] + [next((c for c in team[1:] if c["career"] == k), None) for k in careers]
         if None in men:
             continue
-        if any(m["name"].split()[0] in avoid for m in men):
+        if any(part in avoid for m in men for part in m["name"].split()):
             continue
         if all(len({m["name"].split()[i] for m in men}) == len(men) for i in (0, -1)):
             T = next(t for t in d.teams[era]["templates"] if t["id"] == template)
@@ -203,6 +203,34 @@ def black_powder(d: Data) -> dict:
     v.update(_hit(d, "b", Q["regular"]["attack"], 12, 71, line["defence"], "musket_smoothbore", "thigh_l", "ballistic", line["kit"], line, 40))
     v.update(_bind(d, "m", "thigh_l", "ballistic", v["b_after"], "bind", surgeon["skills"]["leechcraft"], 11))
     _expect("the Black-Powder Wars", v, l_shock=False, b_shock=True, m_done=True)
+    return v
+
+
+# ---------- the Black-Powder Wars II: a Confederate squad in the Sunken Road, Antietam, 1862 ----------
+
+ANTIETAM = ("William", "Max", "Dwight", "Nathan", "Israel", "Thomas", "John", "Francis", "Robert", "George", "Richard",
+            "Winfield", "Alfred", "Daniel", "Hill", "Gordon", "Rodes", "Anderson", "French", "Weber", "Morris", "Kimball",
+            "Meagher", "Caldwell", "Barlow", "Richardson", "Lightfoot", "Colquitt", "Hancock")
+
+
+def black_powder_2(d: Data) -> dict:
+    T, (lead, inf, st) = _team(d, "civil_war", "confederacy", "squad", ("infantry", "steward"), avoid=ANTIETAM)
+    Q, W = d.units["quality"], d.works["hex_works"]["trench"]
+    v = {**_man(lead, "lead"), **_man(inf, "inf"), **_man(st, "st"),
+         "lead_cmd": lead["skills"]["command"], "st_skill": st["skills"]["leechcraft"], "inf_rifle": inf["attack"],
+         "followers": sum(n for _, n in T["followers"]), "team": T["name"].lower(),
+         "x_cover": W["cover_here"], "x_rate": d.units["missile"]["rate"]["rifle_musket"]}
+    bands = d.wounds["combat"]["margin_bands"]["ballistic"]
+    v["band_limb"] = next(b["serious"] for b in bands if "legs" in b["zones"])
+    # A Union ball in the line man's face as he rises over the bank to fire.
+    v.update(_hit(d, "f", Q["regular"]["attack"], 27, 80, inf["defence"], "rifle_musket", "face", "ballistic", inf["kit"], inf, 40))
+    # Barlow's men fire along the lane: a ball in the sergeant's shoulder.
+    v.update(_hit(d, "e", Q["veteran"]["attack"], 8, 61, lead["defence"], "rifle_musket", "shoulder_r", "ballistic", lead["kit"], lead, 40))
+    v.update(_bind(d, "m", "face", "ballistic", v["f_after"], "bind", st["skills"]["leechcraft"], 12))
+    _expect("the Black-Powder Wars II", v, f_sev="serious", f_shock=True, f_passed=True, e_sev="serious", e_shock=True,
+            e_passed=False, m_done=True)
+    if v["f_margin"] >= v["band_limb"]:
+        raise ValueError("book example, the Black-Powder Wars II: the text has the face ball too light to be serious in a limb")
     return v
 
 
