@@ -2093,6 +2093,117 @@ Sources:
 - Same report, p. 161: of 83 cases, 26 'proved fatal', including nearly all that entered the skull, chest or abdomen; 7 of 9 penetrating abdominal wounds were fatal.
 - Wound-by-wound tally: data/sources/indian-wars-arrows-1865-71.csv.
 
+# Russo-Japanese War (1904-1905 (Port Arthur))
+
+Japan against the Russian Empire for Korea and southern Manchuria. Nogi's Third Army besieged the fortress and fleet at Port Arthur from August 1904 to the surrender on 1 January 1905: saps and parallels, wire, machine guns, hand grenades and 11-inch howitzers, a foretaste of the Western Front. The Japanese army's surgeons recorded where their men were wounded, by weapon; the table here pools those figures.
+
+| Side | Who | Armour |
+|---|---|---|
+| Japanese | Nogi's Third Army: the 1st, 9th and 11th Divisions, reserve brigades, and from November the 7th Division. | None. Dark blue wool uniform and peaked cap; Arisaka rifle and bayonet, officers' swords, home-made hand grenades. |
+| Russians | The East Siberian Rifle regiments of the Port Arthur garrison, with sailors from the fleet in the harbour. | None. Tunic and peakless cap, greatcoat in winter; Mosin rifle and bayonet, Maxim machine guns. |
+
+**Example combatants**
+
+| Name | Side | Wears | Fights with | Notes | Picture |
+|---|---|---|---|---|---|
+| Japanese infantryman, 1904 | Japanese | Unarmoured | Service rifle (bolt or semi-auto, 1914-53) | Arisaka rifle; storming parties carried hand grenades and wire cutters. |  |
+| Japanese bomber | Japanese | Unarmoured | Hand grenade | Grenades made in the field from tins and bamboo; thrown into the Russian breastworks. |  |
+| Japanese officer | Japanese | Unarmoured | Sword (arming sword) | Sword and revolver; officers led the rushes. |  |
+| East Siberian rifleman | Russians | Unarmoured | Service rifle (bolt or semi-auto, 1914-53) | Mosin rifle with fixed bayonet; behind sandbags and rails in the breastworks. |  |
+| Russian sailor | Russians | Unarmoured | Bayonet (musket or rifle) | Sailors from the fleet charged with the bayonet to clear the hill (Norregaard). |  |
+| Russian machine gunner | Russians | Unarmoured | Machine gun | Maxim gun; two sailors' guns on Akasaka-yama swept parallel B on 28 November. |  |
+
+Sources: B. W. Norregaard, The Great Siege (1906), ch. XX and p. 155; N. A. Tretyakov, My Experiences at Nan Shan and Port Arthur (trans. 1911), ch. IX-XII. Uniforms and arms: general description, not from these sources.
+
+**Quick-play: men down per 100 tries**
+
+Men down per 100 tries, at attack 30 / 45 / 60 / 75 against regular men with no parry; green men x1.14, veterans x0.86; against a parry, x(1 - parry% x 0.9).
+
+| Weapon | Unarmoured |
+|---|---|
+| Service rifle (bolt or semi-auto, 1914-53) | 19 / 33 / 48 / 63 |
+| Hand grenade | 19 / 33 / 48 / 63 |
+| Sword (arming sword) | 5 / 13 / 21 / 31 |
+| Bayonet (musket or rifle) | 5 / 13 / 22 / 32 |
+| Machine gun | 19 / 33 / 48 / 63 |
+
+## Port Arthur 1904 - wounded
+
+*Wounds of the Japanese Third Army before Port Arthur, June to October 1904, by region, rifle, shell and other weapons pooled.*
+
+Confidence: **Historical - taken directly from a source** · Armour: **already reflected (do not apply)**
+
+| Location | Rifle | MG | Grenade | Mortar |
+|---|---|---|---|---|
+| Skull (left) | 01-06 | 01-06 | 01-06 | 01-06 |
+| Skull (right) | 07-12 | 07-12 | 07-12 | 07-12 |
+| Face | 13-19 | 13-19 | 13-19 | 13-19 |
+| Neck | 20-24 | 20-24 | 20-24 | 20-24 |
+| Chest (left) | 25-29 | 25-29 | 25-29 | 25-29 |
+| Chest (right) | 30-34 | 30-34 | 30-34 | 30-34 |
+| Abdomen | 35-39 | 35-39 | 35-39 | 35-39 |
+| Groin / pelvis | 40-41 | 40-41 | 40-41 | 40-41 |
+| Upper back | 42-44 | 42-44 | 42-44 | 42-44 |
+| Lower back | 45-47 | 45-47 | 45-47 | 45-47 |
+| Shoulder (left) | 48-50 | 48-50 | 48-50 | 48-50 |
+| Shoulder (right) | 51-53 | 51-53 | 51-53 | 51-53 |
+| Upper arm (left) | 54-57 | 54-57 | 54-57 | 54-57 |
+| Upper arm (right) | 58-61 | 58-61 | 58-61 | 58-61 |
+| Forearm (left) | 62-65 | 62-65 | 62-65 | 62-65 |
+| Forearm (right) | 66-69 | 66-69 | 66-69 | 66-69 |
+| Hand (left) | 70-72 | 70-72 | 70-72 | 70-72 |
+| Hand (right) | 73-75 | 73-75 | 73-75 | 73-75 |
+| Thigh (left) | 76-80 | 76-80 | 76-80 | 76-80 |
+| Thigh (right) | 81-85 | 81-85 | 81-85 | 81-85 |
+| Knee (left) | 86-87 | 86-87 | 86-87 | 86-87 |
+| Knee (right) | 88 | 88 | 88 | 88 |
+| Lower leg (left) | 89-92 | 89-92 | 89-92 | 89-92 |
+| Lower leg (right) | 93-96 | 93-96 | 93-96 | 93-96 |
+| Foot (left) | 97-98 | 97-98 | 97-98 | 97-98 |
+| Foot (right) | 99-00 | 99-00 | 99-00 | 99-00 |
+
+**Aimed** (d100 within the zone aimed at, when the aim is paid):
+
+| Zone | Location | Rifle | MG | Grenade | Mortar |
+|---|---|---|---|---|---|
+| head | Skull (left) | 01-25 | 01-25 | 01-25 | 01-25 |
+| head | Skull (right) | 26-50 | 26-50 | 26-50 | 26-50 |
+| head | Face | 51-80 | 51-80 | 51-80 | 51-80 |
+| head | Neck | 81-00 | 81-00 | 81-00 | 81-00 |
+| torso | Chest (left) | 01-22 | 01-22 | 01-22 | 01-22 |
+| torso | Chest (right) | 23-44 | 23-44 | 23-44 | 23-44 |
+| torso | Abdomen | 45-64 | 45-64 | 45-64 | 45-64 |
+| torso | Groin / pelvis | 65-74 | 65-74 | 65-74 | 65-74 |
+| torso | Upper back | 75-88 | 75-88 | 75-88 | 75-88 |
+| torso | Lower back | 89-00 | 89-00 | 89-00 | 89-00 |
+| arms | Shoulder (left) | 01-10 | 01-10 | 01-10 | 01-10 |
+| arms | Shoulder (right) | 11-20 | 11-20 | 11-20 | 11-20 |
+| arms | Upper arm (left) | 21-35 | 21-35 | 21-35 | 21-35 |
+| arms | Upper arm (right) | 36-50 | 36-50 | 36-50 | 36-50 |
+| arms | Forearm (left) | 51-65 | 51-65 | 51-65 | 51-65 |
+| arms | Forearm (right) | 66-80 | 66-80 | 66-80 | 66-80 |
+| arms | Hand (left) | 81-90 | 81-90 | 81-90 | 81-90 |
+| arms | Hand (right) | 91-00 | 91-00 | 91-00 | 91-00 |
+| legs | Thigh (left) | 01-20 | 01-20 | 01-20 | 01-20 |
+| legs | Thigh (right) | 21-40 | 21-40 | 21-40 | 21-40 |
+| legs | Knee (left) | 41-46 | 41-46 | 41-46 | 41-46 |
+| legs | Knee (right) | 47-52 | 47-52 | 47-52 | 47-52 |
+| legs | Lower leg (left) | 53-69 | 53-69 | 53-69 | 53-69 |
+| legs | Lower leg (right) | 70-86 | 70-86 | 70-86 | 70-86 |
+| legs | Foot (left) | 87-93 | 87-93 | 87-93 | 87-93 |
+| legs | Foot (right) | 94-00 | 94-00 | 94-00 | 94-00 |
+
+**Source totals:** Head 24.56%; Body 23.42%; Upper limbs 25.83%; Lower limbs 26.19%. Region totals are from the source, pooled over rifle (72.16%), shell (21.2%) and other weapons (6.64%, the rest) by the share of wounds the source gives for July and August (our calculation). The split inside each region uses body exposure (design estimate).
+
+**Close combat:** Bayonet: roll location on *Peninsular War 1808-14 - French officers' wounds*. Sword, Axe, Spiked club, Spear: roll location on *Visby 1361 - gameplay-adjusted*. Dagger: roll location on *Knife assault - stab wounds (forensic)*. Punch, Kick, Elbow/knee: roll location on *Unarmed - landed strikes (MMA)*.
+
+**Reading it:** Wounds of casualties who reached the Japanese medical service; instant kills are under-counted.
+
+**Status:** Historical at region level (four regions). Pooled: head (72.16 x 21.16 + 21.2 x 36.79 + 6.64 x 22.47) / 100 = 24.56; body 23.42; upper limbs 25.83; lower limbs 26.19.
+
+Sources:
+- B. W. Norregaard, The Great Siege: the Investment and Fall of Port Arthur (Methuen, 1906), p. 155: wounds by weapon, July-August: rifle or machine gun 72.16%, shell or shrapnel 21.2%, bayonet, sword and the like the rest; by region, June-October, % of each weapon's wounds: rifle head 21.16 (OCR '2 I-i 6'; the row's other three sum to 78.84), body 25.72, upper limbs 26.66, lower limbs 26.46; shell 36.79, 18.90, 23.18, 21.13; sundry 22.47, 12.83, 25.26, 39.44. Project Runeberg scan, unproofread.
+
 # WWI (1914-1918)
 
 The Allied powers (France, the British Empire, Russia, Italy, and from 1917 the United States) against the Central Powers (Germany, Austria-Hungary, the Ottoman Empire and Bulgaria). Trench warfare made artillery the main killer and the head the most exposed target, which drove the return of the steel helmet.
@@ -4193,14 +4304,14 @@ Modifiers stack in the roller and CLI (one per group). Printed columns below sho
 |---|---|---|---|
 | Attacker on target's shield side | facing | left side x1.8, right side x0.5 | Attacker works round to the target's left (shield) side. Tables: Sidon, mid-13th century, Visby 1361 |
 | Attacker on target's weapon side | facing | left side x0.5, right side x1.8 | Attacker is off the target's right (weapon-arm) side. Tables: Sidon, mid-13th century, Visby 1361, Aljubarrota 1385, Towton 1461, Dornach 1499 |
-| Attacker higher (mounted, uphill, on a wall) | height | head x1.6, arms x1.2, legs x0.4, shoulder (left) x1.3, shoulder (right) x1.3 | Blows come down onto the head and shoulders; legs out of reach. Tables: Sidon, mid-13th century, Visby 1361, Aljubarrota 1385, Towton 1461, Dornach 1499, Lützen 1632, Thirty Years' War, American Revolution 1775-83, Peninsular War 1808-14, Napoleonic era, War of 1812, Crimean War 1855-56, Crimean War 1854-56, Civil War 1861-65, Indian Wars 1865-71, WWI 1914-18, WWII Italy 1944, Bougainville 1944, WWII 1941-45, Korea 1950-53, Vietnam 1965-70, Vietnam 1965-73, Northern Ireland, Falklands 1982, Gulf War 1991 (US), Gulf War 1991 (UK), Somalia 1993, Chechnya, Iraq & Afghanistan 2001-05, Baseline, Knife assault |
-| Attacker lower (in a ditch, kneeling, vs. rider) | height | head x0.5, legs x1.6, groin / pelvis x1.8, abdomen x1.3 | Blows come up into the legs, groin and belly. Tables: Sidon, mid-13th century, Visby 1361, Aljubarrota 1385, Towton 1461, Dornach 1499, Lützen 1632, Thirty Years' War, American Revolution 1775-83, Peninsular War 1808-14, Napoleonic era, War of 1812, Crimean War 1855-56, Crimean War 1854-56, Civil War 1861-65, Indian Wars 1865-71, WWI 1914-18, WWII Italy 1944, Bougainville 1944, WWII 1941-45, Korea 1950-53, Vietnam 1965-70, Vietnam 1965-73, Northern Ireland, Falklands 1982, Gulf War 1991 (US), Gulf War 1991 (UK), Somalia 1993, Chechnya, Iraq & Afghanistan 2001-05, Baseline, Knife assault |
+| Attacker higher (mounted, uphill, on a wall) | height | head x1.6, arms x1.2, legs x0.4, shoulder (left) x1.3, shoulder (right) x1.3 | Blows come down onto the head and shoulders; legs out of reach. Tables: Sidon, mid-13th century, Visby 1361, Aljubarrota 1385, Towton 1461, Dornach 1499, Lützen 1632, Thirty Years' War, American Revolution 1775-83, Peninsular War 1808-14, Napoleonic era, War of 1812, Crimean War 1855-56, Crimean War 1854-56, Civil War 1861-65, Indian Wars 1865-71, Port Arthur 1904, WWI 1914-18, WWII Italy 1944, Bougainville 1944, WWII 1941-45, Korea 1950-53, Vietnam 1965-70, Vietnam 1965-73, Northern Ireland, Falklands 1982, Gulf War 1991 (US), Gulf War 1991 (UK), Somalia 1993, Chechnya, Iraq & Afghanistan 2001-05, Baseline, Knife assault |
+| Attacker lower (in a ditch, kneeling, vs. rider) | height | head x0.5, legs x1.6, groin / pelvis x1.8, abdomen x1.3 | Blows come up into the legs, groin and belly. Tables: Sidon, mid-13th century, Visby 1361, Aljubarrota 1385, Towton 1461, Dornach 1499, Lützen 1632, Thirty Years' War, American Revolution 1775-83, Peninsular War 1808-14, Napoleonic era, War of 1812, Crimean War 1855-56, Crimean War 1854-56, Civil War 1861-65, Indian Wars 1865-71, Port Arthur 1904, WWI 1914-18, WWII Italy 1944, Bougainville 1944, WWII 1941-45, Korea 1950-53, Vietnam 1965-70, Vietnam 1965-73, Northern Ireland, Falklands 1982, Gulf War 1991 (US), Gulf War 1991 (UK), Somalia 1993, Chechnya, Iraq & Afghanistan 2001-05, Baseline, Knife assault |
 | Target down (fallen, kneeling, helpless) | posture | head x2, torso x0.6, legs x0.6, upper back x3, lower back x2, forearm (left) x1.6, forearm (right) x1.6, hand (left) x1.6, hand (right) x1.6, face x0.7 | Towton pattern: repeated blows to the head and back; arms raised to ward. Tables: Sidon, mid-13th century, Visby 1361, Aljubarrota 1385, Towton 1461, Dornach 1499, Lützen 1632, Peninsular War 1808-14, Knife assault, Unarmed |
-| Target fleeing (back turned) | posture | head x1.2, arms x0.6, legs x1.3, upper back x4, lower back x3, face x0.1, chest (left) x0.15, chest (right) x0.15, abdomen x0.15, groin / pelvis x0.2 | Rout: back, back of the head and legs exposed; front almost unreachable. Tables: Sidon, mid-13th century, Visby 1361, Aljubarrota 1385, Towton 1461, Dornach 1499, Lützen 1632, Thirty Years' War, American Revolution 1775-83, Peninsular War 1808-14, Napoleonic era, War of 1812, Crimean War 1855-56, Crimean War 1854-56, Civil War 1861-65, Indian Wars 1865-71, WWI 1914-18, WWII Italy 1944, Bougainville 1944, WWII 1941-45, Korea 1950-53, Vietnam 1965-70, Vietnam 1965-73, Northern Ireland, Falklands 1982, Gulf War 1991 (US), Gulf War 1991 (UK), Somalia 1993, Chechnya, Iraq & Afghanistan 2001-05, Baseline, Knife assault |
+| Target fleeing (back turned) | posture | head x1.2, arms x0.6, legs x1.3, upper back x4, lower back x3, face x0.1, chest (left) x0.15, chest (right) x0.15, abdomen x0.15, groin / pelvis x0.2 | Rout: back, back of the head and legs exposed; front almost unreachable. Tables: Sidon, mid-13th century, Visby 1361, Aljubarrota 1385, Towton 1461, Dornach 1499, Lützen 1632, Thirty Years' War, American Revolution 1775-83, Peninsular War 1808-14, Napoleonic era, War of 1812, Crimean War 1855-56, Crimean War 1854-56, Civil War 1861-65, Indian Wars 1865-71, Port Arthur 1904, WWI 1914-18, WWII Italy 1944, Bougainville 1944, WWII 1941-45, Korea 1950-53, Vietnam 1965-70, Vietnam 1965-73, Northern Ireland, Falklands 1982, Gulf War 1991 (US), Gulf War 1991 (UK), Somalia 1993, Chechnya, Iraq & Afghanistan 2001-05, Baseline, Knife assault |
 | Target flanked (two or more attackers) | - | legs x1.3, upper back x2.5, lower back x2.5, skull (left) x1.2, skull (right) x1.2 | Visby team-fighting: one engages the front while others strike from behind and low. Tables: Sidon, mid-13th century, Visby 1361, Aljubarrota 1385, Towton 1461, Dornach 1499, Lützen 1632, Thirty Years' War, American Revolution 1775-83, Peninsular War 1808-14, Napoleonic era, War of 1812, Crimean War 1855-56, Crimean War 1854-56, Indian Wars 1865-71, Knife assault |
 | Target has no shield | - | head x1.1, torso x1.4, forearm (left) x0.7, hand (left) x0.7 | Tables assume a shield. Without one the body and head are more open. Tables: Sidon, mid-13th century, Visby 1361 |
 | Target warding with arms (unarmed or disarmed) | - | arms x1.5, forearm (left) x1.6, forearm (right) x1.6, hand (left) x1.6, hand (right) x1.6 | Defensive wounds: forearms and hands raised to block. Tables: Sidon, mid-13th century, Visby 1361, Aljubarrota 1385, Towton 1461, Dornach 1499, Lützen 1632, Peninsular War 1808-14, Knife assault |
-| Target behind cover (breastwork, wall, trench) | cover | head x1.5, torso x0.3, legs x0.05, shoulder (left) x1.5, shoulder (right) x1.5, abdomen x0.3, groin / pelvis x0.2, lower back x0.3 | Only head, shoulders and arms show over the parapet. Tables: Sidon, mid-13th century, Towton 1461, Dornach 1499, Lützen 1632, Thirty Years' War, American Revolution 1775-83, Peninsular War 1808-14, Napoleonic era, War of 1812, Crimean War 1855-56, Crimean War 1854-56, Civil War 1861-65, Indian Wars 1865-71, WWI 1914-18, WWII Italy 1944, Bougainville 1944, WWII 1941-45, Korea 1950-53, Vietnam 1965-70, Vietnam 1965-73, Northern Ireland, Falklands 1982, Gulf War 1991 (US), Gulf War 1991 (UK), Somalia 1993, Chechnya, Iraq & Afghanistan 2001-05, Baseline |
+| Target behind cover (breastwork, wall, trench) | cover | head x1.5, torso x0.3, legs x0.05, shoulder (left) x1.5, shoulder (right) x1.5, abdomen x0.3, groin / pelvis x0.2, lower back x0.3 | Only head, shoulders and arms show over the parapet. Tables: Sidon, mid-13th century, Towton 1461, Dornach 1499, Lützen 1632, Thirty Years' War, American Revolution 1775-83, Peninsular War 1808-14, Napoleonic era, War of 1812, Crimean War 1855-56, Crimean War 1854-56, Civil War 1861-65, Indian Wars 1865-71, Port Arthur 1904, WWI 1914-18, WWII Italy 1944, Bougainville 1944, WWII 1941-45, Korea 1950-53, Vietnam 1965-70, Vietnam 1965-73, Northern Ireland, Falklands 1982, Gulf War 1991 (US), Gulf War 1991 (UK), Somalia 1993, Chechnya, Iraq & Afghanistan 2001-05, Baseline |
 
 **Aim:** Declare it before the attack: a zone (head, body, arms or legs), a gap in the armour, or both. On a hit each costs 20 of the margin (nothing on a critical), and severity and graze come from what is left; one he cannot pay fails and the blow lands as rolled. A zone paid for is rolled on the table's **Aimed** columns, within that zone. A gap is paid for only where the armour covers part of the place hit, and the blow finds it.
 
@@ -5948,6 +6059,37 @@ Modifiers stack in the roller and CLI (one per group). Printed columns below sho
 | Lower leg (right) | 00 | - | 98 | 00 | 00 | - |
 | Foot (left) | - | - | 99 | - | - | - |
 | Foot (right) | - | - | 00 | - | - | - |
+
+### Port Arthur 1904 - wounded - Rifle / MG / Grenade / Mortar
+
+| Location | Normal | Higher | Lower | Fleeing | Cover |
+|---|---|---|---|---|---|
+| Skull (left) | 01-06 | 01-09 | 01-03 | 01-08 | 01-13 |
+| Skull (right) | 07-12 | 10-18 | 04-06 | 09-16 | 14-26 |
+| Face | 13-19 | 19-29 | 07-09 | 17 | 27-42 |
+| Neck | 20-24 | 30-36 | 10-11 | 18-23 | 43-52 |
+| Chest (left) | 25-29 | 37-41 | 12-16 | 24 | 53-54 |
+| Chest (right) | 30-34 | 42-46 | 17-21 | 25 | 55-56 |
+| Abdomen | 35-39 | 47-50 | 22-27 | 26 | 57 |
+| Groin / pelvis | 40-41 | 51-52 | 28-31 | - | - |
+| Upper back | 42-44 | 53-55 | 32-34 | 27-40 | 58 |
+| Lower back | 45-47 | 56-58 | 35-37 | 41-49 | - |
+| Shoulder (left) | 48-50 | 59-62 | 38-39 | 50-51 | 59-63 |
+| Shoulder (right) | 51-53 | 63-66 | 40-41 | 52-53 | 64-68 |
+| Upper arm (left) | 54-57 | 67-70 | 42-45 | 54-55 | 69-74 |
+| Upper arm (right) | 58-61 | 71-74 | 46-49 | 56-57 | 75-80 |
+| Forearm (left) | 62-65 | 75-78 | 50-53 | 58-59 | 81-86 |
+| Forearm (right) | 66-69 | 79-82 | 54-56 | 60-61 | 87-92 |
+| Hand (left) | 70-72 | 83-85 | 57-58 | 62-63 | 93-96 |
+| Hand (right) | 73-75 | 86-88 | 59-60 | 64-65 | 97-00 |
+| Thigh (left) | 76-80 | 89-90 | 61-68 | 66-72 | - |
+| Thigh (right) | 81-85 | 91-92 | 69-76 | 73-79 | - |
+| Knee (left) | 86-87 | 93 | 77-78 | 80-81 | - |
+| Knee (right) | 88 | 94 | 79-80 | 82-83 | - |
+| Lower leg (left) | 89-92 | 95-96 | 81-87 | 84-89 | - |
+| Lower leg (right) | 93-96 | 97-98 | 88-94 | 90-95 | - |
+| Foot (left) | 97-98 | 99 | 95-97 | 96-98 | - |
+| Foot (right) | 99-00 | 00 | 98-00 | 99-00 | - |
 
 ### WWI 1914-18 - penetrating wounds - Rifle / MG / Pistol/SMG / Grenade / Mortar
 

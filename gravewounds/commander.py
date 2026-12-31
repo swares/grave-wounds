@@ -2579,7 +2579,7 @@ def _unseen(d: Data, field: dict | None, u: dict, t: dict) -> bool:
     return s is not None and U.hdist(u["pos"], t["pos"]) > s
 
 
-def storming(d: Data, u: dict, t: dict, field: dict | None, stance: str) -> bool:
+def storming(d: Data, u: dict, t: dict, field: dict | None, stance: str) -> bool | str:
     """Attacking, a unit armed for storming (commander.storm: black powder with the bayonet)
     whose target holds works (units.holds_works) or stands at, or a hex behind, a work that
     blocks hand to hand (units.at_works: the sword blades on a breach): it closes and charges
@@ -2593,7 +2593,7 @@ def storming(d: Data, u: dict, t: dict, field: dict | None, stance: str) -> bool
     if _enveloping(u) and (_charging(u, t) or U.arc(t["facing"], U.bearing(t["pos"], u["pos"])) != "front"):
         return True
     if stance == "attack" and u["weapon"] in d.units["commander"]["bayonet"]["weapons"] and _hurt(d, t):
-        return True   # its volleys have told: in with the bayonet
+        return "bayonet"   # its volleys have told: in with the bayonet, on its own men's odds
     if stance == "attack" and _in_the_night(d, field) and _unseen(d, field, u, t):
         return True   # at night, an enemy it knows of but cannot see: it closes
     return stance == "attack" and (U.holds_works(d, field, u["pos"], t) or U.at_works(d, field, t))
@@ -2631,7 +2631,7 @@ def _best(d: Data, us: list, i: int, t: int, ctx: tuple) -> dict | None:
     free = {**u, "prone": False} if u.get("prone") else u
     base = [free if k == i else x for k, x in enumerate(us)]
     storm = storming(d, u, tu, field, stance)
-    shooter, charge = shoots(d, u) and not storm, may_charge(d, u, tu, stance, storm, support(d, us, i))
+    shooter, charge = shoots(d, u) and not storm, may_charge(d, u, tu, stance, bool(storm), 0 if storm == "bayonet" else support(d, us, i))   # the bayonet on a hurt target: its own men's odds (commander.bayonet)
     best = _first_move(d, base, i, tu, (size, field), (charge, hold, shooter, storm))
     if storm and not (best and best[2]["charge"]) and bounding(d, us, i, t):   # storming in bounds: down and firing after a bound that drew fire
         return None if u.get("prone") else {"act": "ground", "target": t}
