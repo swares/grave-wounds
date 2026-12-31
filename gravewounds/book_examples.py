@@ -16,7 +16,7 @@ STATES = {"defend_only": "only defend", "stunned": "do nothing, stunned,", "out"
 
 
 def values(d: Data) -> dict:
-    return {"gx": medieval(d), "hx": medieval_2(d), "bx": black_powder(d), "ax": black_powder_2(d), "wx": world_wars(d), "rx": world_wars_2(d), "mx": late_wars(d)}
+    return {"gx": medieval(d), "hx": medieval_2(d), "bx": black_powder(d), "ax": black_powder_2(d), "wx": world_wars(d), "rx": world_wars_2(d), "kx": korea_vietnam_2(d), "mx": late_wars(d)}
 
 
 # ---------- shared ----------
@@ -289,6 +289,32 @@ def world_wars(d: Data) -> dict:
     v["s_raw"] = raw
     v.update(_bind(d, "m", "thigh_r", "ballistic", v["g_after"], "bind", sb["skills"]["leechcraft"], 23))
     _expect("the World Wars", v, g_shock=True, s_shock=True, s_sev="critical", s_after="serious", m_done=True)
+    return v
+
+
+# ---------- Korea and Vietnam II: a Gloster section on Hill 235, the Imjin, 1951 ----------
+
+IMJIN = ("James", "Carne", "Mike", "Harvey", "Anthony", "Farrar-Hockley", "Tom", "Brodie")
+
+
+def korea_vietnam_2(d: Data) -> dict:
+    T, (lead, mg, rif, med) = _team(d, "korea", "commonwealth", "squad", ("machine_gunner", "rifleman", "medic"), avoid=IMJIN)
+    Q, U = d.units["quality"], d.units
+    L, H = d.weather["light"]["levels"], U["heroes"]
+    v = {**_man(lead, "lead"), **_man(mg, "mg"), **_man(rif, "rif"), **_man(med, "med"),
+         "lead_cmd": lead["skills"]["command"], "med_skill": med["skills"]["leechcraft"],
+         "followers": sum(n for _, n in T["followers"]), "team": T["name"].lower(),
+         "kit": d.armor["kits"][lead["kit"]]["name"].split(" (")[0].lower().removesuffix(" only"),
+         "n_sight": LATER._sight(d, L["night"]["sight"]), "n_aim": L["night"]["aim"], "n_dusk_aim": L["dusk"]["aim"],
+         "i_attack": U["indirect"]["attack"], "h_bearers": H["bearers"], "h_quarter": H["quarter"]["Korea"]}
+    # A Chinese grenade into the Bren pit: a fragment in the gunner's forearm.
+    v.update(_hit(d, "g", Q["veteran"]["attack"], 24, 90, mg["defence"], "hand_grenade", "forearm_r", "ballistic", mg["kit"], mg, 35))
+    # The battalion's own guns, called down on the hill: a fragment in the section leader's leg.
+    v.update(_hit(d, "s", U["indirect"]["attack"], 28, 95, lead["defence"], "mortar_artillery", "lower_leg_r", "ballistic", lead["kit"], lead, 35))
+    v.update(_bind(d, "m", "lower_leg_r", "ballistic", v["s_after"], "bind", med["skills"]["leechcraft"], 22))
+    _expect("Korea and Vietnam II", v, g_sev="serious", g_passed=True, s_sev="serious", s_passed=True, m_done=True)
+    if "leg" not in v["s_impair"] or "leg" not in H["lamed"]:
+        raise ValueError("book example, Korea and Vietnam II: the text has the section leader lamed")
     return v
 
 
