@@ -68,11 +68,11 @@ beaumont-hamel-1916:
     - "RIR 119, the company in Y Ravine"
     - "RIR 119, the support company (third trench)"
 hill203-1904:
-  fight_on: [0]   # Japanese: "of one regiment of 2,500, only six officers and 200 men were left after the fight" (Otago Witness, 14 December 1904); the 7th Division lost most of its strength in the final assault (Wikipedia, as quoted)
-  source: "https://paperspast.natlib.govt.nz/newspapers/OW19041214.2.93"
+  fight_on: [0]   # Japanese: "of one regiment of 2500, only six officers and 200 men were left" (the Otago Witness, December 1904, as read in this project's 203 Metre Hill research)
+  source: "Otago Witness, December 1904 (Papers Past)"
 hill203-nov30-1904:
   fight_on: [0]   # as 5 December
-  source: "https://paperspast.natlib.govt.nz/newspapers/OW19041214.2.93"
+  source: "Otago Witness, December 1904 (Papers Past)"
 bougainville-1944:
   fight_on: [1]   # Japanese: about 83 killed for each prisoner on Iwo Jima; very few surrendered in 1944-45 (the project's surrender notes)
   source: "https://ibiblio.org/hyperwar/USA/USA-P-Rabaul/USA-P-Rabaul-17.html"

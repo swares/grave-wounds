@@ -292,9 +292,12 @@ applied it to attackers in cover too, and at Wanat the Taliban in the draw stopp
 (`fight_on` in `data/orders.yaml`) checks for attrition only from half down, not a quarter; every
 other check (a tenth down in one exchange, flanked, losing the fight in contact, a shock) is as
 before. Chosen for 203 Metre Hill, where the 7th Division's columns broke at a quarter down in
-self-play while "of one regiment of 2,500, only six officers and 200 men were left after the fight"
-(Otago Witness, 14 December 1904); it applies to every side on the `fight_on` list. The half is
-the morale rule's own heavy line, a design choice.
+self-play while "of one regiment of 2500, only six officers and 200 men were left" (the Otago
+Witness, December 1904); it applies to every side on the `fight_on` list. The half is
+the morale rule's own heavy line, a design choice. Built and measured, and waits off (`fight_on: 0`):
+on the benchmark 203 Metre Hill went as fought in 7 of 36 (5), within the run-to-run spread, while
+the other sides that fight on held too long where the attackers won: Iwo Jima 1 (15), X-Ray 26
+(34), Hue 9 (15), Bougainville 31 (36), Albany 18 (22).
 
 **Flanked, holding a position** (`morale.posture_flank`). A unit holding a position (as above)
 is not flanked: men in buildings or works face every way. Being struck in flank or rear neither
