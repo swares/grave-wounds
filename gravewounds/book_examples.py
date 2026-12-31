@@ -1,8 +1,9 @@
 """The period books' worked examples (templates/books/<book>/example.md): a team made with seeded
 dice in each book's own era, and a fight worked through with the game's rules and chosen dice
-(each die is given in the text). The Vietnam squad is rulebook_later.example; the medieval
-retinue runs through the Rules. Values: bx (the Black-Powder Wars), wx (the World Wars), mx (the
-Late Wars)."""
+(each die is given in the text). The Vietnam squad is rulebook_later.example; the Rules' own
+retinue runs through the Rules. Values: gx (the Medieval Wars), hx (the Medieval Wars II), bx (the
+Black-Powder Wars), ax (the Black-Powder Wars II), wx (the World Wars), rx (the World Wars II),
+kx (Korea and Vietnam II), mx (the Late Wars), px (the Late Wars II)."""
 from __future__ import annotations
 
 from . import combat as C
@@ -16,20 +17,23 @@ STATES = {"defend_only": "only defend", "stunned": "do nothing, stunned,", "out"
 
 
 def values(d: Data) -> dict:
-    return {"bx": black_powder(d), "wx": world_wars(d), "mx": late_wars(d)}
+    return {"gx": medieval(d), "hx": medieval_2(d), "bx": black_powder(d), "ax": black_powder_2(d), "wx": world_wars(d), "rx": world_wars_2(d), "kx": korea_vietnam_2(d), "mx": late_wars(d), "px": late_wars_2(d)}
 
 
 # ---------- shared ----------
 
-def _team(d: Data, era: str, region: str, template: str, careers: tuple) -> tuple[dict, list]:
+def _team(d: Data, era: str, region: str, template: str, careers: tuple, avoid: tuple = ()) -> tuple[dict, list]:
     """The first seeded team that has every named career and whose named men's first names
-    and surnames all differ: (its template's entry, [leader, then one man per career])."""
+    and surnames all differ, none of them in `avoid` (names the battle's own leaders bear):
+    (its template's entry, [leader, then one man per career])."""
     from .team import make_team
     from .units import SeededDice
     for seed in range(3, 300):
         team = make_team(d, era, region, template, "roll", SeededDice(seed))
         men = [team[0]] + [next((c for c in team[1:] if c["career"] == k), None) for k in careers]
         if None in men:
+            continue
+        if any(part in avoid for m in men for part in m["name"].split()):
             continue
         if all(len({m["name"].split()[i] for m in men}) == len(men) for i in (0, -1)):
             T = next(t for t in d.teams[era]["templates"] if t["id"] == template)
@@ -120,6 +124,67 @@ def _bind(d: Data, p: str, loc: str, mech: str, sev: str, how: str, skill: int, 
             f"{p}_steps": d.wounds["combat"]["first_aid"]["bind"]}
 
 
+# ---------- the Medieval Wars: a Gotland farmers' muster at Visby, 1361 ----------
+
+def medieval(d: Data) -> dict:
+    T, (lead, young, arch, fore) = _team(d, "medieval", "baltic", "muster", ("spearman", "archer", "forester"))
+    U, Q, F = d.units, d.units["quality"], d.units["formations"]
+    kit = d.armor["kits"][lead["kit"]]
+    v = {**_man(lead, "lead"), **_man(young, "yng"), **_man(arch, "arc"), **_man(fore, "for"),
+         "lead_cmd": lead["skills"]["command"], "lead_polearm": lead["skills"]["polearm"], "arc_bow": arch["skills"]["bow"],
+         "for_skill": fore["skills"]["leechcraft"],
+         "followers": sum(n for _, n in T["followers"]), "team": T["name"].lower(), "kit": kit["name"].split(": ")[-1].replace(", ", " and a "),
+         "x_close": F["close"]["per_hex"], "x_xbow": U["missile"]["rate"]["crossbow"], "x_bow": U["missile"]["rate"]["bow"],
+         "q_green": Q["green"]["nerve"], "q_vet": Q["veteran"]["attack"]}
+    if armor_at(d, lead["kit"], "lower_leg_r"):
+        raise ValueError("book example, the Medieval Wars: the text has the levy's legs bare")
+    # A Danish bolt through the archer's mail coif, before the lines meet.
+    v.update(_hit(d, "c", Q["regular"]["attack"], 23, 62, arch["defence"], "crossbow", "skull_l", "pierce", arch["kit"], arch, 40))
+    # A man-at-arms' sword on the leader's head: the same coif turns the cut.
+    v.update(_hit(d, "h", Q["veteran"]["attack"], 14, 88, lead["defence"], "sword", "skull_r", "cut", lead["kit"], lead, 30))
+    # The same sword below the shield, into the youngest man's bare shin.
+    v.update(_hit(d, "s", Q["veteran"]["attack"], 4, 81, young["defence"], "sword", "lower_leg_r", "cut", young["kit"], young, 55))
+    v.update(_bind(d, "m", "lower_leg_r", "cut", v["s_after"], "bind", fore["skills"]["leechcraft"], 8))
+    _expect("the Medieval Wars", v, c_steps=0, c_after="serious", c_shock=True, h_after="stopped", s_sev="critical",
+            s_shock=True, m_done=True)
+    return v
+
+
+# ---------- the Medieval Wars II: a pilgrims' escort on the road to Hattin, 1187 ----------
+
+def medieval_2(d: Data) -> dict:
+    T, (lead, xb, sgt, bs) = _team(d, "medieval", "latin_east", "escort", ("crossbowman", "mounted_sergeant", "barber_surgeon"),
+                                   avoid=("Raymond", "Guy", "Balian", "Gerard", "Reynald"))
+    from . import prisoners as P
+    Q, WX, SU = d.units["quality"], d.weather, d.supplies
+    # The morning of 4 July: no water since Tur'an, a day's march in the heat, a night of fires and drums.
+    heat = max((h["add"] for h in WX["fatigue"]["heat"] if 32 >= h["high_at_or_over"]), default=0)
+    steps = SU["water"]["thirst_fatigue"] + heat + WX["fatigue"]["night"]["bad"]
+    level = WX["fatigue"]["levels"][min(steps, len(WX["fatigue"]["levels"]) - 1)]
+    pen = level["penalty"]
+    v = {**_man(lead, "lead"), **_man(xb, "xb"), **_man(sgt, "sgt"), **_man(bs, "bs"),
+         "lead_cmd": lead["skills"]["command"], "xb_skill": xb["skills"]["crossbow"], "bs_skill": bs["skills"]["leechcraft"],
+         "followers": sum(n for _, n in T["followers"]), "team": T["name"].lower(),
+         "sgt_kit": d.armor["kits"][sgt["kit"]]["name"].split(" (")[0].lower(), "xb_kit": d.armor["kits"][xb["kit"]]["name"].lower(),
+         "f_thirst": SU["water"]["thirst_fatigue"], "f_heat": heat, "f_night": WX["fatigue"]["night"]["bad"], "f_steps": steps,
+         "f_level": level["name"].lower(), "f_pen": pen, "f_march": level["march"], "water": SU["water"]["carried"]["medieval"],
+         "water_need": next(w["l"] for w in SU["water"]["need"] if 32 <= w["upto"])}
+    # A horse archer's arrow in the crossbowman's arm: he dodges tired.
+    v.update(_hit(d, "a", Q["veteran"]["attack"], 26, 14, xb["defence"] - pen, "bow", "upper_arm_r", "pierce", xb["kit"], xb, 30))
+    # Another at the sergeant's chest: the mail takes a step.
+    v.update(_hit(d, "k", Q["veteran"]["attack"], 19, 30, sgt["defence"] - pen, "bow", "chest_l", "pierce", sgt["kit"], sgt, 44))
+    v.update(_bind(d, "m", "upper_arm_r", "pierce", v["a_after"], "bind", bs["skills"]["leechcraft"], 17))
+    cap = P.capture(d, "medieval", "ayyubid", ["wounded"], 63)
+    ctx, CI = P.context(d, "medieval", "ayyubid"), d.prisoners["circumstances"]
+    v.update(c_roll=cap["roll"], c_total=cap["total"], c_result=cap["result"], c_kill=ctx["capture"][0], c_strip=ctx["capture"][1],
+             c_mod=CI["wounded"]["mod"], c_noq=CI["no_quarter"]["mod"],
+             c_text={"killed": "killed out of hand", "stripped": "stripped and robbed, but alive", "held": "held, with his things"}[cap["result"]])
+    _expect("the Medieval Wars II", v, a_after="serious", a_shock=False, k_steps=1, k_after="light", m_done=True, c_result="stripped")
+    if pen <= 0 or not (v["a_def"] < v["a_droll"] <= xb["defence"]):
+        raise ValueError("book example, the Medieval Wars II: the text has the crossbowman tired, and dodging the arrow fresh")
+    return v
+
+
 # ---------- the Black-Powder Wars: a British company at Albuera, 1811 ----------
 
 def black_powder(d: Data) -> dict:
@@ -139,6 +204,66 @@ def black_powder(d: Data) -> dict:
     v.update(_hit(d, "b", Q["regular"]["attack"], 12, 71, line["defence"], "musket_smoothbore", "thigh_l", "ballistic", line["kit"], line, 40))
     v.update(_bind(d, "m", "thigh_l", "ballistic", v["b_after"], "bind", surgeon["skills"]["leechcraft"], 11))
     _expect("the Black-Powder Wars", v, l_shock=False, b_shock=True, m_done=True)
+    return v
+
+
+# ---------- the Black-Powder Wars II: a Confederate squad in the Sunken Road, Antietam, 1862 ----------
+
+ANTIETAM = ("William", "Max", "Dwight", "Nathan", "Israel", "Thomas", "John", "Francis", "Robert", "George", "Richard",
+            "Winfield", "Alfred", "Daniel", "Hill", "Gordon", "Rodes", "Anderson", "French", "Weber", "Morris", "Kimball",
+            "Meagher", "Caldwell", "Barlow", "Richardson", "Lightfoot", "Colquitt", "Hancock")
+
+
+def black_powder_2(d: Data) -> dict:
+    T, (lead, inf, st) = _team(d, "civil_war", "confederacy", "squad", ("infantry", "steward"), avoid=ANTIETAM)
+    Q, W = d.units["quality"], d.works["hex_works"]["trench"]
+    v = {**_man(lead, "lead"), **_man(inf, "inf"), **_man(st, "st"),
+         "lead_cmd": lead["skills"]["command"], "st_skill": st["skills"]["leechcraft"], "inf_rifle": inf["attack"],
+         "followers": sum(n for _, n in T["followers"]), "team": T["name"].lower(),
+         "x_cover": W["cover_here"], "x_rate": d.units["missile"]["rate"]["rifle_musket"]}
+    bands = d.wounds["combat"]["margin_bands"]["ballistic"]
+    v["band_limb"] = next(b["serious"] for b in bands if "legs" in b["zones"])
+    # A Union ball in the line man's face as he rises over the bank to fire.
+    v.update(_hit(d, "f", Q["regular"]["attack"], 27, 80, inf["defence"], "rifle_musket", "face", "ballistic", inf["kit"], inf, 40))
+    # Barlow's men fire along the lane: a ball in the sergeant's shoulder.
+    v.update(_hit(d, "e", Q["veteran"]["attack"], 8, 61, lead["defence"], "rifle_musket", "shoulder_r", "ballistic", lead["kit"], lead, 40))
+    v.update(_bind(d, "m", "face", "ballistic", v["f_after"], "bind", st["skills"]["leechcraft"], 12))
+    _expect("the Black-Powder Wars II", v, f_sev="serious", f_shock=True, f_passed=True, e_sev="serious", e_shock=True,
+            e_passed=False, m_done=True)
+    if v["f_margin"] >= v["band_limb"]:
+        raise ValueError("book example, the Black-Powder Wars II: the text has the face ball too light to be serious in a limb")
+    return v
+
+
+# ---------- the World Wars II: an airborne stick at the Arnhem road bridge, 1944 ----------
+
+ARNHEM = ("John", "Frost", "Digby", "Freddie", "Gough", "Viktor", "Gräbner", "Gerald", "Lathbury", "Eric", "Mackay")
+
+
+def world_wars_2(d: Data) -> dict:
+    from . import prisoners as P
+    T, (lead, para, at, med) = _team(d, "wwii", "commonwealth", "airborne", ("paratrooper", "grenadier", "medic"), avoid=ARNHEM)
+    Q, U = d.units["quality"], d.units
+    A = U["aftermath"]
+    v = {**_man(lead, "lead"), **_man(para, "para"), **_man(at, "at"), **_man(med, "med"),
+         "lead_cmd": lead["skills"]["command"], "med_skill": med["skills"]["leechcraft"],
+         "followers": sum(n for _, n in T["followers"]), "team": T["name"].lower(),
+         "kit": d.armor["kits"][lead["kit"]]["name"].split(" (")[0].lower().removesuffix(" only"),
+         "ev_motor": A["medevac"]["kinds"]["motor"]["hours"]}
+    # A half-track's machine gun at the paratrooper in an upper window.
+    v.update(_hit(d, "g", Q["veteran"]["attack"], 22, 85, para["defence"], "machine_gun", "upper_arm_l", "ballistic", para["kit"], para, 40))
+    # A panzergrenadier's rifle at the lieutenant crossing the street.
+    v.update(_hit(d, "r", Q["veteran"]["attack"], 19, 63, lead["defence"], "rifle_service", "thigh_r", "ballistic", lead["kit"], lead, 40))
+    v.update(_bind(d, "m", "thigh_r", "ballistic", v["r_after"], "bind", med["skills"]["leechcraft"], 30))
+    # Three days later, the truce: the wounded go to the Germans.
+    CI = d.prisoners["circumstances"]
+    cap = P.capture(d, "wwii", "west", ["surrendered", "wounded"], 47)
+    ctx = P.context(d, "wwii", "west")
+    v.update(c_roll=cap["roll"], c_total=cap["total"], c_result=cap["result"], c_kill=ctx["capture"][0],
+             c_strip=ctx["capture"][1], c_sur=-CI["surrendered"]["mod"], c_wnd=CI["wounded"]["mod"], c_ctx=ctx["name"],
+             c_hazard=f"{ctx['hazard']:g}")
+    _expect("the World Wars II", v, g_sev="serious", g_shock=True, g_passed=True, r_sev="serious", r_shock=True,
+            r_passed=False, m_done=True, c_result="held")
     return v
 
 
@@ -165,6 +290,60 @@ def world_wars(d: Data) -> dict:
     v["s_raw"] = raw
     v.update(_bind(d, "m", "thigh_r", "ballistic", v["g_after"], "bind", sb["skills"]["leechcraft"], 23))
     _expect("the World Wars", v, g_shock=True, s_shock=True, s_sev="critical", s_after="serious", m_done=True)
+    return v
+
+
+# ---------- Korea and Vietnam II: a Gloster section on Hill 235, the Imjin, 1951 ----------
+
+IMJIN = ("James", "Carne", "Mike", "Harvey", "Anthony", "Farrar-Hockley", "Tom", "Brodie")
+
+
+def korea_vietnam_2(d: Data) -> dict:
+    T, (lead, mg, rif, med) = _team(d, "korea", "commonwealth", "squad", ("machine_gunner", "rifleman", "medic"), avoid=IMJIN)
+    Q, U = d.units["quality"], d.units
+    L, H = d.weather["light"]["levels"], U["heroes"]
+    v = {**_man(lead, "lead"), **_man(mg, "mg"), **_man(rif, "rif"), **_man(med, "med"),
+         "lead_cmd": lead["skills"]["command"], "med_skill": med["skills"]["leechcraft"],
+         "followers": sum(n for _, n in T["followers"]), "team": T["name"].lower(),
+         "kit": d.armor["kits"][lead["kit"]]["name"].split(" (")[0].lower().removesuffix(" only"),
+         "n_sight": LATER._sight(d, L["night"]["sight"]), "n_aim": L["night"]["aim"], "n_dusk_aim": L["dusk"]["aim"],
+         "i_attack": U["indirect"]["attack"], "h_bearers": H["bearers"], "h_quarter": H["quarter"]["Korea"]}
+    # A Chinese grenade into the Bren pit: a fragment in the gunner's forearm.
+    v.update(_hit(d, "g", Q["veteran"]["attack"], 24, 90, mg["defence"], "hand_grenade", "forearm_r", "ballistic", mg["kit"], mg, 35))
+    # The battalion's own guns, called down on the hill: a fragment in the section leader's leg.
+    v.update(_hit(d, "s", U["indirect"]["attack"], 28, 95, lead["defence"], "mortar_artillery", "lower_leg_r", "ballistic", lead["kit"], lead, 35))
+    v.update(_bind(d, "m", "lower_leg_r", "ballistic", v["s_after"], "bind", med["skills"]["leechcraft"], 22))
+    _expect("Korea and Vietnam II", v, g_sev="serious", g_passed=True, s_sev="serious", s_passed=True, m_done=True)
+    if "leg" not in v["s_impair"] or "leg" not in H["lamed"]:
+        raise ValueError("book example, Korea and Vietnam II: the text has the section leader lamed")
+    return v
+
+
+# ---------- the Late Wars II: a 3 Para section on Mount Longdon, 1982 ----------
+
+LONGDON = ("Hew", "Pike", "Mike", "Argue", "David", "Collett", "Ian", "McKay", "Carlos", "Carrizo-Salvadores", "Jonathan",
+           "Shaw", "Juan", "Baldini", "Enrique", "Neirotti", "Raúl", "González", "Castañeda", "Milne")
+
+
+def late_wars_2(d: Data) -> dict:
+    T, (lead, mg, rif, med) = _team(d, "modern", "uk_1982", "section", ("machine_gunner", "rifleman", "medic"), avoid=LONGDON)
+    Q, U, L = d.units["quality"], d.units, d.weather["light"]
+    dark, star = L["levels"]["night"], L["night_vision"]["devices"]["starlight"]
+    A = U["aftermath"]
+    v = {**_man(lead, "lead"), **_man(mg, "mg"), **_man(rif, "rif"), **_man(med, "med"),
+         "lead_cmd": lead["skills"]["command"], "med_skill": med["skills"]["leechcraft"],
+         "followers": sum(n for _, n in T["followers"]), "team": T["name"].lower(),
+         "kit": d.armor["kits"][lead["kit"]]["name"].split(" (")[0].lower().removesuffix(" only"),
+         "n_sight": LATER._sight(d, dark["sight"]), "n_aim": dark["aim"], "s_name": star["name"].split(" (")[0].lower(),
+         "s_sight": LATER._sight(d, star["sight"]), "s_aim": star["aim"],
+         "ev_heli": A["medevac"]["kinds"]["helicopter"]["hours"], "ev_camp": A["saved"]["hours"]["field"]}
+    # The marines' heavy machine gun, through a starlight scope, at the rifleman.
+    v.update(_hit(d, "g", Q["regular"]["attack"] - star["aim"], 17, 90, rif["defence"], "machine_gun", "chest_r", "ballistic", rif["kit"], rif, 30))
+    v["g_base"] = Q["regular"]["attack"]
+    # A conscript's bayonet in the trenches on Fly Half.
+    v.update(_hit(d, "b", Q["green"]["attack"], 12, 77, lead["defence"], "bayonet", "forearm_l", "pierce", lead["kit"], lead, 30))
+    v.update(_bind(d, "m", "chest_r", "ballistic", v["g_after"], "bind", med["skills"]["leechcraft"], 14))
+    _expect("the Late Wars II", v, g_sev="serious", g_passed=True, g_lethal=LETHAL["hours"], b_sev="serious", b_shock=False, m_done=True)
     return v
 
 

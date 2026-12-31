@@ -330,7 +330,10 @@ not this repository.
     bounds only from 1914 (commander.bounds_from) and units a plan sends to a hex stay there (commander.plans.sent_stay),
     for 203 Metre Hill; a second Port Arthur battlefield, 30 November 1904 (the summit broken into and retaken), on the
     same ground; the Franco-Prussian War as a war with its wound table from the German medical report (vol. III, pp.
-    94-95: 51,047 wounded by region, read in the Bayerische Staatsbibliothek's scan), no battlefield yet. BENCH
+    94-95: 51,047 wounded by region, read in the Bayerische Staatsbibliothek's scan), no battlefield yet. On the
+    benchmark (run 52895619169): 30 November goes as fought in 34 of 36 (Japanese 28%, Russians 16%); 5 December still
+    5 (the Japanese now lose 18%, from 7%, the Russians 43%: the columns go in but break about a quarter down); the
+    Little Bighorn 28 (14), Custer's companies now losing 91%; the existing battlefields 3,009 of 3,708 (2,995).
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.
@@ -672,9 +675,10 @@ not this repository.
   eleven core chapters and four modules, with a medieval retinue followed through. Five period
   books hold every era's figures and battlefields (`dist/book-medieval.html`,
   `dist/book-black-powder.html`, `dist/book-world-wars.html`, `dist/book-korea-vietnam.html` and
-  `dist/book-late-wars.html`). Each but the medieval book ends with a worked example (the
-  medieval retinue runs through the Rules), worked by `gravewounds/book_examples.py` and
-  `rulebook_later.example`. Still to come: the pictures' files, and Sources and Methods.
+  `dist/book-late-wars.html`), and each has a second book of more battlefields (`dist/book-*-2.html`). Each period book, first and second, ends with a worked example: a team
+  followed through one of its battles (the Rules' own medieval retinue is a Yorkist one, so the
+  medieval books follow a Gotland muster at Visby and an escort to Hattin), worked by
+  `gravewounds/book_examples.py` and `rulebook_later.example`. Still to come: the pictures' files, and Sources and Methods.
   It summarises rather than repeats the docs: the travel map's battle set-up and the
   battlefields are covered in the docs and on the pages, not in the book. It ends with an index of the terms set in bold, each linked to its sections, and prints page numbers (in Chrome and Edge; other browsers may leave them off). The index has no page numbers of its own, only section names.
 - **Playing alone, first cut.** The Rules' *Playing alone* chapter (`templates/rules/15-alone.md`)
