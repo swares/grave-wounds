@@ -61,7 +61,9 @@ on average, with the same spread, as rolling every blow. Shellfire goes the same
 
 After an exchange a unit checks its morale if it lost the exchange in contact (more of its
 men down than it put down), has {{f_trigger}} of its men down, lost {{f_shock}} of its men in
-this exchange, or was struck in the flank or rear. A unit of a side holding its ground (its
+this exchange, or was struck in the flank or rear by men numbering at least {{f_flank_weight}} of its
+own standing. A smaller party in its flank is fought off without the shock: a few horse do not
+break a battalion by finding its side. A unit of a side holding its ground (its
 commander's stance) that stands in a position (in a bunker, dug in, behind works, in buildings or rubble, or lying down in woods or scrub), not
 flanked, has lost the exchange only if it lost more men hand to hand than it put down hand to
 hand, and counts its losses only in an exchange it lost men: a garrison does not break from the

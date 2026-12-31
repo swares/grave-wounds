@@ -1872,7 +1872,7 @@ function strikeAll(us, table, rng, acc, log, field, thinned = null){   // thinne
     const opts = { situation: s.situation, charge, shaken: a.state === "shaken", rout: s.rout, exposed: exposure(b, s.rout), penalty: (s.penalty || 0) - vsHorse };
     const t = takeHurt(b, melee(meleeSide(a, table), meleeSide(b, table), s.men, rng, opts));
     tallyLoss(acc, s, t);
-    acc.flanked[s.dfd] = acc.flanked[s.dfd] || s.situation === "flank" || s.situation === "rear";
+    if (s.situation === "flank" || s.situation === "rear") acc.flanked[s.dfd] += s.men;   // the men who struck it in flank or rear (morale.flank_weight)
     noteBraced(acc, s, a, b);
     log.push(...logged({ kind: s.rout ? "rout" : "melee", ...s }, t));
     if (struck.has(s.att)) continue;
@@ -2270,7 +2270,7 @@ function climbsAt(field, u, e){                    // u is on its ladders agains
 }
 function exchange(units, table, rng, field = null){   // -> {units, log}; works being breached are updated in field
   const us = units.map(copyUnit), n = us.length, log = [];
-  const acc = { lost: new Array(n).fill(0), dead: new Array(n).fill(0), dealt: new Array(n).fill(0), flanked: new Array(n).fill(false), braced: new Array(n).fill(null) };
+  const acc = { lost: new Array(n).fill(0), dead: new Array(n).fill(0), dealt: new Array(n).fill(0), flanked: new Array(n).fill(0), braced: new Array(n).fill(null) };
   toilGoing(us, field);
   const under = new Array(n).fill(false);          // under shellfire or machine-gun fire this exchange (suppression)
   minesAll(us, table, rng, acc, log, field);
@@ -2609,6 +2609,7 @@ function onLadders(us, near, i, field){            // in contact only with enemi
   const foes = near.filter(j => us[j].side !== us[i].side);
   return foes.length > 0 && foes.every(j => climbsAt(field, us[i], us[j]));
 }
+const flankedBy = (M, men, standing) => men > 0 && (!M.flank_weight || men >= M.flank_weight * standing);   // struck in flank or rear by enough men to count (morale.flank_weight; as units._flanked_by)
 function moraleAll(us, occ, before, acc, rng, table, field = null){
   const log = [], broke = [], M = UD.morale;
   us.forEach((u, i) => {
@@ -2616,7 +2617,7 @@ function moraleAll(us, occ, before, acc, rng, table, field = null){
     const near = adjacentUnits(us, occ, i);
     const [down, lost] = vehicleLosses(u, before[i], acc.lost[i]);
     const unit = { quality: u.quality, start: u.start, down, lost, dealt: acc.dealt[i], men: before[i], state: u.state,
-      leader: leaderState(u), flanked: acc.flanked[i], contact: near.some(j => us[j].side !== u.side), friends: near.some(j => us[j].side === u.side && us[j].state === "steady"), dug: low(u) || inBunker(field, u), no_ammo: ammoState(u) === "out", hungry: !!u.hungry, beaten: !!u.beaten,
+      leader: leaderState(u), flanked: flankedBy(M, acc.flanked[i], before[i]), contact: near.some(j => us[j].side !== u.side), friends: near.some(j => us[j].side === u.side && us[j].state === "steady"), dug: low(u) || inBunker(field, u), no_ammo: ammoState(u) === "out", hungry: !!u.hungry, beaten: !!u.beaten,
       holds: !!M.posture && !!u.holding && holdsPosition(us, i, field), hand_lost: acc.hand.lost[i], hand_dealt: acc.hand.dealt[i], braced: !!UD.melee.pikes.holds && acc.braced[i] === true,
       climbing: onLadders(us, near, i, field) };
     unit.stand = !!M.stand && unit.holds && (field?.year || 0) >= M.stand;   // a modern defender holding its position (morale.stand)

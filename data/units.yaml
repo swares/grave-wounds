@@ -1074,6 +1074,12 @@ morale:
   ladders: true
   ladders_give_up: 45
   shaken_by: 20
+  # flank_weight: a strike in the flank or rear counts as one (the flank penalty, a check, and breaking at
+  #   once on a bad failure) only if the men striking it there are at least this share of the unit's own
+  #   standing men; false: any strike at all. At Guilford 80-90 of Washington's or Lee's horse broke
+  #   300-man veteran regiments from steady and rode them down (claude/guilford-study.md). The share is
+  #   a design estimate.
+  flank_weight: 0.25
   mods:
     leader: 10                # a named leader with the unit, up and fighting
     leader_down: -20

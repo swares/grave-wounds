@@ -2829,7 +2829,7 @@ def exchange(d: Data, units: list, table: str, rng, field: dict | None = None) -
     morale), ...}. field: the ground, works and weather (see field_ground); works being
     breached are updated in it, in place."""
     us = [_copy_unit(u) for u in units]
-    lost, dead, dealt, flanked, log = [0] * len(us), [0] * len(us), [0] * len(us), [False] * len(us), []
+    lost, dead, dealt, flanked, log = [0] * len(us), [0] * len(us), [0] * len(us), [0] * len(us), []
     acc = (lost, dead, dealt)
     under = [False] * len(us)                     # under shellfire or machine-gun fire this exchange (suppression)
     _toil_going(d, us, field)
@@ -3461,7 +3461,8 @@ def _strike_all(d: Data, us: list, table: str, rng, acc: tuple, flanked: list, f
         opts = _melee_opts(d, a, b, s)
         t = _take_hurt(b, melee(d, _side(a, table, d), _side(b, table, d), s["men"], rng, **opts))
         _tally(*acc, s, t)
-        flanked[s["dfd"]] = flanked[s["dfd"]] or s["situation"] in ("flank", "rear")
+        if s["situation"] in ("flank", "rear"):            # the men who struck it in flank or rear (morale.flank_weight)
+            flanked[s["dfd"]] += s["men"]
         if braced is not None and not s["rout"]:   # struck hand to hand only by horse, at its front of pikes or bayonets (melee.pikes.holds)
             braced[s["dfd"]] = braced[s["dfd"]] is not False and bool(a.get("mounted")) and s["situation"] == "front" and pike_front(d, b)
         log += _logged({"kind": "rout" if s["rout"] else "melee", **s}, t)
@@ -4883,6 +4884,12 @@ def holds_position(d: Data, us: list, i: int, field: dict | None) -> bool:
     return holds_works(d, field, at or u["pos"], u)
 
 
+def _flanked_by(M: dict, men: int, standing: int) -> bool:
+    """Struck in the flank or rear by enough men to count: any at all, or with morale.flank_weight
+    at least that share of the unit's own standing men."""
+    return men > 0 and (not M.get("flank_weight") or men >= M["flank_weight"] * standing)
+
+
 def _morale_all(d: Data, us: list, occ: dict, before: list, acc: tuple, rng, table: str = "", field: dict | None = None) -> list:
     """Every unit still in the fight checks; any that breaks is struck at once by the enemies
     touching it, every man of them."""
@@ -4894,7 +4901,7 @@ def _morale_all(d: Data, us: list, occ: dict, before: list, acc: tuple, rng, tab
         near = _adjacent_units(d, us, occ, i)
         down, lost_now = _vehicle_losses(d, u, before[i], lost[i])
         unit = {"quality": u["quality"], "start": u["start"], "down": down, "lost": lost_now, "dealt": dealt[i],
-                "men": before[i], "state": u["state"], "leader": leader_state(u), "flanked": flanked[i],
+                "men": before[i], "state": u["state"], "leader": leader_state(u), "flanked": _flanked_by(M, flanked[i], before[i]),
                 "contact": any(us[j]["side"] != u["side"] for j in near),
                 "friends": any(us[j]["side"] == u["side"] and us[j]["state"] == "steady" for j in near),
                 "dug": low(u) or in_bunker(d, field, u), "no_ammo": ammo_state(d, u) == "out",

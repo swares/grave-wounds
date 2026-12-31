@@ -254,7 +254,7 @@ def _field_values(d: Data) -> dict:
         "ammo_mg": round(U["ammunition"]["loads"]["machine_gun"] / (U["missile"]["rate"]["machine_gun"] * U["ammunition"]["burn"])), "ammo_morale": U["morale"]["mods"]["no_ammo"], "worn_hungry": U["morale"]["mods"].get("hungry", -10), "worn_beaten": U["morale"]["mods"].get("beaten", -10), "beaten_days": U["morale"].get("beaten_days", 7), "f_see_into": U["line_of_fire"].get("see_into", 1), "f_crest": U["line_of_fire"].get("crest_clear", 1), "f_rounds": U["exchange_rounds"], "f_tempo": round(1 / M["tempo"]),
         "f_flank": M["flank"]["attack"], "f_rear": M["rear"]["attack"], "f_charge": M["charge"]["attack"], "f_shaken": -M["shaken"]["attack"],
         "f_pikes": M["pikes"]["attack"], "f_charge_move": U["charge_move"], "f_mounted": U["mounted_move"],
-        "f_trigger": _pct(MO["trigger"]), "f_shock": _pct(MO["shock"]), "f_shaken_by": MO["shaken_by"],
+        "f_trigger": _pct(MO["trigger"]), "f_shock": _pct(MO["shock"]), "f_shaken_by": MO["shaken_by"], "f_flank_weight": _pct(MO["flank_weight"]) if MO.get("flank_weight") else None,
         "f_rout": U["rout"]["attack"], "f_rout_x": U["rout"]["exchanges"],
         "f_esc_pen": f"−{U['escalade']['penalty']}%", "f_esc_cross": U["escalade"]["cross"], "f_thrown": f"{U['siege']['thrown']['struck']}%", "f_range_scale": U["range_scale"],
         "f_ground": U["to_ground"]["cover"], "f_tempo_h": f"{H['tempo']:g}", "f_exposure": f"{H['exposure']:g}", "f_duel": H["duel"],
