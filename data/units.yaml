@@ -94,7 +94,8 @@ ground:
   woods: {name: "Woods",        key: "F", move: 2, cover: 20, stops_shot: true, screen: true}
   scrub: {name: "Scrub and orchard", key: "o", move: 2, cover: 10, light: true}   # brush, gorse, orchards, hedgerows, tall grass: thins sight (line_of_fire.thin) and slows as woods do
   marsh: {name: "Marsh",        key: "m", move: 3, no_horse: true, stops_shot: true}
-  slope: {name: "Slope",        key: "s", move: 2, height: 5}                     # the side of a hill: half its height for shooting and close combat
+  slope: {name: "Slope",        key: "s", move: 2, height: 5}
+  fold:  {name: "Fold (dead ground)", key: "d", move: 1, screen: true}                            # a fold or depression in open ground that hides what lies beyond it from fire across it (Mars-la-Tour: the cuirassiers hidden from the fire on their flank); its men see and are seen as in the open                     # the side of a hill: half its height for shooting and close combat
   high:  {name: "High ground",  key: "h", move: 1, height: 10}
   buildings: {name: "Buildings", key: "T", move: 2, cover: 30, stops_shot: true, no_horse: true, hides: true, screen: true}   # houses, walls, yards
   tall:  {name: "Tall buildings", key: "B", move: 3, cover: 40, stops_shot: true, no_horse: true, hides: true, height: 10, screen: true}   # blocks of several storeys: high ground for shooting; the streets between are open ground
@@ -1083,6 +1084,15 @@ morale:
   posture_flank: true
   ladders: true
   ladders_give_up: 45
+  # losing: a unit in contact counts as losing the fight (a check, and its modifier) only when, over
+  #   its last `window` exchanges in contact, the men it lost exceed those it put down by `margin` of
+  #   its men in contact (its men in the hexes touching an enemy; at least one); the modifier is
+  #   losing_per_man for each such share, not each man. Before, any exchange it lost by a man counted,
+  #   for the whole unit: at Vimy the 2,400 of the first wave, about 180 of them fighting at the
+  #   front trench, broke under 6% down losing by a man or two an exchange (the project's
+  #   ten-mismatches-study, follow-up 12). From the morale redesign (docs/morale-redesign.md, T1, T7):
+  #   the window and the twentieth are ours. Asked and answered, 31 December 2026. null: the old rule.
+  losing: {window: 3, margin: 0.05}
   shaken_by: 20
   mods:
     leader: 10                # a named leader with the unit, up and fighting

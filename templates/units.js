@@ -688,7 +688,8 @@ function moraleMods(mods, u){
   if (u.no_ammo) m += mods.no_ammo || 0;
   if (u.hungry) m += mods.hungry || 0;           // from the march: rations gone, or beaten days before (field.html forceState)
   if (u.beaten) m += mods.beaten || 0;
-  m -= Math.min(mods.losing_cap, mods.losing_per_man * Math.max(0, (u.lost || 0) - (u.dealt || 0)));
+  const steps = u.losing_excess === undefined ? Math.max(0, (u.lost || 0) - (u.dealt || 0)) : Math.floor(Math.max(0, u.losing_excess) / u.losing_step);   // morale.losing: by twentieths of its men in contact over the window
+  m -= Math.min(mods.losing_cap, mods.losing_per_man * steps);
   return m;
 }
 function failedState(mo, u, by, rallying = false){   // a failed check; a failed rally (rallying) leaves it shaken
@@ -700,7 +701,7 @@ function morale(u0, roll){                       // {check, target, state}; hold
   const M = UD.morale, u = (M.posture_flank && u0.holds) || u0.climbing ? { ...u0, flanked: false } : u0;   // on its ladders, only the wall's defenders touch it (morale.ladders)
   if (u.state === "broken") return { check: false, target: null, state: "broken" };
   const byHand = !!M.posture_hand && u.holds && !u.flanked;   // holding a position: lost the fight hand to hand, not men lost to fire from afar (morale.posture_hand)
-  const losing = !u.braced && !u.climbing && (byHand ? (u.hand_lost || 0) > (u.hand_dealt || 0) : (u.lost || 0) > (u.dealt || 0)) && u.contact;   // a front of pikes or bayonets struck only by horse at its front does not count as losing (melee.pikes.holds), nor men on their ladders (morale.ladders)
+  const losing = !u.braced && !u.climbing && u.contact && (u.losing_excess !== undefined ? u.losing_excess >= u.losing_step : byHand ? (u.hand_lost || 0) > (u.hand_dealt || 0) : (u.lost || 0) > (u.dealt || 0));   // morale.losing: over its last exchanges in contact, by a share of its men in contact   // a front of pikes or bayonets struck only by horse at its front does not count as losing (melee.pikes.holds), nor men on their ladders (morale.ladders)
   const attrition = u.down >= (u.fights_on && M.fight_on ? M.fight_on : M.trigger) * u.start && (u.lost > 0 || !(u.holds && !u.flanked));   // past a quarter down (half, morale.fight_on, for a side that fights on): every exchange in the open; holding a position, only when it lost men (morale.posture)
   const struck = attrition || u.lost >= M.shock * Math.max(1, u.men) || u.flanked || losing;
   const rally = u.state === "shaken" && !u.contact;
@@ -2620,6 +2621,7 @@ function moraleAll(us, occ, before, acc, rng, table, field = null){
       holds: !!M.posture && !!u.holding && holdsPosition(us, i, field), hand_lost: acc.hand.lost[i], hand_dealt: acc.hand.dealt[i], braced: !!UD.melee.pikes.holds && acc.braced[i] === true,
       climbing: onLadders(us, near, i, field) };
     unit.fights_on = !!u.fights_on;   // its side fights on (orders.yaml fight_on): attrition from morale.fight_on
+    losingWindow(M, u, unit, us, occ, i);
     unit.stand = !!M.stand && unit.holds && (field?.year || 0) >= M.stand;   // a modern defender holding its position (morale.stand)
     const m = morale(unit, rng.randint(1, 100));
     if (m.check) log.push({ kind: "morale", unit: i, target: m.target, from: u.state, state: m.state });
@@ -2630,6 +2632,21 @@ function moraleAll(us, occ, before, acc, rng, table, field = null){
   });
   for (const j of broke) log.push(...routStrike(us, occ, j, table, rng, field));
   return log;
+}
+function contactMen(us, occ, i, men){             // its men in the hexes touching an enemy: its men a hex times those hexes (as units._contact_men)
+  const u = us[i], hexes = footprint(u).flat();
+  const touching = hexes.filter(h => [0, 1, 2, 3, 4, 5].some(dn => { const j = occ[hk(step(h, dn))]; return j !== undefined && j !== i && us[j].side !== u.side }));
+  return men * touching.length / Math.max(1, hexes.length);
+}
+function losingWindow(M, u, unit, us, occ, i){   // morale.losing: its last `window` exchanges in contact, the men it lost against those it put down (hand to hand only where morale.posture_hand counts so) (as units._losing_window)
+  const L = M.losing;
+  if (!L) return;
+  if (!unit.contact){ delete u.losing_log; return }
+  const byHand = !!M.posture_hand && unit.holds && (!!M.posture_flank || !unit.flanked);
+  const entry = byHand ? [unit.hand_lost || 0, unit.hand_dealt || 0] : [unit.lost || 0, unit.dealt || 0];
+  u.losing_log = [...(u.losing_log || []), entry].slice(-L.window);
+  unit.losing_excess = u.losing_log.reduce((s, [l, d]) => s + l - d, 0);
+  unit.losing_step = Math.max(1, L.margin * contactMen(us, occ, i, unit.men));
 }
 function routStrike(us, occ, j, table, rng, field = null){   // a unit that has just broken is struck by every man touching it (rout.modern: the front ranks)
   const log = [];
