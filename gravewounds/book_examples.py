@@ -1,8 +1,8 @@
 """The period books' worked examples (templates/books/<book>/example.md): a team made with seeded
 dice in each book's own era, and a fight worked through with the game's rules and chosen dice
 (each die is given in the text). The Vietnam squad is rulebook_later.example; the medieval
-retinue runs through the Rules. Values: bx (the Black-Powder Wars), wx (the World Wars), mx (the
-Late Wars)."""
+retinue runs through the Rules. Values: gx (the Medieval Wars), bx (the Black-Powder Wars), wx (the
+World Wars), mx (the Late Wars)."""
 from __future__ import annotations
 
 from . import combat as C
@@ -16,20 +16,23 @@ STATES = {"defend_only": "only defend", "stunned": "do nothing, stunned,", "out"
 
 
 def values(d: Data) -> dict:
-    return {"bx": black_powder(d), "wx": world_wars(d), "mx": late_wars(d)}
+    return {"gx": medieval(d), "bx": black_powder(d), "wx": world_wars(d), "mx": late_wars(d)}
 
 
 # ---------- shared ----------
 
-def _team(d: Data, era: str, region: str, template: str, careers: tuple) -> tuple[dict, list]:
+def _team(d: Data, era: str, region: str, template: str, careers: tuple, avoid: tuple = ()) -> tuple[dict, list]:
     """The first seeded team that has every named career and whose named men's first names
-    and surnames all differ: (its template's entry, [leader, then one man per career])."""
+    and surnames all differ, none of them in `avoid` (names the battle's own leaders bear):
+    (its template's entry, [leader, then one man per career])."""
     from .team import make_team
     from .units import SeededDice
     for seed in range(3, 300):
         team = make_team(d, era, region, template, "roll", SeededDice(seed))
         men = [team[0]] + [next((c for c in team[1:] if c["career"] == k), None) for k in careers]
         if None in men:
+            continue
+        if any(m["name"].split()[0] in avoid for m in men):
             continue
         if all(len({m["name"].split()[i] for m in men}) == len(men) for i in (0, -1)):
             T = next(t for t in d.teams[era]["templates"] if t["id"] == template)
@@ -118,6 +121,32 @@ def _bind(d: Data, p: str, loc: str, mech: str, sev: str, how: str, skill: int, 
     r = C.first_aid(d, how, fx, d.loc[loc]["zone"] in ("arms", "legs"), skill, roll)
     return {f"{p}_roll": roll, f"{p}_skill": skill, f"{p}_done": r["done"], f"{p}_from": fx["bleed"], f"{p}_after": r["bleed"],
             f"{p}_steps": d.wounds["combat"]["first_aid"]["bind"]}
+
+
+# ---------- the Medieval Wars: a Gotland farmers' muster at Visby, 1361 ----------
+
+def medieval(d: Data) -> dict:
+    T, (lead, young, arch, fore) = _team(d, "medieval", "baltic", "muster", ("spearman", "archer", "forester"))
+    U, Q, F = d.units, d.units["quality"], d.units["formations"]
+    kit = d.armor["kits"][lead["kit"]]
+    v = {**_man(lead, "lead"), **_man(young, "yng"), **_man(arch, "arc"), **_man(fore, "for"),
+         "lead_cmd": lead["skills"]["command"], "lead_polearm": lead["skills"]["polearm"], "arc_bow": arch["skills"]["bow"],
+         "for_skill": fore["skills"]["leechcraft"],
+         "followers": sum(n for _, n in T["followers"]), "team": T["name"].lower(), "kit": kit["name"].split(": ")[-1].replace(", ", " and a "),
+         "x_close": F["close"]["per_hex"], "x_xbow": U["missile"]["rate"]["crossbow"], "x_bow": U["missile"]["rate"]["bow"],
+         "q_green": Q["green"]["nerve"], "q_vet": Q["veteran"]["attack"]}
+    if armor_at(d, lead["kit"], "lower_leg_r"):
+        raise ValueError("book example, the Medieval Wars: the text has the levy's legs bare")
+    # A Danish bolt through the archer's mail coif, before the lines meet.
+    v.update(_hit(d, "c", Q["regular"]["attack"], 23, 62, arch["defence"], "crossbow", "skull_l", "pierce", arch["kit"], arch, 40))
+    # A man-at-arms' sword on the leader's head: the same coif turns the cut.
+    v.update(_hit(d, "h", Q["veteran"]["attack"], 14, 88, lead["defence"], "sword", "skull_r", "cut", lead["kit"], lead, 30))
+    # The same sword below the shield, into the youngest man's bare shin.
+    v.update(_hit(d, "s", Q["veteran"]["attack"], 4, 81, young["defence"], "sword", "lower_leg_r", "cut", young["kit"], young, 55))
+    v.update(_bind(d, "m", "lower_leg_r", "cut", v["s_after"], "bind", fore["skills"]["leechcraft"], 8))
+    _expect("the Medieval Wars", v, c_steps=0, c_after="serious", c_shock=True, h_after="stopped", s_sev="critical",
+            s_shock=True, m_done=True)
+    return v
 
 
 # ---------- the Black-Powder Wars: a British company at Albuera, 1811 ----------
