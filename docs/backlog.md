@@ -320,7 +320,12 @@ not this repository.
     and other weapons, pooled by the war's weapon mix), and 203 Metre Hill on 5 December 1904 as the prologue of The
     World Wars II. Numbers but the 9th Company's are ours; the two keeps' places and the saps are drawn by hand. The
     bayonet's charge (commander.bayonet) now goes on the unit's own men's odds (Bull Run). The 1870/71 Sanitäts-Bericht
-    vol. III is not online in the scans found (BSB has vols. 1, 4, 5, 6). BENCH
+    vol. III is digitised by the Bayerische Staatsbibliothek (urn:nbn:de:bvb:12-bsb11484574-6, with parts 3,1 and 3,2) but
+    could not be opened from the session; its regional table is still to read. On the benchmark (run 52874408167): 203
+    Metre Hill goes as fought in 5 of 36, the Japanese losing 7% and the Russians 30%: the storming columns stop on the
+    crest's edge with the keeps steady and the supports behind them (the attackers far lighter than the accounts'
+    8,000), recorded, not tuned. Bull Run unchanged within the spread (the bayonet's own odds); the other fields 2,990
+    of 3,744 (2,995), Antietam 25 (28).
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.
