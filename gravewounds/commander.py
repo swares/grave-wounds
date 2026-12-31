@@ -1283,12 +1283,24 @@ def _order(d: Data, us: list, i: int, ctx: tuple, roll: int) -> dict | None:
     return _move_order(d, us, i, t, ctx)
 
 
+def _kept_there(d: Data, us: list, i: int, o: dict | None, field: dict | None) -> dict | None:
+    """A unit a plan sent to a hex (commit, to), once there, moves no further from it than the
+    objective's hold distance: it stays where it was sent (commander.plans.sent_stay)."""
+    u = us[i]
+    if not (d.units["commander"].get("plans") or {}).get("sent_stay") or not u.get("sent") or not u.get("plug") or not o or not o.get("pos"):
+        return o
+    hold = U.objective_radii(d, {**(field or {}), "objective": u["plug"], "objective_radius": None})[1]
+    if U.off_objective(d, u, u["plug"]) > hold:
+        return o                                  # not there yet
+    return None if U.off_objective(d, {**u, "pos": o["pos"]}, u["plug"]) > hold else o
+
+
 def _order_one(d: Data, us: list, i: int, ctx: tuple, at: tuple, roll: int) -> dict | None:
     """Unit i's order this move, or None: its own, gone to ground under fire, an air controller's,
     marked if it goes to plug a gap. ctx: (size, field, stance, known, exchange); at: (aim, table)."""
     (size, field, stance, known, exchange), (aim, table) = ctx, at
     o = _down_under_fire(d, us, i, _order(d, us, i, (size, _plugging(_aim(us, i, aim), us[i]), stance, known, exchange), roll), stance, table)
-    o = _spotter(d, us, i, o, (size, field, stance, known)) or o
+    o = _kept_there(d, us, i, _spotter(d, us, i, o, (size, field, stance, known)) or o, field)
     if o and us[i].get("plug") and o["act"] in ("advance", "fall_back"):
         o = {**o, "gap": True}                    # going to plug the gap, not the side's objective
     return o
@@ -1366,7 +1378,7 @@ def _start_task(d: Data, us: list, i: int, k: int, st: dict, exchange) -> None:
         u["reserve"] = False
     if do == "commit":
         if st.get("to"):
-            u["plug"] = list(st["to"])
+            u["plug"], u["sent"] = list(st["to"]), True   # sent: a plan sent it there, it stays (commander.plans.sent_stay)
         return
     u["task"] = {"step": k, "do": do, **({"reserve": True} if was else {}), **({"charge": True} if do == "envelop" and st.get("charge") else {})}
     if do == "withdraw_if":
@@ -2633,7 +2645,7 @@ def _best(d: Data, us: list, i: int, t: int, ctx: tuple) -> dict | None:
     storm = storming(d, u, tu, field, stance)
     shooter, charge = shoots(d, u) and not storm, may_charge(d, u, tu, stance, bool(storm), 0 if storm == "bayonet" else support(d, us, i))   # the bayonet on a hurt target: its own men's odds (commander.bayonet)
     best = _first_move(d, base, i, tu, (size, field), (charge, hold, shooter, storm))
-    if storm and not (best and best[2]["charge"]) and bounding(d, us, i, t):   # storming in bounds: down and firing after a bound that drew fire
+    if storm and not (best and best[2]["charge"]) and ((field or {}).get("year") or 0) >= (d.units["commander"].get("bounds_from") or 0) and bounding(d, us, i, t):   # storming in bounds (from commander.bounds_from): down and firing after a bound that drew fire
         return None if u.get("prone") else {"act": "ground", "target": t}
     if best is None:
         f = keep_front(u, U.bearing(u["pos"], tu["pos"]))

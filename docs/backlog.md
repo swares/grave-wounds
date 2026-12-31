@@ -326,6 +326,14 @@ not this repository.
     crest's edge with the keeps steady and the supports behind them (the attackers far lighter than the accounts'
     8,000), recorded, not tuned. Bull Run unchanged within the spread (the bayonet's own odds); the other fields 2,990
     of 3,744 (2,995), Antietam 25 (28).
+  - Follow-up (30 December 2026; claude/benchmark-overview-dec30, claude/franco-prussian-wounds-research): storming in
+    bounds only from 1914 (commander.bounds_from) and units a plan sends to a hex stay there (commander.plans.sent_stay),
+    for 203 Metre Hill; a second Port Arthur battlefield, 30 November 1904 (the summit broken into and retaken), on the
+    same ground; the Franco-Prussian War as a war with its wound table from the German medical report (vol. III, pp.
+    94-95: 51,047 wounded by region, read in the Bayerische Staatsbibliothek's scan), no battlefield yet. On the
+    benchmark (run 52895619169): 30 November goes as fought in 34 of 36 (Japanese 28%, Russians 16%); 5 December still
+    5 (the Japanese now lose 18%, from 7%, the Russians 43%: the columns go in but break about a quarter down); the
+    Little Bighorn 28 (14), Custer's companies now losing 91%; the existing battlefields 3,009 of 3,708 (2,995).
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.

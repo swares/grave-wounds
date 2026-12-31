@@ -847,7 +847,9 @@ general. All its numbers are in units.yaml `commander`.
     upright into two machine guns at Goose Green and breaking in three minutes. Measured on 24
     runs of every battlefield: 628 of 888 from 620; Hamburger Hill 18 to 23, the morale
     targets unchanged. Goose Green still does not match (British losses 63% to 55%): the bound
-    after a lull still goes into machine guns nothing has pinned.
+    after a lull still goes into machine guns nothing has pinned. Only on battlefields of 1914
+    on (`commander.bounds_from`, 30 December 2026): at 203 Metre Hill in 1904 it left the 7th
+    Division's columns lying under the keeps' machine guns all day; the Japanese went up in rushes.
   - **Every advance** (`commander.bounds_all`). In the wars of fire and movement (WWII on, by
     the wound table's war), the same holds for any attacking modern foot unit, not only one
     storming works: fired on in the last exchange, it goes to ground and fires rather than
@@ -907,7 +909,10 @@ general. All its numbers are in units.yaml `commander`.
     reserve unit nearest where that unit stood at its side's last move, and that unit goes
     to plug the gap: it treats that hex as its own objective (attacking or holding as its
     side does, within 1 hex of it), going for the enemy only as a unit does on the way to an
-    objective. If it breaks in turn, the next reserve goes where it stood.
+    objective. If it breaks in turn, the next reserve goes where it stood. A unit a battlefield's
+    plan commits to a hex (`commit` with `to`), once there, goes no further from it than the
+    objective's hold distance (`commander.plans.sent_stay`, 30 December 2026): at 203 Metre Hill
+    the supports reached the crest and walked back down to the rear.
   - The log says why ("committed from the reserve: one of its units has broken; they go to
     plug the gap at 31,21, where it stood").
 - **Narrowing to fit the ground.** Attacking, a formed unit (hand to hand, close order) out of

@@ -1,0 +1,36 @@
+id: franco-prussian-1870-71-wounded
+order: 23.5
+name: "Franco-Prussian War 1870-71 - wounded (German hospital records)"
+label: "Wounded: German hospitals, 1870-71"
+battle: "Franco-Prussian War"
+context: "German soldiers wounded in the war with France and recorded in the hospitals, by the region hit. Men who reached a hospital alive."
+variant: evidence
+weapon_bias: pooled
+weapons: [breechloader, artillery_acw, revolver, saber, lance, bayonet]
+modifiers: [attacker_higher, attacker_lower, target_fleeing, behind_cover]
+confidence: historical
+confidence_note: "Region counts are from the source, by its own regions (joints apart). The split inside each region uses body exposure (design estimate); the elbow and wrist go to the bones either side, the hip joint to the thigh, the ankle to the foot."
+armor_note: >
+  Records of the wounded who reached a hospital, so instant kills are missing: head and trunk hits are
+  under-counted. The trunk's share (31%) is still higher than the Civil War wounded records' (18%).
+sources:
+  - "Sanitäts-Bericht über die Deutschen Heere im Kriege gegen Frankreich 1870/71, vol. III, Allgemeiner Theil (Berlin: Mittler, 1890), pp. 94-95, 'Uebersicht über die Häufigkeit einiger hauptsächlicher Wundkrankheiten bei Deutschen Verwundeten', column a: German wounded set out in the special part: skull 3,881, face 2,130, neck 600, chest 10,223, abdomen 5,743 (head and trunk 22,577); shoulder joint 547, upper arm 3,041, elbow joint 1,129, forearm 2,057, wrist 357, hand and fingers 7,109 (upper limbs 14,240); hip joint 128, thigh 4,173, knee joint 1,428, lower leg 4,428, ankle 496, foot 3,577 (lower limbs 14,230); total 51,047. Read in the Bayerische Staatsbibliothek's scan (urn:nbn:de:bvb:12-bsb11484574-6)."
+status: "Historical at the source's regions; the shares are each count over 51,047 (our calculation, rounded to two places)."
+regions:
+  - {label: "Skull", locs: [skull_l, skull_r], pct: 7.60}
+  - {label: "Face", locs: [face], pct: 4.17}
+  - {label: "Neck", locs: [neck], pct: 1.18}
+  - {label: "Chest", locs: [chest_l, chest_r, back_upper], pct: 20.03}
+  - {label: "Abdomen", locs: [abdomen, groin, back_lower], pct: 11.25}
+  - {label: "Shoulder joint", locs: [shoulder_l, shoulder_r], pct: 1.07}
+  - {label: "Upper arm", locs: [upper_arm_l, upper_arm_r], pct: 5.96}
+  - {label: "Elbow joint", locs: [upper_arm_l, upper_arm_r, forearm_l, forearm_r], pct: 2.21}
+  - {label: "Forearm", locs: [forearm_l, forearm_r], pct: 4.03}
+  - {label: "Wrist", locs: [forearm_l, forearm_r, hand_l, hand_r], pct: 0.70}
+  - {label: "Hand and fingers", locs: [hand_l, hand_r], pct: 13.93}
+  - {label: "Hip joint", locs: [thigh_l, thigh_r], pct: 0.25}
+  - {label: "Thigh", locs: [thigh_l, thigh_r], pct: 8.17}
+  - {label: "Knee joint", locs: [knee_l, knee_r], pct: 2.80}
+  - {label: "Lower leg", locs: [lower_leg_l, lower_leg_r], pct: 8.67}
+  - {label: "Ankle", locs: [foot_l, foot_r], pct: 0.97}
+  - {label: "Foot", locs: [foot_l, foot_r], pct: 7.01}

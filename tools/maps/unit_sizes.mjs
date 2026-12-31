@@ -538,6 +538,18 @@ export const UNIT_SIZES = {
     "Companies of the 14th and 27th Regiments (reserve)": "battalion",
     "9th Company, 5th East Siberian Rifles (coming up)": "company",
   },
+  "hill203-nov30-1904": {
+    "1st and 15th Regiments, storming from the west saps": "regiment",
+    "38th Reserve Regiment, storming from the north saps": "regiment",
+    "Bombing parties with the storming columns": "company",
+    "7th Division companies, sent forward": "battalion",
+    "Riflemen in the east keep (5th East Siberian Rifles)": "battalion",
+    "Riflemen in the west keep (5th East Siberian Rifles)": "battalion",
+    "Machine guns in the keeps": "section",
+    "Sailors' 6th Company (reserve)": "company",
+    "Non-combatant companies of the 14th and 16th Regiments (reserve)": "battalion",
+    "Sailors' machine guns on Akasaka-yama": "section",
+  },
   "goosegreen-1982": {
     "A Company, 2 Para (in the gorse gully)": "company",
     "B Company, 2 Para (on the open slope)": "company",

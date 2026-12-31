@@ -1201,7 +1201,7 @@ aftermath:
   # the wounded as commonly cited (about 14% in the Civil War, 8% in WWI, 4.5% in WWII, 2.5% in
   # Korea and Vietnam).
   medevac:
-    battles: {"American Civil War": wagon, "American Indian Wars": wagon, "Russo-Japanese War": wagon, "WWI": motor, "WWII": motor, "Korea": helicopter,
+    battles: {"American Civil War": wagon, "American Indian Wars": wagon, "Franco-Prussian War": wagon, "Russo-Japanese War": wagon, "WWI": motor, "WWII": motor, "Korea": helicopter,
               "Vietnam": helicopter, "Late 20th century": helicopter, "Iraq & Afghanistan": helicopter}
     kinds:
       wagon: {name: "Ambulance wagons", hours: 50, minutes: 10}
@@ -1435,7 +1435,11 @@ commander:
   #   The drill books (Dundas 1792; Smyth's 1812 regulations, the passage of lines) have it done
   #   by files or through intervals; no time found: 3 is our estimate. Design choice (asked and
   #   answered, 3 November 2026).
-  plans: {flank: 12, relieve: 3}
+  # plans.sent_stay: a unit a battlefield's plan sends to a hex (commit with to), once there, goes no
+  #   further from it than the objective's hold distance. At 203 Metre Hill the 7th Division's
+  #   supports reached the crest, killed the machine guns there and walked back down to the rear
+  #   (claude/benchmark-overview-dec30). Design choice (asked and answered, 30 December 2026).
+  plans: {flank: 12, relieve: 3, sent_stay: true}
   # planner (docs/units.md, The procedural planner): the commander's own plan, for a side with none.
   # A way round the enemy's end is open if it keeps `flank_gap` hexes clear of the end and of every
   # other enemy it knows of, and its ground costs on average no more than `going` times open ground.
@@ -1511,6 +1515,11 @@ commander:
   # 2 Para took Darwin Hill (self-play: walking upright into two machine guns, A Company broke
   # in three minutes). Design choice.
   bounds: true
+  # bounds_from: storming in bounds only on battlefields of this year or later. At Port Arthur in
+  # 1904 the Japanese went up 203 Metre Hill in rushes; with bounds the 7th Division's columns lay
+  # under the keeps' machine guns all day and never closed (claude/benchmark-overview-dec30).
+  # Design choice (asked and answered, 30 December 2026).
+  bounds_from: 1914
   # bounds_all: the wars (by the wound table) of fire and movement: there, attacking, any modern
   #   foot unit that heeds cover (as bounds) and was fired on in the last exchange, even if no one
   #   fell, goes to ground and fires rather than walking on to a better hex or the objective,
@@ -1598,7 +1607,7 @@ narrator:
     plain: {name: "Plain and neutral", style: "a plain, modern summary in the third person, with no period flavour"}
   battles: {"Crusades": chronicle, "Visby 1361": chronicle, "Wars of the Roses": chronicle, "Thirty Years' War": dispatch,
             "American Revolution": dispatch, "Napoleonic Wars": dispatch, "War of 1812": dispatch, "Crimean War": dispatch,
-            "American Civil War": dispatch, "American Indian Wars": dispatch, "Russo-Japanese War": dispatch, "WWI": war_diary, "WWII": war_diary,
+            "American Civil War": dispatch, "American Indian Wars": dispatch, "Franco-Prussian War": dispatch, "Russo-Japanese War": dispatch, "WWI": war_diary, "WWII": war_diary,
             "Korea": war_diary, "Vietnam": war_diary, "Late 20th century": sitrep, "Iraq & Afghanistan": sitrep}
   default: war_diary
   words: 70

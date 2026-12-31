@@ -115,6 +115,18 @@ hill203-1904:
         to: [53, 25]
         when: {exchange: 61}
 
+hill203-nov30-1904:
+  source: "Norregaard, The Great Siege, p. 252 (project doc port-arthur-research)"
+  note: >-
+    The 7th Division's companies go forward from the parallels to the crest an hour in, sent "in steadily-increasing
+    numbers" after the first day (Norregaard); the hour is ours.
+  sides:
+    0:
+      - units: ["7th Division companies, sent forward"]
+        do: commit
+        to: [53, 25]
+        when: {exchange: 61}
+
 goosegreen-1982:
   source: "https://en.wikipedia.org/wiki/Battle_of_Goose_Green; project doc hold-or-give-way (goosegreen-1982); docs/selfplay-review.md (Goose Green)"
   note: >-

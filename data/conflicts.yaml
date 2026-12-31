@@ -457,6 +457,33 @@ conflicts:
       - "US Surgeon General's Office, Circular No. 3 (1871), 'Arrow-Wounds', pp. 144-161 (archive.org: reportofsurgical00unituoft). Places, tribes, units and the note on firearms and bows are from the case reports and Dr. Muller's note there."
       - "Rawhide shields: general ethnographic description, not from the report."
 
+  "Franco-Prussian War":
+    period: "1870-1871 (German hospital records)"
+    map: {bbox: [-2, 45, 12, 53], sites: [{name: Sedan, lat: 49.70, lon: 4.94}, {name: Metz, lat: 49.12, lon: 6.18}, {name: Gravelotte, lat: 49.11, lon: 6.03, context: true}, {name: Mars-la-Tour, lat: 49.10, lon: 5.89, context: true}, {name: Paris, lat: 48.86, lon: 2.35, context: true}]}
+    summary: >
+      Prussia and the German states against the French Second Empire, then the Government of
+      National Defence. Breech-loaders on both sides (the Dreyse needle gun against the longer-
+      ranged Chassepot), Krupp's steel breech-loading guns, and the French mitrailleuse. The
+      Germans won at Spicheren, Wörth, Mars-la-Tour and Gravelotte, encircled the Emperor's army
+      at Sedan and besieged Metz and Paris. The German army's medical report counted its wounded
+      by the region hit; the table here is built from those counts.
+    sides:
+      - name: "Germans"
+        who: "The Prussian army and those of the North German Confederation, Bavaria, Württemberg and Baden."
+        armour: "None for the infantry (the spiked Pickelhaube is leather); cuirassiers still wore the breastplate."
+        look: {colour: "#2f3a5a", hat: field_cap, beard: moustache}
+      - name: "French"
+        who: "The Imperial army, then the Government of National Defence's armies and the Garde Mobile."
+        armour: "None for the infantry; cuirassiers still wore the breastplate."
+        look: {colour: "#2f3f6e", trousers: "#a3262b", hat: kepi, beard: beard}
+    examples:
+      - {name: "Prussian infantryman", side: "Germans", kit: none, weapon: breechloader, notes: "Dreyse needle gun."}
+      - {name: "French infantryman", side: "French", kit: none, weapon: breechloader, notes: "Chassepot rifle, sighted to 1,200 metres."}
+      - {name: "Uhlan", side: "Germans", kit: none, weapon: lance, notes: "Lancer of the German cavalry."}
+      - {name: "French cuirassier", side: "French", kit: none, weapon: saber, notes: "Breastplate and heavy sabre."}
+    sources:
+      - "Sanitäts-Bericht über die Deutschen Heere im Kriege gegen Frankreich 1870/71, vol. III (1890), pp. 94-95 (project doc franco-prussian-wounds-research). Arms and dress: general description, not from the report."
+
   "Russo-Japanese War":
     period: "1904-1905 (Port Arthur)"
     map: {bbox: [116, 34, 128, 43], sites: [{name: Port Arthur, lat: 38.81, lon: 121.25}, {name: 203 Metre Hill, lat: 38.83, lon: 121.19, context: true}, {name: Mukden, lat: 41.80, lon: 123.43, context: true}]}

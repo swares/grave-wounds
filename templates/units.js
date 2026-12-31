@@ -3010,9 +3010,16 @@ function hackThrough(us, side, [field, stance], orders){   // attacking, a unit 
   });
   return out;
 }
+function keptThere(us, i, o, field){               // a unit a plan sent to a hex (commit, to), once there, moves no further from it than the objective's hold distance: it stays where it was sent (commander.plans.sent_stay) (as commander._kept_there)
+  const u = us[i];
+  if (!UD.commander.plans?.sent_stay || !u.sent || !u.plug || !o?.pos) return o;
+  const hold = objectiveRadii({ ...field, objective: u.plug, objective_radius: null })[1];
+  if (offObjective(u, u.plug) > hold) return o;     // not there yet
+  return offObjective({ ...u, pos: o.pos }, u.plug) > hold ? null : o;
+}
 function orderOne(us, i, [size, field, stance, known, exchange], [aim, table], roll){   // unit i's order this move, or null: its own, gone to ground under fire, an air controller's, marked if it goes to plug a gap (as commander._order_one)
   const o1 = downUnderFire(us, i, unitOrder(us, i, [size, plugging(aimOf(us, i, aim), us[i]), stance, known, exchange], roll), stance, table);
-  const o0 = spotter(us, i, o1, [size, field, stance, known]) || o1;
+  const o0 = keptThere(us, i, spotter(us, i, o1, [size, field, stance, known]) || o1, field);
   return o0 && us[i].plug && (o0.act === "advance" || o0.act === "fall_back") ? { ...o0, gap: true } : o0;   // going to plug the gap, not the side's objective
 }
 const formed = u => !("range" in FD.weapons[u.weapon]) && u.formation !== "open" && !u.vehicle;   // close-order men who fight hand to hand
@@ -3731,7 +3738,7 @@ function startTask(us, i, k, st, exchange){        // step k's task on unit i (a
   u.steps = [...(u.steps || []), k];
   const was = !!u.reserve;
   if (d !== "withdraw_if") u.reserve = false;
-  if (d === "commit"){ if (st.to) u.plug = [...st.to]; return }
+  if (d === "commit"){ if (st.to){ u.plug = [...st.to]; u.sent = true } return }   // sent: a plan sent it there, it stays (commander.plans.sent_stay)
   u.task = { step: k, do: d, ...(was ? { reserve: true } : {}), ...(d === "envelop" && st.charge ? { charge: true } : {}) };
   if (d === "withdraw_if") u.withdraw = { at: exchange ?? 0, to: typeof st.to === "string" ? st.to : [...st.to] };
   else if (d === "envelop") u.via = st.via.map(h => [...h]);
@@ -4361,7 +4368,7 @@ function bestOrder(us, i, t, [size, field, stance, known]){   // the best-scorin
   const storm = storming(u, tu, field, stance);
   const shooter = shoots(u) && !storm, charge = mayCharge(u, tu, stance, !!storm, storm === "bayonet" ? 0 : support(us, i));   // the bayonet on a hurt target: its own men's odds, no friends counted (commander.bayonet)
   const best = firstMove(base, i, tu, [size, field], [charge, hold, shooter, storm]);
-  if (storm && !best?.[2].charge && bounding(us, i, t)) return u.prone ? null : { act: "ground", target: t };   // storming in bounds: down and firing after a bound that drew fire
+  if (storm && !best?.[2].charge && (field?.year || 0) >= (UD.commander.bounds_from || 0) && bounding(us, i, t)) return u.prone ? null : { act: "ground", target: t };   // storming in bounds (from commander.bounds_from): down and firing after a bound that drew fire
   if (best === null){
     const f = keepFront(u, bearing(u.pos, tu.pos));
     const g = turnToward(base, i, f, [size, field]);   // no hex it likes is in reach: it turns where it stands, as far toward the target as it can
