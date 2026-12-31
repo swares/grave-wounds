@@ -354,6 +354,11 @@ their men down in the rout and the losers 14%: defending platoons broken by one 
 down where the accounts have them overrun fighting or holding (Chipyong-ni, Long Tan, An Loc;
 `claude/ten-mismatches-study`).
 
+**Holding on** (`morale.stand`, off). From a year on, a modern defender holding its position,
+not flanked, that fails a check while shaken would stay shaken until half down. Measured on
+every battlefield it cost 83 runs as fought (Amiens, Douaumont, Grozny 1996: defenders the
+accounts have give way now held), so it waits.
+
 **Cornered** (`rout.surrender`). A broken unit that cannot run (no clear ground back, so it
 would stand where it is) with an enemy touching it gives up at the start of the exchange,
 rather than being struck again and again, but only when the enemy units touching it (not

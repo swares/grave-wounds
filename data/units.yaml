@@ -1016,6 +1016,18 @@ morale:
   #   runs of every battlefield: 642 of 888 from 628, the morale targets unchanged (the project's
   #   morale-two-kinds notes). false: the old rule.
   posture: true
+  # stand: from this year on (the battlefield's), a unit holding a position (as posture) and not
+  #   flanked that fails a check while shaken stays shaken rather than breaking, until half its men
+  #   are down. Modern defenders in trenches and bunkers went to ground and fought on; platoons were
+  #   overrun fighting rather than running (Long Tan's platoons, Chipyong-ni's companies, the Lost
+  #   Platoon at X-Ray; claude/ten-mismatches-study). The half is the rule's own `heavy` line.
+  #   Design choice (asked and answered, 30 December 2026). Off: measured on 36 runs of every
+  #   battlefield it took Chipyong-ni's UN losses from 26% to 19% and gave Vimy 14 (4), Cassino (the
+  #   Poles) 17 (10), Keating 34 (28) and the Hook 36 (31), but defenders the accounts have give way
+  #   or surrender now held: Amiens 0 (34), Douaumont 3 (19), Grozny 1996 23 (36), Pointe du Hoc 13
+  #   (26), Iwo Jima 4 (15), Le Cateau 9 (19), 73 Easting 25 (34); 2,901 from 2,984
+  #   (claude/ten-mismatches-study), so it waits (1914 to turn it on).
+  stand: false
   # posture_cover: a unit gone to ground (prone) in ground that gives cover (woods, scrub,
   #   buildings, rubble) holds a position too. At X-Ray no American company counted: they lay in
   #   the trees, the elephant grass and the creek bed, not in works, and broke a quarter down.

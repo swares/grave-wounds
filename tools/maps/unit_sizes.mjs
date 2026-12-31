@@ -532,6 +532,7 @@ export const UNIT_SIZES = {
     "2 Para's headquarters (H. Jones)": "platoon",
     "D Company, 2 Para (coming up)": "company",
     "2 Para's machine guns": "section",
+    "2 Para's Milan teams": "section",
     "Argentine platoons in the ridge trenches (west)": "company",
     "Argentine platoons in the ridge trenches (Darwin Hill)": "company",
     "Argentine machine guns": "section",

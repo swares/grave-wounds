@@ -238,6 +238,10 @@ breitenfeld-1631:
 guilford-1781:
   source: "https://en.wikipedia.org/wiki/Battle_of_Guilford_Court_House"
   withdraw:
+    - {unit: "Butler's North Carolina militia", at: 36, to: N}   # the militia fire a last volley and fall back (American Battlefield Trust); 885 of Greene's 1,046 missing were militia who mostly went home (Greene's return); the time is the battlefield's phase, our estimate
+    - {unit: "Eaton's North Carolina militia", at: 36, to: N}   # as Butler's
+    - {unit: "Stevens's Virginia militia", at: 91, to: N}   # the second line holds in the woods for about an hour (NPS), then gives way as the British come out at the third line (the battlefield's phase, about 15:00, our estimate)
+    - {unit: "Lawson's Virginia militia", at: 91, to: N}   # as Stevens's
     - {unit: "Huger's Virginia Continentals", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
     - {unit: "1st Maryland", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
     - {unit: "2nd Maryland", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
