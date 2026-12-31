@@ -219,7 +219,7 @@ def values(d: Data) -> dict:
     }
     v.update(_field_values(d), **_travel_values(d), **LATER.values(d))
     v["ex"] = example(d)
-    v.update(BOOKEX.values(d))   # the period books' worked examples (bx, wx, mx)
+    v.update(BOOKEX.values(d))   # the period books' worked examples (gx, bx, wx, mx)
     return v
 
 
