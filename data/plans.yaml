@@ -133,43 +133,47 @@ longdon-1982:
         to: [150, 53]
         when: {all: [{phase: "A Company through"}, {broken: "Quiroga's engineers (Full Back)"}, {broken: "Castañeda's platoon (the counter-attack)"}]}
 
-arsuf-1191:
-  source: "Wikipedia, 'Battle of Arsuf'; Welsh, Warfare History Network (project doc arsuf-mansourah-research)"
-  note: >-
-    Richard held his knights back in the column under the horse archers; Garnier asked twice to charge and was refused.
-    The Hospitallers and the French charged at mid-afternoon, and Richard sent in the rest at six trumpet blasts. Each
-    regiment of knights waits in its place in the column until its phase, then attacks (the trace, 1 January 2027: the
-    knights charged from the first exchange and were all gone by about the hundredth). Asked and answered, 1 January 2027.
-  sides:
-    0:
-      - units: ["The Hospitallers (rearguard)"]
-        do: advance_to
-        to: [13, 120]
-        until: {phase: "The Hospitallers charge"}
-      - units: ["The French (Hugh of Burgundy)"]
-        do: advance_to
-        to: [61, 120]
-        until: {phase: "The Hospitallers charge"}
-      - units: ["Flemings and the barons of Outremer"]
-        do: advance_to
-        to: [37, 120]
-        until: {phase: "Richard's charges"}
-      - units: ["The English and Normans, with the standard"]
-        do: advance_to
-        to: [90, 120]
-        until: {phase: "Richard's charges"}
-      - units: ["The Poitevins (Guy of Lusignan)"]
-        do: advance_to
-        to: [119, 120]
-        until: {phase: "Richard's charges"}
-      - units: ["The Angevins and Bretons"]
-        do: advance_to
-        to: [144, 120]
-        until: {phase: "Richard's charges"}
-      - units: ["The Templars (vanguard)"]
-        do: advance_to
-        to: [173, 120]
-        until: {phase: "Richard's charges"}
+# arsuf-1191: the knights held in the column until their phases (1 January 2027, asked and answered) was built and
+# measured, and taken out: Arsuf went as fought in 10 of 36 (14), the crusaders losing 77% (63%) against Saladin's 6%
+# (run 53171552999). Held back, the knights stood in the column under the horse archers and were worn down before
+# their charge. The plan, to put back:
+# arsuf-1191:
+#   source: "Wikipedia, 'Battle of Arsuf'; Welsh, Warfare History Network (project doc arsuf-mansourah-research)"
+#   note: >-
+#     Richard held his knights back in the column under the horse archers; Garnier asked twice to charge and was refused.
+#     The Hospitallers and the French charged at mid-afternoon, and Richard sent in the rest at six trumpet blasts. Each
+#     regiment of knights waits in its place in the column until its phase, then attacks (the trace, 1 January 2027: the
+#     knights charged from the first exchange and were all gone by about the hundredth). Asked and answered, 1 January 2027.
+#   sides:
+#     0:
+#       - units: ["The Hospitallers (rearguard)"]
+#         do: advance_to
+#         to: [13, 120]
+#         until: {phase: "The Hospitallers charge"}
+#       - units: ["The French (Hugh of Burgundy)"]
+#         do: advance_to
+#         to: [61, 120]
+#         until: {phase: "The Hospitallers charge"}
+#       - units: ["Flemings and the barons of Outremer"]
+#         do: advance_to
+#         to: [37, 120]
+#         until: {phase: "Richard's charges"}
+#       - units: ["The English and Normans, with the standard"]
+#         do: advance_to
+#         to: [90, 120]
+#         until: {phase: "Richard's charges"}
+#       - units: ["The Poitevins (Guy of Lusignan)"]
+#         do: advance_to
+#         to: [119, 120]
+#         until: {phase: "Richard's charges"}
+#       - units: ["The Angevins and Bretons"]
+#         do: advance_to
+#         to: [144, 120]
+#         until: {phase: "Richard's charges"}
+#       - units: ["The Templars (vanguard)"]
+#         do: advance_to
+#         to: [173, 120]
+#         until: {phase: "Richard's charges"}
 
 hill203-1904:
   source: "Norregaard, The Great Siege, p. 252 (project doc port-arthur-research)"

@@ -361,8 +361,21 @@ not this repository.
     from 1,247 to 1,016 (Nancy, Tewkesbury, Jacob's Ford, Breitenfeld, Murten and Barnet to 0). A trial with it from
     1914 only (losing-1914-trial branch, run 53081231983): 3,174 of 3,852 against 3,173, Vimy 34 with the accounts'
     shape, Chipyong-ni's UN losses 21% (26%), Keating 34 (28), Pegasus Bridge 28 (22), Le Cateau 24 (19), Iwo Jima 10
-    (15), Two Sisters 25 (29); not merged, waiting on a choice. The other battlefields unchanged; Guilford keeps #765's
+    (15), Two Sisters 25 (29). The other battlefields unchanged; Guilford keeps #765's
     benchmark (re-run locally under this branch's stamp: 30 of 36, as on main).
+  - Follow-up (1 January 2027; claude/ten-mismatches-study, follow-ups 14-15): morale.losing on from 1914 (run
+    53160111526: 3,180 of 3,852, from 3,173; Vimy 34 with Canadians 22% and Germans 25%, Keating 34, Pegasus Bridge 28,
+    Le Cateau 24, Iwo Jima 10, Two Sisters 25). Four traces with data fixes from the accounts: at Cassino the Poles held
+    593 to the end, the German parties (numbers ours) dying against four companies: they now withdraw on the accounts'
+    times (the 18th Battalion at 13:10, the 1st at 15:00, the last men off 593 at 19:30), 13 to 31 of 36. At Longdon A
+    Company went for Full Back alone from the start and broke against the engineers: it now waits for its phase, then
+    clears Full Back (and Castañeda's platoon if it stands there), 8 to 20. At 203 Metre Hill two more waves of the 7th
+    Division come up by phase ("until the whole division was engaged", Norregaard; strengths and times ours) and go for
+    the crest: 5 to 6, the waves seldom getting into the fight. At Arsuf the knights held in the column until their
+    phases were worn down before their charge (10 of 36, the crusaders losing 77%): taken out, the plan kept as a
+    comment in plans.yaml. Agincourt re-traced and recorded: the French break under 1% down while the English archers
+    are routed (900 to 119 in one wedge); the options left (horses recoiling, the press) are new mechanics. Benchmark
+    (run 53171552999): 3,207 of 3,852 with Arsuf's plan; without it Arsuf keeps run 53160111526's 14, so 3,211.
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.
