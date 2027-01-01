@@ -383,6 +383,9 @@ v-beach-1915:
     - "Riflemen in Sedd el Bahr castle and village"
     - "Riflemen at No. 1 Fort"
     - "Ottoman guns above the beach (Maxims or Nordenfelts)"
+    - "1st Royal Dublin Fusiliers, from the boats"   # the survivors of the Dublins and Munsters and two companies of the Hampshires lay under the bank, unable to move, until nightfall (Hamilton's despatch; History Hub; the book's chapter): they fight from the bank, not up the slope
+    - "Munsters out of the River Clyde's ports, first wave"   # as the Dublins
+    - "Munsters and Hampshires off the lighters, second attempt"   # as the Dublins
 lutzen-1632:
   source: "https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632"
   hold:
