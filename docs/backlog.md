@@ -348,6 +348,19 @@ not this repository.
     out; Mars-la-Tour 36 of 36, but the charge dies at the battery out in front, the Germans losing all (the field counts
     men who ride off as lost) and the French 0.9%; the other battlefields unchanged (3,122 of 3,816 with Vimy, from
     3,092). Recorded, not tuned. Guilford keeps #763's benchmark.
+  - Follow-up (1 January 2027; claude/ten-mismatches-study, follow-ups 12-13): Bredow's charge and Vimy's waves traced.
+    At Mars-la-Tour the French cavalry rode out at once and met the charge on the slope, and the 93rd walked up onto the
+    plateau and shot the uhlans down at 360 m: the cavalry now waits in the hollows until the counter-charge phase, the
+    93rd holds where it was re-forming, and a fold (dead ground, a new ground kind that blocks sight past it) between the
+    regiments hides the cuirassiers from the fire on their right. Benchmark (run 53080946358): still 36 of 36, the French
+    losing 1.6% (0.9%), the Germans 94% (100%, riders who leave counted); locally the charge now reaches the gun line in
+    some runs and the Germans lose 38-54%. At Vimy the 2,400 of the first wave broke losing by a man or two an exchange
+    with about 180 in contact: losing the fight by a share of the men in contact over three exchanges (morale.losing, the
+    morale redesign's rule) was built and measured and waits off (run 53058532239): Vimy kept 34 of 36 with the accounts'
+    shape (Canadians 22%, Germans 25%), the battlefields from 1914 unchanged (1,868 to 1,869), but those before 1914 fell
+    from 1,247 to 1,016 (Nancy, Tewkesbury, Jacob's Ford, Breitenfeld, Murten and Barnet to 0). A trial with it from
+    1914 only is measured on the losing-1914-trial branch. The other battlefields unchanged; Guilford keeps #765's
+    benchmark (re-run locally under this branch's stamp: 30 of 36, as on main).
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.
