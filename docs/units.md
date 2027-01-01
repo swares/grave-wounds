@@ -310,7 +310,9 @@ twentieth are ours. `losing: null` is the old rule. Built and measured, and wait
 34 of 36 but by the accounts' shape (Canadians losing 22%, Germans 25%, from 9% and 6%), and the
 battlefields from 1914 were unchanged, but those before 1914 fell from 1,247 to 1,016 runs as fought:
 the mass hand-to-hand battles stopped breaking (Nancy, Tewkesbury, Jacob's Ford, Breitenfeld, Murten
-and Barnet to 0).
+and Barnet to 0). So it is on only from 1914 (`from: 1914`): measured so, the total was unchanged
+(3,174 against 3,173), Vimy kept 34 with the accounts' losses, Chipyong-ni's UN losses fell to 21%
+(26%), Keating, Pegasus Bridge and Le Cateau rose by 5-6 and Iwo Jima and Two Sisters fell by 4-5.
 
 **Flanked, holding a position** (`morale.posture_flank`). A unit holding a position (as above)
 is not flanked: men in buildings or works face every way. Being struck in flank or rear neither

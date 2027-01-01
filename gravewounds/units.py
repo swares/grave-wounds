@@ -4911,7 +4911,7 @@ def _morale_all(d: Data, us: list, occ: dict, before: list, acc: tuple, rng, tab
                 "braced": bool(d.units["melee"]["pikes"].get("holds")) and braced[i] is True,
                 "climbing": _on_ladders(d, us, near, i, field)}
         unit["fights_on"] = bool(u.get("fights_on"))   # its side fights on: attrition from morale.fight_on
-        _losing_window(d, M, u, unit, us, occ, i)
+        _losing_window(d, M, u, unit, us, occ, i, field)
         unit["stand"] = bool(M.get("stand")) and unit["holds"] and ((field or {}).get("year") or 0) >= M["stand"]   # morale.stand
         m = morale(d, unit, rng.randint(1, 100))
         if m["check"]:
@@ -4941,11 +4941,11 @@ def _contact_men(d: Data, us: list, occ: dict, i: int, men: int) -> float:
     return men * sum(1 for h in hexes if touches(h)) / max(1, len(hexes))
 
 
-def _losing_window(d: Data, M: dict, u: dict, unit: dict, us: list, occ: dict, i: int) -> None:
+def _losing_window(d: Data, M: dict, u: dict, unit: dict, us: list, occ: dict, i: int, field: dict | None = None) -> None:
     """morale.losing: its last `window` exchanges in contact, the men it lost against those it put
     down (hand to hand only where morale.posture_hand counts so); out of contact the window empties."""
     L = M.get("losing")
-    if not L:
+    if not L or (L.get("from") and ((field or {}).get("year") or 0) < L["from"]):
         return
     if not unit["contact"]:
         u.pop("losing_log", None)

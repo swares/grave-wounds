@@ -1096,8 +1096,11 @@ morale:
   #   by the accounts' shape (Canadians 22% lost, Germans 25%, from 9% and 6%), and the battlefields
   #   from 1914 were unchanged (1,868 to 1,869), but those before 1914 fell from 1,247 to 1,016: the
   #   mass hand-to-hand fights stopped breaking (Nancy, Tewkesbury, Jacob's Ford, Breitenfeld,
-  #   Murten and Barnet to 0). {window: 3, margin: 0.05} to switch it on.
-  losing: null
+  #   Murten and Barnet to 0). from: only on battlefields of that year on. From 1914 (run
+  #   53081231983): 3,174 of 3,852 against 3,173, Vimy 34 with the accounts' shape, Chipyong-ni's UN
+  #   losses 21% (26%), Keating 34 (28), Pegasus Bridge 28 (22), Le Cateau 24 (19), Iwo Jima 10 (15),
+  #   Two Sisters 25 (29). On from 1914: asked and answered, 1 January 2027.
+  losing: {window: 3, margin: 0.05, from: 1914}
   shaken_by: 20
   mods:
     leader: 10                # a named leader with the unit, up and fighting
