@@ -243,6 +243,8 @@ breitenfeld-1631:
     - "Walloon tercios"
 guilford-1781:
   source: "https://en.wikipedia.org/wiki/Battle_of_Guilford_Court_House"
+  hold:
+    - "Lee's Legion horse"   # Lee's Legion fought on the American left all day, with Campbell's riflemen, against von Bose and the 1st Guards, cut off from the rest (project doc guilford-research: Wikipedia, ABT); held there, its horse no longer rides across the field to cut down the British left as it breaks (claude/guilford-study.md)
   withdraw:
     - {unit: "Butler's North Carolina militia", at: 36, to: N}   # the militia fire a last volley and fall back (American Battlefield Trust); 885 of Greene's 1,046 missing were militia who mostly went home (Greene's return); the time is the battlefield's phase, our estimate
     - {unit: "Eaton's North Carolina militia", at: 36, to: N}   # as Butler's
