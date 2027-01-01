@@ -375,7 +375,7 @@ not this repository.
     phases were worn down before their charge (10 of 36, the crusaders losing 77%): taken out, the plan kept as a
     comment in plans.yaml. Agincourt re-traced and recorded: the French break under 1% down while the English archers
     are routed (900 to 119 in one wedge); the options left (horses recoiling, the press) are new mechanics. Benchmark
-    (run 53171552999): 3,207 of 3,852 with Arsuf's plan; without it Arsuf keeps run 53160111526's 14, so 3,211.
+    (run 53171552999): 3,207 of 3,852 with Arsuf's plan; after #767 merged, without it (run 53188982976): 3,211.
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.
