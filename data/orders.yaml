@@ -8,7 +8,8 @@
 #     prisoners (the project's surrender notes); sides with no figure are left out.
 #   withdraw: units that gave way on orders at a known time: from exchange `at` (a minute each, from the
 #     field's first) they fall back to `to`, a hex (then hold it) or a map edge (N, S, E, W: they leave
-#     the field there).
+#     the field there). A unit may have more than one, each from its own exchange: it takes up each in
+#     turn (falling back to a line, then leaving the field).
 # A unit the sources say was driven off, or that the sources do not cover, has no entry: the fight
 # decides. Zayas's Spanish at Albuera held and then drew back when relieved: no entry.
 
@@ -256,11 +257,13 @@ guilford-1781:
     - {unit: "Lawson's Virginia militia", at: 91, to: N}   # as Stevens's
     - {unit: "Kirkwood's Delaware company", at: 36, to: [40, 64]}   # Washington kept Kirkwood's and Lynch's infantry forward as long as he could, then covered their withdrawal until they took up new positions on the right of the second line (warhistory.org, "Guilford Courthouse III"; the hex is ours)
     - {unit: "Lynch's riflemen", at: 36, to: [34, 66]}   # as Kirkwood's
-    - {unit: "Washington's dragoons", at: 36, to: [36, 30]}   # covered the first line's withdrawal; his one charge came at the third line, through the 2nd Guards (NPS handbook: "the only real cavalry action in the battle"), so he waits by the Continentals' right (the hex is ours). One withdrawal a unit, so he and Kirkwood hold there and do not leave at 121
+    - {unit: "Washington's dragoons", at: 36, to: [36, 30]}   # covered the first line's withdrawal; his one charge came at the third line, through the 2nd Guards (NPS handbook: "the only real cavalry action in the battle"), so he waits by the Continentals' right (the hex is ours); at 121 he and Kirkwood leave with the rest
     - {unit: "Huger's Virginia Continentals", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
     - {unit: "1st Maryland", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
     - {unit: "2nd Maryland", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
     - {unit: "Finley's guns", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
+    - {unit: "Washington's dragoons", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
+    - {unit: "Kirkwood's Delaware company", at: 121, to: N}   # about 15:30 Greene orders the withdrawal, covered by his Virginia Continentals (Wikipedia)
 chippawa-1814:
   source: "https://warhistory.org/article/battle-of-chippawa-5-july-1814"
   withdraw:

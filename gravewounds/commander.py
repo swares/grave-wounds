@@ -1886,8 +1886,13 @@ def _pin_order(d: Data, us: list, i: int, t: int, ctx: tuple) -> dict | None:
 
 def _withdraw_order(d: Data, us: list, i: int, ctx: tuple) -> dict | None:
     """Orders from the account (data/orders.yaml withdraw {at, to}): from exchange at, it falls
-    back to hex to and holds it once there, or to map edge to and leaves the field there."""
+    back to hex to and holds it once there, or to map edge to and leaves the field there. A unit
+    with more than one (withdraw_then) takes up each in turn from its exchange."""
     u = us[i]
+    then = u.get("withdraw_then") or []
+    if then and (ctx[4] or 0) >= then[0]["at"]:   # its next withdrawal is due: that one now, whatever became of the last
+        u["withdraw"], u["withdraw_then"] = then[0], then[1:]
+        u.pop("hold", None)
     W = u.get("withdraw")
     if not W or (ctx[4] or 0) < W["at"]:
         return None
