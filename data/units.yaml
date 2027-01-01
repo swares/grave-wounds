@@ -1509,7 +1509,13 @@ commander:
   # militia lines with the bayonet. Self-play had the British stand 5-8 hexes off the Virginia
   # militia for 75 minutes trading volleys (claude/ten-mismatches-study). Design choice (asked
   # and answered, 29 December 2026).
-  bayonet: {weapons: [musket_smoothbore, rifle_musket], hurt: 10}
+  # point_blank: within this many hexes of its target (about 30 m; ours), attacking foot so armed
+  #   close with the bayonet on their own odds whatever the target's state, and without the odds
+  #   back out of point blank rather than stand there trading volleys. At Guilford self-play had
+  #   the 2nd Guards stand 20 m from Huger's Virginians for 40 minutes, where the sources have
+  #   lines at that range close or give way: the 1st Maryland's volley and bayonet, the Guards
+  #   through the 2nd Maryland (claude/guilford-study.md). Asked and answered, 1 January 2027.
+  bayonet: {weapons: [musket_smoothbore, rifle_musket], hurt: 10, point_blank: 3}
   # night: in one of these lights, attacking, foot armed for storming (storm) close and charge an
   #   enemy they know of but cannot see, rather than stand: no one can fire at what he cannot
   #   see, and night attacks went in with the bayonet. At Pegasus Bridge, in the dark, every

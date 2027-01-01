@@ -4332,6 +4332,8 @@ function bounding(us, i, t){                     // storming in bounds (commande
   if (!C.bounds || u.vehicle || !C.ground_with.includes(u.weapon) || (C.cover[u.quality] ?? 0) <= 0) return false;
   return !!(u.hit || u.pinned || u.fired_on) && (t === null || !us[t].pinned);   // fired on, even if no one fell: a bound drew fire
 }
+const gapTo = (u, t) => Math.min(...footprint(u).flat().flatMap(h => footprint(t).flat().map(x => hdist(h, x))));   // hexes between the nearest of two units' hexes (as commander._gap_to)
+const pointBlank = (u, t) => !!UD.commander.bayonet.point_blank && gapTo(u, t) <= UD.commander.bayonet.point_blank;   // within musket point blank of t (commander.bayonet.point_blank; as commander._point_blank)
 const hurt = t => t.state === "shaken" || 100 * (t.down || 0) >= UD.commander.bayonet.hurt * Math.max(1, t.start || t.men);   // shaken, or bayonet.hurt % of its men down (as commander._hurt)
 const inTheNight = field => (UD.commander.night || []).includes(field?.weather?.light || "day");   // the light is one commander.night names (as commander._in_the_night)
 function unseen(field, u, t){                      // t stands beyond what u can see in this light (as commander._unseen)
@@ -4342,6 +4344,7 @@ function storming(u, t, field, stance){           // attacking, armed for stormi
   if (!UD.commander.storm.includes(u.weapon)) return false;
   if (enveloping(u) && (charging(u, t) || arc(t.facing, bearing(t.pos, u.pos)) !== "front")) return true;   // in with the bayonet
   if (stance === "attack" && UD.commander.bayonet.weapons.includes(u.weapon) && hurt(t)) return "bayonet";   // its volleys have told: in with the bayonet, on its own men's odds (commander.bayonet)
+  if (stance === "attack" && UD.commander.bayonet.weapons.includes(u.weapon) && pointBlank(u, t)) return "bayonet";   // at musket point blank: in with the bayonet on its own odds, or back out of it (commander.bayonet.point_blank)
   if (stance === "attack" && inTheNight(field) && unseen(field, u, t)) return true;   // at night, an enemy it knows of but cannot see: it closes (commander.night)
   return stance === "attack" && (holdsWorks(field, u.pos, t) || atWorks(field, t));
 }
@@ -4354,6 +4357,17 @@ function mayCharge(u, t, stance = "attack", storm = false, backing = 0){   // me
   if (enveloping(u) && (charging(u, t) || arc(t.facing, bearing(t.pos, u.pos)) !== "front")) return true;   // gone round on a plan: it charges a flank or rear (or, marked charge, its target) at any odds
   const mine = u.men * quality(u.quality).attack + backing, theirs = t.men * quality(t.quality).attack;
   return 100 * mine >= (UD.commander.charge_odds[stance][u.quality] ?? 100) * theirs;
+}
+function backOut(base, i, t, tu, [size, field]){   // the cheapest legal move out of musket point blank of tu, facing it, or null (as commander._back_out)
+  const u = base[i], pb = UD.commander.bayonet.point_blank, f = keepFront(u, bearing(u.pos, tu.pos));
+  const cands = [...reachable(base, i, size, allowance(u), field).values()]
+    .filter(([h]) => gapTo({ ...u, pos: h, facing: f }, tu) > pb)
+    .sort((a, b) => a[1] - b[1] || a[0][1] - b[0][1] || a[0][0] - b[0][0]);
+  for (const [h, c] of cands){
+    const m = moveUnit(base, i, h, f, size, field);
+    if (m.ok && !m.charge) return { act: "move", target: t, pos: h, facing: f, cost: m.cost, ...(u.prone ? { up: true } : {}) };
+  }
+  return null;
 }
 function turnToward(base, i, f, [size, field]){    // the facing nearest f, turning the shorter way, it can reach where it stands this move, or null (as commander._turn_toward)
   const u = base[i], right = mod6(f - u.facing), sign = right <= 3 ? 1 : -1;
@@ -4368,6 +4382,7 @@ function bestOrder(us, i, t, [size, field, stance, known]){   // the best-scorin
   const free = u.prone ? { ...u, prone: false } : u, base = us.map((x, k) => (k === i ? free : x));
   const storm = storming(u, tu, field, stance);
   const shooter = shoots(u) && !storm, charge = mayCharge(u, tu, stance, !!storm, storm === "bayonet" ? 0 : support(us, i));   // the bayonet on a hurt target: its own men's odds, no friends counted (commander.bayonet)
+  if (storm === "bayonet" && !charge && pointBlank(u, tu) && !hurt(tu)) return backOut(base, i, t, tu, [size, field]) ?? stayOrder(us, i, t, u.facing, shooter || shoots(u));   // at point blank without the odds to close: back out of it (commander.bayonet.point_blank)
   const best = firstMove(base, i, tu, [size, field], [charge, hold, shooter, storm]);
   if (storm && !best?.[2].charge && (field?.year || 0) >= (UD.commander.bounds_from || 0) && bounding(us, i, t)) return u.prone ? null : { act: "ground", target: t };   // storming in bounds (from commander.bounds_from): down and firing after a bound that drew fire
   if (best === null){

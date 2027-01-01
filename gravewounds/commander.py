@@ -2575,6 +2575,31 @@ def bounding(d: Data, us: list, i: int, t: int) -> bool:
     return bool(u.get("hit") or u.get("pinned") or u.get("fired_on")) and (t is None or not us[t].get("pinned"))   # fired on, even if no one fell
 
 
+def _gap_to(d: Data, u: dict, t: dict) -> int:
+    """Hexes between the nearest of two units' hexes (as a volley measures its range)."""
+    return min(U.hdist(h, x) for row in U.footprint(d, u) for h in row for row2 in U.footprint(d, t) for x in row2)
+
+
+def _point_blank(d: Data, u: dict, t: dict) -> bool:
+    """Within musket point blank of t (commander.bayonet.point_blank; none: never)."""
+    pb = d.units["commander"]["bayonet"].get("point_blank")
+    return bool(pb) and _gap_to(d, u, t) <= pb
+
+
+def _back_out(d: Data, base: list, i: int, t: int, tu: dict, where: tuple) -> dict | None:
+    """The cheapest legal move out of musket point blank of tu, facing it, or None."""
+    size, field = where
+    u, pb = base[i], d.units["commander"]["bayonet"]["point_blank"]
+    f = keep_front(u, U.bearing(u["pos"], tu["pos"]))
+    cands = sorted((hc for hc in reachable(d, base, i, size, U.allowance(d, u), field).items()
+                    if _gap_to(d, {**u, "pos": list(hc[0]), "facing": f}, tu) > pb), key=lambda hc: (hc[1], hc[0][1], hc[0][0]))
+    for h, c in cands:
+        m = U.move(d, base, i, list(h), f, size, field)
+        if m["ok"] and not m.get("charge"):
+            return {"act": "move", "target": t, "pos": list(h), "facing": f, "cost": m["cost"], **({"up": True} if u.get("prone") else {})}
+    return None
+
+
 def _hurt(d: Data, t: dict) -> bool:
     """Shaken, or commander.bayonet.hurt % of its men down."""
     return t["state"] == "shaken" or 100 * (t.get("down") or 0) >= d.units["commander"]["bayonet"]["hurt"] * max(1, t.get("start") or t["men"])
@@ -2606,6 +2631,8 @@ def storming(d: Data, u: dict, t: dict, field: dict | None, stance: str) -> bool
         return True
     if stance == "attack" and u["weapon"] in d.units["commander"]["bayonet"]["weapons"] and _hurt(d, t):
         return "bayonet"   # its volleys have told: in with the bayonet, on its own men's odds
+    if stance == "attack" and u["weapon"] in d.units["commander"]["bayonet"]["weapons"] and _point_blank(d, u, t):
+        return "bayonet"   # at musket point blank: in with the bayonet on its own odds, or back out of it (commander.bayonet.point_blank)
     if stance == "attack" and _in_the_night(d, field) and _unseen(d, field, u, t):
         return True   # at night, an enemy it knows of but cannot see: it closes
     return stance == "attack" and (U.holds_works(d, field, u["pos"], t) or U.at_works(d, field, t))
@@ -2644,6 +2671,9 @@ def _best(d: Data, us: list, i: int, t: int, ctx: tuple) -> dict | None:
     base = [free if k == i else x for k, x in enumerate(us)]
     storm = storming(d, u, tu, field, stance)
     shooter, charge = shoots(d, u) and not storm, may_charge(d, u, tu, stance, bool(storm), 0 if storm == "bayonet" else support(d, us, i))   # the bayonet on a hurt target: its own men's odds (commander.bayonet)
+    if storm == "bayonet" and not charge and _point_blank(d, u, tu) and not _hurt(d, tu):   # at point blank without the odds to close: back out of it (commander.bayonet.point_blank)
+        out = _back_out(d, base, i, t, tu, (size, field))
+        return out if out is not None else _stay(d, us, i, t, u["facing"], shooter or shoots(d, u))
     best = _first_move(d, base, i, tu, (size, field), (charge, hold, shooter, storm))
     if storm and not (best and best[2]["charge"]) and ((field or {}).get("year") or 0) >= (d.units["commander"].get("bounds_from") or 0) and bounding(d, us, i, t):   # storming in bounds (from commander.bounds_from): down and firing after a bound that drew fire
         return None if u.get("prone") else {"act": "ground", "target": t}
