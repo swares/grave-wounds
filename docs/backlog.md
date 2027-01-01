@@ -363,7 +363,7 @@ not this repository.
     shape, Chipyong-ni's UN losses 21% (26%), Keating 34 (28), Pegasus Bridge 28 (22), Le Cateau 24 (19), Iwo Jima 10
     (15), Two Sisters 25 (29). The other battlefields unchanged; Guilford keeps #765's
     benchmark (re-run locally under this branch's stamp: 30 of 36, as on main).
-  - Follow-up (1 January 2027; claude/ten-mismatches-study, follow-ups 14-15): morale.losing on from 1914 (run
+  - Follow-up (1 January 2027; claude/five-traces-jan01): morale.losing on from 1914 (run
     53160111526: 3,180 of 3,852, from 3,173; Vimy 34 with Canadians 22% and Germans 25%, Keating 34, Pegasus Bridge 28,
     Le Cateau 24, Iwo Jima 10, Two Sisters 25). Four traces with data fixes from the accounts: at Cassino the Poles held
     593 to the end, the German parties (numbers ours) dying against four companies: they now withdraw on the accounts'
