@@ -306,7 +306,11 @@ an enemy; at least one man), and the modifier is −5 for each such twentieth, a
 a man. Out of contact the window empties. Before, any exchange lost by a single man counted for
 the whole unit: at Vimy the first wave of 2,400, about 180 of them fighting at the front trench,
 broke under 6% down. From the morale redesign (`docs/morale-redesign.md`); the window and the
-twentieth are ours. `losing: null` is the old rule.
+twentieth are ours. `losing: null` is the old rule. Built and measured, and waits off: Vimy stayed
+34 of 36 but by the accounts' shape (Canadians losing 22%, Germans 25%, from 9% and 6%), and the
+battlefields from 1914 were unchanged, but those before 1914 fell from 1,247 to 1,016 runs as fought:
+the mass hand-to-hand battles stopped breaking (Nancy, Tewkesbury, Jacob's Ford, Breitenfeld, Murten
+and Barnet to 0).
 
 **Flanked, holding a position** (`morale.posture_flank`). A unit holding a position (as above)
 is not flanked: men in buildings or works face every way. Being struck in flank or rear neither
