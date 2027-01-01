@@ -296,7 +296,7 @@ hill203-1904:
       question: "When was the crest taken?"
       options:
         - {label: "About 14:00", source: "Tretyakov, who commanded the western section (ch. XII)"}
-        - {label: "10:30", source: "Wikipedia, as quoted by oldtokyo.com", changes: [{phase: "The 9th Company comes up", at: 16}, {phase: "The crest taken", at: 31}]}
+        - {label: "10:30", source: "Wikipedia, as quoted by oldtokyo.com", changes: [{phase: "The second wave", at: 11}, {phase: "The 9th Company comes up", at: 16}, {phase: "The third wave", at: 21}, {phase: "The crest taken", at: 31}]}
 
 vimy-1917:
     - id: first_wave

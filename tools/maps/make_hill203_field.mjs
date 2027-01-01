@@ -81,6 +81,10 @@ const dec5 = [
   unit("7th Division, storming column from the north saps", JP, 1000, STORM, [26, 40, 62]),
   unit("Bombing parties with the storming columns", JP, 120, BOMB, [10, 50, 57]),
   unit("7th Division, supports in the parallels", JP, 1500, STORM, [34, 36, 84]),
+  // The division went in "in steadily-increasing numbers until the whole division was engaged" (Norregaard p. 252):
+  // two more waves from the saps, their strengths and times ours (asked and answered, 1 January 2027).
+  unit("7th Division, second wave from the saps", JP, 1500, STORM, [16, 16, 68]),
+  unit("7th Division, third wave from the saps", JP, 1500, STORM, [30, 74, 80]),
   ...keeps(),
   unit("Sailors' company (reserve)", RU, 150, RESERVE, [10, 74, 12]),
   unit("Companies of the 14th and 27th Regiments (reserve)", RU, 300, RESERVE, [20, 30, 16]),
@@ -91,7 +95,9 @@ write({
   id: "hill203-1904", name: "203 Metre Hill, Port Arthur, 5 December 1904", units: dec5,
   phases: [   // an exchange is about a minute; times from Tretyakov unless marked; (est.) marks an estimate
     { name: "The assault", at: 1, note: "Morning (est.): after the 11-inch howitzers' fire the 7th Division's columns go up from the saps and parallels." },
+    { name: "The second wave", at: 91, note: "More of the 7th Division go up from the saps, sent forward 'in steadily-increasing numbers until the whole division was engaged' (Norregaard; the time and strength are ours).", arrive: ["7th Division, second wave from the saps"] },
     { name: "The 9th Company comes up", at: 121, note: "The 9th Company, 102 rank and file with 36 Medical Corps men, reaches the hill (the time is our estimate).", arrive: ["9th Company, 5th East Siberian Rifles (coming up)"] },
+    { name: "The third wave", at: 181, note: "The rest of the division goes up (the time and strength are ours).", arrive: ["7th Division, third wave from the saps"] },
     { name: "The crest taken", at: 241, note: "About 14:00 the Japanese hold the crest; counter-attacks led by Saifoolin, Pokrovski and Irman fail (Tretyakov). Wikipedia, as quoted, has the hill overrun at 10:30." },
   ],
   ends: { at: 301, why: "the crest held by the Japanese by about 14:00 and the counter-attacks beaten off (Tretyakov); from about 10:00 (est.)" },

@@ -103,6 +103,74 @@ easting73-1991:
         to: [81, 72]
         until: [{broken: "Tawakalna T-72s dug in behind the rise (south)"}, {exchange: 12}]
 
+longdon-1982:
+  source: "the battlefield's account (project doc late-wars-ii-research)"
+  note: >-
+    A Company passes through B Company and clears Full Back from the west only once B has fought its way over Fly
+    Half (the field's phase 'A Company through'); until then it waits where it is, instead of going for Full Back
+    alone from the start (the trace, 1 January 2027: it broke against the engineers and the counter-attack took the
+    hill back). Asked and answered, 1 January 2027.
+  sides:
+    0:
+      - units: ["A Company (Collett), passing through to Full Back"]
+        do: advance_to
+        to: [36, 45]
+        until: {phase: "A Company through"}
+      - units: ["A Company (Collett), passing through to Full Back"]
+        do: envelop
+        via: [[100, 52]]
+        target: "Quiroga's engineers (Full Back)"
+        when: {phase: "A Company through"}
+        until: {broken: "Quiroga's engineers (Full Back)"}
+      - units: ["A Company (Collett), passing through to Full Back"]   # the engineers gone: clear the counter-attack's platoon if it stands there
+        do: envelop
+        via: [[120, 52]]
+        target: "Castañeda's platoon (the counter-attack)"
+        when: {all: [{phase: "A Company through"}, {broken: "Quiroga's engineers (Full Back)"}]}
+        until: {broken: "Castañeda's platoon (the counter-attack)"}
+      - units: ["A Company (Collett), passing through to Full Back"]   # then on to Full Back itself
+        do: advance_to
+        to: [150, 53]
+        when: {all: [{phase: "A Company through"}, {broken: "Quiroga's engineers (Full Back)"}, {broken: "Castañeda's platoon (the counter-attack)"}]}
+
+arsuf-1191:
+  source: "Wikipedia, 'Battle of Arsuf'; Welsh, Warfare History Network (project doc arsuf-mansourah-research)"
+  note: >-
+    Richard held his knights back in the column under the horse archers; Garnier asked twice to charge and was refused.
+    The Hospitallers and the French charged at mid-afternoon, and Richard sent in the rest at six trumpet blasts. Each
+    regiment of knights waits in its place in the column until its phase, then attacks (the trace, 1 January 2027: the
+    knights charged from the first exchange and were all gone by about the hundredth). Asked and answered, 1 January 2027.
+  sides:
+    0:
+      - units: ["The Hospitallers (rearguard)"]
+        do: advance_to
+        to: [13, 120]
+        until: {phase: "The Hospitallers charge"}
+      - units: ["The French (Hugh of Burgundy)"]
+        do: advance_to
+        to: [61, 120]
+        until: {phase: "The Hospitallers charge"}
+      - units: ["Flemings and the barons of Outremer"]
+        do: advance_to
+        to: [37, 120]
+        until: {phase: "Richard's charges"}
+      - units: ["The English and Normans, with the standard"]
+        do: advance_to
+        to: [90, 120]
+        until: {phase: "Richard's charges"}
+      - units: ["The Poitevins (Guy of Lusignan)"]
+        do: advance_to
+        to: [119, 120]
+        until: {phase: "Richard's charges"}
+      - units: ["The Angevins and Bretons"]
+        do: advance_to
+        to: [144, 120]
+        until: {phase: "Richard's charges"}
+      - units: ["The Templars (vanguard)"]
+        do: advance_to
+        to: [173, 120]
+        until: {phase: "Richard's charges"}
+
 hill203-1904:
   source: "Norregaard, The Great Siege, p. 252 (project doc port-arthur-research)"
   note: >-
@@ -114,6 +182,14 @@ hill203-1904:
         do: commit
         to: [53, 25]
         when: {exchange: 61}
+      - units: ["7th Division, second wave from the saps"]   # the two later waves (1 January 2027) go for the crest as they come up
+        do: commit
+        to: [53, 25]
+        when: {phase: "The second wave"}
+      - units: ["7th Division, third wave from the saps"]
+        do: commit
+        to: [53, 25]
+        when: {phase: "The third wave"}
 
 hill203-nov30-1904:
   source: "Norregaard, The Great Siege, p. 252 (project doc port-arthur-research)"
