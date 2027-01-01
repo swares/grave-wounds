@@ -27,6 +27,7 @@ function kind(c, r){
   if (patch(c, r, { cx: 18, cy: 236, rx: 18, ry: 8, a: 0.6, b: 1.2 })) return "T";                // the north edge of Vionville
   if (r < CREST(c)) return "h";                                                                      // the ridge top and the plateau behind it
   if (r < CREST(c) + 4) return "s";                                                                  // the crest's lip (the last 500 m below it is a gentle rise, drawn open)
+  if (c >= 79 && c <= 80 && r > 118 && r < 214) return "d";                                         // the fold between the regiments that hid the cuirassiers from the fire on their right (its place ours)
   if (patch(c, r, { cx: 186, cy: 226, rx: 14, ry: 12, a: 1.1, b: 0.3 })) return "F";               // the edge of the copses toward Flavigny
   return ".";                                                                                        // the valley and the long open rise
 }
@@ -75,7 +76,8 @@ writeField({
     { name: "The line forms", at: 1, note: "14:20: six squadrons in line in the valley north of Vionville, about 1,200 m from the French guns, the cuirassiers on the left, the uhlans on the right." },
     { name: "Into the guns", at: 6, note: "Up the rise and over the crest: the cuirassiers ride through Delabrousse's battery out in front and then the gun line; the uhlans come under the fire of the 9th Chasseurs and the 75th (the time is our estimate)." },
     { name: "The 93rd's squares", at: 14, note: "Heintz's battery is ridden over before it can fire; the charge spills into the 93rd re-forming behind the ridge, and its battalions form square (the time is our estimate)." },
-    { name: "Forton and Valabrègue", at: 18, note: "From the hollows behind the ridge Murat's dragoons strike the uhlans' flank, Valabrègue's dragoons and chasseurs come in from the other side, and Forton sends his cuirassiers after the uhlans (the time is our estimate)." },
+    { name: "Forton and Valabrègue", at: 18, note: "From the hollows behind the ridge Murat's dragoons strike the uhlans' flank, Valabrègue's dragoons and chasseurs come in from the other side, and Forton sends his cuirassiers after the uhlans (the time is our estimate).",
+      arrive: ["Murat's dragoons (1st and 9th Dragoons)", "Forton's cuirassiers (7th, a squadron of the 10th)", "Valabrègue's dragoons (7th and 12th)", "5th Chasseurs à cheval"] },   // waiting in the hollows behind the ridge until then (the accounts); before, they rode out at once and met the charge on the slope (the project's ten-mismatches-study, follow-up 13)
     { name: "Back to Flavigny", at: 28, note: "The remnant rides back under the infantry's fire along the Roman road and rallies behind Flavigny (the time is our estimate)." },
   ],
   ends: { at: 40, why: "The brigade back behind Flavigny, \"little more than half an hour\" after the line formed at 14:20" },

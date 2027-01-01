@@ -1159,6 +1159,8 @@ def _losing(mo: dict, unit: dict) -> bool:
     nor men on their ladders against the defenders of the work they climb (climbing, morale.ladders)."""
     if not unit.get("contact") or unit.get("braced") or unit.get("climbing"):
         return False
+    if "losing_excess" in unit:   # morale.losing: over its last exchanges in contact, by a share of its men in contact
+        return unit["losing_excess"] >= unit["losing_step"]
     if mo.get("posture_hand") and _holding(unit):
         return unit.get("hand_lost", 0) > unit.get("hand_dealt", 0)
     return unit.get("lost", 0) > unit.get("dealt", 0)
@@ -1204,7 +1206,11 @@ def _morale_mods(mods: dict, unit: dict) -> int:
         m += mods.get("hungry", 0)
     if unit.get("beaten"):
         m += mods.get("beaten", 0)
-    m -= min(mods["losing_cap"], mods["losing_per_man"] * max(0, unit.get("lost", 0) - unit.get("dealt", 0)))
+    if "losing_excess" in unit:   # morale.losing: by shares of its men in contact over the window
+        steps = int(max(0, unit["losing_excess"]) // unit["losing_step"])
+    else:
+        steps = max(0, unit.get("lost", 0) - unit.get("dealt", 0))
+    m -= min(mods["losing_cap"], mods["losing_per_man"] * steps)
     return m
 
 
@@ -4905,6 +4911,7 @@ def _morale_all(d: Data, us: list, occ: dict, before: list, acc: tuple, rng, tab
                 "braced": bool(d.units["melee"]["pikes"].get("holds")) and braced[i] is True,
                 "climbing": _on_ladders(d, us, near, i, field)}
         unit["fights_on"] = bool(u.get("fights_on"))   # its side fights on: attrition from morale.fight_on
+        _losing_window(d, M, u, unit, us, occ, i)
         unit["stand"] = bool(M.get("stand")) and unit["holds"] and ((field or {}).get("year") or 0) >= M["stand"]   # morale.stand
         m = morale(d, unit, rng.randint(1, 100))
         if m["check"]:
@@ -4919,6 +4926,35 @@ def _morale_all(d: Data, us: list, occ: dict, before: list, acc: tuple, rng, tab
     for j in broke:
         log += _rout_strike(d, us, occ, j, table, rng, field)
     return log
+
+
+def _contact_men(d: Data, us: list, occ: dict, i: int, men: int) -> float:
+    """Its men in the hexes touching an enemy: its men a hex times those hexes."""
+    u = us[i]
+    hexes = [h for row in footprint(d, u) for h in row]
+    def touches(h):
+        for dirn in range(6):
+            j = occ.get("{0},{1}".format(*step(h, dirn)))
+            if j is not None and j != i and us[j]["side"] != u["side"]:
+                return True
+        return False
+    return men * sum(1 for h in hexes if touches(h)) / max(1, len(hexes))
+
+
+def _losing_window(d: Data, M: dict, u: dict, unit: dict, us: list, occ: dict, i: int) -> None:
+    """morale.losing: its last `window` exchanges in contact, the men it lost against those it put
+    down (hand to hand only where morale.posture_hand counts so); out of contact the window empties."""
+    L = M.get("losing")
+    if not L:
+        return
+    if not unit["contact"]:
+        u.pop("losing_log", None)
+        return
+    by_hand = bool(M.get("posture_hand")) and unit["holds"] and (bool(M.get("posture_flank")) or not unit["flanked"])
+    entry = [unit["hand_lost"], unit["hand_dealt"]] if by_hand else [unit["lost"], unit["dealt"]]
+    u["losing_log"] = (u.get("losing_log", []) + [entry])[-L["window"]:]
+    unit["losing_excess"] = sum(lo - de for lo, de in u["losing_log"])
+    unit["losing_step"] = max(1, L["margin"] * _contact_men(d, us, occ, i, unit["men"]))
 
 
 def leader_bonus(d: Data, u: dict) -> int:

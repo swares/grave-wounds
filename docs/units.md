@@ -299,6 +299,19 @@ on the benchmark 203 Metre Hill went as fought in 7 of 36 (5), within the run-to
 the other sides that fight on held too long where the attackers won: Iwo Jima 1 (15), X-Ray 26
 (34), Hue 9 (15), Bougainville 31 (36), Albany 18 (22).
 
+**Losing the fight** (`morale.losing`: window 3, margin 0.05). A unit in contact counts as losing
+the fight, which calls a check, only when over its last three exchanges in contact it lost more
+men than it put down by a twentieth of its men in contact (its men a hex times its hexes touching
+an enemy; at least one man), and the modifier is −5 for each such twentieth, at most −30, not −5
+a man. Out of contact the window empties. Before, any exchange lost by a single man counted for
+the whole unit: at Vimy the first wave of 2,400, about 180 of them fighting at the front trench,
+broke under 6% down. From the morale redesign (`docs/morale-redesign.md`); the window and the
+twentieth are ours. `losing: null` is the old rule. Built and measured, and waits off: Vimy stayed
+34 of 36 but by the accounts' shape (Canadians losing 22%, Germans 25%, from 9% and 6%), and the
+battlefields from 1914 were unchanged, but those before 1914 fell from 1,247 to 1,016 runs as fought:
+the mass hand-to-hand battles stopped breaking (Nancy, Tewkesbury, Jacob's Ford, Breitenfeld, Murten
+and Barnet to 0).
+
 **Flanked, holding a position** (`morale.posture_flank`). A unit holding a position (as above)
 is not flanked: men in buildings or works face every way. Being struck in flank or rear neither
 calls a check, nor costs it 20, nor breaks it at once. Before 23 October, at Keating, the barracks
@@ -2452,6 +2465,7 @@ can be opened or barred at any time.
 |---|---|---|
 | Open | 1 | |
 | Rough | 2 | |
+| Fold (dead ground) | 1 | a fold or depression in open ground: men in it see and are seen as in the open, but it **blocks** sight past it, so it hides what lies beyond it from fire across it |
 | Woods | 2 | −20% to shots at men in it |
 | Scrub and orchard | 2 | brush, gorse, orchards, hedgerows, tall grass: −10% to shots at men in it; it **thins** sight rather than blocking it (see *Seeing*) |
 | Marsh | 3 | no horses |
@@ -3459,7 +3473,10 @@ Black-Powder Wars II. One sector of the battle: the field is 200 × 240 hexes, a
 - The objective is the French gun line, which the French kept: the charge went through it and came
   back. The phase times inside the half hour are estimates.
 
-It is drawn by `tools/maps/make_mars_la_tour_field.mjs`.
+A fold (dead ground) between the two regiments' lanes hides the cuirassiers from the fire on
+their right, as the accounts' depression did (its place ours). The French cavalry wait in the hollows
+behind the ridge and come on at the fourth phase, and the 93rd holds where it was re-forming
+(`data/orders.yaml`). It is drawn by `tools/maps/make_mars_la_tour_field.mjs`.
 
 **Hattin, 4 July 1187** (`data/fields/hattin-1187.yaml`), in The Medieval Wars II. The field is 220 × 160
 hexes, about 2,410 by 1,520 yards (2,200 by 1,390 m), with north at the top:
@@ -4734,7 +4751,7 @@ table's conflict.
 
 **A battlefield file** has an `id` and `name`, `sides` (two names), `table`, `size`
 ([cols, rows]) and `weather`. Its `ground` is rows of one letter per hex: `.` open, `r`
-rough, `F` woods, `o` scrub and orchard, `m` marsh, `s` slope, `h` high ground, `T` buildings, `B` tall buildings, `x` rubble, `w` water (the `key` of each kind in `data/units.yaml`).
+rough, `d` fold (dead ground), `F` woods, `o` scrub and orchard, `m` marsh, `s` slope, `h` high ground, `T` buildings, `B` tall buildings, `x` rubble, `w` water (the `key` of each kind in `data/units.yaml`).
 `up` (optional) is the compass point at the top of the map, if not north, and `weather` may
 give the wind's direction as `dir` (where it blows from). `travel` (optional) is `{map, place, within, sides}`: the travel map and place it belongs
 to, how many hexes from the place count as there, and the travel-map side names that stand

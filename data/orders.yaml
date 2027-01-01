@@ -67,6 +67,10 @@ beaumont-hamel-1916:
     - "RIR 119 machine guns on the right (enfilade)"
     - "RIR 119, the company in Y Ravine"
     - "RIR 119, the support company (third trench)"
+mars-la-tour-1870:
+  source: "https://stracmark.blogspot.com/2022/07/von-bredows-death-ride.html"
+  hold:   # the 93rd had pulled back behind the ridge to re-form; the charge spilled into it there and it formed squares
+    - "93rd Regiment, re-forming behind the ridge"
 hill203-1904:
   fight_on: [0]   # Japanese: "of one regiment of 2500, only six officers and 200 men were left" (the Otago Witness, December 1904, as read in this project's 203 Metre Hill research)
   source: "Otago Witness, December 1904 (Papers Past)"
