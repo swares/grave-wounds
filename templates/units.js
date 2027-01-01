@@ -2621,7 +2621,7 @@ function moraleAll(us, occ, before, acc, rng, table, field = null){
       holds: !!M.posture && !!u.holding && holdsPosition(us, i, field), hand_lost: acc.hand.lost[i], hand_dealt: acc.hand.dealt[i], braced: !!UD.melee.pikes.holds && acc.braced[i] === true,
       climbing: onLadders(us, near, i, field) };
     unit.fights_on = !!u.fights_on;   // its side fights on (orders.yaml fight_on): attrition from morale.fight_on
-    losingWindow(M, u, unit, us, occ, i);
+    losingWindow(M, u, unit, us, occ, i, field);
     unit.stand = !!M.stand && unit.holds && (field?.year || 0) >= M.stand;   // a modern defender holding its position (morale.stand)
     const m = morale(unit, rng.randint(1, 100));
     if (m.check) log.push({ kind: "morale", unit: i, target: m.target, from: u.state, state: m.state });
@@ -2638,9 +2638,9 @@ function contactMen(us, occ, i, men){             // its men in the hexes touchi
   const touching = hexes.filter(h => [0, 1, 2, 3, 4, 5].some(dn => { const j = occ[hk(step(h, dn))]; return j !== undefined && j !== i && us[j].side !== u.side }));
   return men * touching.length / Math.max(1, hexes.length);
 }
-function losingWindow(M, u, unit, us, occ, i){   // morale.losing: its last `window` exchanges in contact, the men it lost against those it put down (hand to hand only where morale.posture_hand counts so) (as units._losing_window)
+function losingWindow(M, u, unit, us, occ, i, field = null){   // morale.losing: its last `window` exchanges in contact, the men it lost against those it put down (hand to hand only where morale.posture_hand counts so) (as units._losing_window)
   const L = M.losing;
-  if (!L) return;
+  if (!L || (L.from && (field?.year || 0) < L.from)) return;   // from: only on battlefields of that year on
   if (!unit.contact){ delete u.losing_log; return }
   const byHand = !!M.posture_hand && unit.holds && (!!M.posture_flank || !unit.flanked);
   const entry = byHand ? [unit.hand_lost || 0, unit.hand_dealt || 0] : [unit.lost || 0, unit.dealt || 0];

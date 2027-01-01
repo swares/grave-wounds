@@ -1,6 +1,6 @@
 # Hit Location & Wound Tables
 
-Generated 2026-12-31 from the data folder. Roll d100 (00 = 100).
+Generated 2027-01-01 from the data folder. Roll d100 (00 = 100).
 
 © 2026 Scott Wares. All rights reserved.
 

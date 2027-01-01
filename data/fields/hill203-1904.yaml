@@ -28,7 +28,9 @@ ends: 301
 # then come on where they are drawn, or at their side's entry edge if that is taken.
 phases:
   - {name: "The assault", at: 1, note: "Morning (est.): after the 11-inch howitzers' fire the 7th Division's columns go up from the saps and parallels."}
+  - {name: "The second wave", at: 91, note: "More of the 7th Division go up from the saps, sent forward 'in steadily-increasing numbers until the whole division was engaged' (Norregaard; the time and strength are ours).", arrive: ["7th Division, second wave from the saps"]}
   - {name: "The 9th Company comes up", at: 121, note: "The 9th Company, 102 rank and file with 36 Medical Corps men, reaches the hill (the time is our estimate).", arrive: ["9th Company, 5th East Siberian Rifles (coming up)"]}
+  - {name: "The third wave", at: 181, note: "The rest of the division goes up (the time and strength are ours).", arrive: ["7th Division, third wave from the saps"]}
   - {name: "The crest taken", at: 241, note: "About 14:00 the Japanese hold the crest; counter-attacks led by Saifoolin, Pokrovski and Irman fail (Tretyakov). Wikipedia, as quoted, has the hill overrun at 10:30."}
 ground: |
   rsrssssssrssssrrssssssrrsrrrsssssssssssssssssssssrsssssssssssrsrssssrrssssrsssssrsssrssrrssssrsssssssssrssssss
@@ -147,6 +149,8 @@ units:
   - {name: "7th Division, storming column from the north saps", side: 0, men: 1000, quality: regular, weapon: rifle_service, kit: none, formation: extended, width: 26, pos: [52, 62], facing: 1, size: regiment}
   - {name: "Bombing parties with the storming columns", side: 0, men: 120, quality: veteran, weapon: hand_grenade, kit: none, formation: extended, width: 10, pos: [54, 57], facing: 1, size: company}
   - {name: "7th Division, supports in the parallels", side: 0, men: 1500, quality: regular, weapon: rifle_service, kit: none, formation: extended, width: 34, pos: [52, 84], facing: 1, size: regiment}
+  - {name: "7th Division, second wave from the saps", side: 0, men: 1500, quality: regular, weapon: rifle_service, kit: none, formation: extended, width: 16, pos: [23, 68], facing: 1, size: regiment}
+  - {name: "7th Division, third wave from the saps", side: 0, men: 1500, quality: regular, weapon: rifle_service, kit: none, formation: extended, width: 30, pos: [88, 80], facing: 1, size: regiment}
   - {name: "Riflemen in the east keep (5th East Siberian Rifles)", side: 1, men: 300, quality: regular, weapon: rifle_service, kit: none, formation: extended, width: 15, pos: [64, 22], facing: 4, prone: true, size: battalion}
   - {name: "Riflemen in the west keep (5th East Siberian Rifles)", side: 1, men: 300, quality: regular, weapon: rifle_service, kit: none, formation: extended, width: 15, pos: [42, 28], facing: 4, prone: true, size: battalion}
   - {name: "Machine guns in the keeps", side: 1, men: 16, quality: regular, weapon: machine_gun, kit: none, formation: mg, width: 4, pos: [53, 26], facing: 4, prone: true, size: section}

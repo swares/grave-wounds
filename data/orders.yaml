@@ -108,6 +108,19 @@ cassino-poles-1944:
     - "German paratroops on Point 444"   # no source says it was attacked or lost on 12 May: held as its posts (our reading)
     - "German machine guns (Point 593)"   # not described separately; held as a bunker post (our reading). Without these four, the
                                           # garrisons left their sangars and bunkers by exchange 5 and were shelled in the open
+  withdraw:   # the Poles ordered back to their start line (project doc point593-counterattacks; asked and answered, 1 January 2027)
+    - {unit: "Kresowa, 15th and 18th Battalions, company 1 (for Phantom Ridge)", at: 731, to: N}   # the 18th Battalion ordered back at 13:10 (DZ); the 15th with it (ours)
+    - {unit: "Kresowa, 15th and 18th Battalions, company 2 (for Phantom Ridge)", at: 731, to: N}   # the 18th Battalion ordered back at 13:10 (DZ); the 15th with it (ours)
+    - {unit: "Kresowa, 15th and 18th Battalions, company 3 (for Phantom Ridge)", at: 731, to: N}   # the 18th Battalion ordered back at 13:10 (DZ); the 15th with it (ours)
+    - {unit: "Kresowa, 15th and 18th Battalions, company 4 (for Phantom Ridge)", at: 731, to: N}   # the 18th Battalion ordered back at 13:10 (DZ); the 15th with it (ours)
+    - {unit: "1st Carpathian Rifle Brigade, 1st Battalion, company 1 (along Snakeshead, for Albaneta)", at: 841, to: N}   # the 1st Battalion in the Gardziel gorge ordered back at 15:00 (DZ)
+    - {unit: "1st Carpathian Rifle Brigade, 1st Battalion, company 2 (along Snakeshead, for Albaneta)", at: 841, to: N}   # the 1st Battalion in the Gardziel gorge ordered back at 15:00 (DZ)
+    - {unit: "1st Carpathian Rifle Brigade, 1st Battalion, company 3 (along Snakeshead, for Albaneta)", at: 841, to: N}   # the 1st Battalion in the Gardziel gorge ordered back at 15:00 (DZ)
+    - {unit: "1st Carpathian Rifle Brigade, 1st Battalion, company 4 (along Snakeshead, for Albaneta)", at: 841, to: N}   # the 1st Battalion in the Gardziel gorge ordered back at 15:00 (DZ)
+    - {unit: "1st Carpathian Rifle Brigade, 2nd Battalion, company 1 (for Point 593)", at: 1111, to: N}   # after 13:00 the decision to abandon 593 (DZ), Anders's order at 14:00 to move back under cover of darkness (CMH); the last men left 593 at 19:30 (four sources)
+    - {unit: "1st Carpathian Rifle Brigade, 2nd Battalion, company 2 (for Point 593)", at: 1111, to: N}   # after 13:00 the decision to abandon 593 (DZ), Anders's order at 14:00 to move back under cover of darkness (CMH); the last men left 593 at 19:30 (four sources)
+    - {unit: "1st Carpathian Rifle Brigade, 2nd Battalion, company 3 (for Point 593)", at: 1111, to: N}   # after 13:00 the decision to abandon 593 (DZ), Anders's order at 14:00 to move back under cover of darkness (CMH); the last men left 593 at 19:30 (four sources)
+    - {unit: "1st Carpathian Rifle Brigade, 2nd Battalion, company 4 (for Point 593)", at: 1111, to: N}   # after 13:00 the decision to abandon 593 (DZ), Anders's order at 14:00 to move back under cover of darkness (CMH); the last men left 593 at 19:30 (four sources)
 cassino-town-1944:
   source: "https://www.historyofwar.org/articles/battles_cassino_3rd.html;"
   hold:

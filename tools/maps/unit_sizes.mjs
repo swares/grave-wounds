@@ -531,6 +531,8 @@ export const UNIT_SIZES = {
     "7th Division, storming column from the north saps": "regiment",
     "Bombing parties with the storming columns": "company",
     "7th Division, supports in the parallels": "regiment",
+    "7th Division, second wave from the saps": "regiment",
+    "7th Division, third wave from the saps": "regiment",
     "Riflemen in the east keep (5th East Siberian Rifles)": "battalion",
     "Riflemen in the west keep (5th East Siberian Rifles)": "battalion",
     "Machine guns in the keeps": "section",
