@@ -359,7 +359,9 @@ not this repository.
     morale redesign's rule) was built and measured and waits off (run 53058532239): Vimy kept 34 of 36 with the accounts'
     shape (Canadians 22%, Germans 25%), the battlefields from 1914 unchanged (1,868 to 1,869), but those before 1914 fell
     from 1,247 to 1,016 (Nancy, Tewkesbury, Jacob's Ford, Breitenfeld, Murten and Barnet to 0). A trial with it from
-    1914 only is measured on the losing-1914-trial branch. The other battlefields unchanged; Guilford keeps #765's
+    1914 only (losing-1914-trial branch, run 53081231983): 3,174 of 3,852 against 3,173, Vimy 34 with the accounts'
+    shape, Chipyong-ni's UN losses 21% (26%), Keating 34 (28), Pegasus Bridge 28 (22), Le Cateau 24 (19), Iwo Jima 10
+    (15), Two Sisters 25 (29); not merged, waiting on a choice. The other battlefields unchanged; Guilford keeps #765's
     benchmark (re-run locally under this branch's stamp: 30 of 36, as on main).
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
