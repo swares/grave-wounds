@@ -1357,9 +1357,15 @@ def _mark_orders(units: dict, o: dict) -> None:
     for u in units.values():                      # fight_on: sides the accounts show fighting to the end (no surrender)
         if u.get("side") in (o.get("fight_on") or []):
             u["fights_on"] = True
+    stages: dict = {}
     for w in o.get("withdraw") or []:
         if w.get("unit") in units:
-            units[w["unit"]]["withdraw"] = {"at": w["at"], "to": w["to"]}
+            stages.setdefault(w["unit"], []).append({"at": w["at"], "to": w["to"]})
+    for name, ws in stages.items():               # a unit may have several, in time order: the first now, the rest (withdraw_then) each from its own exchange
+        ws.sort(key=lambda w: w["at"])
+        units[name]["withdraw"] = ws[0]
+        if len(ws) > 1:
+            units[name]["withdraw_then"] = ws[1:]
 
 
 def _orders_errors(d: Data) -> list[str]:
@@ -1376,6 +1382,10 @@ def _orders_errors(d: Data) -> list[str]:
                    if n not in names]
         for w in o.get("withdraw") or []:
             errors += _withdraw_errors(fid, w, F["size"])
+        ats: dict = {}
+        for w in o.get("withdraw") or []:
+            ats.setdefault(w.get("unit"), []).append(w.get("at"))
+        errors += [f"orders.yaml: {fid}: {n!r} has two withdrawals from the same exchange" for n, xs in ats.items() if len(xs) != len(set(xs))]
         errors += [f"orders.yaml: {fid} fight_on side {k!r} must be 0 or 1" for k in o.get("fight_on") or [] if k not in (0, 1)]
     return errors
 
