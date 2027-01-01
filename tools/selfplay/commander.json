@@ -1295,27 +1295,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.87
+      "ratio": 0.69
      },
      "drew": 0.0,
-     "lost_share": 0.409,
+     "lost_share": 0.431,
      "side": "Americans",
      "stance": "hold",
-     "won": 0.33
+     "won": 0.17
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 1.21
+      "ratio": 1.73
      },
      "drew": 0.0,
-     "lost_share": 0.582,
+     "lost_share": 0.546,
      "side": "British",
      "stance": "attack",
-     "won": 0.67
+     "won": 0.83
     }
    ],
-   "stamp": "444563825ea4"
+   "stamp": "00b1b30315a0"
   },
   "hamburger-1969": {
    "runs": 36,
