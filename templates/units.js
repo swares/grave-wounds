@@ -4056,8 +4056,10 @@ function pinOrder(us, i, t, [size, field, stance, known, exchange]){   // pinnin
   const o = toward(us, i, t, [size, { ...(field || {}), objective: [...tu.pos], objective_radius: null }, stance, known, exchange], "advance");
   return o ? { ...o, pin: true } : holdLine(us, i, t, known);
 }
-function withdrawOrder(us, i, ctx){               // orders from the account (data/orders.yaml withdraw {at, to}): from exchange at it falls back to hex to, and holds it once there, or to map edge to, and leaves the field there (as commander._withdraw_order)
-  const u = us[i], W = u.withdraw;
+function withdrawOrder(us, i, ctx){               // orders from the account (data/orders.yaml withdraw {at, to}): from exchange at it falls back to hex to, and holds it once there, or to map edge to, and leaves the field there; several (withdraw_then) in turn (as commander._withdraw_order)
+  const u = us[i], then = u.withdraw_then || [];
+  if (then.length && (ctx[4] ?? 0) >= then[0].at){ u.withdraw = then[0]; u.withdraw_then = then.slice(1); delete u.hold }   // its next withdrawal is due: that one now, whatever became of the last
+  const W = u.withdraw;
   if (!W || (ctx[4] ?? 0) < W.at) return null;
   const size = fieldSize(ctx[1]), edge = typeof W.to === "string";
   if (!edge && hdist(u.pos, W.to) <= UD.commander.route.reach){ delete u.withdraw; u.hold = true; return null }
@@ -4813,7 +4815,7 @@ function unitMarks(o){                             // a drawn unit's optional ma
     ...(o.via?.length ? { via: o.via.map(h => [...h]) } : {}), ...unitOrders(o), ...(o.fac ? { fac: true } : {}), ...(o.ladders ? { ladders: o.ladders === "short" ? "short" : true } : {}), ...(o.type ? { type: o.type } : {}), ...(o.size ? { size: o.size } : {}),
     ...(o.medics ? { medics: o.medics, medic_quality: o.medic_quality || o.quality } : {}), ...(o.fights_on ? { fights_on: true } : {}), ...(o.straight ? { straight: true } : {}), ...(o.throws ? { throws: true } : {}), ...(o.masks ? { masks: true } : {}), ...(o.holds_fire ? { holds_fire: true } : {}), ...(o.spare_muskets ? { spare_muskets: o.spare_muskets } : {}), ...(o.sidearm ? { sidearm: o.sidearm } : {}), ...(o.unfit != null ? { unfit: o.unfit } : {}), ...(o.he === false ? { he: false } : {}), ...(o.asFought ? { asFought: true } : {}) };
 }
-const unitOrders = o => ({ ...(o.hold ? { hold: true } : {}), ...(o.withdraw ? { withdraw: { ...o.withdraw } } : {}) });   // its orders from the accounts
+const unitOrders = o => ({ ...(o.hold ? { hold: true } : {}), ...(o.withdraw ? { withdraw: { ...o.withdraw } } : {}), ...(o.withdraw_then ? { withdraw_then: o.withdraw_then.map(w => ({ ...w })) } : {}) });   // its orders from the accounts
 function ensureTags(B){                            // each unit's number on its side, kept for the battle (B3 stays B3) (as battle.ensure_tags)
   for (const u of [...B.units].sort((a, b) => a.id - b.id)) if (!u.n){
     const k = sideIndex(B, u);
