@@ -2012,6 +2012,8 @@ def _volley_of(d: Data, units: list, occ: dict, field: dict | None, i: int, men:
         v["spare"] = (rate + u["spare_muskets"] - 1) / rate   # its loaded spares, fired with its first exchange of fire
     if men is None and is_mg(d, u["weapon"]):
         v.update(_beaten(d, units, occ, field, i, best))
+        if d.units["machine_guns"]["beaten"].get("hold_over_friends") and v.get("behind") is not None and units[v["behind"]]["side"] == u["side"]:
+            return []   # its own men in the beaten zone past the target: it holds its fire (machine_guns.beaten.hold_over_friends)
     return [v]
 
 

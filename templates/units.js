@@ -1001,7 +1001,10 @@ function volleyOf(units, occ, field, i, men = null){   // unit i's volley at its
   for (const k of ["blind", "flash", "beam"]) if (wx[k]) v[k] = true;
   if (men === null && holdsFire(u, v)) return [];
   if (men === null && sparesLeft(u)){ const rate = UD.missile.rate[u.weapon] ?? UD.missile.default_rate; v.spare = (rate + u.spare_muskets - 1) / rate }   // its loaded spares, fired with its first exchange of fire
-  if (men === null && isMg(u.weapon)) Object.assign(v, beaten(units, occ, field, i, best));
+  if (men === null && isMg(u.weapon)){
+    Object.assign(v, beaten(units, occ, field, i, best));
+    if (UD.machine_guns.beaten.hold_over_friends && v.behind !== null && v.behind !== undefined && units[v.behind].side === u.side) return [];   // its own men in the beaten zone past the target: it holds its fire (machine_guns.beaten.hold_over_friends)
+  }
   return [v];
 }
 const sparesLeft = u => (u.spare_muskets || 0) >= 2 && !u.spares_fired && UD.siege.spare_muskets.weapons.includes(u.weapon);   // its loaded spare muskets beside its men, not yet fired (as units.spares_left)
