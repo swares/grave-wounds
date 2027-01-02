@@ -381,7 +381,8 @@ not this repository.
     Argentine guns (the beaten zone strikes friend or foe): a gun now holds its fire at a target with its own side's unit
     in the beaten zone past it (machine_guns.beaten.hold_over_friends). It changed one run in twelve at Goose Green
     locally and no battlefield's figures on the benchmark (run 53214941454: 3,211 of 3,852, as before; Chipyong-ni,
-    Naktong and Pegasus Bridge moved by a fraction of a point). Douaumont's 8th Battalion stands at the edge of the fog
+    Naktong and Pegasus Bridge moved by a fraction of a point; after #769 merged, run 53230195261: 3,227, V Beach 36 from
+    #769, Betio re-run locally under this branch's stamp after #770: 17 of 36, as on main). Douaumont's 8th Battalion stands at the edge of the fog
     and never goes on; a plan sending it in at its phase took the task but did not move it (likely the fog: no rule
     closes on unseen enemies except at night), so it was taken out. Recorded: Hue's H Company loses 49 of 52 to the North
     Vietnamese mortars, whose 8 tubes are ours; Le Cateau's German masses break at about 5% down (the check not traced);

@@ -178,9 +178,9 @@ support:
   - {name: "Naval gunfire and the destroyers in the lagoon", side: 0, kind: howitzer, tubes: 12}
   - {name: "Japanese mortars and guns inland", side: 1, kind: mortar, tubes: 8}
 units:
-  - {name: "3/2 by tractor (Schoettel's, Red One)", side: 0, men: 400, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 30, pos: [29, 93], facing: 4, size: battalion}
-  - {name: "2/2 by tractor (Amey's, Red Two)", side: 0, men: 500, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 40, pos: [104, 83], facing: 4, size: battalion, leaders: [{name: "Lt Col Herbert Amey", rank: "Lieutenant Colonel"}]}
-  - {name: "2/8 by tractor (Crowe's, Red Three)", side: 0, men: 600, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 40, pos: [190, 83], facing: 4, size: battalion, leaders: [{name: "Maj Henry Crowe", rank: "Major"}]}
+  - {name: "3/2 by tractor (Schoettel's, Red One)", side: 0, men: 400, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 30, pos: [29, 94], facing: 4, size: battalion}
+  - {name: "2/2 by tractor (Amey's, Red Two)", side: 0, men: 500, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 40, pos: [104, 84], facing: 4, size: battalion, leaders: [{name: "Lt Col Herbert Amey", rank: "Lieutenant Colonel"}]}
+  - {name: "2/8 by tractor (Crowe's, Red Three)", side: 0, men: 600, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 40, pos: [190, 84], facing: 4, size: battalion, leaders: [{name: "Maj Henry Crowe", rank: "Major"}]}
   - {name: "Boat waves wading from the reef, Red Two", side: 0, men: 1000, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 60, pos: [110, 38], facing: 4, size: battalion, leaders: [{name: "Col David M. Shoup", rank: "Colonel"}]}
   - {name: "Boat waves wading from the reef, Red Three", side: 0, men: 1000, quality: regular, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 60, pos: [190, 38], facing: 4, size: battalion}
   - {name: "Rikusentai behind Red One and the Pocket", side: 1, men: 300, quality: veteran, weapon: rifle_service, kit: ww2_rifleman, formation: extended, width: 40, pos: [29, 104], facing: 1, prone: true, size: battalion}
