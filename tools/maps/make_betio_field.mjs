@@ -33,10 +33,12 @@ for (let c = 20; c < COLS - 20; c += 18) bunker.push([c, shore(c) + 8], [c + 9, 
 const US = { side: 0, facing: S }, JA = { side: 1, facing: N };
 const MAR = { quality: "regular", weapon: "rifle_service", kit: "ww2_rifleman", formation: "extended", mounted: false };
 const RIK = { quality: "veteran", weapon: "rifle_service", kit: "ww2_rifleman", formation: "extended", mounted: false, prone: true };
+// The tractor battalions land hard against the seawall (row shore+2, its seaward side, where the bank covers them):
+// "the first tractor hit the seawall at 0910"; "behind the seawall most of the Marines were pinned down" (the chapter).
 const units = [
-  unit("3/2 by tractor (Schoettel's, Red One)", US, 400, MAR, [30, 14, 93]),
-  unit("2/2 by tractor (Amey's, Red Two)", US, 500, MAR, [40, 84, 83]),
-  unit("2/8 by tractor (Crowe's, Red Three)", US, 600, MAR, [40, 170, 83]),
+  unit("3/2 by tractor (Schoettel's, Red One)", US, 400, MAR, [30, 14, 94]),
+  unit("2/2 by tractor (Amey's, Red Two)", US, 500, MAR, [40, 84, 84]),
+  unit("2/8 by tractor (Crowe's, Red Three)", US, 600, MAR, [40, 170, 84]),
   unit("Boat waves wading from the reef, Red Two", US, 1000, MAR, [60, 80, REEF + 8]),
   unit("Boat waves wading from the reef, Red Three", US, 1000, MAR, [60, 160, REEF + 8]),
   unit("Rikusentai behind Red One and the Pocket", JA, 300, RIK, [40, 10, 104]),

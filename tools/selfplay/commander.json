@@ -455,27 +455,27 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 0.4
+      "ratio": 0.71
      },
      "drew": 0.0,
-     "lost_share": 0.176,
+     "lost_share": 0.183,
      "side": "Marines",
      "stance": "attack",
-     "won": 0.36
+     "won": 0.47
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 2.56
+      "ratio": 1.64
      },
      "drew": 0.0,
-     "lost_share": 0.033,
+     "lost_share": 0.022,
      "side": "Japanese",
      "stance": "hold",
-     "won": 0.64
+     "won": 0.53
     }
    ],
-   "stamp": "b2e16cbf9a51"
+   "stamp": "686dc048e69d"
   },
   "bosworth-1485": {
    "runs": 36,
@@ -1575,24 +1575,24 @@
     {
      "bar": {
       "outcome": "loss",
-      "ratio": 1.28
+      "ratio": 1.06
      },
      "drew": 0.0,
-     "lost_share": 0.125,
+     "lost_share": 0.167,
      "side": "Marines",
      "stance": "attack",
-     "won": 0.36
+     "won": 0.28
     },
     {
      "bar": {
       "outcome": "win",
-      "ratio": 0.82
+      "ratio": 0.94
      },
      "drew": 0.0,
-     "lost_share": 0.341,
+     "lost_share": 0.373,
      "side": "Japanese",
      "stance": "hold",
-     "won": 0.64
+     "won": 0.72
     }
    ],
    "stamp": "976263258c16"
@@ -2998,5 +2998,5 @@
    "stamp": "ba19e9623d57"
   }
  },
- "updated": "2027-01-01"
+ "updated": "2027-01-02"
 }
