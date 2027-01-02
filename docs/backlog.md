@@ -376,6 +376,18 @@ not this repository.
     comment in plans.yaml. Agincourt re-traced and recorded: the French break under 1% down while the English archers
     are routed (900 to 119 in one wedge); the options left (horses recoiling, the press) are new mechanics. Benchmark
     (run 53171552999): 3,207 of 3,852 with Arsuf's plan; after #767 merged, without it (run 53188982976): 3,211.
+  - Follow-up (1 January 2027; claude/jan01-four-traces): Hue, Goose Green, Douaumont, Le Cateau and Hill 203's waves
+    traced. At Goose Green 2 Para's machine guns put 18 of B Company down through their beaten zone as it closed on the
+    Argentine guns (the beaten zone strikes friend or foe): a gun now holds its fire at a target with its own side's unit
+    in the beaten zone past it (machine_guns.beaten.hold_over_friends). It changed one run in twelve at Goose Green
+    locally and no battlefield's figures on the benchmark (run 53214941454: 3,211 of 3,852, as before; Chipyong-ni,
+    Naktong and Pegasus Bridge moved by a fraction of a point; after #769 merged, run 53230195261: 3,227, V Beach 36 from
+    #769, Betio re-run locally under this branch's stamp after #770: 17 of 36, as on main). Douaumont's 8th Battalion stands at the edge of the fog
+    and never goes on; a plan sending it in at its phase took the task but did not move it (likely the fog: no rule
+    closes on unseen enemies except at night), so it was taken out. Recorded: Hue's H Company loses 49 of 52 to the North
+    Vietnamese mortars, whose 8 tubes are ours; Le Cateau's German masses break at about 5% down (the check not traced);
+    Hill 203's new waves break steady to broken in one check when flanked by a small melee (the whole-unit flank and
+    losing checks before 1914).
   - Pictures: fourteen battles have one each (Amiens and Passchendaele two), named from Wikimedia Commons mirrors, the
     Australian War Memorial and the IWM's records; none of the files is in images/books/world_wars_2/ yet, so the
     book shows captioned slots. Le Cateau has none: no picture with a clear licence was found.

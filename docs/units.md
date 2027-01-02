@@ -2080,7 +2080,9 @@ out. All of this is design estimates (`data/units.yaml`).
 - **The beaten zone**: the cone falls on past the target. The first other unit, friend or foe,
   within 20 hexes (220 yards, 200 m) past it on the line of fire takes half as many shots, at
   the longer range. Ground that stops shots stops it: rough ground, woods, marsh, buildings,
-  tall buildings and rubble.
+  tall buildings and rubble. A gun whose beaten zone holds its own side's unit holds its fire at
+  that target (`machine_guns.beaten.hold_over_friends`): gunners do not fire over their own men
+  closing on the enemy. At Goose Green 2 Para's guns put 18 of B Company down that way.
 
 What the numbers give (`python3 -m gravewounds units --runs 200`, 1,000 runs, the First World War table),
 fire for one minute at 100 unarmoured regular riflemen:

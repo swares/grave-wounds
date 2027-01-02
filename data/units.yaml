@@ -367,11 +367,16 @@ ammunition:
 # line of fire for `beaten.beyond` field hexes past the target; the first other unit there,
 # friend or enemy, takes `beaten.share` % as many shots at that range (ground that stops shot
 # stops it). Design estimates, tuned by python3 -m gravewounds units (the machine-gun lines).
+# hold_over_friends: a gun whose beaten zone past its target holds a unit of its own side does not
+#   fire at that target (it holds its fire that exchange): gunners do not fire over their own men
+#   closing on the enemy. At Goose Green 2 Para's machine guns, firing on the Argentine guns, put 18
+#   of B Company down as it closed on them, and B broke there (the project's jan01-four-traces study).
+#   Asked and answered, 1 January 2027.
 machine_guns:
   weapons: [machine_gun, aa_gun]
   crew: 5
   tempo: 0.1
-  beaten: {beyond: 20, share: 50}
+  beaten: {beyond: 20, share: 50, hold_over_friends: true}
 
 # ---------- indirect fire ----------
 # Modern artillery and mortars fire from off the map, on call. Each side lists its supporting
