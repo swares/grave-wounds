@@ -693,7 +693,7 @@ function moraleMods(mods, u){
   return m;
 }
 function failedState(mo, u, by, rallying = false){   // a failed check; a failed rally (rallying) leaves it shaken
-  if (u.state === "shaken") return rallying || (u.stand && !u.flanked && u.down < u.start / 2) ? "shaken" : "broken";   // morale.stand: a modern defender in its position holds on shaken
+  if (u.state === "shaken") return rallying || ((u.stand || u.stall) && !u.flanked && u.down < u.start / 2) ? "shaken" : "broken";   // morale.stand: a modern defender in its position holds on shaken; morale.stall: a modern foot unit in the open goes to ground shaken
   const hard = u.flanked || u.down >= u.start / 2;
   return hard && by > mo.shaken_by ? "broken" : "shaken";
 }
@@ -2623,7 +2623,9 @@ function moraleAll(us, occ, before, acc, rng, table, field = null){
     unit.fights_on = !!u.fights_on;   // its side fights on (orders.yaml fight_on): attrition from morale.fight_on
     losingWindow(M, u, unit, us, occ, i, field);
     unit.stand = !!M.stand && unit.holds && (field?.year || 0) >= M.stand;   // a modern defender holding its position (morale.stand)
-    const m = morale(unit, rng.randint(1, 100));
+    unit.stall = !!M.stall && !unit.holds && !u.vehicle && UD.commander.ground_with.includes(u.weapon) && (field?.year || 0) >= M.stall;   // a modern foot unit in the open (morale.stall)
+    const roll = rng.randint(1, 100), m = morale(unit, roll);
+    if (unit.stall && u.state === "shaken" && m.check && roll > m.target && m.state === "shaken" && !unit.flanked) u.prone = true;   // failed while shaken: it goes to ground where it is rather than breaking
     if (m.check) log.push({ kind: "morale", unit: i, target: m.target, from: u.state, state: m.state });
     if (m.state === "broken") broke.push(i);
     u.state = m.state;

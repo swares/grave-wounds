@@ -1176,10 +1176,10 @@ def _attrition(mo: dict, unit: dict) -> bool:
 def _failed(mo: dict, unit: dict, by: int, rallying: bool = False) -> str:
     """A failed check: a steady unit is shaken, unless it fails badly while flanked or with
     half its men down; a shaken unit breaks, unless it was only trying to rally (rallying), or it
-    is a modern defender holding its position (stand), not flanked, under half down: then it
-    stays shaken."""
+    is a modern defender holding its position (stand) or a modern foot unit in the open (stall), not
+    flanked, under half down: then it stays shaken."""
     if unit["state"] == "shaken":   # morale.stand: a modern defender in its position holds on shaken
-        return "shaken" if rallying or (unit.get("stand") and not unit.get("flanked") and unit["down"] < unit["start"] / 2) else "broken"
+        return "shaken" if rallying or ((unit.get("stand") or unit.get("stall")) and not unit.get("flanked") and unit["down"] < unit["start"] / 2) else "broken"
     hard = unit.get("flanked") or unit["down"] >= unit["start"] / 2
     return "broken" if hard and by > mo["shaken_by"] else "shaken"
 
@@ -4913,7 +4913,12 @@ def _morale_all(d: Data, us: list, occ: dict, before: list, acc: tuple, rng, tab
         unit["fights_on"] = bool(u.get("fights_on"))   # its side fights on: attrition from morale.fight_on
         _losing_window(d, M, u, unit, us, occ, i, field)
         unit["stand"] = bool(M.get("stand")) and unit["holds"] and ((field or {}).get("year") or 0) >= M["stand"]   # morale.stand
-        m = morale(d, unit, rng.randint(1, 100))
+        unit["stall"] = bool(M.get("stall")) and not unit["holds"] and not u.get("vehicle") and u["weapon"] in d.units["commander"]["ground_with"] \
+            and ((field or {}).get("year") or 0) >= M["stall"]   # morale.stall: a modern foot unit in the open
+        roll = rng.randint(1, 100)
+        m = morale(d, unit, roll)
+        if unit["stall"] and u["state"] == "shaken" and m["check"] and roll > m["target"] and m["state"] == "shaken" and not unit["flanked"]:
+            u["prone"] = True   # failed while shaken: it goes to ground where it is rather than breaking
         if m["check"]:
             log.append({"kind": "morale", "unit": i, "target": m["target"], "from": u["state"], "state": m["state"]})
         if m["state"] == "broken":

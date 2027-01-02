@@ -1039,6 +1039,13 @@ morale:
   #   (26), Iwo Jima 4 (15), Le Cateau 9 (19), 73 Easting 25 (34); 2,901 from 2,984
   #   (claude/ten-mismatches-study), so it waits (1914 to turn it on).
   stand: false
+  # stall: from this year on (the battlefield's), a foot unit with a modern weapon (commander.ground_with)
+  #   not holding a position (as posture), not flanked and under half down, that fails a check while
+  #   shaken stays shaken and goes to ground where it is, rather than breaking: the assault stalls.
+  #   Self-play at Iwo Jima: 1/28, 392 men, lost the fight at the pillboxes by 4-5 men an exchange
+  #   against 1 and broke in four exchanges at 8% down (claude/ww2-three-study). Design choice (asked
+  #   and answered, 1 January 2027). null: off.
+  stall: 1914
   # posture_cover: a unit gone to ground (prone) in ground that gives cover (woods, scrub,
   #   buildings, rubble) holds a position too. At X-Ray no American company counted: they lay in
   #   the trees, the elephant grass and the creek bed, not in works, and broke a quarter down.

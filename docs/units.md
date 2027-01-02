@@ -385,6 +385,11 @@ not flanked, that fails a check while shaken would stay shaken until half down. 
 every battlefield it cost 83 runs as fought (Amiens, Douaumont, Grozny 1996: defenders the
 accounts have give way now held), so it waits.
 
+**Going to ground** (`morale.stall`, from 1914). A foot unit with a modern weapon that is not
+holding a position, not flanked and under half down, that fails a check while shaken stays
+shaken and goes to ground where it is, rather than breaking: the assault stalls. At Iwo Jima
+1/28 lost the fight at the pillboxes by 4-5 men an exchange and broke at 8% down.
+
 **Cornered** (`rout.surrender`). A broken unit that cannot run (no clear ground back, so it
 would stand where it is) with an enemy touching it gives up at the start of the exchange,
 rather than being struck again and again, but only when the enemy units touching it (not
