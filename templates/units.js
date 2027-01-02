@@ -2294,6 +2294,7 @@ function exchange(units, table, rng, field = null){   // -> {units, log}; works 
     if (threats.has(i)) u.threat_by = [...threats.get(i)].sort((a, b) => a - b); else delete u.threat_by;   // who fired at it and could knock it out: its main gun's first targets
     const cut = Math.min(acc.lost[i], u.men);
     Object.assign(u, { men: u.men - cut, down: (u.down || 0) + cut, dead: (u.dead || 0) + Math.min(acc.dead[i], cut) });
+    if (u.prone && fired.has(i) && cut === 0) u.quiet = (u.quiet || 0) + 1; else delete u.quiet;   // exchanges in a row lying under fire that put no one down (commander.bounds_quiet)
     if (cut > 0) u.hit = true; else delete u.hit;   // it lost men this exchange: under fire, for the next moves
   });
   log.push(...moraleAll(us, occ, before, acc, rng, table, field), ...reformAll(us, acc.lost, rng, field), ...suppressAll(us, under, rng), ...gassedAll(us, field, rng), ...giveWayAll(us, field, log.slice(from)), ...heroesAfter(us, rng, us.map((_, i) => !acc.lost[i] && !under[i] && !inContact(us, occ, i)), cauterises(table), postsMoving(field)),
@@ -4349,6 +4350,7 @@ function underFire(us, i){                         // an enemy unit's missile we
 function bounding(us, i, t){                     // storming in bounds (commander.bounds): a modern unit that heeds cover, hit or pinned last exchange, stays down and fires this move unless its target is pinned (or it can charge home now) (as commander.bounding)
   const u = us[i], C = UD.commander;
   if (!C.bounds || u.vehicle || !C.ground_with.includes(u.weapon) || (C.cover[u.quality] ?? 0) <= 0) return false;
+  if (!u.hit && !u.pinned && C.bounds_quiet && (u.quiet || 0) >= C.bounds_quiet) return false;   // the fire on it has put no one down for bounds_quiet exchanges: it makes its bound anyway
   return !!(u.hit || u.pinned || u.fired_on) && (t === null || !us[t].pinned);   // fired on, even if no one fell: a bound drew fire
 }
 const hurt = t => t.state === "shaken" || 100 * (t.down || 0) >= UD.commander.bayonet.hurt * Math.max(1, t.start || t.men);   // shaken, or bayonet.hurt % of its men down (as commander._hurt)

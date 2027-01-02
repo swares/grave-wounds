@@ -2573,10 +2573,13 @@ def under_fire(d: Data, us: list, i: int) -> bool:
 def bounding(d: Data, us: list, i: int, t: int) -> bool:
     """Storming in bounds (commander.bounds): a modern unit (ground_with) that heeds cover, hit or
     pinned last exchange, stays down and fires this move unless its target is pinned (or it can
-    charge home now: the caller's check)."""
+    charge home now: the caller's check), or it has lain bounds_quiet exchanges under fire that put
+    no one down (quiet)."""
     u, C = us[i], d.units["commander"]
     if not C.get("bounds") or u.get("vehicle") or u["weapon"] not in C["ground_with"] or C["cover"].get(u["quality"], 0) <= 0:
         return False
+    if not u.get("hit") and not u.get("pinned") and C.get("bounds_quiet") and u.get("quiet", 0) >= C["bounds_quiet"]:
+        return False   # the fire on it has put no one down for bounds_quiet exchanges: it makes its bound anyway
     return bool(u.get("hit") or u.get("pinned") or u.get("fired_on")) and (t is None or not us[t].get("pinned"))   # fired on, even if no one fell
 
 

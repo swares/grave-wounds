@@ -1548,6 +1548,12 @@ commander:
   # under the keeps' machine guns all day and never closed (claude/benchmark-overview-dec30).
   # Design choice (asked and answered, 30 December 2026).
   bounds_from: 1914
+  # bounds_quiet: a unit lying down under fire (bounds) that has put no one of it down for this many
+  #   exchanges in a row makes its bound anyway; fire that hits puts it down again. Self-play at
+  #   Iwo Jima: 2/28, 800 men, lay from exchange 42 under fire from about 330 m that put no one down
+  #   for 18 exchanges and never got up (claude/ww2-three-study). Design choice (asked and answered,
+  #   1 January 2027); the 3 is ours. null: off.
+  bounds_quiet: 3
   # bounds_all: the wars (by the wound table) of fire and movement: there, attacking, any modern
   #   foot unit that heeds cover (as bounds) and was fired on in the last exchange, even if no one
   #   fell, goes to ground and fires rather than walking on to a better hex or the objective,

@@ -2871,6 +2871,10 @@ def exchange(d: Data, units: list, table: str, rng, field: dict | None = None) -
             u.pop("threat_by", None)
         cut = min(lost[i], u["men"])
         u.update(men=u["men"] - cut, down=u.get("down", 0) + cut, dead=u.get("dead", 0) + min(dead[i], cut))
+        if u.get("prone") and i in fired and cut == 0:
+            u["quiet"] = u.get("quiet", 0) + 1      # exchanges in a row lying under fire that put no one down (commander.bounds_quiet)
+        else:
+            u.pop("quiet", None)
         if cut > 0:
             u["hit"] = True                         # it lost men this exchange: under fire, for the next moves
         else:

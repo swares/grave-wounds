@@ -887,6 +887,10 @@ general. All its numbers are in units.yaml `commander`.
     up into them. Fire and movement became standard from 1917-18; applied to the Germans at
     Mons in 1914, who came on in close order, it cost Mons 23 to 15, so it is not used before
     WWII. Measured with the fixes below on 24 runs of every battlefield: 700 of 936 from 692.
+  - **After a quiet spell** (`commander.bounds_quiet`, 3). A unit lying down under fire that has
+    lost no one for that many exchanges in a row makes its bound anyway; fire that hits puts it
+    down again. Self-play at Iwo Jima: 2/28, 800 men, lay under fire from about 330 m that put
+    no one down for 18 exchanges and never got up.
 - **Facing.** A unit whose target is already in its front arc keeps its facing rather than
   turning to face it squarely, so a wide line does not spend its move turning. A unit on the
   ground whose target is out of its front arc turns toward it where it lies, and stays down.
