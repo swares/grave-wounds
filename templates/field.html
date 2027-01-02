@@ -853,7 +853,8 @@ function supportChoices(){                        // the choices for adding a ba
   fillOnce("#sel-sup-lines", `<option value="0">Until off the map</option>` + lineOpts([2, 3, 4, 5, 6, 8, 10]));
 }
 function supportItem(b, i){                       // one battery's line: its name, buttons and state
-  const can = S.phase === "setup" || b.side === moving(), on = S.calling === i, live = b.rounds > 0 && servedTubes(b) > 0 && !b.displacing;
+  const silent = !!b.opens && S.phase !== "setup" && S.exchange < b.opens;   // the battlefield holds it silent until its opens exchange
+  const can = S.phase === "setup" || b.side === moving(), on = S.calling === i, live = b.rounds > 0 && servedTubes(b) > 0 && !b.displacing && !silent;
   const call = `<button class="small" data-sup-call="${i}" ${can && live ? "" : "disabled"} aria-pressed="${on}">${on ? "Click a hex…" : "Call fire"}</button>`;
   const dis = can ? "" : "disabled", stop = b.mission ? `<button class="small" data-sup-stop="${i}" ${dis}>Stop</button>` : "";
   const D = FD.units.indirect.kinds[b.kind].displace;
@@ -884,7 +885,8 @@ function supportMeta(b){                          // "4 tubes · 24 crew · 72 r
   }
   let tubes = b.tubes > 0 ? nOf(b.tubes, "tube") : "silenced";
   if (b.tubes > 0 && served < b.tubes) tubes = served ? `${served} of ${b.tubes} tubes served` : "silenced (too few crew)";
-  return `${K.name.toLowerCase()} · ${tubes} · ${crewOf(b)} crew · ${b.rounds} rounds${batteryWhere(b)}${b.mission ? missionText(b.mission) : ""}`;
+  const opens = b.opens && (S.phase === "setup" || S.exchange < b.opens) ? ` · silent until exchange ${b.opens}` : "";
+  return `${K.name.toLowerCase()} · ${tubes} · ${crewOf(b)} crew · ${b.rounds} rounds${opens}${batteryWhere(b)}${b.mission ? missionText(b.mission) : ""}`;
 }
 const hexName = h => `${h[0] + 1},${h[1] + 1}`;    // "30,12"
 function batteryWhere(b){                         // " · displacing (2 exchanges more) to 4,5 · at 3,3, reaches 1,100 hexes · overrun"

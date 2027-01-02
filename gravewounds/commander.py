@@ -847,13 +847,13 @@ def _call_fire(d: Data, us: list, side, field: dict | None, known: dict, how: tu
     scatter; aircraft fly a strafing run or napalm strip on a wide enemy front (_air_run)."""
     stance, exchange, orders, table = how
     out = _displace(d, field, side)
-    free = [k for k, b in enumerate((field or {}).get("support") or []) if _free_battery(d, b, side)]
+    free = [k for k, b in enumerate((field or {}).get("support") or []) if _free_battery(d, b, side) and U.opens_by(b, exchange)]
     shells = [k for k in free if not d.units["indirect"]["kinds"][field["support"][k]["kind"]].get("gas")]   # gas launchers are only called plain
     out += _call_illum(d, us, side, field, (known, exchange), shells)
     out += _call_smoke(d, us, side, field, known, shells) if stance == "attack" else []
     out += _call_counter(d, field, side, shells)
     out += _call_creep(d, us, side, field, (known, orders), shells) if stance == "attack" else []
-    air = [k for k, b in enumerate((field or {}).get("support") or []) if _free_air(d, field, b, side)]
+    air = [k for k, b in enumerate((field or {}).get("support") or []) if _free_air(d, field, b, side) and U.opens_by(b, exchange)]
     return out + _call_plain(d, us, side, field, (known, sorted(free + air), table, stance == "attack"))
 
 

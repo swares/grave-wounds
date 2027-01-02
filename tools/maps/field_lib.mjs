@@ -149,7 +149,7 @@ export const alongLine = (line, ahead) => (w, c0) => [w, c0, Math.min(...Array.f
 // edge work types drawn deep: a siege ditch that needs ladders, works.yaml `deep`), edgeTypes ({key: works.yaml
 // type} for an edgeWorks key that is not a type itself, so one type can be drawn both deep and not), units,
 // up (the compass point at the top of the map, if not north), support (each side's batteries on
-// call: [{name, side (0 or 1), kind (units.yaml indirect.kinds), tubes}]), lz (landing zones,
+// call: [{name, side (0 or 1), kind (units.yaml indirect.kinds), tubes, opens (the exchange it first fires)}]), lz (landing zones,
 // hexes; a unit with `lands: k` comes in by air at the k-th), dumps (supply dumps placed before the battle:
 // [{at: hex, side: 0 or 1}], where its side's units can draw ammunition), objective (the place the battle
 // was fought for: {at: hex, side: the army that attacked it (0 or 1), name, radius: hexes round it
@@ -171,7 +171,7 @@ export function writeField(spec){
   const edgeText = edges.length ? "  edges:\n" + edges.map(edgeLine).join("\n") + "\n" : "";
   const worksText = hexText || edgeText ? "works:\n" + hexText + edgeText : "";
   const supText = (spec.support || []).length ? "# Batteries on call (off the map): loading the field fills the Fire support panel.\nsupport:\n"
-    + spec.support.map(s => `  - {name: ${yq(s.name)}, side: ${s.side}, kind: ${s.kind}, tubes: ${s.tubes}${s.place ? ", place: [" + s.place.join(", ") + "]" : ""}${s.df ? ", df: true" : ""}${s.unplanned ? ", unplanned: true" : ""}}`).join("\n") + "\n" : "";
+    + spec.support.map(s => `  - {name: ${yq(s.name)}, side: ${s.side}, kind: ${s.kind}, tubes: ${s.tubes}${s.place ? ", place: [" + s.place.join(", ") + "]" : ""}${s.df ? ", df: true" : ""}${s.unplanned ? ", unplanned: true" : ""}${s.opens ? ", opens: " + s.opens : ""}}`).join("\n") + "\n" : "";
   const t = spec.travel, upLine = spec.up ? "up: " + spec.up + "                       # the compass point at the top of the map\n" : "";
   const out = `${spec.header.map(l => ("# " + l).trimEnd()).join("\n")}
 id: ${spec.id}

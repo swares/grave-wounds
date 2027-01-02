@@ -1852,11 +1852,17 @@ def _field_works(d: Data, fw: dict) -> dict:
     return works
 
 
+def opens_by(b: dict, exchange: int | None) -> bool:
+    """False for a battery the battlefield holds silent until a later exchange (its opens: the Japanese
+    guns at Iwo Jima held their fire until 1000); True with no exchange given."""
+    return not b.get("opens") or exchange is None or exchange >= b["opens"]
+
+
 def _field_support(d: Data, f: dict) -> list:
     """A battlefield's own fire support, each with its full stock of rounds and no mission yet."""
     K = d.units["indirect"]["kinds"]
     return [{"name": s["name"], "army": s["side"], "side": f["sides"][s["side"]], "kind": s["kind"], "tubes": s["tubes"],
-             "rounds": s["tubes"] * K[s["kind"]]["rounds"], "mission": None, **({"place": list(s["place"])} if s.get("place") else {}), **({"df": True} if s.get("df") else {}), **({"unplanned": True} if s.get("unplanned") else {})} for s in f["support"]]
+             "rounds": s["tubes"] * K[s["kind"]]["rounds"], "mission": None, **({"place": list(s["place"])} if s.get("place") else {}), **({"df": True} if s.get("df") else {}), **({"opens": s["opens"]} if s.get("opens") else {}), **({"unplanned": True} if s.get("unplanned") else {})} for s in f["support"]]
 
 
 def fire_control_of(d: Data, o: dict, table: str) -> str | None:

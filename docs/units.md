@@ -2119,7 +2119,9 @@ with shell wounds (the First World War and later):
   "flash fire") may be called, seen or not, on an enemy within `defend` (12) hexes of a place its
   own side held when the battle began, never nearer its own men than the burst and scatter. A
   battery marked `unplanned: true` has no planned fire when attacking: an encounter, where its side
-  had no fix on the enemy before the fight (Long Tan's Viet Cong mortars). Pork Chop's 105s had the
+  had no fix on the enemy before the fight (Long Tan's Viet Cong mortars). A battery marked `opens: N` is
+  silent until exchange N: neither the commander nor a player can call it before then (the Japanese
+  guns at Iwo Jima held their fire until 1000, exchange 61). Pork Chop's 105s had the
   first defensive fire plan; given to every defender it fixed Pork Chop but put Tumbledown
   back to a miss. From the second Tumbledown study: the Scots
   Guards saw no Argentine unit all night and their guns never fired; with planned fire they took the

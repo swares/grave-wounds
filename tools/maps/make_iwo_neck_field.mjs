@@ -58,7 +58,9 @@ writeField({
   grid, units, hexWorks: { bunker }, mines: MINES,
   support: [
     { name: "Naval gunfire", side: 0, kind: "howitzer", tubes: 12 },
-    { name: "Mortars and guns on Suribachi", side: 1, kind: "mortar", tubes: 12 },
+    // The Japanese held their fire until 1000, after the first wave was ashore (Naval History and Heritage
+    // Command, "Battle of Iwo Jima"; NPS Marines in WWII series: "shortly after 1000"): H-hour 0900 is exchange 1.
+    { name: "Mortars and guns on Suribachi", side: 1, kind: "mortar", tubes: 12, opens: 61 },
   ],
   header: [
     `The neck of Iwo Jima below Mount Suribachi, 19 February 1945, at 10 m a hex: ${COLS} x ${ROWS} hexes, about 1400 m south to north and`,
