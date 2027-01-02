@@ -2644,7 +2644,7 @@ def _best(d: Data, us: list, i: int, t: int, ctx: tuple) -> dict | None:
     If no hex it likes is in reach (facing away, the turn alone eats its move), it turns
     where it stands toward the target, as far as its move allows (_turn_toward)."""
     (size, field, stance, known, _), u = ctx, us[i]
-    tu, hold = _where(us, t, known), stance == "hold"
+    tu, hold = _where(us, t, known), stance == "hold" or bool(u.get("hold"))   # u.hold: its account has it stand where it is, on either side (orders.yaml hold)
     free = {**u, "prone": False} if u.get("prone") else u
     base = [free if k == i else x for k, x in enumerate(us)]
     storm = storming(d, u, tu, field, stance)

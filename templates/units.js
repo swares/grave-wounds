@@ -4386,7 +4386,7 @@ function turnToward(base, i, f, [size, field]){    // the facing nearest f, turn
   return right === 0 && moveUnit(base, i, u.pos, f, size, field).ok ? f : null;
 }
 function bestOrder(us, i, t, [size, field, stance, known]){   // the best-scoring hex it can legally reach, facing the target (where last seen); holding, it only charges, else stays
-  const u = us[i], tu = knownAt(us, t, known), hold = stance === "hold";
+  const u = us[i], tu = knownAt(us, t, known), hold = stance === "hold" || !!u.hold;   // u.hold: its account has it stand where it is, on either side (orders.yaml hold)
   const free = u.prone ? { ...u, prone: false } : u, base = us.map((x, k) => (k === i ? free : x));
   const storm = storming(u, tu, field, stance);
   const shooter = shoots(u) && !storm, charge = mayCharge(u, tu, stance, !!storm, storm === "bayonet" ? 0 : support(us, i));   // the bayonet on a hurt target: its own men's odds, no friends counted (commander.bayonet)
